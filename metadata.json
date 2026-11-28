@@ -1,0 +1,6 @@
+{
+  "name": "TailorMate",
+  "description": "Measure • Manage • Grow — Professional offline-first tailor management application for customers, digital garment measurements, history, and PDF reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
