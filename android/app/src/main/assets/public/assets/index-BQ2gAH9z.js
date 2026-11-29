@@ -5,7 +5,24 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __esmMin = (fn, res, err) => () => {
+	if (err) throw err[0];
+	try {
+		return fn && (res = fn(fn = 0)), res;
+	} catch (e) {
+		throw err = [e], e;
+	}
+};
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
+	for (var name in all) __defProp(target, name, {
+		get: all[name],
+		enumerable: true
+	});
+	if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
+	return flags & 2 ? target : Object.preventExtensions(target);
+};
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
 		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
@@ -22,6 +39,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	value: mod,
 	enumerable: true
 }) : target, mod));
+var __toCommonJS = (mod) => __hasOwnProp.call(mod, "module.exports") ? mod["module.exports"] : __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 // \0vite/modulepreload-polyfill.js
 (function polyfill() {
 	const relList = document.createElement("link").relList;
@@ -11553,7 +11571,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 // ../../@vite-plugin-pwa/virtual:pwa-register
 var autoUpdateMode = "true";
 var selfDestroying = "false";
-var auto = autoUpdateMode === "true";
+var auto$1 = autoUpdateMode === "true";
 var autoDestroy = selfDestroying === "true";
 function registerSW(options = {}) {
 	const { immediate = false, onNeedReload, onNeedRefresh, onOfflineReady, onRegistered, onRegisteredSW, onRegisterError } = options;
@@ -11562,7 +11580,7 @@ function registerSW(options = {}) {
 	let sendSkipWaitingMessage;
 	const updateServiceWorker = async (_reloadPage = true) => {
 		await registerPromise;
-		if (!auto) sendSkipWaitingMessage?.();
+		if (!auto$1) sendSkipWaitingMessage?.();
 	};
 	async function register() {
 		if ("serviceWorker" in navigator) {
@@ -11582,7 +11600,7 @@ function registerSW(options = {}) {
 				wb?.messageSkipWaiting();
 			};
 			if (!autoDestroy) {
-				if (auto) {
+				if (auto$1) {
 					wb.addEventListener("activated", (event) => {
 						if (event.isUpdate || event.isExternal) {
 							if (onNeedReload) onNeedReload();
@@ -11773,6 +11791,19 @@ var Ban = createLucideIcon("ban", [["path", {
 	cy: "12",
 	r: "10",
 	key: "1mglay"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var BookOpen = createLucideIcon("book-open", [["path", {
+	d: "M12 7v14",
+	key: "1akyts"
+}], ["path", {
+	d: "M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z",
+	key: "ruj8y"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -12113,6 +12144,30 @@ var FileText = createLucideIcon("file-text", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var FolderKanban = createLucideIcon("folder-kanban", [
+	["path", {
+		d: "M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z",
+		key: "1fr9dc"
+	}],
+	["path", {
+		d: "M8 10v4",
+		key: "tgpxqk"
+	}],
+	["path", {
+		d: "M12 10v2",
+		key: "hh53o1"
+	}],
+	["path", {
+		d: "M16 10v6",
+		key: "1d6xys"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Globe = createLucideIcon("globe", [
 	["circle", {
 		cx: "12",
@@ -12320,6 +12375,32 @@ var PenLine = createLucideIcon("pen-line", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var PenTool = createLucideIcon("pen-tool", [
+	["path", {
+		d: "M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z",
+		key: "nt11vn"
+	}],
+	["path", {
+		d: "m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18",
+		key: "15qc1e"
+	}],
+	["path", {
+		d: "m2.3 2.3 7.286 7.286",
+		key: "1wuzzi"
+	}],
+	["circle", {
+		cx: "11",
+		cy: "11",
+		r: "2",
+		key: "xmgehs"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Phone = createLucideIcon("phone", [["path", {
 	d: "M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384",
 	key: "9njp5v"
@@ -12395,6 +12476,19 @@ var RefreshCw = createLucideIcon("refresh-cw", [
 		key: "1cv678"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
+	d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
+	key: "1357e3"
+}], ["path", {
+	d: "M3 3v5h5",
+	key: "1xhq8a"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12560,6 +12654,29 @@ var ShieldAlert = createLucideIcon("shield-alert", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ShieldCheck = createLucideIcon("shield-check", [["path", {
+	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+	key: "oel41y"
+}], ["path", {
+	d: "m9 12 2 2 4-4",
+	key: "dzmm74"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Shirt = createLucideIcon("shirt", [["path", {
+	d: "M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z",
+	key: "1wgbhj"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Smartphone = createLucideIcon("smartphone", [["rect", {
 	width: "14",
 	height: "20",
@@ -12572,6 +12689,32 @@ var Smartphone = createLucideIcon("smartphone", [["rect", {
 	d: "M12 18h.01",
 	key: "mhygvu"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Sparkles = createLucideIcon("sparkles", [
+	["path", {
+		d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
+		key: "1s2grr"
+	}],
+	["path", {
+		d: "M20 2v4",
+		key: "1rf3ol"
+	}],
+	["path", {
+		d: "M22 4h-4",
+		key: "gwowj6"
+	}],
+	["circle", {
+		cx: "4",
+		cy: "20",
+		r: "2",
+		key: "6kqj1y"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12766,6 +12909,21 @@ var UserPlus = createLucideIcon("user-plus", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var UserRound = createLucideIcon("user-round", [["circle", {
+	cx: "12",
+	cy: "8",
+	r: "5",
+	key: "1hypcn"
+}], ["path", {
+	d: "M20 21a8 8 0 0 0-16 0",
+	key: "rfgkzh"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var User = createLucideIcon("user", [["path", {
 	d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",
 	key: "975kel"
@@ -12814,6 +12972,69 @@ var X$1 = createLucideIcon("x", [["path", {
 	d: "m6 6 12 12",
 	key: "d8bk6v"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ZoomIn = createLucideIcon("zoom-in", [
+	["circle", {
+		cx: "11",
+		cy: "11",
+		r: "8",
+		key: "4ej97u"
+	}],
+	["line", {
+		x1: "21",
+		x2: "16.65",
+		y1: "21",
+		y2: "16.65",
+		key: "13gj7c"
+	}],
+	["line", {
+		x1: "11",
+		x2: "11",
+		y1: "8",
+		y2: "14",
+		key: "1vmskp"
+	}],
+	["line", {
+		x1: "8",
+		x2: "14",
+		y1: "11",
+		y2: "11",
+		key: "durymu"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ZoomOut = createLucideIcon("zoom-out", [
+	["circle", {
+		cx: "11",
+		cy: "11",
+		r: "8",
+		key: "4ej97u"
+	}],
+	["line", {
+		x1: "21",
+		x2: "16.65",
+		y1: "21",
+		y2: "16.65",
+		key: "13gj7c"
+	}],
+	["line", {
+		x1: "8",
+		x2: "14",
+		y1: "11",
+		y2: "11",
+		key: "durymu"
+	}]
+]);
 // src/i18n/translations.ts
 var TRANSLATIONS = {
 	en: {
@@ -12999,7 +13220,69 @@ var TRANSLATIONS = {
 		smsScheduleFutureError: "Please choose a date and time at least 1 minute in the future.",
 		smsSelectCustomerError: "Select at least one customer with a valid phone number.",
 		smsEmptyMessageError: "Please write an SMS message first.",
-		smsPlayPolicyNote: "Note: Direct SIM SMS works in sideloaded/private APKs (GitHub Actions APK). Google Play limits SEND_SMS to default SMS apps."
+		smsPlayPolicyNote: "Note: Direct SIM SMS works in sideloaded/private APKs (GitHub Actions APK). Google Play limits SEND_SMS to default SMS apps.",
+		welcomeBrandDescLine1: "Your Complete Tailoring",
+		welcomeBrandDescLine2: "Business Assistant",
+		welcomeFeatureCustomers: "Customer Management",
+		welcomeFeatureMeasurements: "Measurement Records",
+		welcomeFeatureSms: "SMS Center",
+		welcomeFeaturePdf: "PDF Export",
+		welcomeStatement: "SMARTER TOOLS. BETTER BUSINESS.",
+		aboutDeveloper: "About Developer",
+		howToUse: "How to Use",
+		aboutTailorMate: "About TailorMate",
+		welcomeFooterPrefix: "Designed & Developed by",
+		developerFullName: "Bait Ullah Mohammandi",
+		developerTitle: "BAIT ULLAH MOHAMMANDI",
+		developerRoleLabel: "Role",
+		developerRoleValue: "Founder & Developer of TailorMate",
+		developerLocationLabel: "Location",
+		developerLocationValue: "District Mohmand, Khyber Pakhtunkhwa, Pakistan",
+		developerProjectLabel: "Project",
+		developerNameLabel: "Name",
+		developerPhilosophyLabel: "Brand Philosophy",
+		developerPhilosophyQuote: "Technology should make everyday work easier, smarter and more professional.",
+		developerClosing: "Built with purpose. Designed for progress.",
+		developerPhotoUpload: "Add Your Photo",
+		developerPhotoChange: "Change Photo",
+		developerPhotoRemove: "Remove Photo",
+		developerPhotoNote: "Original uploaded photo shown without modification.",
+		howToUseSubtitle: "Step-by-step guide for mastering TailorMate",
+		stepLabel: "Step",
+		ofLabel: "of",
+		previousStep: "Previous",
+		nextStep: "Next",
+		aboutAppDescription1: "TailorMate is a digital assistant designed for modern tailoring businesses.",
+		aboutAppDescription2: "It helps tailors organize customer profiles, preserve clothing measurements, create professional measurement documents, and communicate with their customers.",
+		aboutAppDescription3: "Its offline-first approach aims to keep essential tailoring tools accessible even when internet access is unavailable.",
+		aboutFeaturesHeading: "Included Capabilities",
+		aboutFeatureHistory: "Measurement History",
+		aboutFeatureLang: "English and Urdu Support",
+		aboutFeatureBackup: "Local Backup and Restore",
+		aboutPrivacyHeading: "Privacy & Offline Storage",
+		aboutPrivacyText: "All shop details, customer profiles, measurement records, PDFs, and SMS logs stay strictly on your Android device inside a local SQLite database. TailorMate does not require internet access or upload your shop records to cloud servers. SMS messages are sent directly through your own SIM card only when you confirm.",
+		aboutCopyright: "© 2026 Bait Ullah Mohammandi · TailorMate. All rights reserved.",
+		backToWelcome: "Back to Welcome",
+		customerAddress: "Address",
+		shopSignature: "Authorized Signature (Optional)",
+		drawSignature: "Draw Signature",
+		uploadSignature: "Upload Signature",
+		clearSignature: "Clear Signature",
+		signatureHint: "Appears in the Authorized Signature section on Measurement Report PDFs.",
+		pdfPreviewTitle: "PDF Preview",
+		printPdf: "Print PDF",
+		measurementReportTitle: "Measurement Report",
+		measurementsDetailsHeading: "Measurements Details",
+		measurementCol: "Measurement",
+		sizeCol: "Size",
+		authorizedSignature: "Authorized Signature",
+		notesHeading: "Notes",
+		noNotesRecorded: "No special tailoring notes recorded.",
+		garmentTypeLabel: "Garment Type",
+		dateLabel: "Date",
+		zoomIn: "Zoom In",
+		zoomOut: "Zoom Out",
+		resetZoom: "Reset"
 	},
 	ur: {
 		appName: "TailorMate",
@@ -13184,7 +13467,69 @@ var TRANSLATIONS = {
 		smsScheduleFutureError: "براہ کرم کم از کم 1 منٹ بعد کا وقت منتخب کریں۔",
 		smsSelectCustomerError: "کم از کم ایک درست فون نمبر والا گاہک منتخب کریں۔",
 		smsEmptyMessageError: "براہ کرم پہلے پیغام لکھیں۔",
-		smsPlayPolicyNote: "نوٹ: براہِ راست سم SMS آپ کے GitHub APK ورژن میں کام کرتا ہے۔ گوگل پلے اسٹور پر یہ اجازت محدود ہوتی ہے۔"
+		smsPlayPolicyNote: "نوٹ: براہِ راست سم SMS آپ کے GitHub APK ورژن میں کام کرتا ہے۔ گوگل پلے اسٹور پر یہ اجازت محدود ہوتی ہے۔",
+		welcomeBrandDescLine1: "آپ کا مکمل ٹیلرنگ",
+		welcomeBrandDescLine2: "بزنس اسسٹنٹ",
+		welcomeFeatureCustomers: "گاہکوں کا انتظام",
+		welcomeFeatureMeasurements: "پیمائش ریکارڈز",
+		welcomeFeatureSms: "SMS سینٹر",
+		welcomeFeaturePdf: "PDF ایکسپورٹ",
+		welcomeStatement: "SMARTER TOOLS. BETTER BUSINESS.",
+		aboutDeveloper: "ڈویلپر کے بارے میں",
+		howToUse: "استعمال کا طریقہ",
+		aboutTailorMate: "ٹیلر میٹ کے بارے میں",
+		welcomeFooterPrefix: "ڈیزائن اور تیاری از",
+		developerFullName: "بیت اللہ مہمندی",
+		developerTitle: "BAIT ULLAH MOHAMMANDI",
+		developerRoleLabel: "عہدہ",
+		developerRoleValue: "ٹیلر میٹ کے بانی اور ڈویلپر",
+		developerLocationLabel: "مقام",
+		developerLocationValue: "ضلع مہمند، خیبر پختونخوا، پاکستان",
+		developerProjectLabel: "پروجیکٹ",
+		developerNameLabel: "نام",
+		developerPhilosophyLabel: "بنیادی سوچ",
+		developerPhilosophyQuote: "ٹیکنالوجی کا مقصد روزمرہ کام کو آسان، بہتر اور پیشہ ورانہ بنانا ہے۔",
+		developerClosing: "مقصد کے ساتھ تعمیر۔ ترقی کے لیے ڈیزائن۔",
+		developerPhotoUpload: "اپنی تصویر شامل کریں",
+		developerPhotoChange: "تصویر تبدیل کریں",
+		developerPhotoRemove: "تصویر ہٹائیں",
+		developerPhotoNote: "آپ کی اصل تصویر بغیر کسی تبدیلی کے محفوظ رہتی ہے۔",
+		howToUseSubtitle: "ٹیلر میٹ استعمال کرنے کی مرحلہ وار رہنمائی",
+		stepLabel: "مرحلہ",
+		ofLabel: "از",
+		previousStep: "پچھلا",
+		nextStep: "اگلا",
+		aboutAppDescription1: "ٹیلر میٹ جدید ٹیلرنگ کاروباروں کے لیے تیار کیا گیا ایک ڈیجیٹل اسسٹنٹ ہے۔",
+		aboutAppDescription2: "یہ درزی حضرات کو گاہکوں کی پروفائل منظم کرنے، کپڑوں کی پیمائش محفوظ رکھنے، پیشہ ورانہ دستاویزات بنانے اور گاہکوں سے رابطہ کرنے میں مدد دیتا ہے۔",
+		aboutAppDescription3: "اس کا آف لائن نظام اس بات کو یقینی بناتا ہے کہ انٹرنیٹ نہ ہونے کی صورت میں بھی دکان کے تمام ضروری ٹولز دستیاب رہیں۔",
+		aboutFeaturesHeading: "ایپ کی موجودہ سہولیات",
+		aboutFeatureHistory: "پیمائش کی تاریخ",
+		aboutFeatureLang: "انگریزی اور اردو سپورٹ",
+		aboutFeatureBackup: "مقامی ڈیٹا بیک اپ اور بحالی",
+		aboutPrivacyHeading: "رازداری اور آف لائن ڈیٹا",
+		aboutPrivacyText: "آپ کی دکان، گاہکوں، پیمائشوں، پی ڈی ایف اور ایس ایم ایس کا تمام ریکارڈ صرف آپ کے اپنے موبائل کی لوکل SQLite میموری میں محفوظ رہتا ہے۔ ٹیلر میٹ نہ انٹرنیٹ کا محتاج ہے اور نہ آپ کا ڈیٹا کسی کلاؤڈ سرور پر بھیجتا ہے۔",
+		aboutCopyright: "© 2026 بیت اللہ مہمندی · TailorMate۔ جملہ حقوق محفوظ ہیں۔",
+		backToWelcome: "خوش آمدید اسکرین پر واپس جائیں",
+		customerAddress: "پتہ",
+		shopSignature: "مستند دستخط (اختیاری)",
+		drawSignature: "دستخط بنائیں",
+		uploadSignature: "دستخط اپ لوڈ کریں",
+		clearSignature: "دستخط صاف کریں",
+		signatureHint: "پیمائش کی PDF رپورٹ کے مستند دستخط والے حصے میں ظاہر ہوتا ہے۔",
+		pdfPreviewTitle: "PDF پیش نظارہ",
+		printPdf: "پرنٹ کریں",
+		measurementReportTitle: "پیمائش کی رپورٹ",
+		measurementsDetailsHeading: "پیمائش کی تفصیلات",
+		measurementCol: "پیمائش",
+		sizeCol: "ناپ",
+		authorizedSignature: "مستند دستخط",
+		notesHeading: "نوٹس",
+		noNotesRecorded: "کوئی خصوصی سلائی نوٹ درج نہیں ہے۔",
+		garmentTypeLabel: "لباس کی قسم",
+		dateLabel: "تاریخ",
+		zoomIn: "بڑا کریں",
+		zoomOut: "چھوٹا کریں",
+		resetZoom: "اصل سائز"
 	}
 };
 function t(lang, key) {
@@ -13231,95 +13576,237 @@ var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((expor
 var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_jsx_runtime_production();
 })))();
-var BrandMark = ({ className = "", size = 64 }) => {
+var BrandMark = ({ className = "", size = 64, withFrame = false }) => {
+	const uid = (0, import_react.useId)().replace(/:/g, "");
+	const goldId = `tmGold-${uid}`;
+	const goldBrightId = `tmGoldBright-${uid}`;
+	const arcId = `tmArc-${uid}`;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 		width: size,
 		height: size,
-		viewBox: "0 0 128 128",
+		viewBox: "0 0 160 140",
 		fill: "none",
 		xmlns: "http://www.w3.org/2000/svg",
 		className,
-		"aria-label": "TailorMate emblem",
+		"aria-label": "TailorMate sewing machine and measuring tape emblem",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-				id: "tmGold",
-				x1: "16",
-				y1: "12",
-				x2: "112",
-				y2: "116",
-				gradientUnits: "userSpaceOnUse",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-						offset: "0%",
-						stopColor: "#F0CF85"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-						offset: "50%",
-						stopColor: "#D6A64B"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-						offset: "100%",
-						stopColor: "#B6822A"
-					})
-				]
-			}) }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-				d: "M64 16C64 11.5 67.5 8 72 8C76.5 8 80 11.2 80 15.2C80 18.8 77.2 21.4 73.5 22.8L64 26.5V31",
-				stroke: "url(#tmGold)",
-				strokeWidth: "3.8",
-				strokeLinecap: "round",
-				strokeLinejoin: "round"
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("defs", { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+					id: goldId,
+					x1: "18",
+					y1: "12",
+					x2: "142",
+					y2: "128",
+					gradientUnits: "userSpaceOnUse",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+							offset: "0%",
+							stopColor: "#FFF0B8"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+							offset: "35%",
+							stopColor: "#F4C65E"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+							offset: "72%",
+							stopColor: "#D6A64B"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+							offset: "100%",
+							stopColor: "#A9741D"
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+					id: goldBrightId,
+					x1: "80",
+					y1: "78",
+					x2: "148",
+					y2: "125",
+					gradientUnits: "userSpaceOnUse",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+							offset: "0%",
+							stopColor: "#FFF0B8"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+							offset: "50%",
+							stopColor: "#F4C65E"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+							offset: "100%",
+							stopColor: "#C48D2E"
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+					id: arcId,
+					x1: "8",
+					y1: "108",
+					x2: "150",
+					y2: "122",
+					gradientUnits: "userSpaceOnUse",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+							offset: "0%",
+							stopColor: "#D6A64B",
+							stopOpacity: "0.1"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+							offset: "25%",
+							stopColor: "#F4C65E"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+							offset: "78%",
+							stopColor: "#D6A64B"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+							offset: "100%",
+							stopColor: "#A9741D",
+							stopOpacity: "0.3"
+						})
+					]
+				})
+			] }),
+			withFrame && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "6",
+				y: "6",
+				width: "148",
+				height: "128",
+				rx: "26",
+				fill: "#061329",
+				stroke: `url(#${goldId})`,
+				strokeWidth: "3.5"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-				d: "M64 31L18 55C14.5 56.8 16 61.5 20 61.5H28M64 31L110 55C113.5 56.8 112 61.5 108 61.5H100",
-				stroke: "url(#tmGold)",
-				strokeWidth: "3.8",
-				strokeLinecap: "round",
-				strokeLinejoin: "round"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-				x: "33",
-				y: "79",
-				width: "62",
-				height: "8",
-				rx: "2.5",
-				fill: "url(#tmGold)"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-				d: "M78 79V52C78 46.5 73.8 42.5 68.5 42.5H45.5C40.5 42.5 37 46 37 50.8V58H48.5V53.5H65V79H78Z",
-				fill: "url(#tmGold)"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-				x: "41",
-				y: "58",
-				width: "4.5",
-				height: "14",
-				rx: "1.5",
-				fill: "url(#tmGold)"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-				d: "M43.25 72V77",
-				stroke: "url(#tmGold)",
-				strokeWidth: "2",
+				d: "M35 30 C44 37, 62 34, 78 20 C94 6, 114 4, 118 18 C122 29, 108 32, 116 36 C126 40, 145 20, 150 38 C154 55, 128 74, 115 90",
+				stroke: `url(#${goldId})`,
+				strokeWidth: "2.4",
 				strokeLinecap: "round"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-				cx: "84.5",
-				cy: "57",
-				r: "6.5",
-				stroke: "url(#tmGold)",
-				strokeWidth: "3.2"
+				cx: "35",
+				cy: "24",
+				r: "3.4",
+				fill: `url(#${goldId})`
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "30.5",
+				y: "28",
+				width: "9",
+				height: "4",
+				rx: "1.2",
+				fill: `url(#${goldId})`
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "88",
+				cy: "27",
+				r: "2.8",
+				fill: `url(#${goldId})`
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "86",
+				y: "30",
+				width: "4",
+				height: "5",
+				rx: "1",
+				fill: `url(#${goldId})`
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-				d: "M22 93C44 108 82 108 106 89",
-				stroke: "url(#tmGold)",
-				strokeWidth: "7.5",
+				d: "M107 95 V46 C107 38 99 34 89 34 C76 34 65 40 50 40 H39 C34 40 30 37 30 34 H28 C26 34 25 36 25 38 V61 C25 63 26.5 64.5 29 64.5 H39 C41 64.5 42.5 62.5 43.5 59.5 C46 53 53 50 63 50 C77 50 85 57 85 71 C85 82 80 90 73 95 H107 Z",
+				fill: `url(#${goldId})`
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M95 88 C94 74 96 60 99 47 M94 78 C89 75 88 71 91 69 M95 66 C90 63 90 58 93 56 M97 56 C101 54 103 50 100 47",
+				stroke: "#061329",
+				strokeWidth: "1.6",
 				strokeLinecap: "round"
 			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "43",
+				cy: "45",
+				r: "3",
+				fill: "#061329"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: "43",
+				cy: "45",
+				r: "1.4",
+				fill: `url(#${goldId})`
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "31",
+				y: "64.5",
+				width: "7",
+				height: "12",
+				rx: "1.6",
+				fill: `url(#${goldId})`
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-				d: "M32 94V98M42 97V101M52 99V103M62 100V104M72 99V103M82 97V101M92 94V98",
-				stroke: "#0B1424",
-				strokeWidth: "1.6",
+				d: "M34.5 76.5 V88.5 M31 87 H38",
+				stroke: `url(#${goldId})`,
+				strokeWidth: "2.1",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "19",
+				y: "90.5",
+				width: "32",
+				height: "5.5",
+				rx: "1.8",
+				fill: `url(#${goldId})`
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "107",
+				y: "49",
+				width: "5",
+				height: "22",
+				rx: "1.5",
+				fill: `url(#${goldId})`
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+				cx: "116",
+				cy: "60",
+				rx: "5.5",
+				ry: "15",
+				stroke: `url(#${goldId})`,
+				strokeWidth: "3.6",
+				fill: "#061329",
+				fillOpacity: "0.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+				x: "120",
+				y: "57",
+				width: "4",
+				height: "6",
+				rx: "1.5",
+				fill: `url(#${goldId})`
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M12 101 C45 96, 82 100, 118 112 C94 114, 72 107, 46 105 C32 104, 20 105, 12 101 Z",
+				fill: `url(#${arcId})`
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M93 107 C93 90, 146 86, 146 105 C146 119, 134 125, 121 124 C105 123, 93 116, 93 107 Z",
+				fill: `url(#${goldBrightId})`,
+				stroke: "#5E3E0B",
+				strokeWidth: "1.1"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M100 108 C104 102, 134 102, 138 110 C134 117, 108 118, 100 108 Z",
+				fill: "#061329",
+				fillOpacity: "0.72"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M124 124 C135 126, 144 122, 148 115 L140 128 C134 129, 128 128, 124 124 Z",
+				fill: `url(#${goldBrightId})`,
+				stroke: "#5E3E0B",
+				strokeWidth: "0.9"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M101 94 V99 M107 92 V97 M113 91 V97 M119 91 V96 M125 91 V97 M131 92 V97 M137 94 V99",
+				stroke: "#061329",
+				strokeWidth: "1.25",
 				strokeLinecap: "round"
 			})
 		]
@@ -13401,20 +13888,29 @@ var LayoutShell = ({ shop, currentScreen, title, subtitle, showBack = false, onB
 		className: "min-h-screen flex flex-col lg:flex-row bg-[#F8F7F3] dark:bg-[#0B1424] text-[#0B1424] dark:text-[#F8F7F3] transition-colors",
 		children: [
 			!hideNav && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
-				className: "hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col bg-[#0B1424] text-[#F8F7F3] border-e border-white/10",
+				className: "hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col bg-[#061329] text-[#F8F7F3] border-e border-white/10",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "px-5 py-6 flex items-center gap-3 border-b border-white/10",
+						className: "px-5 py-5 flex items-center gap-3 border-b border-white/10",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, {
-							size: 40,
+							size: 44,
 							className: "shrink-0"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "font-display text-lg font-bold tracking-tight text-[#D6A64B] truncate",
-								children: shop.shopName || "TailorMate"
+							children: [shop.shopName ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "font-display text-lg font-bold tracking-tight text-[#F4C65E] truncate",
+								children: shop.shopName
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "font-display text-lg font-bold tracking-tight truncate",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[#F8F7F3]",
+									children: "Tailor"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[#F4C65E]",
+									children: "Mate"
+								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-xs text-[#8C96A5] truncate",
+								className: "text-xs text-[#C7CBD4] truncate",
 								children: shop.ownerName || t(lang, "tagline")
 							})]
 						})]
@@ -13767,6 +14263,76 @@ var DEFAULT_GARMENT_TEMPLATES = [
 				labelEn: "Armhole",
 				labelUr: "موڈھا",
 				zone: "armhole"
+			}
+		]
+	},
+	{
+		id: "men_suit",
+		category: "men",
+		nameEn: "Suit",
+		nameUr: "کوٹ / سوٹ",
+		imageKey: "suit",
+		isBuiltIn: true,
+		updatedAt: nowIso,
+		fields: [
+			{
+				key: "chest",
+				labelEn: "Chest",
+				labelUr: "سینہ",
+				zone: "chest",
+				required: true
+			},
+			{
+				key: "waist",
+				labelEn: "Waist",
+				labelUr: "کمر",
+				zone: "waist",
+				required: true
+			},
+			{
+				key: "hip",
+				labelEn: "Hip",
+				labelUr: "ہپ",
+				zone: "hip"
+			},
+			{
+				key: "shoulder",
+				labelEn: "Shoulder",
+				labelUr: "تیرا / کندھا",
+				zone: "shoulder",
+				required: true
+			},
+			{
+				key: "sleeve",
+				labelEn: "Sleeve Length",
+				labelUr: "بازو لمبائی",
+				zone: "sleeve",
+				required: true
+			},
+			{
+				key: "length",
+				labelEn: "Coat / Shirt Length",
+				labelUr: "کوٹ لمبائی",
+				zone: "length",
+				required: true
+			},
+			{
+				key: "neck",
+				labelEn: "Collar",
+				labelUr: "کالر",
+				zone: "neck"
+			},
+			{
+				key: "shalwar_length",
+				labelEn: "Trouser Length",
+				labelUr: "پتلون لمبائی",
+				zone: "shalwar_length"
+			},
+			{
+				key: "bottom",
+				labelEn: "Trouser Bottom",
+				labelUr: "پائنچہ",
+				zone: "bottom"
 			}
 		]
 	},
@@ -17049,6 +17615,14 @@ function runMigrations(db) {
 		const nowV2 = (/* @__PURE__ */ new Date()).toISOString();
 		db.run("INSERT INTO schema_migrations (version, applied_at) VALUES (2, ?);", [nowV2]);
 	}
+	if (currentVersion < 3) {
+		const shopColsRes = db.exec("PRAGMA table_info(shop_profile);");
+		if (!new Set((shopColsRes[0]?.values ?? []).map((row) => String(row[1] ?? ""))).has("signature_data_url")) db.run("ALTER TABLE shop_profile ADD COLUMN signature_data_url TEXT;");
+		const custColsRes = db.exec("PRAGMA table_info(customers);");
+		if (!new Set((custColsRes[0]?.values ?? []).map((row) => String(row[1] ?? ""))).has("address")) db.run("ALTER TABLE customers ADD COLUMN address TEXT NOT NULL DEFAULT '';");
+		const nowV3 = (/* @__PURE__ */ new Date()).toISOString();
+		db.run("INSERT INTO schema_migrations (version, applied_at) VALUES (3, ?);", [nowV3]);
+	}
 }
 async function getDatabase() {
 	if (dbInstance) return dbInstance;
@@ -17114,6 +17688,24 @@ async function ensureTemplatesSeeded() {
 			db.run("ROLLBACK;");
 			throw err;
 		}
+	} else {
+		const suitTpl = DEFAULT_GARMENT_TEMPLATES.find((t) => t.id === "men_suit");
+		if (suitTpl) {
+			if ((queryAll(db, "SELECT COUNT(*) as cnt FROM garment_templates WHERE id = ?", ["men_suit"])[0]?.cnt ?? 0) === 0) {
+				db.run(`INSERT OR IGNORE INTO garment_templates (id, category, name_en, name_ur, image_key, fields_json, is_built_in, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, [
+					suitTpl.id,
+					suitTpl.category,
+					suitTpl.nameEn,
+					suitTpl.nameUr,
+					suitTpl.imageKey,
+					JSON.stringify(suitTpl.fields),
+					suitTpl.isBuiltIn ? 1 : 0,
+					suitTpl.updatedAt
+				]);
+				await persistDatabase();
+			}
+		}
 	}
 }
 async function getShopProfile() {
@@ -17127,6 +17719,7 @@ async function getShopProfile() {
 			phone: "",
 			address: "",
 			logoDataUrl: null,
+			signatureDataUrl: null,
 			pdfTagline: "Premium Tailoring Service",
 			language: "en",
 			defaultUnit: "in",
@@ -17143,6 +17736,7 @@ async function getShopProfile() {
 		phone: String(row.phone ?? ""),
 		address: String(row.address ?? ""),
 		logoDataUrl: row.logo_data_url ? String(row.logo_data_url) : null,
+		signatureDataUrl: row.signature_data_url ? String(row.signature_data_url) : null,
 		pdfTagline: String(row.pdf_tagline ?? "Premium Tailoring Service"),
 		language: row.language === "ur" ? "ur" : "en",
 		defaultUnit: row.default_unit === "cm" ? "cm" : "in",
@@ -17161,7 +17755,7 @@ async function saveShopProfile(patch) {
 		updatedAt: (/* @__PURE__ */ new Date()).toISOString()
 	};
 	db.run(`UPDATE shop_profile
-     SET shop_name = ?, owner_name = ?, phone = ?, address = ?, logo_data_url = ?,
+     SET shop_name = ?, owner_name = ?, phone = ?, address = ?, logo_data_url = ?, signature_data_url = ?,
          pdf_tagline = ?, language = ?, default_unit = ?, theme = ?, setup_completed = ?, updated_at = ?
      WHERE id = 1`, [
 		updated.shopName.trim(),
@@ -17169,6 +17763,7 @@ async function saveShopProfile(patch) {
 		updated.phone.trim(),
 		updated.address.trim(),
 		updated.logoDataUrl,
+		updated.signatureDataUrl ?? null,
 		updated.pdfTagline.trim() || "Premium Tailoring Service",
 		updated.language,
 		updated.defaultUnit,
@@ -17213,6 +17808,7 @@ async function listCustomers(search = "", genderFilter = "all") {
 		id: String(r.id),
 		fullName: String(r.full_name),
 		phone: String(r.phone ?? ""),
+		address: String(r.address ?? ""),
 		gender: r.gender === "female" ? "female" : "male",
 		notes: String(r.notes ?? ""),
 		avatarDataUrl: r.avatar_data_url ? String(r.avatar_data_url) : null,
@@ -17232,6 +17828,7 @@ async function getCustomerById(id) {
 		id: String(r.id),
 		fullName: String(r.full_name),
 		phone: String(r.phone ?? ""),
+		address: String(r.address ?? ""),
 		gender: r.gender === "female" ? "female" : "male",
 		notes: String(r.notes ?? ""),
 		avatarDataUrl: r.avatar_data_url ? String(r.avatar_data_url) : null,
@@ -17256,6 +17853,7 @@ async function findPotentialDuplicateCustomer(fullName, phone, excludeId) {
 			id,
 			fullName: String(r.full_name),
 			phone: String(r.phone ?? ""),
+			address: String(r.address ?? ""),
 			gender: r.gender === "female" ? "female" : "male",
 			notes: String(r.notes ?? ""),
 			avatarDataUrl: r.avatar_data_url ? String(r.avatar_data_url) : null,
@@ -17272,6 +17870,7 @@ async function createCustomer(input) {
 		id: createId("cust"),
 		fullName: input.fullName.trim(),
 		phone: input.phone.trim(),
+		address: (input.address ?? "").trim(),
 		gender: input.gender,
 		notes: input.notes.trim(),
 		avatarDataUrl: input.avatarDataUrl,
@@ -17279,11 +17878,12 @@ async function createCustomer(input) {
 		updatedAt: now,
 		measurementCount: 0
 	};
-	db.run(`INSERT INTO customers (id, full_name, phone, gender, notes, avatar_data_url, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, [
+	db.run(`INSERT INTO customers (id, full_name, phone, address, gender, notes, avatar_data_url, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, [
 		customer.id,
 		customer.fullName,
 		customer.phone,
+		customer.address ?? "",
 		customer.gender,
 		customer.notes,
 		customer.avatarDataUrl,
@@ -17297,10 +17897,11 @@ async function updateCustomer(id, input) {
 	const db = await getDatabase();
 	const now = (/* @__PURE__ */ new Date()).toISOString();
 	db.run(`UPDATE customers
-     SET full_name = ?, phone = ?, gender = ?, notes = ?, avatar_data_url = ?, updated_at = ?
+     SET full_name = ?, phone = ?, address = ?, gender = ?, notes = ?, avatar_data_url = ?, updated_at = ?
      WHERE id = ?`, [
 		input.fullName.trim(),
 		input.phone.trim(),
+		(input.address ?? "").trim(),
 		input.gender,
 		input.notes.trim(),
 		input.avatarDataUrl,
@@ -17547,7 +18148,7 @@ async function restoreFromBackup(payload) {
 		db.run("DELETE FROM garment_templates;");
 		const sp = payload.shopProfile;
 		db.run(`UPDATE shop_profile
-       SET shop_name = ?, owner_name = ?, phone = ?, address = ?, logo_data_url = ?,
+       SET shop_name = ?, owner_name = ?, phone = ?, address = ?, logo_data_url = ?, signature_data_url = ?,
            pdf_tagline = ?, language = ?, default_unit = ?, theme = ?, setup_completed = ?, created_at = ?, updated_at = ?
        WHERE id = 1`, [
 			sp.shopName || "",
@@ -17555,6 +18156,7 @@ async function restoreFromBackup(payload) {
 			sp.phone || "",
 			sp.address || "",
 			sp.logoDataUrl ?? null,
+			sp.signatureDataUrl ?? null,
 			sp.pdfTagline || "Premium Tailoring Service",
 			sp.language === "ur" ? "ur" : "en",
 			sp.defaultUnit === "cm" ? "cm" : "in",
@@ -17575,11 +18177,12 @@ async function restoreFromBackup(payload) {
 			tpl.isBuiltIn ? 1 : 0,
 			tpl.updatedAt || (/* @__PURE__ */ new Date()).toISOString()
 		]);
-		for (const c of payload.customers) db.run(`INSERT INTO customers (id, full_name, phone, gender, notes, avatar_data_url, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, [
+		for (const c of payload.customers) db.run(`INSERT INTO customers (id, full_name, phone, address, gender, notes, avatar_data_url, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, [
 			c.id,
 			c.fullName,
 			c.phone || "",
+			c.address || "",
 			c.gender || "male",
 			c.notes || "",
 			c.avatarDataUrl ?? null,
@@ -17664,205 +18267,6 @@ async function restoreFromBackup(payload) {
 		throw err;
 	}
 	await persistDatabase();
-}
-async function seedSampleWorkshopData() {
-	await ensureTemplatesSeeded();
-	if ((await listCustomers()).length > 0) return;
-	await saveShopProfile({
-		shopName: "SK Tailors",
-		ownerName: "Bait Ullah",
-		phone: "0317-9833937",
-		address: "Islamia College Peshawar",
-		pdfTagline: "Premium Tailoring Service",
-		setupCompleted: true
-	});
-	const c1 = await createCustomer({
-		fullName: "Bait Ullah",
-		phone: "0300-1234567",
-		gender: "male",
-		notes: "Prefers relaxed shoulder and crisp band collar.",
-		avatarDataUrl: null
-	});
-	const c2 = await createCustomer({
-		fullName: "Ahmad Khan",
-		phone: "0312-7654321",
-		gender: "male",
-		notes: "Slim fit Shalwar Kameez.",
-		avatarDataUrl: null
-	});
-	const c3 = await createCustomer({
-		fullName: "Sajjad Ali",
-		phone: "0345-9876543",
-		gender: "male",
-		notes: "Double cuff dress shirts.",
-		avatarDataUrl: null
-	});
-	await saveMeasurementVersion({
-		customerId: c1.id,
-		templateId: "men_shalwar_kameez",
-		garmentNameEn: "Shalwar Kameez",
-		garmentNameUr: "شلوار قمیض",
-		imageKey: "shalwar_kameez",
-		entryUnit: "in",
-		notes: "Standard winter cotton kameez",
-		items: [
-			{
-				key: "length",
-				labelEn: "Length",
-				labelUr: "لمبائی",
-				valueInInches: 42,
-				zone: "length"
-			},
-			{
-				key: "chest",
-				labelEn: "Chest",
-				labelUr: "سینہ",
-				valueInInches: 42,
-				zone: "chest"
-			},
-			{
-				key: "waist",
-				labelEn: "Waist",
-				labelUr: "کمر",
-				valueInInches: 38,
-				zone: "waist"
-			},
-			{
-				key: "hip",
-				labelEn: "Hip / Daman",
-				labelUr: "ہپ / دامن",
-				valueInInches: 40,
-				zone: "hip"
-			},
-			{
-				key: "shoulder",
-				labelEn: "Shoulder",
-				labelUr: "تیرا / کندھا",
-				valueInInches: 17,
-				zone: "shoulder"
-			},
-			{
-				key: "sleeve",
-				labelEn: "Sleeve",
-				labelUr: "بازو",
-				valueInInches: 24,
-				zone: "sleeve"
-			},
-			{
-				key: "neck",
-				labelEn: "Neck / Collar",
-				labelUr: "گلا / کالر",
-				valueInInches: 16,
-				zone: "neck"
-			},
-			{
-				key: "shalwar_length",
-				labelEn: "Shalwar Length",
-				labelUr: "شلوار لمبائی",
-				valueInInches: 40,
-				zone: "shalwar_length"
-			},
-			{
-				key: "bottom",
-				labelEn: "Bottom / Pancha",
-				labelUr: "پائنچہ",
-				valueInInches: 8,
-				zone: "bottom"
-			}
-		]
-	});
-	await saveMeasurementVersion({
-		customerId: c2.id,
-		templateId: "men_shirt",
-		garmentNameEn: "Shirt",
-		garmentNameUr: "شرٹ / قمیض",
-		imageKey: "shirt",
-		entryUnit: "in",
-		notes: "Office formal cut",
-		items: [
-			{
-				key: "length",
-				labelEn: "Shirt Length",
-				labelUr: "لمبائی",
-				valueInInches: 29.5,
-				zone: "length"
-			},
-			{
-				key: "chest",
-				labelEn: "Chest",
-				labelUr: "سینہ",
-				valueInInches: 40,
-				zone: "chest"
-			},
-			{
-				key: "waist",
-				labelEn: "Waist",
-				labelUr: "کمر",
-				valueInInches: 35,
-				zone: "waist"
-			},
-			{
-				key: "shoulder",
-				labelEn: "Shoulder",
-				labelUr: "تیرا",
-				valueInInches: 17.5,
-				zone: "shoulder"
-			},
-			{
-				key: "sleeve",
-				labelEn: "Sleeve Length",
-				labelUr: "بازو",
-				valueInInches: 24.5,
-				zone: "sleeve"
-			},
-			{
-				key: "neck",
-				labelEn: "Collar / Neck",
-				labelUr: "کالر",
-				valueInInches: 15.5,
-				zone: "neck"
-			}
-		]
-	});
-	await saveMeasurementVersion({
-		customerId: c3.id,
-		templateId: "men_waistcoat",
-		garmentNameEn: "Waistcoat",
-		garmentNameUr: "واسکٹ",
-		imageKey: "waistcoat",
-		entryUnit: "in",
-		notes: "Five-button formal waistcoat",
-		items: [
-			{
-				key: "length",
-				labelEn: "Length",
-				labelUr: "لمبائی",
-				valueInInches: 26,
-				zone: "length"
-			},
-			{
-				key: "chest",
-				labelEn: "Chest",
-				labelUr: "سینہ",
-				valueInInches: 41,
-				zone: "chest"
-			},
-			{
-				key: "waist",
-				labelEn: "Waist / Belly",
-				labelUr: "کمر",
-				valueInInches: 37,
-				zone: "waist"
-			},
-			{
-				key: "shoulder",
-				labelEn: "Shoulder",
-				labelUr: "تیرا",
-				valueInInches: 17,
-				zone: "shoulder"
-			}
-		]
-	});
 }
 var DEFAULT_SMS_TEMPLATES = [
 	{
@@ -18345,6 +18749,9662 @@ async function syncNativeSmsUpdatesToDb(syncPayload) {
 	if (changed) await persistDatabase();
 	return changed;
 }
+// src/components/welcome/LanguageSelector.tsx
+var LanguageSelector = ({ language, onChangeLanguage, compact = false }) => {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		dir: "ltr",
+		role: "group",
+		"aria-label": "Language selector",
+		className: `inline-flex items-center rounded-full bg-[#061329]/80 backdrop-blur-md border border-[#D6A64B]/80 shadow-[0_0_16px_rgba(214,166,75,0.22)] ${compact ? "px-2.5 py-1" : "px-3 py-1"}`,
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "h-4 w-4 text-[#F4C65E] shrink-0 me-1.5" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				type: "button",
+				onClick: () => onChangeLanguage("en"),
+				"aria-pressed": language === "en",
+				className: `min-h-[34px] px-2 rounded-full text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${language === "en" ? "text-[#F8F7F3] underline decoration-[#F4C65E] decoration-2 underline-offset-4" : "text-[#C7CBD4] hover:text-[#F8F7F3]"}`,
+				children: "English"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				"aria-hidden": "true",
+				className: "mx-1 h-3.5 w-px bg-[#D6A64B]/50"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				type: "button",
+				onClick: () => onChangeLanguage("ur"),
+				"aria-pressed": language === "ur",
+				className: `min-h-[34px] px-2 rounded-full text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${language === "ur" ? "text-[#F4C65E] underline decoration-[#F4C65E] decoration-2 underline-offset-4" : "text-[#D6A64B]/85 hover:text-[#F4C65E]"}`,
+				children: "اردو"
+			})
+		]
+	});
+};
+// src/screens/AboutDeveloperScreen.tsx
+var DEV_PHOTO_STORAGE_KEY = "tailormate_developer_photo_v1";
+var AboutDeveloperScreen = ({ language, onChangeLanguage, onBack, fromWelcome = false }) => {
+	const rtl = isRtl(language);
+	const BackIcon = rtl ? ArrowRight : ArrowLeft;
+	const [uploadedPhoto, setUploadedPhoto] = (0, import_react.useState)(() => {
+		try {
+			return localStorage.getItem(DEV_PHOTO_STORAGE_KEY);
+		} catch {
+			return null;
+		}
+	});
+	const [bundledPhotoAvailable, setBundledPhotoAvailable] = (0, import_react.useState)(true);
+	const [photoError, setPhotoError] = (0, import_react.useState)(null);
+	(0, import_react.useEffect)(() => {
+		setBundledPhotoAvailable(true);
+	}, []);
+	const handleSelectPhoto = (e) => {
+		const file = e.target.files?.[0];
+		if (!file) return;
+		if (!file.type.startsWith("image/")) {
+			setPhotoError(language === "ur" ? "براہ کرم صرف تصویر منتخب کریں۔" : "Please choose a valid image file.");
+			return;
+		}
+		const reader = new FileReader();
+		reader.onload = () => {
+			if (typeof reader.result === "string") {
+				try {
+					localStorage.setItem(DEV_PHOTO_STORAGE_KEY, reader.result);
+				} catch {}
+				setUploadedPhoto(reader.result);
+				setPhotoError(null);
+			}
+		};
+		reader.readAsDataURL(file);
+	};
+	const handleRemovePhoto = () => {
+		try {
+			localStorage.removeItem(DEV_PHOTO_STORAGE_KEY);
+		} catch {}
+		setUploadedPhoto(null);
+	};
+	const activePhotoSrc = uploadedPhoto || (bundledPhotoAvailable ? "/developer-photo.png" : null);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		dir: rtl ? "rtl" : "ltr",
+		className: "min-h-screen bg-[#061329] text-[#F8F7F3] flex flex-col pt-safe pb-safe",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
+			className: "sticky top-0 z-20 bg-[#061329]/90 backdrop-blur-md border-b border-[#D6A64B]/20",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2 min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onBack,
+						className: "min-h-[44px] min-w-[44px] -ms-2 flex items-center justify-center rounded-xl text-[#F8F7F3] hover:bg-white/10 transition-colors",
+						"aria-label": t(language, "back"),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackIcon, { className: "h-5 w-5" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+						className: "font-display text-base sm:text-lg font-bold text-[#F4C65E] truncate",
+						children: t(language, "aboutDeveloper")
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LanguageSelector, {
+					language,
+					onChangeLanguage,
+					compact: true
+				})]
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
+			className: "flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "rounded-3xl bg-[#0B1424]/90 border border-[#D6A64B]/45 p-6 sm:p-8 text-center shadow-[0_0_32px_rgba(214,166,75,0.12)]",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "relative mx-auto w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1 bg-gradient-to-br from-[#F4C65E] via-[#D6A64B] to-[#8A5D14] shadow-[0_0_28px_rgba(244,198,94,0.32)]",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "w-full h-full rounded-full overflow-hidden bg-[#F4F5F7] flex items-center justify-center",
+								children: activePhotoSrc ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+									src: activePhotoSrc,
+									alt: "Bait Ullah Mohammandi",
+									referrerPolicy: "no-referrer",
+									onError: () => {
+										if (!uploadedPhoto) setBundledPhotoAvailable(false);
+									},
+									className: "w-full h-full object-cover object-[50%_26%]"
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#101C30] to-[#061329]",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-display text-3xl sm:text-4xl font-bold text-[#F4C65E] tracking-wider",
+										children: "BM"
+									})
+								})
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "mt-5 font-display text-2xl sm:text-3xl font-bold tracking-wide text-[#F8F7F3]",
+							children: t(language, "developerTitle")
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1.5 text-sm font-semibold text-[#F4C65E]",
+							children: t(language, "developerRoleValue")
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "mt-1 text-xs text-[#C7CBD4] flex items-center justify-center gap-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, { className: "h-3.5 w-3.5 text-[#D6A64B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "developerLocationValue") })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-4 flex flex-wrap items-center justify-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+								className: "min-h-[40px] px-4 py-1.5 rounded-full bg-[#101C30] border border-[#D6A64B]/55 hover:border-[#F4C65E] text-xs font-semibold text-[#F8F7F3] inline-flex items-center gap-1.5 cursor-pointer transition-colors",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-3.5 w-3.5 text-[#F4C65E]" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: uploadedPhoto ? t(language, "developerPhotoChange") : t(language, "developerPhotoUpload") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "file",
+										accept: "image/*",
+										onChange: handleSelectPhoto,
+										className: "hidden"
+									})
+								]
+							}), uploadedPhoto && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: handleRemovePhoto,
+								className: "min-h-[40px] px-3 py-1.5 rounded-full border border-red-400/35 text-xs font-semibold text-red-300 hover:bg-red-500/10 inline-flex items-center gap-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "developerPhotoRemove") })]
+							})]
+						}),
+						uploadedPhoto && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1.5 text-[11px] text-[#C7CBD4]/80",
+							children: t(language, "developerPhotoNote")
+						}),
+						photoError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1.5 text-xs text-red-400",
+							children: photoError
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+					className: "rounded-3xl bg-[#101C30]/75 border border-white/10 p-6 sm:p-7 space-y-4 text-sm sm:text-[15px] text-[#F8F7F3]/95 leading-relaxed",
+					children: language === "ur" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "السلام علیکم! میرا نام بیت اللہ مہمندی ہے اور میں TailorMate کا خالق ہوں۔" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "مجھے ٹیکنالوجی، سافٹ ویئر ڈویلپمنٹ اور عملی ڈیجیٹل حل تیار کرنے کا شوق ہے۔" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "TailorMate روایتی درزی خانوں کے لیے جدید ٹیکنالوجی کو مفید اور کارآمد بنانے کا میرا وژن ہے۔" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "میرا مقصد یہ ہے کہ آزاد درزی ایک سادہ اور قابلِ اعتماد آف لائن ایپ کے ذریعے اپنے گاہکوں کا ریکارڈ، پیمائشیں، پی ڈی ایف اور SMS رابطے منظم رکھ سکیں۔" })
+					] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Hello! I am Bait Ullah Mohammandi, the creator of TailorMate." }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "I am interested in technology, software development, and creating practical digital solutions." }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "TailorMate represents my vision of making modern technology useful for traditional tailoring businesses." }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "My goal is to help independent tailors manage customer information, preserve measurements, communicate professionally, and organize their work through a simple, reliable digital application." })
+					] })
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "rounded-3xl bg-[#0B1424]/85 border border-[#D6A64B]/30 divide-y divide-white/10",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "px-5 py-4 flex items-center justify-between gap-3 text-sm",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "flex items-center gap-2 text-[#C7CBD4]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserRound, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "developerNameLabel") })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-semibold text-[#F8F7F3] text-end",
+								children: t(language, "developerFullName")
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "px-5 py-4 flex items-center justify-between gap-3 text-sm",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "flex items-center gap-2 text-[#C7CBD4]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "developerRoleLabel") })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-semibold text-[#F8F7F3] text-end",
+								children: t(language, "developerRoleValue")
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "px-5 py-4 flex items-center justify-between gap-3 text-sm",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "flex items-center gap-2 text-[#C7CBD4]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "developerLocationLabel") })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-semibold text-[#F8F7F3] text-end",
+								children: t(language, "developerLocationValue")
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "px-5 py-4 flex items-center justify-between gap-3 text-sm",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "flex items-center gap-2 text-[#C7CBD4]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderKanban, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "developerProjectLabel") })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-semibold text-[#F4C65E] text-end",
+								children: "TailorMate"
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "rounded-3xl bg-gradient-to-b from-[#101C30] to-[#0B1424] border border-[#D6A64B]/45 p-6 text-center space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-xs font-semibold uppercase tracking-[0.14em] text-[#D6A64B]",
+							children: t(language, "developerPhilosophyLabel")
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("blockquote", {
+							className: "font-display italic text-base sm:text-lg text-[#F8F7F3] leading-relaxed",
+							children: [
+								"“",
+								t(language, "developerPhilosophyQuote"),
+								"”"
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "pt-2 border-t border-white/10 text-xs sm:text-sm font-semibold text-[#F4C65E]",
+							children: t(language, "developerClosing")
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "pt-1 pb-2 flex justify-center",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: onBack,
+						className: "min-h-[48px] px-7 rounded-full bg-[#0B1424]/90 border border-[#D6A64B]/70 hover:border-[#F4C65E] text-sm font-semibold text-[#F8F7F3] inline-flex items-center justify-center gap-2 shadow-[0_0_18px_rgba(214,166,75,0.16)] active:scale-[0.98] transition-all",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackIcon, { className: "h-4 w-4 text-[#F4C65E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: fromWelcome ? t(language, "backToWelcome") : t(language, "back") })]
+					})
+				})
+			]
+		})]
+	});
+};
+// src/components/BrandWordmark.tsx
+var BrandWordmark = ({ language = "en", showTagline = false, showScissors = false, size = "md", className = "" }) => {
+	const titleSizeClass = size === "xl" ? "text-[40px] sm:text-5xl md:text-[56px]" : size === "lg" ? "text-4xl sm:text-5xl" : size === "sm" ? "text-lg" : "text-3xl sm:text-4xl";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: `flex flex-col items-center text-center ${className}`,
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: `font-display ${titleSizeClass} font-bold tracking-tight leading-none drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)]`,
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "text-[#F8F7F3]",
+					children: "Tailor"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "bg-gradient-to-b from-[#FFF0B8] via-[#F4C65E] to-[#B6822A] bg-clip-text text-transparent",
+					children: "Mate"
+				})]
+			}),
+			showTagline && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "mt-2 text-xs sm:text-sm md:text-base font-medium tracking-[0.08em] text-[#F4C65E] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]",
+				children: t(language, "tagline")
+			}),
+			showScissors && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mt-2.5 flex items-center justify-center gap-3 w-full max-w-[240px]",
+				"aria-hidden": "true",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+						viewBox: "0 0 90 12",
+						className: "w-16 h-2.5 opacity-85",
+						fill: "none",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M2 8 C26 11, 52 2, 88 7",
+							stroke: "#D6A64B",
+							strokeWidth: "1.4",
+							strokeLinecap: "round"
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+						viewBox: "0 0 48 30",
+						className: "w-8 h-5 shrink-0",
+						fill: "none",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+								id: "wordmarkScissorsGold",
+								x1: "4",
+								y1: "4",
+								x2: "44",
+								y2: "26",
+								gradientUnits: "userSpaceOnUse",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "0%",
+										stopColor: "#FFF0B8"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "50%",
+										stopColor: "#F4C65E"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "100%",
+										stopColor: "#B6822A"
+									})
+								]
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+								cx: "11",
+								cy: "8.5",
+								r: "4.6",
+								stroke: "url(#wordmarkScissorsGold)",
+								strokeWidth: "2.1"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+								cx: "11",
+								cy: "21.5",
+								r: "4.6",
+								stroke: "url(#wordmarkScissorsGold)",
+								strokeWidth: "2.1"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								d: "M15.5 10.2 L42 21.5 M15.5 19.8 L42 8.5",
+								stroke: "url(#wordmarkScissorsGold)",
+								strokeWidth: "2.2",
+								strokeLinecap: "round"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+								cx: "25.5",
+								cy: "15",
+								r: "1.4",
+								fill: "#061329",
+								stroke: "#F4C65E",
+								strokeWidth: "0.9"
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+						viewBox: "0 0 90 12",
+						className: "w-16 h-2.5 opacity-85",
+						fill: "none",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M2 7 C38 2, 64 11, 88 8",
+							stroke: "#D6A64B",
+							strokeWidth: "1.4",
+							strokeLinecap: "round"
+						})
+					})
+				]
+			})
+		]
+	});
+};
+// node_modules/framer-motion/dist/es/context/LayoutGroupContext.mjs
+var LayoutGroupContext = (0, import_react.createContext)({});
+// node_modules/framer-motion/dist/es/utils/use-constant.mjs
+/**
+* Creates a constant value over the lifecycle of a component.
+*
+* Even if `useMemo` is provided an empty array as its final argument, it doesn't offer
+* a guarantee that it won't re-run for performance reasons later on. By using `useConstant`
+* you can ensure that initialisers don't execute twice or more.
+*/
+function useConstant(init) {
+	const ref = (0, import_react.useRef)(null);
+	if (ref.current === null) ref.current = init();
+	return ref.current;
+}
+// node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs
+var useIsomorphicLayoutEffect = typeof window !== "undefined" ? import_react.useLayoutEffect : import_react.useEffect;
+// node_modules/framer-motion/dist/es/context/PresenceContext.mjs
+/**
+* @public
+*/
+var PresenceContext = /* @__PURE__ */ (0, import_react.createContext)(null);
+// node_modules/motion-utils/dist/es/array.mjs
+function addUniqueItem(arr, item) {
+	if (arr.indexOf(item) === -1) arr.push(item);
+}
+function removeItem(arr, item) {
+	const index = arr.indexOf(item);
+	if (index > -1) arr.splice(index, 1);
+}
+// node_modules/motion-utils/dist/es/clamp.mjs
+var clamp = (min, max, v) => {
+	if (v > max) return max;
+	if (v < min) return min;
+	return v;
+};
+// node_modules/motion-utils/dist/es/global-config.mjs
+var MotionGlobalConfig = {};
+// node_modules/motion-utils/dist/es/is-numerical-string.mjs
+/**
+* Check if value is a numerical string, ie a string that is purely a number eg "100" or "-100.1"
+*/
+var isNumericalString = (v) => /^-?(?:\d+(?:\.\d+)?|\.\d+)$/u.test(v);
+// node_modules/motion-utils/dist/es/is-object.mjs
+var isObject = (value) => typeof value === "object" && value !== null;
+// node_modules/motion-utils/dist/es/is-zero-value-string.mjs
+/**
+* Check if the value is a zero value string like "0px" or "0%"
+*/
+var isZeroValueString = (v) => /^0[^.\s]+$/u.test(v);
+// node_modules/motion-utils/dist/es/memo.mjs
+/*#__NO_SIDE_EFFECTS__*/
+function memo(callback) {
+	let result;
+	return () => {
+		if (result === void 0) result = callback();
+		return result;
+	};
+}
+// node_modules/motion-utils/dist/es/noop.mjs
+var noop = /* @__NO_SIDE_EFFECTS__ */ (any) => any;
+// node_modules/motion-utils/dist/es/pipe.mjs
+/**
+* Pipe
+* Compose other transformers to run linearily
+* pipe(min(20), max(40))
+* @param  {...functions} transformers
+* @return {function}
+*/
+var pipe = (...transformers) => transformers.reduce((a, b) => (v) => b(a(v)));
+// node_modules/motion-utils/dist/es/progress.mjs
+var progress = /* @__NO_SIDE_EFFECTS__ */ (from, to, value) => {
+	const range = to - from;
+	return range ? (value - from) / range : 1;
+};
+// node_modules/motion-utils/dist/es/subscription-manager.mjs
+var SubscriptionManager = class {
+	constructor() {
+		this.subscriptions = [];
+	}
+	add(handler) {
+		addUniqueItem(this.subscriptions, handler);
+		return () => removeItem(this.subscriptions, handler);
+	}
+	notify(a, b, c) {
+		const numSubscriptions = this.subscriptions.length;
+		if (!numSubscriptions) return;
+		if (numSubscriptions === 1)
+ /**
+		* If there's only a single handler we can just call it without invoking a loop.
+		*/
+		this.subscriptions[0](a, b, c);
+		else for (let i = 0; i < numSubscriptions; i++) {
+			/**
+			* Check whether the handler exists before firing as it's possible
+			* the subscriptions were modified during this loop running.
+			*/
+			const handler = this.subscriptions[i];
+			handler && handler(a, b, c);
+		}
+	}
+	getSize() {
+		return this.subscriptions.length;
+	}
+	clear() {
+		this.subscriptions.length = 0;
+	}
+};
+// node_modules/motion-utils/dist/es/time-conversion.mjs
+/**
+* Converts seconds to milliseconds
+*
+* @param seconds - Time in seconds.
+* @return milliseconds - Converted time in milliseconds.
+*/
+var secondsToMilliseconds = /* @__NO_SIDE_EFFECTS__ */ (seconds) => seconds * 1e3;
+var millisecondsToSeconds = /* @__NO_SIDE_EFFECTS__ */ (milliseconds) => milliseconds / 1e3;
+// node_modules/motion-utils/dist/es/velocity-per-second.mjs
+var velocityPerSecond = /* @__NO_SIDE_EFFECTS__ */ (velocity, frameDuration) => frameDuration ? velocity * (1e3 / frameDuration) : 0;
+// node_modules/motion-utils/dist/es/easing/cubic-bezier.mjs
+var calcBezier = (t, a1, a2) => (((1 - 3 * a2 + 3 * a1) * t + (3 * a2 - 6 * a1)) * t + 3 * a1) * t;
+var subdivisionPrecision = 1e-7;
+var subdivisionMaxIterations = 12;
+function binarySubdivide(x, lowerBound, upperBound, mX1, mX2) {
+	let currentX;
+	let currentT;
+	let i = 0;
+	do {
+		currentT = lowerBound + (upperBound - lowerBound) / 2;
+		currentX = calcBezier(currentT, mX1, mX2) - x;
+		if (currentX > 0) upperBound = currentT;
+		else lowerBound = currentT;
+	} while (Math.abs(currentX) > subdivisionPrecision && ++i < subdivisionMaxIterations);
+	return currentT;
+}
+/*#__NO_SIDE_EFFECTS__*/
+function cubicBezier(mX1, mY1, mX2, mY2) {
+	if (mX1 === mY1 && mX2 === mY2) return noop;
+	const getTForX = (aX) => binarySubdivide(aX, 0, 1, mX1, mX2);
+	return (t) => t === 0 || t === 1 ? t : calcBezier(getTForX(t), mY1, mY2);
+}
+// node_modules/motion-utils/dist/es/easing/modifiers/mirror.mjs
+var mirrorEasing = /* @__NO_SIDE_EFFECTS__ */ (easing) => (p) => p <= .5 ? easing(2 * p) / 2 : (2 - easing(2 * (1 - p))) / 2;
+// node_modules/motion-utils/dist/es/easing/modifiers/reverse.mjs
+var reverseEasing = /* @__NO_SIDE_EFFECTS__ */ (easing) => (p) => 1 - easing(1 - p);
+// node_modules/motion-utils/dist/es/easing/back.mjs
+var backOut = /*@__PURE__*/ cubicBezier(.33, 1.53, .69, .99);
+var backIn = /*@__PURE__*/ reverseEasing(backOut);
+var backInOut = /*@__PURE__*/ mirrorEasing(backIn);
+// node_modules/motion-utils/dist/es/easing/anticipate.mjs
+var anticipate = (p) => p >= 1 ? 1 : (p *= 2) < 1 ? .5 * backIn(p) : .5 * (2 - Math.pow(2, -10 * (p - 1)));
+// node_modules/motion-utils/dist/es/easing/circ.mjs
+var circIn = (p) => 1 - Math.sin(Math.acos(p));
+var circOut = /* @__PURE__ */ reverseEasing(circIn);
+var circInOut = /* @__PURE__ */ mirrorEasing(circIn);
+// node_modules/motion-utils/dist/es/easing/ease.mjs
+var easeIn = /*@__PURE__*/ cubicBezier(.42, 0, 1, 1);
+var easeOut = /*@__PURE__*/ cubicBezier(0, 0, .58, 1);
+var easeInOut = /*@__PURE__*/ cubicBezier(.42, 0, .58, 1);
+// node_modules/motion-utils/dist/es/easing/utils/is-easing-array.mjs
+var isEasingArray = /* @__NO_SIDE_EFFECTS__ */ (ease) => {
+	return Array.isArray(ease) && typeof ease[0] !== "number";
+};
+// node_modules/motion-utils/dist/es/easing/utils/is-bezier-definition.mjs
+var isBezierDefinition = /* @__NO_SIDE_EFFECTS__ */ (easing) => Array.isArray(easing) && typeof easing[0] === "number";
+// node_modules/motion-utils/dist/es/easing/utils/map.mjs
+var easingLookup = {
+	linear: noop,
+	easeIn,
+	easeInOut,
+	easeOut,
+	circIn,
+	circInOut,
+	circOut,
+	backIn,
+	backInOut,
+	backOut,
+	anticipate
+};
+var isValidEasing = (easing) => {
+	return typeof easing === "string";
+};
+var easingDefinitionToFunction = (definition) => {
+	if (/* @__PURE__ */ isBezierDefinition(definition)) {
+		definition.length;
+		const [x1, y1, x2, y2] = definition;
+		return /* @__PURE__ */ cubicBezier(x1, y1, x2, y2);
+	} else if (isValidEasing(definition)) {
+		easingLookup[definition], `${definition}`;
+		return easingLookup[definition];
+	}
+	return definition;
+};
+// node_modules/motion-dom/dist/es/frameloop/order.mjs
+var stepsOrder = [
+	"setup",
+	"read",
+	"resolveKeyframes",
+	"preUpdate",
+	"update",
+	"preRender",
+	"render",
+	"postRender"
+];
+// node_modules/motion-dom/dist/es/frameloop/render-step.mjs
+function createRenderStep(runNextFrame) {
+	/**
+	* We create and reuse two queues, one to queue jobs for the current frame
+	* and one for the next. We reuse to avoid triggering GC after x frames.
+	*/
+	let thisFrame = /* @__PURE__ */ new Set();
+	let nextFrame = /* @__PURE__ */ new Set();
+	/**
+	* Track whether we're currently processing jobs in this step. This way
+	* we can decide whether to schedule new jobs for this frame or next.
+	*/
+	let isProcessing = false;
+	let flushNextFrame = false;
+	/**
+	* A set of processes which were marked keepAlive when scheduled.
+	*/
+	const toKeepAlive = /* @__PURE__ */ new WeakSet();
+	let latestFrameData = {
+		delta: 0,
+		timestamp: 0,
+		isProcessing: false
+	};
+	function triggerCallback(callback) {
+		if (toKeepAlive.has(callback)) {
+			step.schedule(callback);
+			runNextFrame();
+		}
+		callback(latestFrameData);
+	}
+	const step = {
+		/**
+		* Schedule a process to run on the next frame.
+		*/
+		schedule: (callback, keepAlive = false, immediate = false) => {
+			const queue = immediate && isProcessing ? thisFrame : nextFrame;
+			if (keepAlive) toKeepAlive.add(callback);
+			queue.add(callback);
+			return callback;
+		},
+		/**
+		* Cancel the provided callback from running on the next frame.
+		*/
+		cancel: (callback) => {
+			nextFrame.delete(callback);
+			toKeepAlive.delete(callback);
+		},
+		/**
+		* Execute all schedule callbacks.
+		*/
+		process: (frameData) => {
+			latestFrameData = frameData;
+			/**
+			* If we're already processing we've probably been triggered by a flushSync
+			* inside an existing process. Instead of executing, mark flushNextFrame
+			* as true and ensure we flush the following frame at the end of this one.
+			*/
+			if (isProcessing) {
+				flushNextFrame = true;
+				return;
+			}
+			isProcessing = true;
+			const prevFrame = thisFrame;
+			thisFrame = nextFrame;
+			nextFrame = prevFrame;
+			thisFrame.forEach(triggerCallback);
+			thisFrame.clear();
+			isProcessing = false;
+			if (flushNextFrame) {
+				flushNextFrame = false;
+				step.process(frameData);
+			}
+		}
+	};
+	return step;
+}
+// node_modules/motion-dom/dist/es/frameloop/batcher.mjs
+var maxElapsed = 40;
+function createRenderBatcher(scheduleNextBatch, allowKeepAlive) {
+	let runNextFrame = false;
+	let useDefaultElapsed = true;
+	const state = {
+		delta: 0,
+		timestamp: 0,
+		isProcessing: false
+	};
+	const flagRunNextFrame = () => runNextFrame = true;
+	const steps = stepsOrder.reduce((acc, key) => {
+		acc[key] = createRenderStep(flagRunNextFrame);
+		return acc;
+	}, {});
+	const { setup, read, resolveKeyframes, preUpdate, update, preRender, render, postRender } = steps;
+	const processBatch = () => {
+		const useManualTiming = MotionGlobalConfig.useManualTiming;
+		const timestamp = useManualTiming ? state.timestamp : performance.now();
+		runNextFrame = false;
+		if (!useManualTiming) state.delta = useDefaultElapsed ? 1e3 / 60 : Math.max(Math.min(timestamp - state.timestamp, maxElapsed), 1);
+		state.timestamp = timestamp;
+		state.isProcessing = true;
+		setup.process(state);
+		read.process(state);
+		resolveKeyframes.process(state);
+		preUpdate.process(state);
+		update.process(state);
+		preRender.process(state);
+		render.process(state);
+		postRender.process(state);
+		state.isProcessing = false;
+		if (runNextFrame && allowKeepAlive) {
+			useDefaultElapsed = false;
+			scheduleNextBatch(processBatch);
+		}
+	};
+	const wake = () => {
+		runNextFrame = true;
+		useDefaultElapsed = true;
+		if (!state.isProcessing) scheduleNextBatch(processBatch);
+	};
+	const schedule = stepsOrder.reduce((acc, key) => {
+		const step = steps[key];
+		acc[key] = (process, keepAlive = false, immediate = false) => {
+			if (!runNextFrame) wake();
+			return step.schedule(process, keepAlive, immediate);
+		};
+		return acc;
+	}, {});
+	const cancel = (process) => {
+		for (let i = 0; i < stepsOrder.length; i++) steps[stepsOrder[i]].cancel(process);
+	};
+	return {
+		schedule,
+		cancel,
+		state,
+		steps
+	};
+}
+// node_modules/motion-dom/dist/es/frameloop/frame.mjs
+var { schedule: frame, cancel: cancelFrame, state: frameData, steps: frameSteps } = /* @__PURE__ */ createRenderBatcher(typeof requestAnimationFrame !== "undefined" ? requestAnimationFrame : noop, true);
+// node_modules/motion-dom/dist/es/frameloop/sync-time.mjs
+var now;
+function clearTime() {
+	now = void 0;
+}
+/**
+* An eventloop-synchronous alternative to performance.now().
+*
+* Ensures that time measurements remain consistent within a synchronous context.
+* Usually calling performance.now() twice within the same synchronous context
+* will return different values which isn't useful for animations when we're usually
+* trying to sync animations to the same frame.
+*/
+var time = {
+	now: () => {
+		if (now === void 0) time.set(frameData.isProcessing || MotionGlobalConfig.useManualTiming ? frameData.timestamp : performance.now());
+		return now;
+	},
+	set: (newTime) => {
+		now = newTime;
+		queueMicrotask(clearTime);
+	}
+};
+// node_modules/motion-dom/dist/es/animation/utils/is-css-variable.mjs
+var checkStringStartsWith = (token) => (key) => typeof key === "string" && key.startsWith(token);
+var isCSSVariableName = /*@__PURE__*/ checkStringStartsWith("--");
+var startsAsVariableToken = /*@__PURE__*/ checkStringStartsWith("var(--");
+var isCSSVariableToken = (value) => {
+	if (!startsAsVariableToken(value)) return false;
+	return singleCssVariableRegex.test(value.split("/*")[0].trim());
+};
+var singleCssVariableRegex = /var\(--(?:[\w-]+\s*|[\w-]+\s*,(?:\s*[^)(\s]|\s*\((?:[^)(]|\([^)(]*\))*\))+\s*)\)$/iu;
+/**
+* Check if a value contains a CSS variable anywhere (e.g. inside calc()).
+* Unlike isCSSVariableToken which checks if the value IS a var() token,
+* this checks if the value CONTAINS var() somewhere in the string.
+*/
+function containsCSSVariable(value) {
+	if (typeof value !== "string") return false;
+	return value.split("/*")[0].includes("var(--");
+}
+// node_modules/motion-dom/dist/es/value/types/numbers/index.mjs
+var number = {
+	test: (v) => typeof v === "number",
+	parse: parseFloat,
+	transform: (v) => v
+};
+var alpha = {
+	...number,
+	transform: (v) => clamp(0, 1, v)
+};
+var scale = {
+	...number,
+	default: 1
+};
+// node_modules/motion-dom/dist/es/value/types/utils/sanitize.mjs
+var sanitize = (v) => Math.round(v * 1e5) / 1e5;
+// node_modules/motion-dom/dist/es/value/types/utils/float-regex.mjs
+var floatRegex = /-?(?:\d+(?:\.\d+)?|\.\d+)/gu;
+// node_modules/motion-dom/dist/es/value/types/utils/is-nullish.mjs
+function isNullish(v) {
+	return v == null;
+}
+// node_modules/motion-dom/dist/es/value/types/utils/single-color-regex.mjs
+var singleColorRegex = /^(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))$/iu;
+// node_modules/motion-dom/dist/es/value/types/color/utils.mjs
+/**
+* Returns true if the provided string is a color, ie rgba(0,0,0,0) or #000,
+* but false if a number or multiple colors
+*/
+var isColorString = (type, testProp) => (v) => {
+	return Boolean(typeof v === "string" && singleColorRegex.test(v) && v.startsWith(type) || testProp && !isNullish(v) && Object.prototype.hasOwnProperty.call(v, testProp));
+};
+var splitColor = (aName, bName, cName) => (v) => {
+	if (typeof v !== "string") return v;
+	const [a, b, c, alpha] = v.match(floatRegex);
+	return {
+		[aName]: parseFloat(a),
+		[bName]: parseFloat(b),
+		[cName]: parseFloat(c),
+		alpha: alpha !== void 0 ? parseFloat(alpha) : 1
+	};
+};
+// node_modules/motion-dom/dist/es/value/types/color/rgba.mjs
+var clampRgbUnit = (v) => clamp(0, 255, v);
+var rgbUnit = {
+	...number,
+	transform: (v) => Math.round(clampRgbUnit(v))
+};
+var rgba = {
+	test: /*@__PURE__*/ isColorString("rgb", "red"),
+	parse: /*@__PURE__*/ splitColor("red", "green", "blue"),
+	transform: ({ red, green, blue, alpha: alpha$1 = 1 }) => "rgba(" + rgbUnit.transform(red) + ", " + rgbUnit.transform(green) + ", " + rgbUnit.transform(blue) + ", " + sanitize(alpha.transform(alpha$1)) + ")"
+};
+// node_modules/motion-dom/dist/es/value/types/color/hex.mjs
+function parseHex(v) {
+	let r = "";
+	let g = "";
+	let b = "";
+	let a = "";
+	if (v.length > 5) {
+		r = v.substring(1, 3);
+		g = v.substring(3, 5);
+		b = v.substring(5, 7);
+		a = v.substring(7, 9);
+	} else {
+		r = v.substring(1, 2);
+		g = v.substring(2, 3);
+		b = v.substring(3, 4);
+		a = v.substring(4, 5);
+		r += r;
+		g += g;
+		b += b;
+		a += a;
+	}
+	return {
+		red: parseInt(r, 16),
+		green: parseInt(g, 16),
+		blue: parseInt(b, 16),
+		alpha: a ? parseInt(a, 16) / 255 : 1
+	};
+}
+var hex = {
+	test: /*@__PURE__*/ isColorString("#"),
+	parse: parseHex,
+	transform: rgba.transform
+};
+// node_modules/motion-dom/dist/es/value/types/numbers/units.mjs
+var createUnitType = /* @__NO_SIDE_EFFECTS__ */ (unit) => ({
+	test: (v) => typeof v === "string" && v.endsWith(unit) && v.split(" ").length === 1,
+	parse: parseFloat,
+	transform: (v) => `${v}${unit}`
+});
+var degrees = /*@__PURE__*/ createUnitType("deg");
+var percent = /*@__PURE__*/ createUnitType("%");
+var px = /*@__PURE__*/ createUnitType("px");
+var vh = /*@__PURE__*/ createUnitType("vh");
+var vw = /*@__PURE__*/ createUnitType("vw");
+var progressPercentage = /*@__PURE__*/ (() => ({
+	...percent,
+	parse: (v) => percent.parse(v) / 100,
+	transform: (v) => percent.transform(v * 100)
+}))();
+// node_modules/motion-dom/dist/es/value/types/color/hsla.mjs
+var hsla = {
+	test: /*@__PURE__*/ isColorString("hsl", "hue"),
+	parse: /*@__PURE__*/ splitColor("hue", "saturation", "lightness"),
+	transform: ({ hue, saturation, lightness, alpha: alpha$1 = 1 }) => {
+		return "hsla(" + Math.round(hue) + ", " + percent.transform(sanitize(saturation)) + ", " + percent.transform(sanitize(lightness)) + ", " + sanitize(alpha.transform(alpha$1)) + ")";
+	}
+};
+// node_modules/motion-dom/dist/es/value/types/color/index.mjs
+var color = {
+	test: (v) => rgba.test(v) || hex.test(v) || hsla.test(v),
+	parse: (v) => {
+		if (rgba.test(v)) return rgba.parse(v);
+		else if (hsla.test(v)) return hsla.parse(v);
+		else return hex.parse(v);
+	},
+	transform: (v) => {
+		return typeof v === "string" ? v : v.hasOwnProperty("red") ? rgba.transform(v) : hsla.transform(v);
+	},
+	getAnimatableNone: (v) => {
+		const parsed = color.parse(v);
+		parsed.alpha = 0;
+		return color.transform(parsed);
+	}
+};
+// node_modules/motion-dom/dist/es/value/types/utils/color-regex.mjs
+var colorRegex = /(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))/giu;
+// node_modules/motion-dom/dist/es/value/types/complex/index.mjs
+function test(v) {
+	return isNaN(v) && typeof v === "string" && (v.match(floatRegex)?.length || 0) + (v.match(colorRegex)?.length || 0) > 0;
+}
+var NUMBER_TOKEN = "number";
+var COLOR_TOKEN = "color";
+var VAR_TOKEN = "var";
+var VAR_FUNCTION_TOKEN = "var(";
+var SPLIT_TOKEN = "${}";
+var complexRegex = /var\s*\(\s*--(?:[\w-]+\s*|[\w-]+\s*,(?:\s*[^)(\s]|\s*\((?:[^)(]|\([^)(]*\))*\))+\s*)\)|#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\)|-?(?:\d+(?:\.\d+)?|\.\d+)/giu;
+function analyseComplexValue(value) {
+	const originalValue = value.toString();
+	const values = [];
+	const indexes = {
+		color: [],
+		number: [],
+		var: []
+	};
+	const types = [];
+	let i = 0;
+	return {
+		values,
+		split: originalValue.replace(complexRegex, (parsedValue) => {
+			if (color.test(parsedValue)) {
+				indexes.color.push(i);
+				types.push(COLOR_TOKEN);
+				values.push(color.parse(parsedValue));
+			} else if (parsedValue.startsWith(VAR_FUNCTION_TOKEN)) {
+				indexes.var.push(i);
+				types.push(VAR_TOKEN);
+				values.push(parsedValue);
+			} else {
+				indexes.number.push(i);
+				types.push(NUMBER_TOKEN);
+				values.push(parseFloat(parsedValue));
+			}
+			++i;
+			return SPLIT_TOKEN;
+		}).split(SPLIT_TOKEN),
+		indexes,
+		types
+	};
+}
+function parseComplexValue(v) {
+	return analyseComplexValue(v).values;
+}
+function buildTransformer({ split, types }) {
+	const numSections = split.length;
+	return (v) => {
+		let output = "";
+		for (let i = 0; i < numSections; i++) {
+			output += split[i];
+			if (v[i] !== void 0) {
+				const type = types[i];
+				if (type === NUMBER_TOKEN) output += sanitize(v[i]);
+				else if (type === COLOR_TOKEN) output += color.transform(v[i]);
+				else output += v[i];
+			}
+		}
+		return output;
+	};
+}
+function createTransformer(source) {
+	return buildTransformer(analyseComplexValue(source));
+}
+var convertNumbersToZero = (v) => typeof v === "number" ? 0 : color.test(v) ? color.getAnimatableNone(v) : v;
+/**
+* Convert a parsed value to its zero equivalent, but preserve numbers
+* that act as divisors in CSS calc() expressions.
+*
+* analyseComplexValue extracts numbers from CSS strings and puts the
+* surrounding text into a `split` template array. For example:
+*   "calc(var(--gap) / 5)"  →  values: [var(--gap), 5]
+*                               split:  ["calc(", " / ", ")"]
+*
+* When building a zero-equivalent for animation, naively zeroing all
+* numbers turns the divisor into 0 → "calc(var(--gap) / 0)" → NaN.
+* We detect this by checking whether the text preceding a number
+* (split[i]) ends with "/" — the CSS calc division operator.
+*/
+var convertToZero = (value, splitBefore) => {
+	if (typeof value === "number") return splitBefore?.trim().endsWith("/") ? value : 0;
+	return convertNumbersToZero(value);
+};
+function getAnimatableNone$1(v) {
+	const info = analyseComplexValue(v);
+	return buildTransformer(info)(info.values.map((value, i) => convertToZero(value, info.split[i])));
+}
+var complex = {
+	test,
+	parse: parseComplexValue,
+	createTransformer,
+	getAnimatableNone: getAnimatableNone$1
+};
+// node_modules/motion-dom/dist/es/value/types/color/hsla-to-rgba.mjs
+function hueToRgb(p, q, t) {
+	if (t < 0) t += 1;
+	if (t > 1) t -= 1;
+	if (t < 1 / 6) return p + (q - p) * 6 * t;
+	if (t < .5) return q;
+	if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+	return p;
+}
+function hslaToRgba({ hue, saturation, lightness, alpha }) {
+	hue /= 360;
+	saturation /= 100;
+	lightness /= 100;
+	let red = 0;
+	let green = 0;
+	let blue = 0;
+	if (!saturation) red = green = blue = lightness;
+	else {
+		const q = lightness < .5 ? lightness * (1 + saturation) : lightness + saturation - lightness * saturation;
+		const p = 2 * lightness - q;
+		red = hueToRgb(p, q, hue + 1 / 3);
+		green = hueToRgb(p, q, hue);
+		blue = hueToRgb(p, q, hue - 1 / 3);
+	}
+	return {
+		red: Math.round(red * 255),
+		green: Math.round(green * 255),
+		blue: Math.round(blue * 255),
+		alpha
+	};
+}
+// node_modules/motion-dom/dist/es/utils/mix/immediate.mjs
+function mixImmediate(a, b) {
+	return (p) => p > 0 ? b : a;
+}
+// node_modules/motion-dom/dist/es/utils/mix/number.mjs
+var mixNumber$1 = (from, to, progress) => {
+	return from + (to - from) * progress;
+};
+// node_modules/motion-dom/dist/es/utils/mix/color.mjs
+var mixLinearColor = (from, to, v) => {
+	const fromExpo = from * from;
+	const expo = v * (to * to - fromExpo) + fromExpo;
+	return expo < 0 ? 0 : Math.sqrt(expo);
+};
+var colorTypes = [
+	hex,
+	rgba,
+	hsla
+];
+var getColorType = (v) => colorTypes.find((type) => type.test(v));
+function asRGBA(color) {
+	const type = getColorType(color);
+	`${color}`;
+	if (!Boolean(type)) return false;
+	let model = type.parse(color);
+	if (type === hsla) model = hslaToRgba(model);
+	return model;
+}
+var mixColor = (from, to) => {
+	const fromRGBA = asRGBA(from);
+	const toRGBA = asRGBA(to);
+	if (!fromRGBA || !toRGBA) return mixImmediate(from, to);
+	const blended = { ...fromRGBA };
+	return (v) => {
+		blended.red = mixLinearColor(fromRGBA.red, toRGBA.red, v);
+		blended.green = mixLinearColor(fromRGBA.green, toRGBA.green, v);
+		blended.blue = mixLinearColor(fromRGBA.blue, toRGBA.blue, v);
+		blended.alpha = mixNumber$1(fromRGBA.alpha, toRGBA.alpha, v);
+		return rgba.transform(blended);
+	};
+};
+// node_modules/motion-dom/dist/es/utils/mix/visibility.mjs
+var invisibleValues = /* @__PURE__ */ new Set(["none", "hidden"]);
+/**
+* Returns a function that, when provided a progress value between 0 and 1,
+* will return the "none" or "hidden" string only when the progress is that of
+* the origin or target.
+*/
+function mixVisibility(origin, target) {
+	if (invisibleValues.has(origin)) return (p) => p <= 0 ? origin : target;
+	else return (p) => p >= 1 ? target : origin;
+}
+// node_modules/motion-dom/dist/es/utils/mix/complex.mjs
+function mixNumber(a, b) {
+	return (p) => mixNumber$1(a, b, p);
+}
+function getMixer(a) {
+	if (typeof a === "number") return mixNumber;
+	else if (typeof a === "string") return isCSSVariableToken(a) ? mixImmediate : color.test(a) ? mixColor : mixComplex;
+	else if (Array.isArray(a)) return mixArray;
+	else if (typeof a === "object") return color.test(a) ? mixColor : mixObject;
+	return mixImmediate;
+}
+function mixArray(a, b) {
+	const output = [...a];
+	const numValues = output.length;
+	const blendValue = a.map((v, i) => getMixer(v)(v, b[i]));
+	return (p) => {
+		for (let i = 0; i < numValues; i++) output[i] = blendValue[i](p);
+		return output;
+	};
+}
+function mixObject(a, b) {
+	const output = {
+		...a,
+		...b
+	};
+	const blendValue = {};
+	for (const key in output) if (a[key] !== void 0 && b[key] !== void 0) blendValue[key] = getMixer(a[key])(a[key], b[key]);
+	return (v) => {
+		for (const key in blendValue) output[key] = blendValue[key](v);
+		return output;
+	};
+}
+function matchOrder(origin, target) {
+	const orderedOrigin = [];
+	const pointers = {
+		color: 0,
+		var: 0,
+		number: 0
+	};
+	for (let i = 0; i < target.values.length; i++) {
+		const type = target.types[i];
+		const originIndex = origin.indexes[type][pointers[type]];
+		const originValue = origin.values[originIndex] ?? 0;
+		orderedOrigin[i] = originValue;
+		pointers[type]++;
+	}
+	return orderedOrigin;
+}
+var mixComplex = (origin, target) => {
+	const template = complex.createTransformer(target);
+	const originStats = analyseComplexValue(origin);
+	const targetStats = analyseComplexValue(target);
+	if (originStats.indexes.var.length === targetStats.indexes.var.length && originStats.indexes.color.length === targetStats.indexes.color.length && originStats.indexes.number.length >= targetStats.indexes.number.length) {
+		if (invisibleValues.has(origin) && !targetStats.values.length || invisibleValues.has(target) && !originStats.values.length) return mixVisibility(origin, target);
+		return pipe(mixArray(matchOrder(originStats, targetStats), targetStats.values), template);
+	} else {
+		`${origin}${target}`;
+		return mixImmediate(origin, target);
+	}
+};
+// node_modules/motion-dom/dist/es/utils/mix/index.mjs
+function mix(from, to, p) {
+	if (typeof from === "number" && typeof to === "number" && typeof p === "number") return mixNumber$1(from, to, p);
+	return getMixer(from)(from, to);
+}
+// node_modules/motion-dom/dist/es/animation/drivers/frame.mjs
+var frameloopDriver = (update) => {
+	const passTimestamp = ({ timestamp }) => update(timestamp);
+	return {
+		start: (keepAlive = true) => frame.update(passTimestamp, keepAlive),
+		stop: () => cancelFrame(passTimestamp),
+		/**
+		* If we're processing this frame we can use the
+		* framelocked timestamp to keep things in sync.
+		*/
+		now: () => frameData.isProcessing ? frameData.timestamp : time.now()
+	};
+};
+// node_modules/motion-dom/dist/es/animation/waapi/utils/linear.mjs
+var generateLinearEasing = (easing, duration, resolution = 10) => {
+	let points = "";
+	const numPoints = Math.max(Math.round(duration / resolution), 2);
+	for (let i = 0; i < numPoints; i++) points += Math.round(easing(i / (numPoints - 1)) * 1e4) / 1e4 + ", ";
+	return `linear(${points.substring(0, points.length - 2)})`;
+};
+// node_modules/motion-dom/dist/es/animation/generators/utils/calc-duration.mjs
+/**
+* Implement a practical max duration for keyframe generation
+* to prevent infinite loops
+*/
+var maxGeneratorDuration = 2e4;
+function calcGeneratorDuration(generator) {
+	let duration = 0;
+	const timeStep = 50;
+	let state = generator.next(duration);
+	while (!state.done && duration < 2e4) {
+		duration += timeStep;
+		state = generator.next(duration);
+	}
+	return duration >= 2e4 ? 1e400 : duration;
+}
+// node_modules/motion-dom/dist/es/animation/generators/utils/create-generator-easing.mjs
+/**
+* Create a progress => progress easing function from a generator.
+*/
+function createGeneratorEasing(options, scale = 100, createGenerator) {
+	const generator = createGenerator({
+		...options,
+		keyframes: [0, scale]
+	});
+	const duration = Math.min(calcGeneratorDuration(generator), maxGeneratorDuration);
+	return {
+		type: "keyframes",
+		ease: (progress) => {
+			return generator.next(duration * progress).value / scale;
+		},
+		duration: /* @__PURE__ */ millisecondsToSeconds(duration)
+	};
+}
+// node_modules/motion-dom/dist/es/animation/generators/spring.mjs
+var springDefaults = {
+	stiffness: 100,
+	damping: 10,
+	mass: 1,
+	velocity: 0,
+	duration: 800,
+	bounce: .3,
+	visualDuration: .3,
+	restSpeed: {
+		granular: .01,
+		default: 2
+	},
+	restDelta: {
+		granular: .005,
+		default: .5
+	},
+	minDuration: .01,
+	maxDuration: 10,
+	minDamping: .05,
+	maxDamping: 1
+};
+function calcAngularFreq(undampedFreq, dampingRatio) {
+	return undampedFreq * Math.sqrt(1 - dampingRatio * dampingRatio);
+}
+var rootIterations = 12;
+function approximateRoot(envelope, derivative, initialGuess) {
+	let result = initialGuess;
+	for (let i = 1; i < rootIterations; i++) result = result - envelope(result) / derivative(result);
+	return result;
+}
+/**
+* This is ported from the Framer implementation of duration-based spring resolution.
+*/
+var safeMin = .001;
+function findSpring({ duration = springDefaults.duration, bounce = springDefaults.bounce, velocity = springDefaults.velocity, mass = springDefaults.mass }) {
+	let envelope;
+	let derivative;
+	springDefaults.maxDuration;
+	let dampingRatio = 1 - bounce;
+	/**
+	* Restrict dampingRatio and duration to within acceptable ranges.
+	*/
+	dampingRatio = clamp(springDefaults.minDamping, springDefaults.maxDamping, dampingRatio);
+	duration = clamp(springDefaults.minDuration, springDefaults.maxDuration, /* @__PURE__ */ millisecondsToSeconds(duration));
+	if (dampingRatio < 1) {
+		/**
+		* Underdamped spring
+		*/
+		envelope = (undampedFreq) => {
+			const exponentialDecay = undampedFreq * dampingRatio;
+			const delta = exponentialDecay * duration;
+			const a = exponentialDecay - velocity;
+			const b = calcAngularFreq(undampedFreq, dampingRatio);
+			const c = Math.exp(-delta);
+			return safeMin - a / b * c;
+		};
+		derivative = (undampedFreq) => {
+			const delta = undampedFreq * dampingRatio * duration;
+			const d = delta * velocity + velocity;
+			const e = Math.pow(dampingRatio, 2) * Math.pow(undampedFreq, 2) * duration;
+			const f = Math.exp(-delta);
+			const g = calcAngularFreq(Math.pow(undampedFreq, 2), dampingRatio);
+			return (-envelope(undampedFreq) + safeMin > 0 ? -1 : 1) * ((d - e) * f) / g;
+		};
+	} else {
+		/**
+		* Critically-damped spring
+		*/
+		envelope = (undampedFreq) => {
+			return -.001 + Math.exp(-undampedFreq * duration) * ((undampedFreq - velocity) * duration + 1);
+		};
+		derivative = (undampedFreq) => {
+			return Math.exp(-undampedFreq * duration) * ((velocity - undampedFreq) * (duration * duration));
+		};
+	}
+	const initialGuess = 5 / duration;
+	const undampedFreq = approximateRoot(envelope, derivative, initialGuess);
+	duration = /* @__PURE__ */ secondsToMilliseconds(duration);
+	if (isNaN(undampedFreq)) return {
+		stiffness: springDefaults.stiffness,
+		damping: springDefaults.damping,
+		duration
+	};
+	else {
+		const stiffness = Math.pow(undampedFreq, 2) * mass;
+		return {
+			stiffness,
+			damping: dampingRatio * 2 * Math.sqrt(mass * stiffness),
+			duration
+		};
+	}
+}
+var durationKeys = ["duration", "bounce"];
+var physicsKeys = [
+	"stiffness",
+	"damping",
+	"mass"
+];
+function isSpringType(options, keys) {
+	return keys.some((key) => options[key] !== void 0);
+}
+function getSpringOptions(options) {
+	let springOptions = {
+		velocity: springDefaults.velocity,
+		stiffness: springDefaults.stiffness,
+		damping: springDefaults.damping,
+		mass: springDefaults.mass,
+		isResolvedFromDuration: false,
+		...options
+	};
+	if (!isSpringType(options, physicsKeys) && isSpringType(options, durationKeys)) {
+		springOptions.velocity = 0;
+		if (options.visualDuration) {
+			const visualDuration = options.visualDuration;
+			const root = 2 * Math.PI / (visualDuration * 1.2);
+			const stiffness = root * root;
+			const damping = 2 * clamp(.05, 1, 1 - (options.bounce || 0)) * Math.sqrt(stiffness);
+			springOptions = {
+				...springOptions,
+				mass: springDefaults.mass,
+				stiffness,
+				damping
+			};
+		} else {
+			const derived = findSpring({
+				...options,
+				velocity: 0
+			});
+			springOptions = {
+				...springOptions,
+				...derived,
+				mass: springDefaults.mass
+			};
+			springOptions.isResolvedFromDuration = true;
+		}
+	}
+	return springOptions;
+}
+function spring(optionsOrVisualDuration = springDefaults.visualDuration, bounce = springDefaults.bounce) {
+	const options = typeof optionsOrVisualDuration !== "object" ? {
+		visualDuration: optionsOrVisualDuration,
+		keyframes: [0, 1],
+		bounce
+	} : optionsOrVisualDuration;
+	let { restSpeed, restDelta } = options;
+	const origin = options.keyframes[0];
+	const target = options.keyframes[options.keyframes.length - 1];
+	/**
+	* This is the Iterator-spec return value. We ensure it's mutable rather than using a generator
+	* to reduce GC during animation.
+	*/
+	const state = {
+		done: false,
+		value: origin
+	};
+	const { stiffness, damping, mass, duration, velocity, isResolvedFromDuration } = getSpringOptions({
+		...options,
+		velocity: -/* @__PURE__ */ millisecondsToSeconds(options.velocity || 0)
+	});
+	const initialVelocity = velocity || 0;
+	const dampingRatio = damping / (2 * Math.sqrt(stiffness * mass));
+	const initialDelta = target - origin;
+	const undampedAngularFreq = /* @__PURE__ */ millisecondsToSeconds(Math.sqrt(stiffness / mass));
+	/**
+	* If we're working on a granular scale, use smaller defaults for determining
+	* when the spring is finished.
+	*
+	* These defaults have been selected emprically based on what strikes a good
+	* ratio between feeling good and finishing as soon as changes are imperceptible.
+	*/
+	const isGranularScale = Math.abs(initialDelta) < 5;
+	restSpeed || (restSpeed = isGranularScale ? springDefaults.restSpeed.granular : springDefaults.restSpeed.default);
+	restDelta || (restDelta = isGranularScale ? springDefaults.restDelta.granular : springDefaults.restDelta.default);
+	let resolveSpring;
+	let resolveVelocity;
+	let angularFreq;
+	let A;
+	let sinCoeff;
+	let cosCoeff;
+	if (dampingRatio < 1) {
+		angularFreq = calcAngularFreq(undampedAngularFreq, dampingRatio);
+		A = (initialVelocity + dampingRatio * undampedAngularFreq * initialDelta) / angularFreq;
+		resolveSpring = (t) => {
+			const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
+			return target - envelope * (A * Math.sin(angularFreq * t) + initialDelta * Math.cos(angularFreq * t));
+		};
+		sinCoeff = dampingRatio * undampedAngularFreq * A + initialDelta * angularFreq;
+		cosCoeff = dampingRatio * undampedAngularFreq * initialDelta - A * angularFreq;
+		resolveVelocity = (t) => {
+			return Math.exp(-dampingRatio * undampedAngularFreq * t) * (sinCoeff * Math.sin(angularFreq * t) + cosCoeff * Math.cos(angularFreq * t));
+		};
+	} else if (dampingRatio === 1) {
+		resolveSpring = (t) => target - Math.exp(-undampedAngularFreq * t) * (initialDelta + (initialVelocity + undampedAngularFreq * initialDelta) * t);
+		const C = initialVelocity + undampedAngularFreq * initialDelta;
+		resolveVelocity = (t) => Math.exp(-undampedAngularFreq * t) * (undampedAngularFreq * C * t - initialVelocity);
+	} else {
+		const dampedAngularFreq = undampedAngularFreq * Math.sqrt(dampingRatio * dampingRatio - 1);
+		resolveSpring = (t) => {
+			const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
+			const freqForT = Math.min(dampedAngularFreq * t, 300);
+			return target - envelope * ((initialVelocity + dampingRatio * undampedAngularFreq * initialDelta) * Math.sinh(freqForT) + dampedAngularFreq * initialDelta * Math.cosh(freqForT)) / dampedAngularFreq;
+		};
+		const P = (initialVelocity + dampingRatio * undampedAngularFreq * initialDelta) / dampedAngularFreq;
+		const sinhCoeff = dampingRatio * undampedAngularFreq * P - initialDelta * dampedAngularFreq;
+		const coshCoeff = dampingRatio * undampedAngularFreq * initialDelta - P * dampedAngularFreq;
+		resolveVelocity = (t) => {
+			const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
+			const freqForT = Math.min(dampedAngularFreq * t, 300);
+			return envelope * (sinhCoeff * Math.sinh(freqForT) + coshCoeff * Math.cosh(freqForT));
+		};
+	}
+	const generator = {
+		calculatedDuration: isResolvedFromDuration ? duration || null : null,
+		velocity: (t) => /* @__PURE__ */ secondsToMilliseconds(resolveVelocity(t)),
+		next: (t) => {
+			/**
+			* For underdamped physics springs we need both position and
+			* velocity each tick. Compute shared trig values once to avoid
+			* duplicate Math.exp/sin/cos calls on the hot path.
+			*/
+			if (!isResolvedFromDuration && dampingRatio < 1) {
+				const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
+				const sin = Math.sin(angularFreq * t);
+				const cos = Math.cos(angularFreq * t);
+				const current = target - envelope * (A * sin + initialDelta * cos);
+				const currentVelocity = /* @__PURE__ */ secondsToMilliseconds(envelope * (sinCoeff * sin + cosCoeff * cos));
+				state.done = Math.abs(currentVelocity) <= restSpeed && Math.abs(target - current) <= restDelta;
+				state.value = state.done ? target : current;
+				return state;
+			}
+			const current = resolveSpring(t);
+			if (!isResolvedFromDuration) {
+				const currentVelocity = /* @__PURE__ */ secondsToMilliseconds(resolveVelocity(t));
+				state.done = Math.abs(currentVelocity) <= restSpeed && Math.abs(target - current) <= restDelta;
+			} else state.done = t >= duration;
+			state.value = state.done ? target : current;
+			return state;
+		},
+		toString: () => {
+			const calculatedDuration = Math.min(calcGeneratorDuration(generator), maxGeneratorDuration);
+			const easing = generateLinearEasing((progress) => generator.next(calculatedDuration * progress).value, calculatedDuration, 30);
+			return calculatedDuration + "ms " + easing;
+		},
+		toTransition: () => {}
+	};
+	return generator;
+}
+spring.applyToOptions = (options) => {
+	const generatorOptions = createGeneratorEasing(options, 100, spring);
+	options.ease = generatorOptions.ease;
+	options.duration = /* @__PURE__ */ secondsToMilliseconds(generatorOptions.duration);
+	options.type = "keyframes";
+	return options;
+};
+// node_modules/motion-dom/dist/es/animation/generators/utils/velocity.mjs
+var velocitySampleDuration = 5;
+function getGeneratorVelocity(resolveValue, t, current) {
+	const prevT = Math.max(t - velocitySampleDuration, 0);
+	return /* @__PURE__ */ velocityPerSecond(current - resolveValue(prevT), t - prevT);
+}
+// node_modules/motion-dom/dist/es/animation/generators/inertia.mjs
+function inertia({ keyframes, velocity = 0, power = .8, timeConstant = 325, bounceDamping = 10, bounceStiffness = 500, modifyTarget, min, max, restDelta = .5, restSpeed }) {
+	const origin = keyframes[0];
+	const state = {
+		done: false,
+		value: origin
+	};
+	const isOutOfBounds = (v) => min !== void 0 && v < min || max !== void 0 && v > max;
+	const nearestBoundary = (v) => {
+		if (min === void 0) return max;
+		if (max === void 0) return min;
+		return Math.abs(min - v) < Math.abs(max - v) ? min : max;
+	};
+	let amplitude = power * velocity;
+	const ideal = origin + amplitude;
+	const target = modifyTarget === void 0 ? ideal : modifyTarget(ideal);
+	/**
+	* If the target has changed we need to re-calculate the amplitude, otherwise
+	* the animation will start from the wrong position.
+	*/
+	if (target !== ideal) amplitude = target - origin;
+	const calcDelta = (t) => -amplitude * Math.exp(-t / timeConstant);
+	const calcLatest = (t) => target + calcDelta(t);
+	const applyFriction = (t) => {
+		const delta = calcDelta(t);
+		const latest = calcLatest(t);
+		state.done = Math.abs(delta) <= restDelta;
+		state.value = state.done ? target : latest;
+	};
+	/**
+	* Ideally this would resolve for t in a stateless way, we could
+	* do that by always precalculating the animation but as we know
+	* this will be done anyway we can assume that spring will
+	* be discovered during that.
+	*/
+	let timeReachedBoundary;
+	let spring$1;
+	const checkCatchBoundary = (t) => {
+		if (!isOutOfBounds(state.value)) return;
+		timeReachedBoundary = t;
+		spring$1 = spring({
+			keyframes: [state.value, nearestBoundary(state.value)],
+			velocity: getGeneratorVelocity(calcLatest, t, state.value),
+			damping: bounceDamping,
+			stiffness: bounceStiffness,
+			restDelta,
+			restSpeed
+		});
+	};
+	checkCatchBoundary(0);
+	return {
+		calculatedDuration: null,
+		next: (t) => {
+			/**
+			* We need to resolve the friction to figure out if we need a
+			* spring but we don't want to do this twice per frame. So here
+			* we flag if we updated for this frame and later if we did
+			* we can skip doing it again.
+			*/
+			let hasUpdatedFrame = false;
+			if (!spring$1 && timeReachedBoundary === void 0) {
+				hasUpdatedFrame = true;
+				applyFriction(t);
+				checkCatchBoundary(t);
+			}
+			/**
+			* If we have a spring and the provided t is beyond the moment the friction
+			* animation crossed the min/max boundary, use the spring.
+			*/
+			if (timeReachedBoundary !== void 0 && t >= timeReachedBoundary) return spring$1.next(t - timeReachedBoundary);
+			else {
+				!hasUpdatedFrame && applyFriction(t);
+				return state;
+			}
+		}
+	};
+}
+// node_modules/motion-dom/dist/es/utils/interpolate.mjs
+function createMixers(output, ease, customMixer) {
+	const mixers = [];
+	const mixerFactory = customMixer || MotionGlobalConfig.mix || mix;
+	const numMixers = output.length - 1;
+	for (let i = 0; i < numMixers; i++) {
+		let mixer = mixerFactory(output[i], output[i + 1]);
+		if (ease) mixer = pipe(Array.isArray(ease) ? ease[i] || noop : ease, mixer);
+		mixers.push(mixer);
+	}
+	return mixers;
+}
+/**
+* Create a function that maps from a numerical input array to a generic output array.
+*
+* Accepts:
+*   - Numbers
+*   - Colors (hex, hsl, hsla, rgb, rgba)
+*   - Complex (combinations of one or more numbers or strings)
+*
+* ```jsx
+* const mixColor = interpolate([0, 1], ['#fff', '#000'])
+*
+* mixColor(0.5) // 'rgba(128, 128, 128, 1)'
+* ```
+*
+* TODO Revisit this approach once we've moved to data models for values,
+* probably not needed to pregenerate mixer functions.
+*
+* @public
+*/
+function interpolate(input, output, { clamp: isClamp = true, ease, mixer } = {}) {
+	const inputLength = input.length;
+	output.length;
+	/**
+	* If we're only provided a single input, we can just make a function
+	* that returns the output.
+	*/
+	if (inputLength === 1) return () => output[0];
+	if (inputLength === 2 && output[0] === output[1]) return () => output[1];
+	const isZeroDeltaRange = input[0] === input[1];
+	if (input[0] > input[inputLength - 1]) {
+		input = [...input].reverse();
+		output = [...output].reverse();
+	}
+	const mixers = createMixers(output, ease, mixer);
+	const numMixers = mixers.length;
+	const interpolator = (v) => {
+		if (isZeroDeltaRange && v < input[0]) return output[0];
+		let i = 0;
+		if (numMixers > 1) {
+			for (; i < input.length - 2; i++) if (v < input[i + 1]) break;
+		}
+		const progressInRange = /* @__PURE__ */ progress(input[i], input[i + 1], v);
+		return mixers[i](progressInRange);
+	};
+	return isClamp ? (v) => interpolator(clamp(input[0], input[inputLength - 1], v)) : interpolator;
+}
+// node_modules/motion-dom/dist/es/animation/keyframes/offsets/fill.mjs
+function fillOffset(offset, remaining) {
+	const min = offset[offset.length - 1];
+	for (let i = 1; i <= remaining; i++) {
+		const offsetProgress = /* @__PURE__ */ progress(0, remaining, i);
+		offset.push(mixNumber$1(min, 1, offsetProgress));
+	}
+}
+// node_modules/motion-dom/dist/es/animation/keyframes/offsets/default.mjs
+function defaultOffset(arr) {
+	const offset = [0];
+	fillOffset(offset, arr.length - 1);
+	return offset;
+}
+// node_modules/motion-dom/dist/es/animation/keyframes/offsets/time.mjs
+function convertOffsetToTimes(offset, duration) {
+	return offset.map((o) => o * duration);
+}
+// node_modules/motion-dom/dist/es/animation/generators/keyframes.mjs
+function defaultEasing(values, easing) {
+	return values.map(() => easing || easeInOut).splice(0, values.length - 1);
+}
+function keyframes({ duration = 300, keyframes: keyframeValues, times, ease = "easeInOut" }) {
+	/**
+	* Easing functions can be externally defined as strings. Here we convert them
+	* into actual functions.
+	*/
+	const easingFunctions = /* @__PURE__ */ isEasingArray(ease) ? ease.map(easingDefinitionToFunction) : easingDefinitionToFunction(ease);
+	/**
+	* This is the Iterator-spec return value. We ensure it's mutable rather than using a generator
+	* to reduce GC during animation.
+	*/
+	const state = {
+		done: false,
+		value: keyframeValues[0]
+	};
+	const mapTimeToKeyframe = interpolate(convertOffsetToTimes(times && times.length === keyframeValues.length ? times : defaultOffset(keyframeValues), duration), keyframeValues, { ease: Array.isArray(easingFunctions) ? easingFunctions : defaultEasing(keyframeValues, easingFunctions) });
+	return {
+		calculatedDuration: duration,
+		next: (t) => {
+			state.value = mapTimeToKeyframe(t);
+			state.done = t >= duration;
+			return state;
+		}
+	};
+}
+// node_modules/motion-dom/dist/es/animation/keyframes/get-final.mjs
+var isNotNull = (value) => value !== null;
+function getFinalKeyframe(keyframes, { repeat, repeatType = "loop" }, finalKeyframe, speed = 1) {
+	const resolvedKeyframes = keyframes.filter(isNotNull);
+	const index = speed < 0 || repeat && repeatType !== "loop" && repeat % 2 === 1 ? 0 : resolvedKeyframes.length - 1;
+	return !index || finalKeyframe === void 0 ? resolvedKeyframes[index] : finalKeyframe;
+}
+// node_modules/motion-dom/dist/es/animation/utils/replace-transition-type.mjs
+var transitionTypeMap = {
+	decay: inertia,
+	inertia,
+	tween: keyframes,
+	keyframes,
+	spring
+};
+function replaceTransitionType(transition) {
+	if (typeof transition.type === "string") transition.type = transitionTypeMap[transition.type];
+}
+// node_modules/motion-dom/dist/es/animation/utils/WithPromise.mjs
+var WithPromise = class {
+	constructor() {
+		this.updateFinished();
+	}
+	get finished() {
+		return this._finished;
+	}
+	updateFinished() {
+		this._finished = new Promise((resolve) => {
+			this.resolve = resolve;
+		});
+	}
+	notifyFinished() {
+		this.resolve();
+	}
+	/**
+	* Allows the animation to be awaited.
+	*
+	* @deprecated Use `finished` instead.
+	*/
+	then(onResolve, onReject) {
+		return this.finished.then(onResolve, onReject);
+	}
+};
+// node_modules/motion-dom/dist/es/animation/JSAnimation.mjs
+var percentToProgress = (percent) => percent / 100;
+var JSAnimation = class extends WithPromise {
+	constructor(options) {
+		super();
+		this.state = "idle";
+		this.startTime = null;
+		this.isStopped = false;
+		/**
+		* The current time of the animation.
+		*/
+		this.currentTime = 0;
+		/**
+		* The time at which the animation was paused.
+		*/
+		this.holdTime = null;
+		/**
+		* Playback speed as a factor. 0 would be stopped, -1 reverse and 2 double speed.
+		*/
+		this.playbackSpeed = 1;
+		/**
+		* Reusable state object for the delay phase to avoid
+		* allocating a new object every frame.
+		*/
+		this.delayState = {
+			done: false,
+			value: void 0
+		};
+		/**
+		* This method is bound to the instance to fix a pattern where
+		* animation.stop is returned as a reference from a useEffect.
+		*/
+		this.stop = () => {
+			const { motionValue } = this.options;
+			if (motionValue && motionValue.updatedAt !== time.now()) this.tick(time.now());
+			this.isStopped = true;
+			if (this.state === "idle") return;
+			this.teardown();
+			this.options.onStop?.();
+		};
+		this.options = options;
+		this.initAnimation();
+		this.play();
+		if (options.autoplay === false) this.pause();
+	}
+	initAnimation() {
+		const { options } = this;
+		replaceTransitionType(options);
+		const { type = keyframes, repeat = 0, repeatDelay = 0, repeatType, velocity = 0 } = options;
+		let { keyframes: keyframes$1 } = options;
+		const generatorFactory = type || keyframes;
+		if (generatorFactory !== keyframes && typeof keyframes$1[0] !== "number") {
+			this.mixKeyframes = pipe(percentToProgress, mix(keyframes$1[0], keyframes$1[1]));
+			keyframes$1 = [0, 100];
+		}
+		const generator = generatorFactory({
+			...options,
+			keyframes: keyframes$1
+		});
+		/**
+		* If we have a mirror repeat type we need to create a second generator that outputs the
+		* mirrored (not reversed) animation and later ping pong between the two generators.
+		*/
+		if (repeatType === "mirror") this.mirroredGenerator = generatorFactory({
+			...options,
+			keyframes: [...keyframes$1].reverse(),
+			velocity: -velocity
+		});
+		/**
+		* If duration is undefined and we have repeat options,
+		* we need to calculate a duration from the generator.
+		*
+		* We set it to the generator itself to cache the duration.
+		* Any timeline resolver will need to have already precalculated
+		* the duration by this step.
+		*/
+		if (generator.calculatedDuration === null) generator.calculatedDuration = calcGeneratorDuration(generator);
+		const { calculatedDuration } = generator;
+		this.calculatedDuration = calculatedDuration;
+		this.resolvedDuration = calculatedDuration + repeatDelay;
+		this.totalDuration = this.resolvedDuration * (repeat + 1) - repeatDelay;
+		this.generator = generator;
+	}
+	updateTime(timestamp) {
+		const animationTime = Math.round(timestamp - this.startTime) * this.playbackSpeed;
+		if (this.holdTime !== null) this.currentTime = this.holdTime;
+		else this.currentTime = animationTime;
+	}
+	tick(timestamp, sample = false) {
+		const { generator, totalDuration, mixKeyframes, mirroredGenerator, resolvedDuration, calculatedDuration } = this;
+		if (this.startTime === null) return generator.next(0);
+		const { delay = 0, keyframes, repeat, repeatType, repeatDelay, type, onUpdate, finalKeyframe } = this.options;
+		/**
+		* requestAnimationFrame timestamps can come through as lower than
+		* the startTime as set by performance.now(). Here we prevent this,
+		* though in the future it could be possible to make setting startTime
+		* a pending operation that gets resolved here.
+		*/
+		if (this.speed > 0) this.startTime = Math.min(this.startTime, timestamp);
+		else if (this.speed < 0) this.startTime = Math.min(timestamp - totalDuration / this.speed, this.startTime);
+		if (sample) this.currentTime = timestamp;
+		else this.updateTime(timestamp);
+		const timeWithoutDelay = this.currentTime - delay * (this.playbackSpeed >= 0 ? 1 : -1);
+		const isInDelayPhase = this.playbackSpeed >= 0 ? timeWithoutDelay < 0 : timeWithoutDelay > totalDuration;
+		this.currentTime = Math.max(timeWithoutDelay, 0);
+		if (this.state === "finished" && this.holdTime === null) this.currentTime = totalDuration;
+		let elapsed = this.currentTime;
+		let frameGenerator = generator;
+		if (repeat) {
+			/**
+			* Get the current progress (0-1) of the animation. If t is >
+			* than duration we'll get values like 2.5 (midway through the
+			* third iteration)
+			*/
+			const progress = Math.min(this.currentTime, totalDuration) / resolvedDuration;
+			/**
+			* Get the current iteration (0 indexed). For instance the floor of
+			* 2.5 is 2.
+			*/
+			let currentIteration = Math.floor(progress);
+			/**
+			* Get the current progress of the iteration by taking the remainder
+			* so 2.5 is 0.5 through iteration 2
+			*/
+			let iterationProgress = progress % 1;
+			/**
+			* If iteration progress is 1 we count that as the end
+			* of the previous iteration.
+			*/
+			if (!iterationProgress && progress >= 1) iterationProgress = 1;
+			iterationProgress === 1 && currentIteration--;
+			currentIteration = Math.min(currentIteration, repeat + 1);
+			if (Boolean(currentIteration % 2)) {
+				if (repeatType === "reverse") {
+					iterationProgress = 1 - iterationProgress;
+					if (repeatDelay) iterationProgress -= repeatDelay / resolvedDuration;
+				} else if (repeatType === "mirror") frameGenerator = mirroredGenerator;
+			}
+			elapsed = clamp(0, 1, iterationProgress) * resolvedDuration;
+		}
+		/**
+		* If we're in negative time, set state as the initial keyframe.
+		* This prevents delay: x, duration: 0 animations from finishing
+		* instantly.
+		*/
+		let state;
+		if (isInDelayPhase) {
+			this.delayState.value = keyframes[0];
+			state = this.delayState;
+		} else state = frameGenerator.next(elapsed);
+		if (mixKeyframes && !isInDelayPhase) state.value = mixKeyframes(state.value);
+		let { done } = state;
+		if (!isInDelayPhase && calculatedDuration !== null) done = this.playbackSpeed >= 0 ? this.currentTime >= totalDuration : this.currentTime <= 0;
+		const isAnimationFinished = this.holdTime === null && (this.state === "finished" || this.state === "running" && done);
+		if (isAnimationFinished && type !== inertia) state.value = getFinalKeyframe(keyframes, this.options, finalKeyframe, this.speed);
+		if (onUpdate) onUpdate(state.value);
+		if (isAnimationFinished) this.finish();
+		return state;
+	}
+	/**
+	* Allows the returned animation to be awaited or promise-chained. Currently
+	* resolves when the animation finishes at all but in a future update could/should
+	* reject if its cancels.
+	*/
+	then(resolve, reject) {
+		return this.finished.then(resolve, reject);
+	}
+	get duration() {
+		return /* @__PURE__ */ millisecondsToSeconds(this.calculatedDuration);
+	}
+	get iterationDuration() {
+		const { delay = 0 } = this.options || {};
+		return this.duration + /* @__PURE__ */ millisecondsToSeconds(delay);
+	}
+	get time() {
+		return /* @__PURE__ */ millisecondsToSeconds(this.currentTime);
+	}
+	set time(newTime) {
+		newTime = /* @__PURE__ */ secondsToMilliseconds(newTime);
+		this.currentTime = newTime;
+		if (this.startTime === null || this.holdTime !== null || this.playbackSpeed === 0) this.holdTime = newTime;
+		else if (this.driver) this.startTime = this.driver.now() - newTime / this.playbackSpeed;
+		if (this.driver) this.driver.start(false);
+		else {
+			this.startTime = 0;
+			this.state = "paused";
+			this.holdTime = newTime;
+			this.tick(newTime);
+		}
+	}
+	/**
+	* Returns the generator's velocity at the current time in units/second.
+	* Uses the analytical derivative when available (springs), avoiding
+	* the MotionValue's frame-dependent velocity estimation.
+	*/
+	getGeneratorVelocity() {
+		const t = this.currentTime;
+		if (t <= 0) return this.options.velocity || 0;
+		if (this.generator.velocity) return this.generator.velocity(t);
+		return getGeneratorVelocity((s) => this.generator.next(s).value, t, this.generator.next(t).value);
+	}
+	get speed() {
+		return this.playbackSpeed;
+	}
+	set speed(newSpeed) {
+		const hasChanged = this.playbackSpeed !== newSpeed;
+		if (hasChanged && this.driver) this.updateTime(time.now());
+		this.playbackSpeed = newSpeed;
+		if (hasChanged && this.driver) this.time = /* @__PURE__ */ millisecondsToSeconds(this.currentTime);
+	}
+	play() {
+		if (this.isStopped) return;
+		const { driver = frameloopDriver, startTime } = this.options;
+		if (!this.driver) this.driver = driver((timestamp) => this.tick(timestamp));
+		this.options.onPlay?.();
+		const now = this.driver.now();
+		if (this.state === "finished") {
+			this.updateFinished();
+			this.startTime = now;
+		} else if (this.holdTime !== null) this.startTime = now - this.holdTime;
+		else if (!this.startTime) this.startTime = startTime ?? now;
+		if (this.state === "finished" && this.speed < 0) this.startTime += this.calculatedDuration;
+		this.holdTime = null;
+		/**
+		* Set playState to running only after we've used it in
+		* the previous logic.
+		*/
+		this.state = "running";
+		this.driver.start();
+	}
+	pause() {
+		this.state = "paused";
+		this.updateTime(time.now());
+		this.holdTime = this.currentTime;
+	}
+	complete() {
+		if (this.state !== "running") this.play();
+		this.state = "finished";
+		this.holdTime = null;
+	}
+	finish() {
+		this.notifyFinished();
+		this.teardown();
+		this.state = "finished";
+		this.options.onComplete?.();
+	}
+	cancel() {
+		this.holdTime = null;
+		this.startTime = 0;
+		this.tick(0);
+		this.teardown();
+		this.options.onCancel?.();
+	}
+	teardown() {
+		this.state = "idle";
+		this.stopDriver();
+		this.startTime = this.holdTime = null;
+	}
+	stopDriver() {
+		if (!this.driver) return;
+		this.driver.stop();
+		this.driver = void 0;
+	}
+	sample(sampleTime) {
+		this.startTime = 0;
+		return this.tick(sampleTime, true);
+	}
+	attachTimeline(timeline) {
+		if (this.options.allowFlatten) {
+			this.options.type = "keyframes";
+			this.options.ease = "linear";
+			this.initAnimation();
+		}
+		this.driver?.stop();
+		return timeline.observe(this);
+	}
+};
+// node_modules/motion-dom/dist/es/animation/keyframes/utils/fill-wildcards.mjs
+function fillWildcards(keyframes) {
+	for (let i = 1; i < keyframes.length; i++) keyframes[i] ?? (keyframes[i] = keyframes[i - 1]);
+}
+// node_modules/motion-dom/dist/es/render/dom/parse-transform.mjs
+var radToDeg = (rad) => rad * 180 / Math.PI;
+var rotate = (v) => {
+	return rebaseAngle(radToDeg(Math.atan2(v[1], v[0])));
+};
+var matrix2dParsers = {
+	x: 4,
+	y: 5,
+	translateX: 4,
+	translateY: 5,
+	scaleX: 0,
+	scaleY: 3,
+	scale: (v) => (Math.abs(v[0]) + Math.abs(v[3])) / 2,
+	rotate,
+	rotateZ: rotate,
+	skewX: (v) => radToDeg(Math.atan(v[1])),
+	skewY: (v) => radToDeg(Math.atan(v[2])),
+	skew: (v) => (Math.abs(v[1]) + Math.abs(v[2])) / 2
+};
+var rebaseAngle = (angle) => {
+	angle = angle % 360;
+	if (angle < 0) angle += 360;
+	return angle;
+};
+var rotateZ = rotate;
+var scaleX = (v) => Math.sqrt(v[0] * v[0] + v[1] * v[1]);
+var scaleY = (v) => Math.sqrt(v[4] * v[4] + v[5] * v[5]);
+var matrix3dParsers = {
+	x: 12,
+	y: 13,
+	z: 14,
+	translateX: 12,
+	translateY: 13,
+	translateZ: 14,
+	scaleX,
+	scaleY,
+	scale: (v) => (scaleX(v) + scaleY(v)) / 2,
+	rotateX: (v) => rebaseAngle(radToDeg(Math.atan2(v[6], v[5]))),
+	rotateY: (v) => rebaseAngle(radToDeg(Math.atan2(-v[2], v[0]))),
+	rotateZ,
+	rotate: rotateZ,
+	skewX: (v) => radToDeg(Math.atan(v[4])),
+	skewY: (v) => radToDeg(Math.atan(v[1])),
+	skew: (v) => (Math.abs(v[1]) + Math.abs(v[4])) / 2
+};
+function defaultTransformValue(name) {
+	return name.includes("scale") ? 1 : 0;
+}
+function parseValueFromTransform(transform, name) {
+	if (!transform || transform === "none") return defaultTransformValue(name);
+	const matrix3dMatch = transform.match(/^matrix3d\(([-\d.e\s,]+)\)$/u);
+	let parsers;
+	let match;
+	if (matrix3dMatch) {
+		parsers = matrix3dParsers;
+		match = matrix3dMatch;
+	} else {
+		const matrix2dMatch = transform.match(/^matrix\(([-\d.e\s,]+)\)$/u);
+		parsers = matrix2dParsers;
+		match = matrix2dMatch;
+	}
+	if (!match) return defaultTransformValue(name);
+	const valueParser = parsers[name];
+	const values = match[1].split(",").map(convertTransformToNumber);
+	return typeof valueParser === "function" ? valueParser(values) : values[valueParser];
+}
+var readTransformValue = (instance, name) => {
+	const { transform = "none" } = getComputedStyle(instance);
+	return parseValueFromTransform(transform, name);
+};
+function convertTransformToNumber(value) {
+	return parseFloat(value.trim());
+}
+// node_modules/motion-dom/dist/es/render/utils/keys-transform.mjs
+/**
+* Generate a list of every possible transform key.
+*/
+var transformPropOrder = [
+	"transformPerspective",
+	"x",
+	"y",
+	"z",
+	"translateX",
+	"translateY",
+	"translateZ",
+	"scale",
+	"scaleX",
+	"scaleY",
+	"rotate",
+	"rotateX",
+	"rotateY",
+	"rotateZ",
+	"skew",
+	"skewX",
+	"skewY"
+];
+/**
+* A quick lookup for transform props.
+*
+* `pathRotation` is a transform for routing purposes (skipped from raw
+* style application, wired to the transform composite, flags transform
+* dirty) but is intentionally NOT in `transformPropOrder` — it is
+* composed onto `rotate` at the build sites, not serialized in its own
+* slot, and must stay out of the order-array consumers (parse-transform,
+* unit-conversion, keys-position).
+*/
+var transformProps = /*@__PURE__*/ (() => /* @__PURE__ */ new Set([...transformPropOrder, "pathRotation"]))();
+// node_modules/motion-dom/dist/es/animation/keyframes/utils/unit-conversion.mjs
+var isNumOrPxType = (v) => v === number || v === px;
+var transformKeys = /* @__PURE__ */ new Set([
+	"x",
+	"y",
+	"z"
+]);
+var nonTranslationalTransformKeys = transformPropOrder.filter((key) => !transformKeys.has(key));
+function removeNonTranslationalTransform(visualElement) {
+	const removedTransforms = [];
+	nonTranslationalTransformKeys.forEach((key) => {
+		const value = visualElement.getValue(key);
+		if (value !== void 0) {
+			removedTransforms.push([key, value.get()]);
+			value.set(key.startsWith("scale") ? 1 : 0);
+		}
+	});
+	return removedTransforms;
+}
+var positionalValues = {
+	width: ({ x }, { paddingLeft = "0", paddingRight = "0", boxSizing }) => {
+		const width = x.max - x.min;
+		return boxSizing === "border-box" ? width : width - parseFloat(paddingLeft) - parseFloat(paddingRight);
+	},
+	height: ({ y }, { paddingTop = "0", paddingBottom = "0", boxSizing }) => {
+		const height = y.max - y.min;
+		return boxSizing === "border-box" ? height : height - parseFloat(paddingTop) - parseFloat(paddingBottom);
+	},
+	top: (_bbox, { top }) => parseFloat(top),
+	left: (_bbox, { left }) => parseFloat(left),
+	bottom: ({ y }, { top }) => parseFloat(top) + (y.max - y.min),
+	right: ({ x }, { left }) => parseFloat(left) + (x.max - x.min),
+	x: (_bbox, { transform }) => parseValueFromTransform(transform, "x"),
+	y: (_bbox, { transform }) => parseValueFromTransform(transform, "y")
+};
+positionalValues.translateX = positionalValues.x;
+positionalValues.translateY = positionalValues.y;
+// node_modules/motion-dom/dist/es/animation/keyframes/KeyframesResolver.mjs
+var toResolve = /* @__PURE__ */ new Set();
+var isScheduled = false;
+var anyNeedsMeasurement = false;
+var isForced = false;
+function measureAllKeyframes() {
+	if (anyNeedsMeasurement) {
+		const resolversToMeasure = Array.from(toResolve).filter((resolver) => resolver.needsMeasurement);
+		const elementsToMeasure = new Set(resolversToMeasure.map((resolver) => resolver.element));
+		const transformsToRestore = /* @__PURE__ */ new Map();
+		/**
+		* Write pass
+		* If we're measuring elements we want to remove bounding box-changing transforms.
+		*/
+		elementsToMeasure.forEach((element) => {
+			const removedTransforms = removeNonTranslationalTransform(element);
+			if (!removedTransforms.length) return;
+			transformsToRestore.set(element, removedTransforms);
+			element.render();
+		});
+		resolversToMeasure.forEach((resolver) => resolver.measureInitialState());
+		elementsToMeasure.forEach((element) => {
+			element.render();
+			const restore = transformsToRestore.get(element);
+			if (restore) restore.forEach(([key, value]) => {
+				element.getValue(key)?.set(value);
+			});
+		});
+		resolversToMeasure.forEach((resolver) => resolver.measureEndState());
+		resolversToMeasure.forEach((resolver) => {
+			if (resolver.suspendedScrollY !== void 0) window.scrollTo(0, resolver.suspendedScrollY);
+		});
+	}
+	anyNeedsMeasurement = false;
+	isScheduled = false;
+	toResolve.forEach((resolver) => resolver.complete(isForced));
+	toResolve.clear();
+}
+function readAllKeyframes() {
+	toResolve.forEach((resolver) => {
+		resolver.readKeyframes();
+		if (resolver.needsMeasurement) anyNeedsMeasurement = true;
+	});
+}
+function flushKeyframeResolvers() {
+	isForced = true;
+	readAllKeyframes();
+	measureAllKeyframes();
+	isForced = false;
+}
+var KeyframeResolver = class {
+	constructor(unresolvedKeyframes, onComplete, name, motionValue, element, isAsync = false) {
+		this.state = "pending";
+		/**
+		* Track whether this resolver is async. If it is, it'll be added to the
+		* resolver queue and flushed in the next frame. Resolvers that aren't going
+		* to trigger read/write thrashing don't need to be async.
+		*/
+		this.isAsync = false;
+		/**
+		* Track whether this resolver needs to perform a measurement
+		* to resolve its keyframes.
+		*/
+		this.needsMeasurement = false;
+		this.unresolvedKeyframes = [...unresolvedKeyframes];
+		this.onComplete = onComplete;
+		this.name = name;
+		this.motionValue = motionValue;
+		this.element = element;
+		this.isAsync = isAsync;
+	}
+	scheduleResolve() {
+		this.state = "scheduled";
+		if (this.isAsync) {
+			toResolve.add(this);
+			if (!isScheduled) {
+				isScheduled = true;
+				frame.read(readAllKeyframes);
+				frame.resolveKeyframes(measureAllKeyframes);
+			}
+		} else {
+			this.readKeyframes();
+			this.complete();
+		}
+	}
+	readKeyframes() {
+		const { unresolvedKeyframes, name, element, motionValue } = this;
+		if (unresolvedKeyframes[0] === null) {
+			const currentValue = motionValue?.get();
+			const finalKeyframe = unresolvedKeyframes[unresolvedKeyframes.length - 1];
+			if (currentValue !== void 0) unresolvedKeyframes[0] = currentValue;
+			else if (element && name) {
+				const valueAsRead = element.readValue(name, finalKeyframe);
+				if (valueAsRead !== void 0 && valueAsRead !== null) unresolvedKeyframes[0] = valueAsRead;
+			}
+			if (unresolvedKeyframes[0] === void 0) unresolvedKeyframes[0] = finalKeyframe;
+			if (motionValue && currentValue === void 0) motionValue.set(unresolvedKeyframes[0]);
+		}
+		fillWildcards(unresolvedKeyframes);
+	}
+	setFinalKeyframe() {}
+	measureInitialState() {}
+	renderEndStyles() {}
+	measureEndState() {}
+	complete(isForcedComplete = false) {
+		this.state = "complete";
+		this.onComplete(this.unresolvedKeyframes, this.finalKeyframe, isForcedComplete);
+		toResolve.delete(this);
+	}
+	cancel() {
+		if (this.state === "scheduled") {
+			toResolve.delete(this);
+			this.state = "pending";
+		}
+	}
+	resume() {
+		if (this.state === "pending") this.scheduleResolve();
+	}
+};
+// node_modules/motion-dom/dist/es/render/dom/is-css-var.mjs
+var isCSSVar = (name) => name.startsWith("--");
+// node_modules/motion-dom/dist/es/render/dom/style-set.mjs
+function setStyle(element, name, value) {
+	isCSSVar(name) ? element.style.setProperty(name, value) : element.style[name] = value;
+}
+// node_modules/motion-dom/dist/es/utils/supports/flags.mjs
+/**
+* Add the ability for test suites to manually set support flags
+* to better test more environments.
+*/
+var supportsFlags = {};
+// node_modules/motion-dom/dist/es/utils/supports/memo.mjs
+function memoSupports(callback, supportsFlag) {
+	const memoized = /* @__PURE__ */ memo(callback);
+	return () => supportsFlags[supportsFlag] ?? memoized();
+}
+// node_modules/motion-dom/dist/es/utils/supports/scroll-timeline.mjs
+var supportsScrollTimeline = /* @__PURE__ */ memoSupports(() => window.ScrollTimeline !== void 0, "scrollTimeline");
+// node_modules/motion-dom/dist/es/utils/supports/linear-easing.mjs
+var supportsLinearEasing = /*@__PURE__*/ memoSupports(() => {
+	try {
+		document.createElement("div").animate({ opacity: 0 }, { easing: "linear(0, 1)" });
+	} catch (e) {
+		return false;
+	}
+	return true;
+}, "linearEasing");
+// node_modules/motion-dom/dist/es/animation/waapi/easing/cubic-bezier.mjs
+var cubicBezierAsString = ([a, b, c, d]) => `cubic-bezier(${a}, ${b}, ${c}, ${d})`;
+// node_modules/motion-dom/dist/es/animation/waapi/easing/supported.mjs
+var supportedWaapiEasing = {
+	linear: "linear",
+	ease: "ease",
+	easeIn: "ease-in",
+	easeOut: "ease-out",
+	easeInOut: "ease-in-out",
+	circIn: /*@__PURE__*/ cubicBezierAsString([
+		0,
+		.65,
+		.55,
+		1
+	]),
+	circOut: /*@__PURE__*/ cubicBezierAsString([
+		.55,
+		0,
+		1,
+		.45
+	]),
+	backIn: /*@__PURE__*/ cubicBezierAsString([
+		.31,
+		.01,
+		.66,
+		-.59
+	]),
+	backOut: /*@__PURE__*/ cubicBezierAsString([
+		.33,
+		1.53,
+		.69,
+		.99
+	])
+};
+// node_modules/motion-dom/dist/es/animation/waapi/easing/map-easing.mjs
+function mapEasingToNativeEasing(easing, duration) {
+	if (!easing) return;
+	else if (typeof easing === "function") return supportsLinearEasing() ? generateLinearEasing(easing, duration) : "ease-out";
+	else if (/* @__PURE__ */ isBezierDefinition(easing)) return cubicBezierAsString(easing);
+	else if (Array.isArray(easing)) return easing.map((segmentEasing) => mapEasingToNativeEasing(segmentEasing, duration) || supportedWaapiEasing.easeOut);
+	else return supportedWaapiEasing[easing];
+}
+// node_modules/motion-dom/dist/es/animation/waapi/start-waapi-animation.mjs
+function startWaapiAnimation(element, valueName, keyframes, { delay = 0, duration = 300, repeat = 0, repeatType = "loop", ease = "easeOut", times } = {}, pseudoElement = void 0) {
+	const keyframeOptions = { [valueName]: keyframes };
+	if (times) keyframeOptions.offset = times;
+	const easing = mapEasingToNativeEasing(ease, duration);
+	/**
+	* If this is an easing array, apply to keyframes, not animation as a whole
+	*/
+	if (Array.isArray(easing)) keyframeOptions.easing = easing;
+	const options = {
+		delay,
+		duration,
+		easing: !Array.isArray(easing) ? easing : "linear",
+		fill: "both",
+		iterations: repeat + 1,
+		direction: repeatType === "reverse" ? "alternate" : "normal"
+	};
+	if (pseudoElement) options.pseudoElement = pseudoElement;
+	return element.animate(keyframeOptions, options);
+}
+// node_modules/motion-dom/dist/es/animation/generators/utils/is-generator.mjs
+function isGenerator(type) {
+	return typeof type === "function" && "applyToOptions" in type;
+}
+// node_modules/motion-dom/dist/es/animation/waapi/utils/apply-generator.mjs
+function applyGeneratorOptions({ type, ...options }) {
+	if (isGenerator(type) && supportsLinearEasing()) return type.applyToOptions(options);
+	else {
+		options.duration ?? (options.duration = 300);
+		options.ease ?? (options.ease = "easeOut");
+	}
+	return options;
+}
+// node_modules/motion-dom/dist/es/animation/NativeAnimation.mjs
+/**
+* NativeAnimation implements AnimationPlaybackControls for the browser's Web Animations API.
+*/
+var NativeAnimation = class extends WithPromise {
+	constructor(options) {
+		super();
+		this.finishedTime = null;
+		this.isStopped = false;
+		/**
+		* Tracks a manually-set start time that takes precedence over WAAPI's
+		* dynamic startTime. This is cleared when play() or time setter is called,
+		* allowing WAAPI to take over timing.
+		*/
+		this.manualStartTime = null;
+		if (!options) return;
+		const { element, name, keyframes, pseudoElement, allowFlatten = false, finalKeyframe, onComplete } = options;
+		this.isPseudoElement = Boolean(pseudoElement);
+		this.allowFlatten = allowFlatten;
+		this.options = options;
+		options.type;
+		const transition = applyGeneratorOptions(options);
+		this.animation = startWaapiAnimation(element, name, keyframes, transition, pseudoElement);
+		if (transition.autoplay === false) this.animation.pause();
+		this.animation.onfinish = () => {
+			this.finishedTime = this.time;
+			if (!pseudoElement) {
+				const keyframe = getFinalKeyframe(keyframes, this.options, finalKeyframe, this.speed);
+				if (this.updateMotionValue) this.updateMotionValue(keyframe);
+				/**
+				* If we can, we want to commit the final style as set by the user,
+				* rather than the computed keyframe value supplied by the animation.
+				* We always do this, even when a motion value is present, to prevent
+				* a visual flash in Firefox where the WAAPI animation's fill is removed
+				* during cancel() before the scheduled render can apply the correct value.
+				*/
+				setStyle(element, name, keyframe);
+				this.animation.cancel();
+			}
+			onComplete?.();
+			this.notifyFinished();
+		};
+	}
+	play() {
+		if (this.isStopped) return;
+		this.manualStartTime = null;
+		this.animation.play();
+		if (this.state === "finished") this.updateFinished();
+	}
+	pause() {
+		this.animation.pause();
+	}
+	complete() {
+		this.animation.finish?.();
+	}
+	cancel() {
+		try {
+			this.animation.cancel();
+		} catch (e) {}
+	}
+	stop() {
+		if (this.isStopped) return;
+		this.isStopped = true;
+		const { state } = this;
+		if (state === "idle" || state === "finished") return;
+		if (this.updateMotionValue) this.updateMotionValue();
+		else this.commitStyles();
+		if (!this.isPseudoElement) this.cancel();
+	}
+	/**
+	* WAAPI doesn't natively have any interruption capabilities.
+	*
+	* In this method, we commit styles back to the DOM before cancelling
+	* the animation.
+	*
+	* This is designed to be overridden by NativeAnimationExtended, which
+	* will create a renderless JS animation and sample it twice to calculate
+	* its current value, "previous" value, and therefore allow
+	* Motion to also correctly calculate velocity for any subsequent animation
+	* while deferring the commit until the next animation frame.
+	*/
+	commitStyles() {
+		const element = this.options?.element;
+		if (!this.isPseudoElement && element?.isConnected) this.animation.commitStyles?.();
+	}
+	get duration() {
+		const duration = this.animation.effect?.getComputedTiming?.().duration || 0;
+		return /* @__PURE__ */ millisecondsToSeconds(Number(duration));
+	}
+	get iterationDuration() {
+		const { delay = 0 } = this.options || {};
+		return this.duration + /* @__PURE__ */ millisecondsToSeconds(delay);
+	}
+	get time() {
+		return /* @__PURE__ */ millisecondsToSeconds(Number(this.animation.currentTime) || 0);
+	}
+	set time(newTime) {
+		const wasFinished = this.finishedTime !== null;
+		this.manualStartTime = null;
+		this.finishedTime = null;
+		this.animation.currentTime = /* @__PURE__ */ secondsToMilliseconds(newTime);
+		if (wasFinished) this.animation.pause();
+	}
+	/**
+	* The playback speed of the animation.
+	* 1 = normal speed, 2 = double speed, 0.5 = half speed.
+	*/
+	get speed() {
+		return this.animation.playbackRate;
+	}
+	set speed(newSpeed) {
+		if (newSpeed < 0) this.finishedTime = null;
+		this.animation.playbackRate = newSpeed;
+	}
+	get state() {
+		return this.finishedTime !== null ? "finished" : this.animation.playState;
+	}
+	get startTime() {
+		return this.manualStartTime ?? Number(this.animation.startTime);
+	}
+	set startTime(newStartTime) {
+		this.manualStartTime = this.animation.startTime = newStartTime;
+	}
+	/**
+	* Attaches a timeline to the animation, for instance the `ScrollTimeline`.
+	*/
+	attachTimeline({ timeline, rangeStart, rangeEnd, observe }) {
+		if (this.allowFlatten) this.animation.effect?.updateTiming({ easing: "linear" });
+		this.animation.onfinish = null;
+		if (timeline && supportsScrollTimeline()) {
+			this.animation.timeline = timeline;
+			if (rangeStart) this.animation.rangeStart = rangeStart;
+			if (rangeEnd) this.animation.rangeEnd = rangeEnd;
+			return noop;
+		} else return observe(this);
+	}
+};
+// node_modules/motion-dom/dist/es/animation/waapi/utils/unsupported-easing.mjs
+var unsupportedEasingFunctions = {
+	anticipate,
+	backInOut,
+	circInOut
+};
+function isUnsupportedEase(key) {
+	return key in unsupportedEasingFunctions;
+}
+function replaceStringEasing(transition) {
+	if (typeof transition.ease === "string" && isUnsupportedEase(transition.ease)) transition.ease = unsupportedEasingFunctions[transition.ease];
+}
+// node_modules/motion-dom/dist/es/animation/NativeAnimationExtended.mjs
+/**
+* 10ms is chosen here as it strikes a balance between smooth
+* results (more than one keyframe per frame at 60fps) and
+* keyframe quantity.
+*/
+var sampleDelta = 10;
+var NativeAnimationExtended = class extends NativeAnimation {
+	constructor(options) {
+		/**
+		* The base NativeAnimation function only supports a subset
+		* of Motion easings, and WAAPI also only supports some
+		* easing functions via string/cubic-bezier definitions.
+		*
+		* This function replaces those unsupported easing functions
+		* with a JS easing function. This will later get compiled
+		* to a linear() easing function.
+		*/
+		replaceStringEasing(options);
+		/**
+		* Ensure we replace the transition type with a generator function
+		* before passing to WAAPI.
+		*
+		* TODO: Does this have a better home? It could be shared with
+		* JSAnimation.
+		*/
+		replaceTransitionType(options);
+		super(options);
+		/**
+		* Only set startTime when the animation should autoplay.
+		* Setting startTime on a paused WAAPI animation unpauses it
+		* (per the WAAPI spec), which breaks autoplay: false.
+		*/
+		if (options.startTime !== void 0 && options.autoplay !== false) this.startTime = options.startTime;
+		this.options = options;
+	}
+	/**
+	* WAAPI doesn't natively have any interruption capabilities.
+	*
+	* Rather than read committed styles back out of the DOM, we can
+	* create a renderless JS animation and sample it twice to calculate
+	* its current value, "previous" value, and therefore allow
+	* Motion to calculate velocity for any subsequent animation.
+	*/
+	updateMotionValue(value) {
+		const { motionValue, onUpdate, onComplete, element, ...options } = this.options;
+		if (!motionValue) return;
+		if (value !== void 0) {
+			motionValue.set(value);
+			return;
+		}
+		const sampleAnimation = new JSAnimation({
+			...options,
+			autoplay: false
+		});
+		/**
+		* Use wall-clock elapsed time for sampling.
+		* Under CPU load, WAAPI's currentTime may not reflect actual
+		* elapsed time, causing incorrect sampling and visual jumps.
+		*/
+		const sampleTime = Math.max(sampleDelta, time.now() - this.startTime);
+		const delta = clamp(0, sampleDelta, sampleTime - sampleDelta);
+		const current = sampleAnimation.sample(sampleTime).value;
+		/**
+		* Write the estimated value to inline style so it persists
+		* after cancel(), covering the async gap before the next
+		* animation starts.
+		*/
+		const { name } = this.options;
+		if (element && name) setStyle(element, name, current);
+		motionValue.setWithVelocity(sampleAnimation.sample(Math.max(0, sampleTime - delta)).value, current, delta);
+		sampleAnimation.stop();
+	}
+};
+// node_modules/motion-dom/dist/es/animation/utils/is-animatable.mjs
+/**
+* Check if a value is animatable. Examples:
+*
+* ✅: 100, "100px", "#fff"
+* ❌: "block", "url(2.jpg)"
+* @param value
+*
+* @internal
+*/
+var isAnimatable = (value, name) => {
+	if (name === "zIndex") return false;
+	if (typeof value === "number" || Array.isArray(value)) return true;
+	if (typeof value === "string" && (complex.test(value) || value === "0") && !value.startsWith("url(")) return true;
+	return false;
+};
+// node_modules/motion-dom/dist/es/animation/utils/can-animate.mjs
+function hasKeyframesChanged(keyframes) {
+	const current = keyframes[0];
+	if (keyframes.length === 1) return true;
+	for (let i = 0; i < keyframes.length; i++) if (keyframes[i] !== current) return true;
+}
+function canAnimate(keyframes, name, type, velocity) {
+	/**
+	* Check if we're able to animate between the start and end keyframes,
+	* and throw a warning if we're attempting to animate between one that's
+	* animatable and another that isn't.
+	*/
+	const originKeyframe = keyframes[0];
+	if (originKeyframe === null) return false;
+	/**
+	* These aren't traditionally animatable but we do support them.
+	* In future we could look into making this more generic or replacing
+	* this function with mix() === mixImmediate
+	*/
+	if (name === "display" || name === "visibility") return true;
+	const targetKeyframe = keyframes[keyframes.length - 1];
+	const isOriginAnimatable = isAnimatable(originKeyframe, name);
+	const isTargetAnimatable = isAnimatable(targetKeyframe, name);
+	`${name}${originKeyframe}${targetKeyframe}${isOriginAnimatable ? targetKeyframe : originKeyframe}`;
+	if (!isOriginAnimatable || !isTargetAnimatable) return false;
+	return hasKeyframesChanged(keyframes) || (type === "spring" || isGenerator(type)) && velocity;
+}
+// node_modules/motion-dom/dist/es/animation/utils/make-animation-instant.mjs
+function makeAnimationInstant(options) {
+	options.duration = 0;
+	options.type = "keyframes";
+}
+// node_modules/motion-dom/dist/es/animation/waapi/utils/accelerated-values.mjs
+/**
+* A list of values that can be hardware-accelerated.
+*/
+var acceleratedValues = /* @__PURE__ */ new Set([
+	"opacity",
+	"clipPath",
+	"filter",
+	"transform",
+	"backgroundColor"
+]);
+// node_modules/motion-dom/dist/es/animation/waapi/utils/is-browser-color.mjs
+var browserColorFunctions = /^(?:oklch|oklab|lab|lch|color|color-mix|light-dark)\(/;
+function hasBrowserOnlyColors(keyframes) {
+	for (let i = 0; i < keyframes.length; i++) if (typeof keyframes[i] === "string" && browserColorFunctions.test(keyframes[i])) return true;
+	return false;
+}
+// node_modules/motion-dom/dist/es/animation/waapi/supports/waapi.mjs
+var colorProperties = /* @__PURE__ */ new Set([
+	"color",
+	"backgroundColor",
+	"outlineColor",
+	"fill",
+	"stroke",
+	"borderColor",
+	"borderTopColor",
+	"borderRightColor",
+	"borderBottomColor",
+	"borderLeftColor"
+]);
+var supportsWaapi = /*@__PURE__*/ memo(() => Object.hasOwnProperty.call(Element.prototype, "animate"));
+function supportsBrowserAnimation(options) {
+	const { motionValue, name, repeatDelay, repeatType, damping, type, keyframes } = options;
+	const subject = motionValue?.owner?.current;
+	/**
+	* We use instanceof checks instead of isHTMLElement()/isSVGElement()
+	* because we explicitly **don't** want elements in different timing
+	* contexts (i.e. popups) to be accelerated, as it's not possible to sync
+	* these animations properly with those driven from the main window
+	* frameloop.
+	*/
+	if (!(subject instanceof HTMLElement) && !(subject instanceof SVGElement)) return false;
+	const { onUpdate, transformTemplate } = motionValue.owner.getProps();
+	return supportsWaapi() && name && (acceleratedValues.has(name) || colorProperties.has(name) && hasBrowserOnlyColors(keyframes)) && (name !== "transform" || !transformTemplate) && !onUpdate && !repeatDelay && repeatType !== "mirror" && damping !== 0 && type !== "inertia";
+}
+// node_modules/motion-dom/dist/es/animation/AsyncMotionValueAnimation.mjs
+/**
+* Maximum time allowed between an animation being created and it being
+* resolved for us to use the latter as the start time.
+*
+* This is to ensure that while we prefer to "start" an animation as soon
+* as it's triggered, we also want to avoid a visual jump if there's a big delay
+* between these two moments.
+*/
+var MAX_RESOLVE_DELAY = 40;
+var AsyncMotionValueAnimation = class extends WithPromise {
+	constructor({ autoplay = true, delay = 0, type = "keyframes", repeat = 0, repeatDelay = 0, repeatType = "loop", keyframes, name, motionValue, element, ...options }) {
+		super();
+		/**
+		* Bound to support return animation.stop pattern
+		*/
+		this.stop = () => {
+			if (this._animation) {
+				this._animation.stop();
+				this.stopTimeline?.();
+			}
+			this.keyframeResolver?.cancel();
+		};
+		this.createdAt = time.now();
+		const optionsWithDefaults = {
+			autoplay,
+			delay,
+			type,
+			repeat,
+			repeatDelay,
+			repeatType,
+			name,
+			motionValue,
+			element,
+			...options
+		};
+		const KeyframeResolver$1 = element?.KeyframeResolver || KeyframeResolver;
+		this.keyframeResolver = new KeyframeResolver$1(keyframes, (resolvedKeyframes, finalKeyframe, forced) => this.onKeyframesResolved(resolvedKeyframes, finalKeyframe, optionsWithDefaults, !forced), name, motionValue, element);
+		this.keyframeResolver?.scheduleResolve();
+	}
+	onKeyframesResolved(keyframes, finalKeyframe, options, sync) {
+		this.keyframeResolver = void 0;
+		const { name, type, velocity, delay, isHandoff, onUpdate } = options;
+		this.resolvedAt = time.now();
+		/**
+		* If we can't animate this value with the resolved keyframes
+		* then we should complete it immediately.
+		*/
+		let canAnimateValue = true;
+		if (!canAnimate(keyframes, name, type, velocity)) {
+			canAnimateValue = false;
+			if (MotionGlobalConfig.instantAnimations || !delay) onUpdate?.(getFinalKeyframe(keyframes, options, finalKeyframe));
+			keyframes[0] = keyframes[keyframes.length - 1];
+			makeAnimationInstant(options);
+			options.repeat = 0;
+		}
+		const resolvedOptions = {
+			startTime: sync ? !this.resolvedAt ? this.createdAt : this.resolvedAt - this.createdAt > MAX_RESOLVE_DELAY ? this.resolvedAt : this.createdAt : void 0,
+			finalKeyframe,
+			...options,
+			keyframes
+		};
+		/**
+		* Animate via WAAPI if possible. If this is a handoff animation, the optimised animation will be running via
+		* WAAPI. Therefore, this animation must be JS to ensure it runs "under" the
+		* optimised animation.
+		*
+		* Also skip WAAPI when keyframes aren't animatable, as the resolved
+		* values may not be valid CSS and would trigger browser warnings.
+		*/
+		const useWaapi = canAnimateValue && !isHandoff && supportsBrowserAnimation(resolvedOptions);
+		const element = resolvedOptions.motionValue?.owner?.current;
+		let animation;
+		if (useWaapi) try {
+			animation = new NativeAnimationExtended({
+				...resolvedOptions,
+				element
+			});
+		} catch {
+			animation = new JSAnimation(resolvedOptions);
+		}
+		else animation = new JSAnimation(resolvedOptions);
+		animation.finished.then(() => {
+			this.notifyFinished();
+		}).catch(noop);
+		if (this.pendingTimeline) {
+			this.stopTimeline = animation.attachTimeline(this.pendingTimeline);
+			this.pendingTimeline = void 0;
+		}
+		this._animation = animation;
+	}
+	get finished() {
+		if (!this._animation) return this._finished;
+		else return this.animation.finished;
+	}
+	then(onResolve, _onReject) {
+		return this.finished.finally(onResolve).then(() => {});
+	}
+	get animation() {
+		if (!this._animation) {
+			this.keyframeResolver?.resume();
+			flushKeyframeResolvers();
+		}
+		return this._animation;
+	}
+	get duration() {
+		return this.animation.duration;
+	}
+	get iterationDuration() {
+		return this.animation.iterationDuration;
+	}
+	get time() {
+		return this.animation.time;
+	}
+	set time(newTime) {
+		this.animation.time = newTime;
+	}
+	get speed() {
+		return this.animation.speed;
+	}
+	get state() {
+		return this.animation.state;
+	}
+	set speed(newSpeed) {
+		this.animation.speed = newSpeed;
+	}
+	get startTime() {
+		return this.animation.startTime;
+	}
+	attachTimeline(timeline) {
+		if (this._animation) this.stopTimeline = this.animation.attachTimeline(timeline);
+		else this.pendingTimeline = timeline;
+		return () => this.stop();
+	}
+	play() {
+		this.animation.play();
+	}
+	pause() {
+		this.animation.pause();
+	}
+	complete() {
+		this.animation.complete();
+	}
+	cancel() {
+		if (this._animation) this.animation.cancel();
+		this.keyframeResolver?.cancel();
+	}
+};
+// node_modules/motion-dom/dist/es/animation/utils/calc-child-stagger.mjs
+function calcChildStagger(children, child, delayChildren, staggerChildren = 0, staggerDirection = 1) {
+	const index = Array.from(children).sort((a, b) => a.sortNodePosition(b)).indexOf(child);
+	const numChildren = children.size;
+	const maxStaggerDuration = (numChildren - 1) * staggerChildren;
+	return typeof delayChildren === "function" ? delayChildren(index, numChildren) : staggerDirection === 1 ? index * staggerChildren : maxStaggerDuration - index * staggerChildren;
+}
+// node_modules/motion-dom/dist/es/value/index.mjs
+/**
+* Maximum time between the value of two frames, beyond which we
+* assume the velocity has since been 0.
+*/
+var MAX_VELOCITY_DELTA = 30;
+var isFloat = (value) => {
+	return !isNaN(parseFloat(value));
+};
+var collectMotionValues = { current: void 0 };
+/**
+* `MotionValue` is used to track the state and velocity of motion values.
+*
+* @public
+*/
+var MotionValue = class {
+	/**
+	* @param init - The initiating value
+	* @param config - Optional configuration options
+	*
+	* -  `transformer`: A function to transform incoming values with.
+	*/
+	constructor(init, options = {}) {
+		/**
+		* Tracks whether this value can output a velocity. Currently this is only true
+		* if the value is numerical, but we might be able to widen the scope here and support
+		* other value types.
+		*
+		* @internal
+		*/
+		this.canTrackVelocity = null;
+		/**
+		* An object containing a SubscriptionManager for each active event.
+		*/
+		this.events = {};
+		this.updateAndNotify = (v) => {
+			const currentTime = time.now();
+			/**
+			* If we're updating the value during another frame or eventloop
+			* than the previous frame, then the we set the previous frame value
+			* to current.
+			*/
+			if (this.updatedAt !== currentTime) this.setPrevFrameValue();
+			this.prev = this.current;
+			this.setCurrent(v);
+			if (this.current !== this.prev) {
+				this.events.change?.notify(this.current);
+				if (this.dependents) for (const dependent of this.dependents) dependent.dirty();
+			}
+		};
+		this.hasAnimated = false;
+		this.setCurrent(init);
+		this.owner = options.owner;
+	}
+	setCurrent(current) {
+		this.current = current;
+		this.updatedAt = time.now();
+		if (this.canTrackVelocity === null && current !== void 0) this.canTrackVelocity = isFloat(this.current);
+	}
+	setPrevFrameValue(prevFrameValue = this.current) {
+		this.prevFrameValue = prevFrameValue;
+		this.prevUpdatedAt = this.updatedAt;
+	}
+	/**
+	* Adds a function that will be notified when the `MotionValue` is updated.
+	*
+	* It returns a function that, when called, will cancel the subscription.
+	*
+	* When calling `onChange` inside a React component, it should be wrapped with the
+	* `useEffect` hook. As it returns an unsubscribe function, this should be returned
+	* from the `useEffect` function to ensure you don't add duplicate subscribers..
+	*
+	* ```jsx
+	* export const MyComponent = () => {
+	*   const x = useMotionValue(0)
+	*   const y = useMotionValue(0)
+	*   const opacity = useMotionValue(1)
+	*
+	*   useEffect(() => {
+	*     function updateOpacity() {
+	*       const maxXY = Math.max(x.get(), y.get())
+	*       const newOpacity = transform(maxXY, [0, 100], [1, 0])
+	*       opacity.set(newOpacity)
+	*     }
+	*
+	*     const unsubscribeX = x.on("change", updateOpacity)
+	*     const unsubscribeY = y.on("change", updateOpacity)
+	*
+	*     return () => {
+	*       unsubscribeX()
+	*       unsubscribeY()
+	*     }
+	*   }, [])
+	*
+	*   return <motion.div style={{ x }} />
+	* }
+	* ```
+	*
+	* @param subscriber - A function that receives the latest value.
+	* @returns A function that, when called, will cancel this subscription.
+	*
+	* @deprecated
+	*/
+	onChange(subscription) {
+		return this.on("change", subscription);
+	}
+	on(eventName, callback) {
+		if (!this.events[eventName]) this.events[eventName] = new SubscriptionManager();
+		const unsubscribe = this.events[eventName].add(callback);
+		if (eventName === "change") return () => {
+			unsubscribe();
+			/**
+			* If we have no more change listeners by the start
+			* of the next frame, stop active animations.
+			*/
+			frame.read(() => {
+				if (!this.events.change.getSize()) this.stop();
+			});
+		};
+		return unsubscribe;
+	}
+	clearListeners() {
+		for (const eventManagers in this.events) this.events[eventManagers].clear();
+	}
+	/**
+	* Attaches a passive effect to the `MotionValue`.
+	*/
+	attach(passiveEffect, stopPassiveEffect) {
+		this.passiveEffect = passiveEffect;
+		this.stopPassiveEffect = stopPassiveEffect;
+	}
+	/**
+	* Sets the state of the `MotionValue`.
+	*
+	* @remarks
+	*
+	* ```jsx
+	* const x = useMotionValue(0)
+	* x.set(10)
+	* ```
+	*
+	* @param latest - Latest value to set.
+	* @param render - Whether to notify render subscribers. Defaults to `true`
+	*
+	* @public
+	*/
+	set(v) {
+		if (!this.passiveEffect) this.updateAndNotify(v);
+		else this.passiveEffect(v, this.updateAndNotify);
+	}
+	setWithVelocity(prev, current, delta) {
+		this.set(current);
+		this.prev = void 0;
+		this.prevFrameValue = prev;
+		this.prevUpdatedAt = this.updatedAt - delta;
+	}
+	/**
+	* Set the state of the `MotionValue`, stopping any active animations,
+	* effects, and resets velocity to `0`.
+	*/
+	jump(v, endAnimation = true) {
+		this.updateAndNotify(v);
+		this.prev = v;
+		this.prevUpdatedAt = this.prevFrameValue = void 0;
+		endAnimation && this.stop();
+		if (this.stopPassiveEffect) this.stopPassiveEffect();
+	}
+	dirty() {
+		this.events.change?.notify(this.current);
+	}
+	addDependent(dependent) {
+		if (!this.dependents) this.dependents = /* @__PURE__ */ new Set();
+		this.dependents.add(dependent);
+	}
+	removeDependent(dependent) {
+		if (this.dependents) this.dependents.delete(dependent);
+	}
+	/**
+	* Returns the latest state of `MotionValue`
+	*
+	* @returns - The latest state of `MotionValue`
+	*
+	* @public
+	*/
+	get() {
+		if (collectMotionValues.current) collectMotionValues.current.push(this);
+		return this.current;
+	}
+	/**
+	* @public
+	*/
+	getPrevious() {
+		return this.prev;
+	}
+	/**
+	* Returns the latest velocity of `MotionValue`
+	*
+	* @returns - The latest velocity of `MotionValue`. Returns `0` if the state is non-numerical.
+	*
+	* @public
+	*/
+	getVelocity() {
+		const currentTime = time.now();
+		if (!this.canTrackVelocity || this.prevFrameValue === void 0 || currentTime - this.updatedAt > MAX_VELOCITY_DELTA) return 0;
+		const delta = Math.min(this.updatedAt - this.prevUpdatedAt, MAX_VELOCITY_DELTA);
+		return /* @__PURE__ */ velocityPerSecond(parseFloat(this.current) - parseFloat(this.prevFrameValue), delta);
+	}
+	/**
+	* Registers a new animation to control this `MotionValue`. Only one
+	* animation can drive a `MotionValue` at one time.
+	*
+	* ```jsx
+	* value.start()
+	* ```
+	*
+	* @param animation - A function that starts the provided animation
+	*/
+	start(startAnimation) {
+		this.stop();
+		return new Promise((resolve) => {
+			this.hasAnimated = true;
+			this.animation = startAnimation(resolve);
+			if (this.events.animationStart) this.events.animationStart.notify();
+		}).then(() => {
+			if (this.events.animationComplete) this.events.animationComplete.notify();
+			this.clearAnimation();
+		});
+	}
+	/**
+	* Stop the currently active animation.
+	*
+	* @public
+	*/
+	stop() {
+		if (this.animation) {
+			this.animation.stop();
+			if (this.events.animationCancel) this.events.animationCancel.notify();
+		}
+		this.clearAnimation();
+	}
+	/**
+	* Returns `true` if this value is currently animating.
+	*
+	* @public
+	*/
+	isAnimating() {
+		return !!this.animation;
+	}
+	clearAnimation() {
+		delete this.animation;
+	}
+	/**
+	* Destroy and clean up subscribers to this `MotionValue`.
+	*
+	* The `MotionValue` hooks like `useMotionValue` and `useTransform` automatically
+	* handle the lifecycle of the returned `MotionValue`, so this method is only necessary if you've manually
+	* created a `MotionValue` via the `motionValue` function.
+	*
+	* @public
+	*/
+	destroy() {
+		this.dependents?.clear();
+		this.events.destroy?.notify();
+		this.clearListeners();
+		this.stop();
+		if (this.stopPassiveEffect) this.stopPassiveEffect();
+	}
+};
+function motionValue(init, options) {
+	return new MotionValue(init, options);
+}
+// node_modules/motion-dom/dist/es/animation/utils/resolve-transition.mjs
+/**
+* If `transition` has `inherit: true`, shallow-merge it with
+* `parentTransition` (child keys win) and strip the `inherit` key.
+* Otherwise return `transition` unchanged.
+*/
+function resolveTransition(transition, parentTransition) {
+	if (transition?.inherit && parentTransition) {
+		const { inherit: _, ...rest } = transition;
+		return {
+			...parentTransition,
+			...rest
+		};
+	}
+	return transition;
+}
+// node_modules/motion-dom/dist/es/animation/utils/get-value-transition.mjs
+function getValueTransition(transition, key) {
+	const valueTransition = transition?.[key] ?? transition?.["default"] ?? transition;
+	if (valueTransition !== transition) return resolveTransition(valueTransition, transition);
+	return valueTransition;
+}
+// node_modules/motion-dom/dist/es/animation/utils/default-transitions.mjs
+var underDampedSpring = {
+	type: "spring",
+	stiffness: 500,
+	damping: 25,
+	restSpeed: 10
+};
+var criticallyDampedSpring = (target) => ({
+	type: "spring",
+	stiffness: 550,
+	damping: target === 0 ? 2 * Math.sqrt(550) : 30,
+	restSpeed: 10
+});
+var keyframesTransition = {
+	type: "keyframes",
+	duration: .8
+};
+/**
+* Default easing curve is a slightly shallower version of
+* the default browser easing curve.
+*/
+var ease = {
+	type: "keyframes",
+	ease: [
+		.25,
+		.1,
+		.35,
+		1
+	],
+	duration: .3
+};
+var getDefaultTransition = (valueKey, { keyframes }) => {
+	if (keyframes.length > 2) return keyframesTransition;
+	else if (transformProps.has(valueKey)) return valueKey.startsWith("scale") ? criticallyDampedSpring(keyframes[1]) : underDampedSpring;
+	return ease;
+};
+// node_modules/motion-dom/dist/es/animation/utils/is-transition-defined.mjs
+var orchestrationKeys = /* @__PURE__ */ new Set([
+	"when",
+	"delay",
+	"delayChildren",
+	"staggerChildren",
+	"staggerDirection",
+	"repeat",
+	"repeatType",
+	"repeatDelay",
+	"from",
+	"elapsed"
+]);
+/**
+* Decide whether a transition is defined on a given Transition.
+* This filters out orchestration options and returns true
+* if any options are left.
+*/
+function isTransitionDefined(transition) {
+	for (const key in transition) if (!orchestrationKeys.has(key)) return true;
+	return false;
+}
+// node_modules/motion-dom/dist/es/animation/interfaces/motion-value.mjs
+var animateMotionValue = (name, value, target, transition = {}, element, isHandoff) => (onComplete) => {
+	const valueTransition = getValueTransition(transition, name) || {};
+	/**
+	* Most transition values are currently completely overwritten by value-specific
+	* transitions. In the future it'd be nicer to blend these transitions. But for now
+	* delay actually does inherit from the root transition if not value-specific.
+	*/
+	const delay = valueTransition.delay || transition.delay || 0;
+	/**
+	* Elapsed isn't a public transition option but can be passed through from
+	* optimized appear effects in milliseconds.
+	*/
+	let { elapsed = 0 } = transition;
+	elapsed = elapsed - /* @__PURE__ */ secondsToMilliseconds(delay);
+	const options = {
+		keyframes: Array.isArray(target) ? target : [null, target],
+		ease: "easeOut",
+		velocity: value.getVelocity(),
+		...valueTransition,
+		delay: -elapsed,
+		onUpdate: (v) => {
+			value.set(v);
+			valueTransition.onUpdate && valueTransition.onUpdate(v);
+		},
+		onComplete: () => {
+			onComplete();
+			valueTransition.onComplete && valueTransition.onComplete();
+		},
+		name,
+		motionValue: value,
+		element: isHandoff ? void 0 : element
+	};
+	/**
+	* If there's no transition defined for this value, we can generate
+	* unique transition settings for this value.
+	*/
+	if (!isTransitionDefined(valueTransition)) Object.assign(options, getDefaultTransition(name, options));
+	/**
+	* Both WAAPI and our internal animation functions use durations
+	* as defined by milliseconds, while our external API defines them
+	* as seconds.
+	*/
+	options.duration && (options.duration = /* @__PURE__ */ secondsToMilliseconds(options.duration));
+	options.repeatDelay && (options.repeatDelay = /* @__PURE__ */ secondsToMilliseconds(options.repeatDelay));
+	/**
+	* Support deprecated way to set initial value. Prefer keyframe syntax.
+	*/
+	if (options.from !== void 0) options.keyframes[0] = options.from;
+	let shouldSkip = false;
+	if (options.type === false || options.duration === 0 && !options.repeatDelay) {
+		makeAnimationInstant(options);
+		if (options.delay === 0) shouldSkip = true;
+	}
+	if (MotionGlobalConfig.instantAnimations || MotionGlobalConfig.skipAnimations || element?.shouldSkipAnimations || valueTransition.skipAnimations) {
+		shouldSkip = true;
+		makeAnimationInstant(options);
+		options.delay = 0;
+	}
+	/**
+	* If the transition type or easing has been explicitly set by the user
+	* then we don't want to allow flattening the animation.
+	*/
+	options.allowFlatten = !valueTransition.type && !valueTransition.ease;
+	/**
+	* If we can or must skip creating the animation, and apply only
+	* the final keyframe, do so. We also check once keyframes are resolved but
+	* this early check prevents the need to create an animation at all.
+	*/
+	if (shouldSkip && !isHandoff && value.get() !== void 0) {
+		const finalKeyframe = getFinalKeyframe(options.keyframes, valueTransition);
+		if (finalKeyframe !== void 0) {
+			frame.update(() => {
+				options.onUpdate(finalKeyframe);
+				options.onComplete();
+			});
+			return;
+		}
+	}
+	return valueTransition.isSync ? new JSAnimation(options) : new AsyncMotionValueAnimation(options);
+};
+// node_modules/motion-dom/dist/es/animation/utils/css-variables-conversion.mjs
+/**
+* Parse Framer's special CSS variable format into a CSS token and a fallback.
+*
+* ```
+* `var(--foo, #fff)` => [`--foo`, '#fff']
+* ```
+*
+* @param current
+*/
+var splitCSSVariableRegex = /^var\(--(?:([\w-]+)|([\w-]+), ?([a-zA-Z\d ()%#.,-]+))\)/u;
+function parseCSSVariable(current) {
+	const match = splitCSSVariableRegex.exec(current);
+	if (!match) return [,];
+	const [, token1, token2, fallback] = match;
+	return [`--${token1 ?? token2}`, fallback];
+}
+function getVariableValue(current, element, depth = 1) {
+	`${current}`;
+	const [token, fallback] = parseCSSVariable(current);
+	if (!token) return;
+	const resolved = window.getComputedStyle(element).getPropertyValue(token);
+	if (resolved) {
+		const trimmed = resolved.trim();
+		return isNumericalString(trimmed) ? parseFloat(trimmed) : trimmed;
+	}
+	return isCSSVariableToken(fallback) ? getVariableValue(fallback, element, depth + 1) : fallback;
+}
+// node_modules/motion-dom/dist/es/render/utils/resolve-variants.mjs
+function getValueState(visualElement) {
+	const state = [{}, {}];
+	visualElement?.values.forEach((value, key) => {
+		state[0][key] = value.get();
+		state[1][key] = value.getVelocity();
+	});
+	return state;
+}
+function resolveVariantFromProps(props, definition, custom, visualElement) {
+	/**
+	* If the variant definition is a function, resolve.
+	*/
+	if (typeof definition === "function") {
+		const [current, velocity] = getValueState(visualElement);
+		definition = definition(custom !== void 0 ? custom : props.custom, current, velocity);
+	}
+	/**
+	* If the variant definition is a variant label, or
+	* the function returned a variant label, resolve.
+	*/
+	if (typeof definition === "string") definition = props.variants && props.variants[definition];
+	/**
+	* At this point we've resolved both functions and variant labels,
+	* but the resolved variant label might itself have been a function.
+	* If so, resolve. This can only have returned a valid target object.
+	*/
+	if (typeof definition === "function") {
+		const [current, velocity] = getValueState(visualElement);
+		definition = definition(custom !== void 0 ? custom : props.custom, current, velocity);
+	}
+	return definition;
+}
+// node_modules/motion-dom/dist/es/render/utils/resolve-dynamic-variants.mjs
+function resolveVariant(visualElement, definition, custom) {
+	const props = visualElement.getProps();
+	return resolveVariantFromProps(props, definition, custom !== void 0 ? custom : props.custom, visualElement);
+}
+// node_modules/motion-dom/dist/es/render/utils/keys-position.mjs
+var positionalKeys = /* @__PURE__ */ new Set([
+	"width",
+	"height",
+	"top",
+	"left",
+	"right",
+	"bottom",
+	...transformPropOrder
+]);
+// node_modules/motion-dom/dist/es/render/utils/is-keyframes-target.mjs
+var isKeyframesTarget = (v) => {
+	return Array.isArray(v);
+};
+// node_modules/motion-dom/dist/es/render/utils/setters.mjs
+/**
+* Set VisualElement's MotionValue, creating a new MotionValue for it if
+* it doesn't exist.
+*/
+function setMotionValue(visualElement, key, value) {
+	if (visualElement.hasValue(key)) visualElement.getValue(key).set(value);
+	else visualElement.addValue(key, motionValue(value));
+}
+function resolveFinalValueInKeyframes(v) {
+	return isKeyframesTarget(v) ? v[v.length - 1] || 0 : v;
+}
+function setTarget(visualElement, definition) {
+	let { transitionEnd = {}, transition = {}, ...target } = resolveVariant(visualElement, definition) || {};
+	target = {
+		...target,
+		...transitionEnd
+	};
+	for (const key in target) setMotionValue(visualElement, key, resolveFinalValueInKeyframes(target[key]));
+}
+// node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs
+var isMotionValue = (value) => Boolean(value && value.getVelocity);
+// node_modules/motion-dom/dist/es/value/will-change/is.mjs
+function isWillChangeMotionValue(value) {
+	return Boolean(isMotionValue(value) && value.add);
+}
+// node_modules/motion-dom/dist/es/value/will-change/add-will-change.mjs
+function addValueToWillChange(visualElement, key) {
+	const willChange = visualElement.getValue("willChange");
+	/**
+	* It could be that a user has set willChange to a regular MotionValue,
+	* in which case we can't add the value to it.
+	*/
+	if (isWillChangeMotionValue(willChange)) return willChange.add(key);
+	else if (!willChange && MotionGlobalConfig.WillChange) {
+		const newWillChange = new MotionGlobalConfig.WillChange("auto");
+		visualElement.addValue("willChange", newWillChange);
+		newWillChange.add(key);
+	}
+}
+// node_modules/motion-dom/dist/es/render/dom/utils/camel-to-dash.mjs
+function camelToDash(str) {
+	return str.replace(/([A-Z])/g, (match) => `-${match.toLowerCase()}`);
+}
+var optimizedAppearDataAttribute = "data-" + camelToDash("framerAppearId");
+// node_modules/motion-dom/dist/es/animation/optimized-appear/get-appear-id.mjs
+function getOptimisedAppearId(visualElement) {
+	return visualElement.props[optimizedAppearDataAttribute];
+}
+// node_modules/motion-dom/dist/es/animation/interfaces/visual-element-target.mjs
+/**
+* Decide whether we should block this animation. Previously, we achieved this
+* just by checking whether the key was listed in protectedKeys, but this
+* posed problems if an animation was triggered by afterChildren and protectedKeys
+* had been set to true in the meantime.
+*/
+function shouldBlockAnimation({ protectedKeys, needsAnimating }, key) {
+	const shouldBlock = protectedKeys.hasOwnProperty(key) && needsAnimating[key] !== true;
+	needsAnimating[key] = false;
+	return shouldBlock;
+}
+function animateTarget(visualElement, targetAndTransition, { delay = 0, transitionOverride, type } = {}) {
+	let { transition, transitionEnd, ...target } = targetAndTransition;
+	const defaultTransition = visualElement.getDefaultTransition();
+	transition = transition ? resolveTransition(transition, defaultTransition) : defaultTransition;
+	const reduceMotion = transition?.reduceMotion;
+	const skipAnimations = transition?.skipAnimations;
+	if (transitionOverride) transition = transitionOverride;
+	const animations = [];
+	const animationTypeState = type && visualElement.animationState && visualElement.animationState.getState()[type];
+	const path = transition?.path;
+	if (path) path.animateVisualElement(visualElement, target, transition, delay, animations);
+	for (const key in target) {
+		const value = visualElement.getValue(key, visualElement.latestValues[key] ?? null);
+		const valueTarget = target[key];
+		if (valueTarget === void 0 || animationTypeState && shouldBlockAnimation(animationTypeState, key)) continue;
+		const valueTransition = {
+			delay,
+			...getValueTransition(transition || {}, key)
+		};
+		if (skipAnimations) valueTransition.skipAnimations = true;
+		/**
+		* If the value is already at the defined target, skip the animation.
+		* We still re-assert the value via frame.update to take precedence
+		* over any stale transitionEnd callbacks from previous animations.
+		*/
+		const currentValue = value.get();
+		if (currentValue !== void 0 && !value.isAnimating() && !Array.isArray(valueTarget) && valueTarget === currentValue && !valueTransition.velocity) {
+			frame.update(() => value.set(valueTarget));
+			continue;
+		}
+		/**
+		* If this is the first time a value is being animated, check
+		* to see if we're handling off from an existing animation.
+		*/
+		let isHandoff = false;
+		if (window.MotionHandoffAnimation) {
+			const appearId = getOptimisedAppearId(visualElement);
+			if (appearId) {
+				const startTime = window.MotionHandoffAnimation(appearId, key, frame);
+				if (startTime !== null) {
+					valueTransition.startTime = startTime;
+					isHandoff = true;
+				}
+			}
+		}
+		addValueToWillChange(visualElement, key);
+		const shouldReduceMotion = reduceMotion ?? visualElement.shouldReduceMotion;
+		value.start(animateMotionValue(key, value, valueTarget, shouldReduceMotion && positionalKeys.has(key) ? { type: false } : valueTransition, visualElement, isHandoff));
+		const animation = value.animation;
+		if (animation) animations.push(animation);
+	}
+	if (transitionEnd) {
+		const applyTransitionEnd = () => frame.update(() => {
+			transitionEnd && setTarget(visualElement, transitionEnd);
+		});
+		if (animations.length) Promise.all(animations).then(applyTransitionEnd);
+		else applyTransitionEnd();
+	}
+	return animations;
+}
+// node_modules/motion-dom/dist/es/animation/interfaces/visual-element-variant.mjs
+function animateVariant(visualElement, variant, options = {}) {
+	const resolved = resolveVariant(visualElement, variant, options.type === "exit" ? visualElement.presenceContext?.custom : void 0);
+	let { transition = visualElement.getDefaultTransition() || {} } = resolved || {};
+	if (options.transitionOverride) transition = options.transitionOverride;
+	/**
+	* If we have a variant, create a callback that runs it as an animation.
+	* Otherwise, we resolve a Promise immediately for a composable no-op.
+	*/
+	const getAnimation = resolved ? () => Promise.all(animateTarget(visualElement, resolved, options)) : () => Promise.resolve();
+	/**
+	* If we have children, create a callback that runs all their animations.
+	* Otherwise, we resolve a Promise immediately for a composable no-op.
+	*/
+	const getChildAnimations = visualElement.variantChildren && visualElement.variantChildren.size ? (forwardDelay = 0) => {
+		const { delayChildren = 0, staggerChildren, staggerDirection } = transition;
+		return animateChildren(visualElement, variant, forwardDelay, delayChildren, staggerChildren, staggerDirection, options);
+	} : () => Promise.resolve();
+	/**
+	* If the transition explicitly defines a "when" option, we need to resolve either
+	* this animation or all children animations before playing the other.
+	*/
+	const { when } = transition;
+	if (when) {
+		const [first, last] = when === "beforeChildren" ? [getAnimation, getChildAnimations] : [getChildAnimations, getAnimation];
+		return first().then(() => last());
+	} else return Promise.all([getAnimation(), getChildAnimations(options.delay)]);
+}
+function animateChildren(visualElement, variant, delay = 0, delayChildren = 0, staggerChildren = 0, staggerDirection = 1, options) {
+	const animations = [];
+	for (const child of visualElement.variantChildren) {
+		child.notify("AnimationStart", variant);
+		animations.push(animateVariant(child, variant, {
+			...options,
+			delay: delay + (typeof delayChildren === "function" ? 0 : delayChildren) + calcChildStagger(visualElement.variantChildren, child, delayChildren, staggerChildren, staggerDirection)
+		}).then(() => child.notify("AnimationComplete", variant)));
+	}
+	return Promise.all(animations);
+}
+// node_modules/motion-dom/dist/es/animation/interfaces/visual-element.mjs
+function animateVisualElement(visualElement, definition, options = {}) {
+	visualElement.notify("AnimationStart", definition);
+	let animation;
+	if (Array.isArray(definition)) {
+		const animations = definition.map((variant) => animateVariant(visualElement, variant, options));
+		animation = Promise.all(animations);
+	} else if (typeof definition === "string") animation = animateVariant(visualElement, definition, options);
+	else {
+		const resolvedDefinition = typeof definition === "function" ? resolveVariant(visualElement, definition, options.custom) : definition;
+		animation = Promise.all(animateTarget(visualElement, resolvedDefinition, options));
+	}
+	return animation.then(() => {
+		visualElement.notify("AnimationComplete", definition);
+	});
+}
+// node_modules/motion-dom/dist/es/value/types/auto.mjs
+/**
+* ValueType for "auto"
+*/
+var auto = {
+	test: (v) => v === "auto",
+	parse: (v) => v
+};
+// node_modules/motion-dom/dist/es/value/types/test.mjs
+/**
+* Tests a provided value against a ValueType
+*/
+var testValueType = (v) => (type) => type.test(v);
+// node_modules/motion-dom/dist/es/value/types/dimensions.mjs
+/**
+* A list of value types commonly used for dimensions
+*/
+var dimensionValueTypes = [
+	number,
+	px,
+	percent,
+	degrees,
+	vw,
+	vh,
+	auto
+];
+/**
+* Tests a dimensional value against the list of dimension ValueTypes
+*/
+var findDimensionValueType = (v) => dimensionValueTypes.find(testValueType(v));
+// node_modules/motion-dom/dist/es/animation/keyframes/utils/is-none.mjs
+function isNone(value) {
+	if (typeof value === "number") return value === 0;
+	else if (value !== null) return value === "none" || value === "0" || isZeroValueString(value);
+	else return true;
+}
+// node_modules/motion-dom/dist/es/value/types/complex/filter.mjs
+/**
+* Properties that should default to 1 or 100%
+*/
+var maxDefaults = /* @__PURE__ */ new Set([
+	"brightness",
+	"contrast",
+	"saturate",
+	"opacity"
+]);
+function applyDefaultFilter(v) {
+	const [name, value] = v.slice(0, -1).split("(");
+	if (name === "drop-shadow") return v;
+	const [number] = value.match(floatRegex) || [];
+	if (!number) return v;
+	const unit = value.replace(number, "");
+	let defaultValue = maxDefaults.has(name) ? 1 : 0;
+	if (number !== value) defaultValue *= 100;
+	return name + "(" + defaultValue + unit + ")";
+}
+var functionRegex = /\b([a-z-]*)\(.*?\)/gu;
+var filter = {
+	...complex,
+	getAnimatableNone: (v) => {
+		const functions = v.match(functionRegex);
+		return functions ? functions.map(applyDefaultFilter).join(" ") : v;
+	}
+};
+// node_modules/motion-dom/dist/es/value/types/complex/mask.mjs
+var mask = {
+	...complex,
+	getAnimatableNone: (v) => {
+		const parsed = complex.parse(v);
+		return complex.createTransformer(v)(parsed.map((v) => typeof v === "number" ? 0 : typeof v === "object" ? {
+			...v,
+			alpha: 1
+		} : v));
+	}
+};
+// node_modules/motion-dom/dist/es/value/types/int.mjs
+var int = {
+	...number,
+	transform: Math.round
+};
+// node_modules/motion-dom/dist/es/value/types/maps/number.mjs
+var numberValueTypes = {
+	borderWidth: px,
+	borderTopWidth: px,
+	borderRightWidth: px,
+	borderBottomWidth: px,
+	borderLeftWidth: px,
+	borderRadius: px,
+	borderTopLeftRadius: px,
+	borderTopRightRadius: px,
+	borderBottomRightRadius: px,
+	borderBottomLeftRadius: px,
+	width: px,
+	maxWidth: px,
+	height: px,
+	maxHeight: px,
+	top: px,
+	right: px,
+	bottom: px,
+	left: px,
+	inset: px,
+	insetBlock: px,
+	insetBlockStart: px,
+	insetBlockEnd: px,
+	insetInline: px,
+	insetInlineStart: px,
+	insetInlineEnd: px,
+	padding: px,
+	paddingTop: px,
+	paddingRight: px,
+	paddingBottom: px,
+	paddingLeft: px,
+	paddingBlock: px,
+	paddingBlockStart: px,
+	paddingBlockEnd: px,
+	paddingInline: px,
+	paddingInlineStart: px,
+	paddingInlineEnd: px,
+	margin: px,
+	marginTop: px,
+	marginRight: px,
+	marginBottom: px,
+	marginLeft: px,
+	marginBlock: px,
+	marginBlockStart: px,
+	marginBlockEnd: px,
+	marginInline: px,
+	marginInlineStart: px,
+	marginInlineEnd: px,
+	fontSize: px,
+	backgroundPositionX: px,
+	backgroundPositionY: px,
+	rotate: degrees,
+	/**
+	* Internal channel for `transition.path` orientToPath. Composed onto
+	* `rotate` at the transform-build sites so the user's `rotate` is
+	* never read or overwritten. Not part of `transformPropOrder`.
+	*/
+	pathRotation: degrees,
+	rotateX: degrees,
+	rotateY: degrees,
+	rotateZ: degrees,
+	scale,
+	scaleX: scale,
+	scaleY: scale,
+	scaleZ: scale,
+	skew: degrees,
+	skewX: degrees,
+	skewY: degrees,
+	distance: px,
+	translateX: px,
+	translateY: px,
+	translateZ: px,
+	x: px,
+	y: px,
+	z: px,
+	perspective: px,
+	transformPerspective: px,
+	opacity: alpha,
+	originX: progressPercentage,
+	originY: progressPercentage,
+	originZ: px,
+	zIndex: int,
+	fillOpacity: alpha,
+	strokeOpacity: alpha,
+	numOctaves: int
+};
+// node_modules/motion-dom/dist/es/value/types/maps/defaults.mjs
+/**
+* A map of default value types for common values
+*/
+var defaultValueTypes = {
+	...numberValueTypes,
+	color,
+	backgroundColor: color,
+	outlineColor: color,
+	fill: color,
+	stroke: color,
+	borderColor: color,
+	borderTopColor: color,
+	borderRightColor: color,
+	borderBottomColor: color,
+	borderLeftColor: color,
+	filter,
+	WebkitFilter: filter,
+	mask,
+	WebkitMask: mask
+};
+/**
+* Gets the default ValueType for the provided value key
+*/
+var getDefaultValueType = (key) => defaultValueTypes[key];
+// node_modules/motion-dom/dist/es/value/types/utils/animatable-none.mjs
+var customTypes = /*@__PURE__*/ new Set([filter, mask]);
+function getAnimatableNone(key, value) {
+	let defaultValueType = getDefaultValueType(key);
+	if (!customTypes.has(defaultValueType)) defaultValueType = complex;
+	return defaultValueType.getAnimatableNone ? defaultValueType.getAnimatableNone(value) : void 0;
+}
+// node_modules/motion-dom/dist/es/animation/keyframes/utils/make-none-animatable.mjs
+/**
+* If we encounter keyframes like "none" or "0" and we also have keyframes like
+* "#fff" or "200px 200px" we want to find a keyframe to serve as a template for
+* the "none" keyframes. In this case "#fff" or "200px 200px" - then these get turned into
+* zero equivalents, i.e. "#fff0" or "0px 0px".
+*/
+var invalidTemplates = /* @__PURE__ */ new Set([
+	"auto",
+	"none",
+	"0"
+]);
+function makeNoneKeyframesAnimatable(unresolvedKeyframes, noneKeyframeIndexes, name) {
+	let i = 0;
+	let animatableTemplate = void 0;
+	while (i < unresolvedKeyframes.length && !animatableTemplate) {
+		const keyframe = unresolvedKeyframes[i];
+		if (typeof keyframe === "string" && !invalidTemplates.has(keyframe) && analyseComplexValue(keyframe).values.length) animatableTemplate = unresolvedKeyframes[i];
+		i++;
+	}
+	if (animatableTemplate && name) for (const noneIndex of noneKeyframeIndexes) unresolvedKeyframes[noneIndex] = getAnimatableNone(name, animatableTemplate);
+}
+// node_modules/motion-dom/dist/es/animation/keyframes/DOMKeyframesResolver.mjs
+var DOMKeyframesResolver = class extends KeyframeResolver {
+	constructor(unresolvedKeyframes, onComplete, name, motionValue, element) {
+		super(unresolvedKeyframes, onComplete, name, motionValue, element, true);
+	}
+	readKeyframes() {
+		const { unresolvedKeyframes, element, name } = this;
+		if (!element || !element.current) return;
+		super.readKeyframes();
+		/**
+		* If any keyframe is a CSS variable, we need to find its value by sampling the element
+		*/
+		for (let i = 0; i < unresolvedKeyframes.length; i++) {
+			let keyframe = unresolvedKeyframes[i];
+			if (typeof keyframe === "string") {
+				keyframe = keyframe.trim();
+				if (isCSSVariableToken(keyframe)) {
+					const resolved = getVariableValue(keyframe, element.current);
+					if (resolved !== void 0) unresolvedKeyframes[i] = resolved;
+					if (i === unresolvedKeyframes.length - 1) this.finalKeyframe = keyframe;
+				}
+			}
+		}
+		/**
+		* Resolve "none" values. We do this potentially twice - once before and once after measuring keyframes.
+		* This could be seen as inefficient but it's a trade-off to avoid measurements in more situations, which
+		* have a far bigger performance impact.
+		*/
+		this.resolveNoneKeyframes();
+		/**
+		* Check to see if unit type has changed. If so schedule jobs that will
+		* temporarily set styles to the destination keyframes.
+		* Skip if we have more than two keyframes or this isn't a positional value.
+		* TODO: We can throw if there are multiple keyframes and the value type changes.
+		*/
+		if (!positionalKeys.has(name) || unresolvedKeyframes.length !== 2) return;
+		const [origin, target] = unresolvedKeyframes;
+		const originType = findDimensionValueType(origin);
+		const targetType = findDimensionValueType(target);
+		if (containsCSSVariable(origin) !== containsCSSVariable(target) && positionalValues[name]) {
+			this.needsMeasurement = true;
+			return;
+		}
+		/**
+		* Either we don't recognise these value types or we can animate between them.
+		*/
+		if (originType === targetType) return;
+		/**
+		* If both values are numbers or pixels, we can animate between them by
+		* converting them to numbers.
+		*/
+		if (isNumOrPxType(originType) && isNumOrPxType(targetType)) for (let i = 0; i < unresolvedKeyframes.length; i++) {
+			const value = unresolvedKeyframes[i];
+			if (typeof value === "string") unresolvedKeyframes[i] = parseFloat(value);
+		}
+		else if (positionalValues[name])
+ /**
+		* Else, the only way to resolve this is by measuring the element.
+		*/
+		this.needsMeasurement = true;
+	}
+	resolveNoneKeyframes() {
+		const { unresolvedKeyframes, name } = this;
+		const noneKeyframeIndexes = [];
+		for (let i = 0; i < unresolvedKeyframes.length; i++) if (unresolvedKeyframes[i] === null || isNone(unresolvedKeyframes[i])) noneKeyframeIndexes.push(i);
+		if (noneKeyframeIndexes.length) makeNoneKeyframesAnimatable(unresolvedKeyframes, noneKeyframeIndexes, name);
+	}
+	measureInitialState() {
+		const { element, unresolvedKeyframes, name } = this;
+		if (!element || !element.current) return;
+		if (name === "height") this.suspendedScrollY = window.pageYOffset;
+		this.measuredOrigin = positionalValues[name](element.measureViewportBox(), window.getComputedStyle(element.current));
+		unresolvedKeyframes[0] = this.measuredOrigin;
+		const measureKeyframe = unresolvedKeyframes[unresolvedKeyframes.length - 1];
+		if (measureKeyframe !== void 0) element.getValue(name, measureKeyframe).jump(measureKeyframe, false);
+	}
+	measureEndState() {
+		const { element, name, unresolvedKeyframes } = this;
+		if (!element || !element.current) return;
+		const value = element.getValue(name);
+		value && value.jump(this.measuredOrigin, false);
+		const finalKeyframeIndex = unresolvedKeyframes.length - 1;
+		const finalKeyframe = unresolvedKeyframes[finalKeyframeIndex];
+		unresolvedKeyframes[finalKeyframeIndex] = positionalValues[name](element.measureViewportBox(), window.getComputedStyle(element.current));
+		if (finalKeyframe !== null && this.finalKeyframe === void 0) this.finalKeyframe = finalKeyframe;
+		if (this.removedTransforms?.length) this.removedTransforms.forEach(([unsetTransformName, unsetTransformValue]) => {
+			element.getValue(unsetTransformName).set(unsetTransformValue);
+		});
+		this.resolveNoneKeyframes();
+	}
+};
+// node_modules/motion-dom/dist/es/utils/border-radius.mjs
+/**
+* The four corner-radius longhands. Shared so the projection mixer, scale
+* corrector, WAAPI px-value set and view-transition crop pass don't each carry
+* their own copy. Order is irrelevant - every consumer mixes/corrects/animates
+* each corner independently.
+*/
+var cornerRadiusProps = [
+	"borderTopLeftRadius",
+	"borderTopRightRadius",
+	"borderBottomRightRadius",
+	"borderBottomLeftRadius"
+];
+// node_modules/motion-dom/dist/es/utils/resolve-elements.mjs
+function resolveElements(elementOrSelector, scope, selectorCache) {
+	if (elementOrSelector == null) return [];
+	if (elementOrSelector instanceof EventTarget) return [elementOrSelector];
+	else if (typeof elementOrSelector === "string") {
+		let root = document;
+		if (scope) root = scope.current;
+		const elements = selectorCache?.[elementOrSelector] ?? root.querySelectorAll(elementOrSelector);
+		return elements ? Array.from(elements) : [];
+	}
+	return Array.from(elementOrSelector).filter((element) => element != null);
+}
+// node_modules/motion-dom/dist/es/value/types/utils/get-as-type.mjs
+/**
+* Provided a value and a ValueType, returns the value as that value type.
+*/
+var getValueAsType = (value, type) => {
+	return type && typeof value === "number" ? type.transform(value) : value;
+};
+// node_modules/motion-dom/dist/es/utils/is-html-element.mjs
+/**
+* Checks if an element is an HTML element in a way
+* that works across iframes
+*/
+function isHTMLElement(element) {
+	return isObject(element) && "offsetHeight" in element && !("ownerSVGElement" in element);
+}
+// node_modules/motion-dom/dist/es/frameloop/microtask.mjs
+var { schedule: microtask, cancel: cancelMicrotask } = /* @__PURE__ */ createRenderBatcher(queueMicrotask, false);
+// node_modules/motion-dom/dist/es/gestures/drag/state/is-active.mjs
+var isDragging = {
+	x: false,
+	y: false
+};
+function isDragActive() {
+	return isDragging.x || isDragging.y;
+}
+// node_modules/motion-dom/dist/es/gestures/drag/state/set-active.mjs
+function setDragLock(axis) {
+	if (axis === "x" || axis === "y") {
+		if (isDragging[axis]) return null;
+		else {
+			isDragging[axis] = true;
+			return () => {
+				isDragging[axis] = false;
+			};
+		}
+	} else if (isDragging.x || isDragging.y) return null;
+	else {
+		isDragging.x = isDragging.y = true;
+		return () => {
+			isDragging.x = isDragging.y = false;
+		};
+	}
+}
+// node_modules/motion-dom/dist/es/gestures/utils/setup.mjs
+function setupGesture(elementOrSelector, options) {
+	const elements = resolveElements(elementOrSelector);
+	const gestureAbortController = new AbortController();
+	const eventOptions = {
+		passive: true,
+		...options,
+		signal: gestureAbortController.signal
+	};
+	const cancel = () => gestureAbortController.abort();
+	return [
+		elements,
+		eventOptions,
+		cancel
+	];
+}
+// node_modules/motion-dom/dist/es/gestures/hover.mjs
+function isValidHover(event) {
+	return !(event.pointerType === "touch" || isDragActive());
+}
+/**
+* Create a hover gesture. hover() is different to .addEventListener("pointerenter")
+* in that it has an easier syntax, filters out polyfilled touch events, interoperates
+* with drag gestures, and automatically removes the "pointerennd" event listener when the hover ends.
+*
+* @public
+*/
+function hover(elementOrSelector, onHoverStart, options = {}) {
+	const [elements, eventOptions, cancel] = setupGesture(elementOrSelector, options);
+	elements.forEach((element) => {
+		let isPressed = false;
+		let deferredHoverEnd = false;
+		let hoverEndCallback;
+		const removePointerLeave = () => {
+			element.removeEventListener("pointerleave", onPointerLeave);
+		};
+		const endHover = (event) => {
+			if (hoverEndCallback) {
+				hoverEndCallback(event);
+				hoverEndCallback = void 0;
+			}
+			removePointerLeave();
+		};
+		const onPointerUp = (event) => {
+			isPressed = false;
+			window.removeEventListener("pointerup", onPointerUp);
+			window.removeEventListener("pointercancel", onPointerUp);
+			if (deferredHoverEnd) {
+				deferredHoverEnd = false;
+				endHover(event);
+			}
+		};
+		const onPointerDown = () => {
+			isPressed = true;
+			window.addEventListener("pointerup", onPointerUp, eventOptions);
+			window.addEventListener("pointercancel", onPointerUp, eventOptions);
+		};
+		const onPointerLeave = (leaveEvent) => {
+			if (leaveEvent.pointerType === "touch") return;
+			if (isPressed) {
+				deferredHoverEnd = true;
+				return;
+			}
+			endHover(leaveEvent);
+		};
+		const onPointerEnter = (enterEvent) => {
+			if (!isValidHover(enterEvent)) return;
+			deferredHoverEnd = false;
+			const onHoverEnd = onHoverStart(element, enterEvent);
+			if (typeof onHoverEnd !== "function") return;
+			hoverEndCallback = onHoverEnd;
+			element.addEventListener("pointerleave", onPointerLeave, eventOptions);
+		};
+		element.addEventListener("pointerenter", onPointerEnter, eventOptions);
+		element.addEventListener("pointerdown", onPointerDown, eventOptions);
+	});
+	return cancel;
+}
+// node_modules/motion-dom/dist/es/gestures/utils/is-node-or-child.mjs
+/**
+* Recursively traverse up the tree to check whether the provided child node
+* is the parent or a descendant of it.
+*
+* @param parent - Element to find
+* @param child - Element to test against parent
+*/
+var isNodeOrChild = (parent, child) => {
+	if (!child) return false;
+	else if (parent === child) return true;
+	else return isNodeOrChild(parent, child.parentElement);
+};
+// node_modules/motion-dom/dist/es/gestures/utils/is-primary-pointer.mjs
+var isPrimaryPointer = (event) => {
+	if (event.pointerType === "mouse") return typeof event.button !== "number" || event.button <= 0;
+	else
+ /**
+	* isPrimary is true for all mice buttons, whereas every touch point
+	* is regarded as its own input. So subsequent concurrent touch points
+	* will be false.
+	*
+	* Specifically match against false here as incomplete versions of
+	* PointerEvents in very old browser might have it set as undefined.
+	*/
+	return event.isPrimary !== false;
+};
+// node_modules/motion-dom/dist/es/gestures/press/utils/is-keyboard-accessible.mjs
+var keyboardAccessibleElements = /* @__PURE__ */ new Set([
+	"BUTTON",
+	"INPUT",
+	"SELECT",
+	"TEXTAREA",
+	"A"
+]);
+/**
+* Checks if an element is natively keyboard accessible (focusable).
+* Used by the press gesture to determine if we need to add tabIndex.
+*/
+function isElementKeyboardAccessible(element) {
+	return keyboardAccessibleElements.has(element.tagName) || element.isContentEditable === true;
+}
+var textInputElements = /* @__PURE__ */ new Set([
+	"INPUT",
+	"SELECT",
+	"TEXTAREA"
+]);
+/**
+* Checks if an element has text selection or direct interaction behavior
+* that should block drag gestures from starting.
+*
+* This specifically targets form controls where the user might want to select
+* text or interact with the control (e.g., sliders, dropdowns).
+*
+* Buttons and links are NOT included because they don't have click-and-move
+* actions of their own - they only respond to click events, so dragging
+* should still work when initiated from these elements.
+*/
+function isElementTextInput(element) {
+	return textInputElements.has(element.tagName) || element.isContentEditable === true;
+}
+// node_modules/motion-dom/dist/es/gestures/press/utils/state.mjs
+var isPressing = /* @__PURE__ */ new WeakSet();
+// node_modules/motion-dom/dist/es/gestures/press/utils/keyboard.mjs
+/**
+* Filter out events that are not "Enter" keys.
+*/
+function filterEvents(callback) {
+	return (event) => {
+		if (event.key !== "Enter") return;
+		callback(event);
+	};
+}
+function firePointerEvent(target, type) {
+	target.dispatchEvent(new PointerEvent("pointer" + type, {
+		isPrimary: true,
+		bubbles: true
+	}));
+}
+var enableKeyboardPress = (focusEvent, eventOptions) => {
+	const element = focusEvent.currentTarget;
+	if (!element) return;
+	const handleKeydown = filterEvents(() => {
+		if (isPressing.has(element)) return;
+		firePointerEvent(element, "down");
+		const handleKeyup = filterEvents(() => {
+			firePointerEvent(element, "up");
+		});
+		const handleBlur = () => firePointerEvent(element, "cancel");
+		element.addEventListener("keyup", handleKeyup, eventOptions);
+		element.addEventListener("blur", handleBlur, eventOptions);
+	});
+	element.addEventListener("keydown", handleKeydown, eventOptions);
+	/**
+	* Add an event listener that fires on blur to remove the keydown events.
+	*/
+	element.addEventListener("blur", () => element.removeEventListener("keydown", handleKeydown), eventOptions);
+};
+// node_modules/motion-dom/dist/es/gestures/press/index.mjs
+/**
+* Filter out events that are not primary pointer events, or are triggering
+* while a Motion gesture is active.
+*/
+function isValidPressEvent(event) {
+	return isPrimaryPointer(event) && !isDragActive();
+}
+var claimedPointerDownEvents = /* @__PURE__ */ new WeakSet();
+/**
+* Create a press gesture.
+*
+* Press is different to `"pointerdown"`, `"pointerup"` in that it
+* automatically filters out secondary pointer events like right
+* click and multitouch.
+*
+* It also adds accessibility support for keyboards, where
+* an element with a press gesture will receive focus and
+*  trigger on Enter `"keydown"` and `"keyup"` events.
+*
+* This is different to a browser's `"click"` event, which does
+* respond to keyboards but only for the `"click"` itself, rather
+* than the press start and end/cancel. The element also needs
+* to be focusable for this to work, whereas a press gesture will
+* make an element focusable by default.
+*
+* @public
+*/
+function press(targetOrSelector, onPressStart, options = {}) {
+	const [targets, eventOptions, cancelEvents] = setupGesture(targetOrSelector, options);
+	const startPress = (startEvent) => {
+		const target = startEvent.currentTarget;
+		if (!isValidPressEvent(startEvent)) return;
+		if (claimedPointerDownEvents.has(startEvent)) return;
+		isPressing.add(target);
+		if (options.stopPropagation) claimedPointerDownEvents.add(startEvent);
+		const onPressEnd = onPressStart(target, startEvent);
+		/**
+		* End listeners run in the capture phase so a descendant calling
+		* stopPropagation() in its own pointerup handler can't prevent the
+		* press gesture from ending. This also keeps the gesture-end
+		* ordering consistent with the drag gesture. See #2794.
+		*/
+		const endEventOptions = {
+			...eventOptions,
+			capture: true
+		};
+		const onPointerEnd = (endEvent, success) => {
+			window.removeEventListener("pointerup", onPointerUp, endEventOptions);
+			window.removeEventListener("pointercancel", onPointerCancel, endEventOptions);
+			if (isPressing.has(target)) isPressing.delete(target);
+			if (!isValidPressEvent(endEvent)) return;
+			if (typeof onPressEnd === "function") onPressEnd(endEvent, { success });
+		};
+		const onPointerUp = (upEvent) => {
+			onPointerEnd(upEvent, target === window || target === document || options.useGlobalTarget || isNodeOrChild(target, upEvent.target));
+		};
+		const onPointerCancel = (cancelEvent) => {
+			onPointerEnd(cancelEvent, false);
+		};
+		window.addEventListener("pointerup", onPointerUp, endEventOptions);
+		window.addEventListener("pointercancel", onPointerCancel, endEventOptions);
+	};
+	targets.forEach((target) => {
+		(options.useGlobalTarget ? window : target).addEventListener("pointerdown", startPress, eventOptions);
+		if (isHTMLElement(target)) {
+			target.addEventListener("focus", (event) => enableKeyboardPress(event, eventOptions));
+			if (!isElementKeyboardAccessible(target) && !target.hasAttribute("tabindex")) target.tabIndex = 0;
+		}
+	});
+	return cancelEvents;
+}
+// node_modules/motion-dom/dist/es/utils/is-svg-element.mjs
+/**
+* Checks if an element is an SVG element in a way
+* that works across iframes
+*/
+function isSVGElement(element) {
+	return isObject(element) && "ownerSVGElement" in element;
+}
+// node_modules/motion-dom/dist/es/resize/handle-element.mjs
+var resizeHandlers = /* @__PURE__ */ new WeakMap();
+var observer;
+var getSize = (borderBoxAxis, svgAxis, htmlAxis) => (target, borderBoxSize) => {
+	if (borderBoxSize && borderBoxSize[0]) return borderBoxSize[0][borderBoxAxis + "Size"];
+	else if (isSVGElement(target) && "getBBox" in target) return target.getBBox()[svgAxis];
+	else return target[htmlAxis];
+};
+var getWidth = /*@__PURE__*/ getSize("inline", "width", "offsetWidth");
+var getHeight = /*@__PURE__*/ getSize("block", "height", "offsetHeight");
+function notifyTarget({ target, borderBoxSize }) {
+	resizeHandlers.get(target)?.forEach((handler) => {
+		handler(target, {
+			get width() {
+				return getWidth(target, borderBoxSize);
+			},
+			get height() {
+				return getHeight(target, borderBoxSize);
+			}
+		});
+	});
+}
+function notifyAll(entries) {
+	entries.forEach(notifyTarget);
+}
+function createResizeObserver() {
+	if (typeof ResizeObserver === "undefined") return;
+	observer = new ResizeObserver(notifyAll);
+}
+function resizeElement(target, handler) {
+	if (!observer) createResizeObserver();
+	const elements = resolveElements(target);
+	elements.forEach((element) => {
+		let elementHandlers = resizeHandlers.get(element);
+		if (!elementHandlers) {
+			elementHandlers = /* @__PURE__ */ new Set();
+			resizeHandlers.set(element, elementHandlers);
+		}
+		elementHandlers.add(handler);
+		observer?.observe(element);
+	});
+	return () => {
+		elements.forEach((element) => {
+			const elementHandlers = resizeHandlers.get(element);
+			elementHandlers?.delete(handler);
+			if (!elementHandlers?.size) observer?.unobserve(element);
+		});
+	};
+}
+// node_modules/motion-dom/dist/es/resize/handle-window.mjs
+var windowCallbacks = /* @__PURE__ */ new Set();
+var windowResizeHandler;
+function createWindowResizeHandler() {
+	windowResizeHandler = () => {
+		const info = {
+			get width() {
+				return window.innerWidth;
+			},
+			get height() {
+				return window.innerHeight;
+			}
+		};
+		windowCallbacks.forEach((callback) => callback(info));
+	};
+	window.addEventListener("resize", windowResizeHandler);
+}
+function resizeWindow(callback) {
+	windowCallbacks.add(callback);
+	if (!windowResizeHandler) createWindowResizeHandler();
+	return () => {
+		windowCallbacks.delete(callback);
+		if (!windowCallbacks.size && typeof windowResizeHandler === "function") {
+			window.removeEventListener("resize", windowResizeHandler);
+			windowResizeHandler = void 0;
+		}
+	};
+}
+// node_modules/motion-dom/dist/es/resize/index.mjs
+function resize(a, b) {
+	return typeof a === "function" ? resizeWindow(a) : resizeElement(a, b);
+}
+// node_modules/motion-dom/dist/es/stats/buffer.mjs
+var statsBuffer = {
+	value: null,
+	addProjectionMetrics: null
+};
+// node_modules/motion-dom/dist/es/utils/is-svg-svg-element.mjs
+/**
+* Checks if an element is specifically an SVGSVGElement (the root SVG element)
+* in a way that works across iframes
+*/
+function isSVGSVGElement(element) {
+	return isSVGElement(element) && element.tagName === "svg";
+}
+// node_modules/motion-dom/dist/es/value/types/utils/find.mjs
+/**
+* A list of all ValueTypes
+*/
+var valueTypes = [
+	...dimensionValueTypes,
+	color,
+	complex
+];
+/**
+* Tests a value against the list of ValueTypes
+*/
+var findValueType = (v) => valueTypes.find(testValueType(v));
+// node_modules/motion-dom/dist/es/projection/geometry/models.mjs
+var createAxisDelta = () => ({
+	translate: 0,
+	scale: 1,
+	origin: 0,
+	originPoint: 0
+});
+var createDelta = () => ({
+	x: createAxisDelta(),
+	y: createAxisDelta()
+});
+var createAxis = () => ({
+	min: 0,
+	max: 0
+});
+var createBox = () => ({
+	x: createAxis(),
+	y: createAxis()
+});
+// node_modules/motion-dom/dist/es/render/store.mjs
+var visualElementStore = /* @__PURE__ */ new WeakMap();
+// node_modules/motion-dom/dist/es/render/utils/is-animation-controls.mjs
+function isAnimationControls(v) {
+	return v !== null && typeof v === "object" && typeof v.start === "function";
+}
+// node_modules/motion-dom/dist/es/render/utils/is-variant-label.mjs
+/**
+* Decides if the supplied variable is variant label
+*/
+function isVariantLabel(v) {
+	return typeof v === "string" || Array.isArray(v);
+}
+// node_modules/motion-dom/dist/es/render/utils/variant-props.mjs
+var variantPriorityOrder = [
+	"animate",
+	"whileInView",
+	"whileFocus",
+	"whileHover",
+	"whileTap",
+	"whileDrag",
+	"exit"
+];
+var variantProps = ["initial", ...variantPriorityOrder];
+// node_modules/motion-dom/dist/es/render/utils/is-controlling-variants.mjs
+function isControllingVariants(props) {
+	return isAnimationControls(props.animate) || variantProps.some((name) => isVariantLabel(props[name]));
+}
+function isVariantNode(props) {
+	return Boolean(isControllingVariants(props) || props.variants);
+}
+// node_modules/motion-dom/dist/es/render/utils/motion-values.mjs
+/**
+* Updates motion values from props changes.
+* Uses `any` type for element to avoid circular dependencies with VisualElement.
+*/
+function updateMotionValuesFromProps(element, next, prev) {
+	for (const key in next) {
+		const nextValue = next[key];
+		const prevValue = prev[key];
+		if (isMotionValue(nextValue))
+ /**
+		* If this is a motion value found in props or style, we want to add it
+		* to our visual element's motion value map.
+		*/
+		element.addValue(key, nextValue);
+		else if (isMotionValue(prevValue))
+ /**
+		* If we're swapping from a motion value to a static value,
+		* create a new motion value from that
+		*/
+		element.addValue(key, motionValue(nextValue, { owner: element }));
+		else if (prevValue !== nextValue) {
+			/**
+			* If this is a flat value that has changed, update the motion value
+			* or create one if it doesn't exist. We only want to do this if we're
+			* not handling the value with our animation state.
+			*/
+			if (element.hasValue(key)) {
+				const existingValue = element.getValue(key);
+				if (existingValue.liveStyle === true) existingValue.jump(nextValue);
+				else if (!existingValue.hasAnimated) existingValue.set(nextValue);
+			} else {
+				const latestValue = element.getStaticValue(key);
+				element.addValue(key, motionValue(latestValue !== void 0 ? latestValue : nextValue, { owner: element }));
+			}
+		}
+	}
+	for (const key in prev) if (next[key] === void 0) element.removeValue(key);
+	return next;
+}
+// node_modules/motion-dom/dist/es/render/utils/reduced-motion/state.mjs
+var prefersReducedMotion = { current: null };
+var hasReducedMotionListener = { current: false };
+// node_modules/motion-dom/dist/es/render/utils/reduced-motion/index.mjs
+var isBrowser = typeof window !== "undefined";
+function initPrefersReducedMotion() {
+	hasReducedMotionListener.current = true;
+	if (!isBrowser) return;
+	if (window.matchMedia) {
+		const motionMediaQuery = window.matchMedia("(prefers-reduced-motion)");
+		const setReducedMotionPreferences = () => prefersReducedMotion.current = motionMediaQuery.matches;
+		motionMediaQuery.addEventListener("change", setReducedMotionPreferences);
+		setReducedMotionPreferences();
+	} else prefersReducedMotion.current = false;
+}
+// node_modules/motion-dom/dist/es/render/VisualElement.mjs
+var propEventHandlers = [
+	"AnimationStart",
+	"AnimationComplete",
+	"Update",
+	"BeforeLayoutMeasure",
+	"LayoutMeasure",
+	"LayoutAnimationStart",
+	"LayoutAnimationComplete"
+];
+/**
+* Static feature definitions - can be injected by framework layer
+*/
+var featureDefinitions = {};
+/**
+* Set feature definitions for all VisualElements.
+* This should be called by the framework layer (e.g., framer-motion) during initialization.
+*/
+function setFeatureDefinitions(definitions) {
+	featureDefinitions = definitions;
+}
+/**
+* Get the current feature definitions
+*/
+function getFeatureDefinitions() {
+	return featureDefinitions;
+}
+/**
+* A VisualElement is an imperative abstraction around UI elements such as
+* HTMLElement, SVGElement, Three.Object3D etc.
+*/
+var VisualElement = class {
+	/**
+	* This method takes React props and returns found MotionValues. For example, HTML
+	* MotionValues will be found within the style prop, whereas for Three.js within attribute arrays.
+	*
+	* This isn't an abstract method as it needs calling in the constructor, but it is
+	* intended to be one.
+	*/
+	scrapeMotionValuesFromProps(_props, _prevProps, _visualElement) {
+		return {};
+	}
+	constructor({ parent, props, presenceContext, reducedMotionConfig, skipAnimations, blockInitialAnimation, visualState }, options = {}) {
+		/**
+		* A reference to the current underlying Instance, e.g. a HTMLElement
+		* or Three.Mesh etc.
+		*/
+		this.current = null;
+		/**
+		* A set containing references to this VisualElement's children.
+		*/
+		this.children = /* @__PURE__ */ new Set();
+		/**
+		* Determine what role this visual element should take in the variant tree.
+		*/
+		this.isVariantNode = false;
+		this.isControllingVariants = false;
+		/**
+		* Decides whether this VisualElement should animate in reduced motion
+		* mode.
+		*
+		* TODO: This is currently set on every individual VisualElement but feels
+		* like it could be set globally.
+		*/
+		this.shouldReduceMotion = null;
+		/**
+		* Decides whether animations should be skipped for this VisualElement.
+		* Useful for E2E tests and visual regression testing.
+		*/
+		this.shouldSkipAnimations = false;
+		/**
+		* A map of all motion values attached to this visual element. Motion
+		* values are source of truth for any given animated value. A motion
+		* value might be provided externally by the component via props.
+		*/
+		this.values = /* @__PURE__ */ new Map();
+		this.KeyframeResolver = KeyframeResolver;
+		/**
+		* Cleanup functions for active features (hover/tap/exit etc)
+		*/
+		this.features = {};
+		/**
+		* A map of every subscription that binds the provided or generated
+		* motion values onChange listeners to this visual element.
+		*/
+		this.valueSubscriptions = /* @__PURE__ */ new Map();
+		/**
+		* A reference to the previously-provided motion values as returned
+		* from scrapeMotionValuesFromProps. We use the keys in here to determine
+		* if any motion values need to be removed after props are updated.
+		*/
+		this.prevMotionValues = {};
+		/**
+		* Track whether this element has been mounted before, to detect
+		* remounts after Suspense unmount/remount cycles.
+		*/
+		this.hasBeenMounted = false;
+		/**
+		* An object containing a SubscriptionManager for each active event.
+		*/
+		this.events = {};
+		/**
+		* An object containing an unsubscribe function for each prop event subscription.
+		* For example, every "Update" event can have multiple subscribers via
+		* VisualElement.on(), but only one of those can be defined via the onUpdate prop.
+		*/
+		this.propEventSubscriptions = {};
+		this.notifyUpdate = () => this.notify("Update", this.latestValues);
+		this.render = () => {
+			if (!this.current) return;
+			this.triggerBuild();
+			this.renderInstance(this.current, this.renderState, this.props.style, this.projection);
+		};
+		this.renderScheduledAt = 0;
+		this.scheduleRender = () => {
+			const now = time.now();
+			if (this.renderScheduledAt < now) {
+				this.renderScheduledAt = now;
+				frame.render(this.render, false, true);
+			}
+		};
+		const { latestValues, renderState } = visualState;
+		this.latestValues = latestValues;
+		this.baseTarget = { ...latestValues };
+		this.initialValues = props.initial ? { ...latestValues } : {};
+		this.renderState = renderState;
+		this.parent = parent;
+		this.props = props;
+		this.presenceContext = presenceContext;
+		this.depth = parent ? parent.depth + 1 : 0;
+		this.reducedMotionConfig = reducedMotionConfig;
+		this.skipAnimationsConfig = skipAnimations;
+		this.options = options;
+		this.blockInitialAnimation = Boolean(blockInitialAnimation);
+		this.isControllingVariants = isControllingVariants(props);
+		this.isVariantNode = isVariantNode(props);
+		if (this.isVariantNode) this.variantChildren = /* @__PURE__ */ new Set();
+		this.manuallyAnimateOnMount = Boolean(parent && parent.current);
+		/**
+		* Any motion values that are provided to the element when created
+		* aren't yet bound to the element, as this would technically be impure.
+		* However, we iterate through the motion values and set them to the
+		* initial values for this component.
+		*
+		* TODO: This is impure and we should look at changing this to run on mount.
+		* Doing so will break some tests but this isn't necessarily a breaking change,
+		* more a reflection of the test.
+		*/
+		const { willChange, ...initialMotionValues } = this.scrapeMotionValuesFromProps(props, {}, this);
+		for (const key in initialMotionValues) {
+			const value = initialMotionValues[key];
+			if (latestValues[key] !== void 0 && isMotionValue(value)) value.set(latestValues[key]);
+		}
+	}
+	mount(instance) {
+		/**
+		* If this element has been mounted before (e.g. after a Suspense
+		* unmount/remount), reset motion values to their initial state
+		* so animations replay correctly from initial → animate.
+		*/
+		if (this.hasBeenMounted) for (const key in this.initialValues) {
+			this.values.get(key)?.jump(this.initialValues[key]);
+			this.latestValues[key] = this.initialValues[key];
+		}
+		this.current = instance;
+		visualElementStore.set(instance, this);
+		if (this.projection && !this.projection.instance) this.projection.mount(instance);
+		if (this.parent && this.isVariantNode && !this.isControllingVariants) this.removeFromVariantTree = this.parent.addVariantChild(this);
+		this.values.forEach((value, key) => this.bindToMotionValue(key, value));
+		/**
+		* Determine reduced motion preference. Only initialize the matchMedia
+		* listener if we actually need the dynamic value (i.e., when config
+		* is neither "never" nor "always").
+		*/
+		if (this.reducedMotionConfig === "never") this.shouldReduceMotion = false;
+		else if (this.reducedMotionConfig === "always") this.shouldReduceMotion = true;
+		else {
+			if (!hasReducedMotionListener.current) initPrefersReducedMotion();
+			this.shouldReduceMotion = prefersReducedMotion.current;
+		}
+		/**
+		* Set whether animations should be skipped based on the config.
+		*/
+		this.shouldSkipAnimations = this.skipAnimationsConfig ?? false;
+		this.parent?.addChild(this);
+		this.update(this.props, this.presenceContext);
+		this.hasBeenMounted = true;
+	}
+	unmount() {
+		this.projection && this.projection.unmount();
+		cancelFrame(this.notifyUpdate);
+		cancelFrame(this.render);
+		this.valueSubscriptions.forEach((remove) => remove());
+		this.valueSubscriptions.clear();
+		this.removeFromVariantTree && this.removeFromVariantTree();
+		this.parent?.removeChild(this);
+		for (const key in this.events) this.events[key].clear();
+		for (const key in this.features) {
+			const feature = this.features[key];
+			if (feature) {
+				feature.unmount();
+				feature.isMounted = false;
+			}
+		}
+		this.current = null;
+	}
+	addChild(child) {
+		this.children.add(child);
+		this.enteringChildren ?? (this.enteringChildren = /* @__PURE__ */ new Set());
+		this.enteringChildren.add(child);
+	}
+	removeChild(child) {
+		this.children.delete(child);
+		this.enteringChildren && this.enteringChildren.delete(child);
+	}
+	bindToMotionValue(key, value) {
+		if (this.valueSubscriptions.has(key)) this.valueSubscriptions.get(key)();
+		if (value.accelerate && acceleratedValues.has(key) && this.current instanceof HTMLElement) {
+			const { factory, keyframes, times, ease, duration } = value.accelerate;
+			const animation = new NativeAnimation({
+				element: this.current,
+				name: key,
+				keyframes,
+				times,
+				ease,
+				duration: /* @__PURE__ */ secondsToMilliseconds(duration)
+			});
+			const cleanup = factory(animation);
+			this.valueSubscriptions.set(key, () => {
+				cleanup();
+				animation.cancel();
+			});
+			return;
+		}
+		const valueIsTransform = transformProps.has(key);
+		if (valueIsTransform && this.onBindTransform) this.onBindTransform();
+		const removeOnChange = value.on("change", (latestValue) => {
+			this.latestValues[key] = latestValue;
+			this.props.onUpdate && frame.preRender(this.notifyUpdate);
+			if (valueIsTransform && this.projection) this.projection.isTransformDirty = true;
+			this.scheduleRender();
+		});
+		let removeSyncCheck;
+		if (typeof window !== "undefined" && window.MotionCheckAppearSync) removeSyncCheck = window.MotionCheckAppearSync(this, key, value);
+		this.valueSubscriptions.set(key, () => {
+			removeOnChange();
+			if (removeSyncCheck) removeSyncCheck();
+		});
+	}
+	sortNodePosition(other) {
+		/**
+		* If these nodes aren't even of the same type we can't compare their depth.
+		*/
+		if (!this.current || !this.sortInstanceNodePosition || this.type !== other.type) return 0;
+		return this.sortInstanceNodePosition(this.current, other.current);
+	}
+	updateFeatures() {
+		let key = "animation";
+		for (key in featureDefinitions) {
+			const featureDefinition = featureDefinitions[key];
+			if (!featureDefinition) continue;
+			const { isEnabled, Feature: FeatureConstructor } = featureDefinition;
+			/**
+			* If this feature is enabled but not active, make a new instance.
+			*/
+			if (!this.features[key] && FeatureConstructor && isEnabled(this.props)) this.features[key] = new FeatureConstructor(this);
+			/**
+			* If we have a feature, mount or update it.
+			*/
+			if (this.features[key]) {
+				const feature = this.features[key];
+				if (feature.isMounted) feature.update();
+				else {
+					feature.mount();
+					feature.isMounted = true;
+				}
+			}
+		}
+	}
+	triggerBuild() {
+		this.build(this.renderState, this.latestValues, this.props);
+	}
+	/**
+	* Measure the current viewport box with or without transforms.
+	* Only measures axis-aligned boxes, rotate and skew must be manually
+	* removed with a re-render to work.
+	*/
+	measureViewportBox() {
+		return this.current ? this.measureInstanceViewportBox(this.current, this.props) : createBox();
+	}
+	getStaticValue(key) {
+		return this.latestValues[key];
+	}
+	setStaticValue(key, value) {
+		this.latestValues[key] = value;
+	}
+	/**
+	* Update the provided props. Ensure any newly-added motion values are
+	* added to our map, old ones removed, and listeners updated.
+	*/
+	update(props, presenceContext) {
+		if (props.transformTemplate || this.props.transformTemplate) this.scheduleRender();
+		this.prevProps = this.props;
+		this.props = props;
+		this.prevPresenceContext = this.presenceContext;
+		this.presenceContext = presenceContext;
+		/**
+		* Update prop event handlers ie onAnimationStart, onAnimationComplete
+		*/
+		for (let i = 0; i < propEventHandlers.length; i++) {
+			const key = propEventHandlers[i];
+			if (this.propEventSubscriptions[key]) {
+				this.propEventSubscriptions[key]();
+				delete this.propEventSubscriptions[key];
+			}
+			const listener = props["on" + key];
+			if (listener) this.propEventSubscriptions[key] = this.on(key, listener);
+		}
+		this.prevMotionValues = updateMotionValuesFromProps(this, this.scrapeMotionValuesFromProps(props, this.prevProps || {}, this), this.prevMotionValues);
+		if (this.handleChildMotionValue) this.handleChildMotionValue();
+	}
+	getProps() {
+		return this.props;
+	}
+	/**
+	* Returns the variant definition with a given name.
+	*/
+	getVariant(name) {
+		return this.props.variants ? this.props.variants[name] : void 0;
+	}
+	/**
+	* Returns the defined default transition on this component.
+	*/
+	getDefaultTransition() {
+		return this.props.transition;
+	}
+	getTransformPagePoint() {
+		return this.props.transformPagePoint;
+	}
+	getClosestVariantNode() {
+		return this.isVariantNode ? this : this.parent ? this.parent.getClosestVariantNode() : void 0;
+	}
+	/**
+	* Add a child visual element to our set of children.
+	*/
+	addVariantChild(child) {
+		const closestVariantNode = this.getClosestVariantNode();
+		if (closestVariantNode) {
+			closestVariantNode.variantChildren && closestVariantNode.variantChildren.add(child);
+			return () => closestVariantNode.variantChildren.delete(child);
+		}
+	}
+	/**
+	* Add a motion value and bind it to this visual element.
+	*/
+	addValue(key, value) {
+		const existingValue = this.values.get(key);
+		if (value !== existingValue) {
+			if (existingValue) this.removeValue(key);
+			this.bindToMotionValue(key, value);
+			this.values.set(key, value);
+			this.latestValues[key] = value.get();
+		}
+	}
+	/**
+	* Remove a motion value and unbind any active subscriptions.
+	*/
+	removeValue(key) {
+		this.values.delete(key);
+		const unsubscribe = this.valueSubscriptions.get(key);
+		if (unsubscribe) {
+			unsubscribe();
+			this.valueSubscriptions.delete(key);
+		}
+		delete this.latestValues[key];
+		this.removeValueFromRenderState(key, this.renderState);
+	}
+	/**
+	* Check whether we have a motion value for this key
+	*/
+	hasValue(key) {
+		return this.values.has(key);
+	}
+	getValue(key, defaultValue) {
+		if (this.props.values && this.props.values[key]) return this.props.values[key];
+		let value = this.values.get(key);
+		if (value === void 0 && defaultValue !== void 0) {
+			value = motionValue(defaultValue === null ? void 0 : defaultValue, { owner: this });
+			this.addValue(key, value);
+		}
+		return value;
+	}
+	/**
+	* If we're trying to animate to a previously unencountered value,
+	* we need to check for it in our state and as a last resort read it
+	* directly from the instance (which might have performance implications).
+	*/
+	readValue(key, target) {
+		let value = this.latestValues[key] !== void 0 || !this.current ? this.latestValues[key] : this.getBaseTargetFromProps(this.props, key) ?? this.readValueFromInstance(this.current, key, this.options);
+		if (value !== void 0 && value !== null) {
+			if (typeof value === "string" && (isNumericalString(value) || isZeroValueString(value))) value = parseFloat(value);
+			else if (!findValueType(value) && complex.test(target)) value = getAnimatableNone(key, target);
+			this.setBaseTarget(key, isMotionValue(value) ? value.get() : value);
+		}
+		return isMotionValue(value) ? value.get() : value;
+	}
+	/**
+	* Set the base target to later animate back to. This is currently
+	* only hydrated on creation and when we first read a value.
+	*/
+	setBaseTarget(key, value) {
+		this.baseTarget[key] = value;
+	}
+	/**
+	* Find the base target for a value thats been removed from all animation
+	* props.
+	*/
+	getBaseTarget(key) {
+		const { initial } = this.props;
+		let valueFromInitial;
+		if (typeof initial === "string" || typeof initial === "object") {
+			const variant = resolveVariantFromProps(this.props, initial, this.presenceContext?.custom);
+			if (variant) valueFromInitial = variant[key];
+		}
+		/**
+		* If this value still exists in the current initial variant, read that.
+		*/
+		if (initial && valueFromInitial !== void 0) return valueFromInitial;
+		/**
+		* Alternatively, if this VisualElement config has defined a getBaseTarget
+		* so we can read the value from an alternative source, try that.
+		*/
+		const target = this.getBaseTargetFromProps(this.props, key);
+		if (target !== void 0 && !isMotionValue(target)) return target;
+		/**
+		* If the value was initially defined on initial, but it doesn't any more,
+		* return undefined. Otherwise return the value as initially read from the DOM.
+		*/
+		return this.initialValues[key] !== void 0 && valueFromInitial === void 0 ? void 0 : this.baseTarget[key];
+	}
+	on(eventName, callback) {
+		if (!this.events[eventName]) this.events[eventName] = new SubscriptionManager();
+		return this.events[eventName].add(callback);
+	}
+	notify(eventName, ...args) {
+		if (this.events[eventName]) this.events[eventName].notify(...args);
+	}
+	scheduleRenderMicrotask() {
+		microtask.render(this.render);
+	}
+};
+// node_modules/motion-dom/dist/es/render/dom/DOMVisualElement.mjs
+var DOMVisualElement = class extends VisualElement {
+	constructor() {
+		super(...arguments);
+		this.KeyframeResolver = DOMKeyframesResolver;
+	}
+	sortInstanceNodePosition(a, b) {
+		/**
+		* compareDocumentPosition returns a bitmask, by using the bitwise &
+		* we're returning true if 2 in that bitmask is set to true. 2 is set
+		* to true if b preceeds a.
+		*/
+		return a.compareDocumentPosition(b) & 2 ? 1 : -1;
+	}
+	getBaseTargetFromProps(props, key) {
+		const style = props.style;
+		return style ? style[key] : void 0;
+	}
+	removeValueFromRenderState(key, { vars, style }) {
+		delete vars[key];
+		delete style[key];
+	}
+	handleChildMotionValue() {
+		if (this.childSubscription) {
+			this.childSubscription();
+			delete this.childSubscription;
+		}
+		const { children } = this.props;
+		if (isMotionValue(children)) this.childSubscription = children.on("change", (latest) => {
+			if (this.current) this.current.textContent = `${latest}`;
+		});
+	}
+};
+// node_modules/motion-dom/dist/es/render/Feature.mjs
+/**
+* Feature base class for extending VisualElement functionality.
+* Features are plugins that can be mounted/unmounted to add behavior
+* like gestures, animations, or layout tracking.
+*/
+var Feature = class {
+	constructor(node) {
+		this.isMounted = false;
+		this.node = node;
+	}
+	update() {}
+};
+// node_modules/motion-dom/dist/es/projection/geometry/conversion.mjs
+/**
+* Bounding boxes tend to be defined as top, left, right, bottom. For various operations
+* it's easier to consider each axis individually. This function returns a bounding box
+* as a map of single-axis min/max values.
+*/
+function convertBoundingBoxToBox({ top, left, right, bottom }) {
+	return {
+		x: {
+			min: left,
+			max: right
+		},
+		y: {
+			min: top,
+			max: bottom
+		}
+	};
+}
+function convertBoxToBoundingBox({ x, y }) {
+	return {
+		top: y.min,
+		right: x.max,
+		bottom: y.max,
+		left: x.min
+	};
+}
+/**
+* Applies a TransformPoint function to a bounding box. TransformPoint is usually a function
+* provided by Framer to allow measured points to be corrected for device scaling. This is used
+* when measuring DOM elements and DOM event points.
+*/
+function transformBoxPoints(point, transformPoint) {
+	if (!transformPoint) return point;
+	const topLeft = transformPoint({
+		x: point.left,
+		y: point.top
+	});
+	const bottomRight = transformPoint({
+		x: point.right,
+		y: point.bottom
+	});
+	return {
+		top: topLeft.y,
+		left: topLeft.x,
+		bottom: bottomRight.y,
+		right: bottomRight.x
+	};
+}
+// node_modules/motion-dom/dist/es/projection/utils/has-transform.mjs
+function isIdentityScale(scale) {
+	return scale === void 0 || scale === 1;
+}
+function hasScale({ scale, scaleX, scaleY }) {
+	return !isIdentityScale(scale) || !isIdentityScale(scaleX) || !isIdentityScale(scaleY);
+}
+function hasTransform(values) {
+	return hasScale(values) || has2DTranslate(values) || values.z || values.rotate || values.rotateX || values.rotateY || values.skewX || values.skewY;
+}
+function has2DTranslate(values) {
+	return is2DTranslate(values.x) || is2DTranslate(values.y);
+}
+function is2DTranslate(value) {
+	return value && value !== "0%";
+}
+// node_modules/motion-dom/dist/es/projection/geometry/delta-apply.mjs
+/**
+* Scales a point based on a factor and an originPoint
+*/
+function scalePoint(point, scale, originPoint) {
+	return originPoint + scale * (point - originPoint);
+}
+/**
+* Applies a translate/scale delta to a point
+*/
+function applyPointDelta(point, translate, scale, originPoint, boxScale) {
+	if (boxScale !== void 0) point = scalePoint(point, boxScale, originPoint);
+	return scalePoint(point, scale, originPoint) + translate;
+}
+/**
+* Applies a translate/scale delta to an axis
+*/
+function applyAxisDelta(axis, translate = 0, scale = 1, originPoint, boxScale) {
+	axis.min = applyPointDelta(axis.min, translate, scale, originPoint, boxScale);
+	axis.max = applyPointDelta(axis.max, translate, scale, originPoint, boxScale);
+}
+/**
+* Applies a translate/scale delta to a box
+*/
+function applyBoxDelta(box, { x, y }) {
+	applyAxisDelta(box.x, x.translate, x.scale, x.originPoint);
+	applyAxisDelta(box.y, y.translate, y.scale, y.originPoint);
+}
+var TREE_SCALE_SNAP_MIN = .999999999999;
+var TREE_SCALE_SNAP_MAX = 1.0000000000001;
+/**
+* Apply a tree of deltas to a box. We do this to calculate the effect of all the transforms
+* in a tree upon our box before then calculating how to project it into our desired viewport-relative box
+*
+* This is the final nested loop within updateLayoutDelta for future refactoring
+*/
+function applyTreeDeltas(box, treeScale, treePath, isSharedTransition = false) {
+	const treeLength = treePath.length;
+	if (!treeLength) return;
+	treeScale.x = treeScale.y = 1;
+	let node;
+	let delta;
+	for (let i = 0; i < treeLength; i++) {
+		node = treePath[i];
+		delta = node.projectionDelta;
+		/**
+		* TODO: Prefer to remove this, but currently we have motion components with
+		* display: contents in Framer.
+		*/
+		const { visualElement } = node.options;
+		if (visualElement && visualElement.props.style && visualElement.props.style.display === "contents") continue;
+		if (isSharedTransition && node.options.layoutScroll && node.scroll && node !== node.root) {
+			translateAxis(box.x, -node.scroll.offset.x);
+			translateAxis(box.y, -node.scroll.offset.y);
+		}
+		if (delta) {
+			treeScale.x *= delta.x.scale;
+			treeScale.y *= delta.y.scale;
+			applyBoxDelta(box, delta);
+		}
+		if (isSharedTransition && hasTransform(node.latestValues)) transformBox(box, node.latestValues, node.layout?.layoutBox);
+	}
+	/**
+	* Snap tree scale back to 1 if it's within a non-perceivable threshold.
+	* This will help reduce useless scales getting rendered.
+	*/
+	if (treeScale.x < TREE_SCALE_SNAP_MAX && treeScale.x > TREE_SCALE_SNAP_MIN) treeScale.x = 1;
+	if (treeScale.y < TREE_SCALE_SNAP_MAX && treeScale.y > TREE_SCALE_SNAP_MIN) treeScale.y = 1;
+}
+function translateAxis(axis, distance) {
+	axis.min += distance;
+	axis.max += distance;
+}
+/**
+* Apply a transform to an axis from the latest resolved motion values.
+* This function basically acts as a bridge between a flat motion value map
+* and applyAxisDelta
+*/
+function transformAxis(axis, axisTranslate, axisScale, boxScale, axisOrigin = .5) {
+	applyAxisDelta(axis, axisTranslate, axisScale, mixNumber$1(axis.min, axis.max, axisOrigin), boxScale);
+}
+function resolveAxisTranslate(value, axis) {
+	if (typeof value === "string") return parseFloat(value) / 100 * (axis.max - axis.min);
+	return value;
+}
+/**
+* Apply a transform to a box from the latest resolved motion values.
+*/
+function transformBox(box, transform, sourceBox) {
+	const resolveBox = sourceBox ?? box;
+	transformAxis(box.x, resolveAxisTranslate(transform.x, resolveBox.x), transform.scaleX, transform.scale, transform.originX);
+	transformAxis(box.y, resolveAxisTranslate(transform.y, resolveBox.y), transform.scaleY, transform.scale, transform.originY);
+}
+// node_modules/motion-dom/dist/es/projection/utils/measure.mjs
+function measureViewportBox(instance, transformPoint) {
+	return convertBoundingBoxToBox(transformBoxPoints(instance.getBoundingClientRect(), transformPoint));
+}
+function measurePageBox(element, rootProjectionNode, transformPagePoint) {
+	const viewportBox = measureViewportBox(element, transformPagePoint);
+	const { scroll } = rootProjectionNode;
+	if (scroll) {
+		translateAxis(viewportBox.x, scroll.offset.x);
+		translateAxis(viewportBox.y, scroll.offset.y);
+	}
+	return viewportBox;
+}
+// node_modules/motion-dom/dist/es/render/html/utils/build-transform.mjs
+var translateAlias = {
+	x: "translateX",
+	y: "translateY",
+	z: "translateZ",
+	transformPerspective: "perspective"
+};
+var numTransforms = transformPropOrder.length;
+/**
+* Build a CSS transform style from individual x/y/scale etc properties.
+*
+* This outputs with a default order of transforms/scales/rotations, this can be customised by
+* providing a transformTemplate function.
+*/
+function buildTransform(latestValues, transform, transformTemplate) {
+	let transformString = "";
+	let transformIsDefault = true;
+	/**
+	* Loop over all possible transforms in order, adding the ones that
+	* are present to the transform string.
+	*/
+	for (let i = 0; i < numTransforms; i++) {
+		const key = transformPropOrder[i];
+		const value = latestValues[key];
+		if (value === void 0) continue;
+		let valueIsDefault = true;
+		if (typeof value === "number") valueIsDefault = value === (key.startsWith("scale") ? 1 : 0);
+		else {
+			const parsed = parseFloat(value);
+			valueIsDefault = key.startsWith("scale") ? parsed === 1 : parsed === 0;
+		}
+		if (!valueIsDefault || transformTemplate) {
+			const valueAsType = getValueAsType(value, numberValueTypes[key]);
+			if (!valueIsDefault) {
+				transformIsDefault = false;
+				const transformName = translateAlias[key] || key;
+				transformString += `${transformName}(${valueAsType}) `;
+			}
+			if (transformTemplate) transform[key] = valueAsType;
+		}
+	}
+	const pathRotation = latestValues.pathRotation;
+	if (pathRotation) {
+		transformIsDefault = false;
+		transformString += `rotate(${getValueAsType(pathRotation, numberValueTypes.pathRotation)}) `;
+	}
+	transformString = transformString.trim();
+	if (transformTemplate) transformString = transformTemplate(transform, transformIsDefault ? "" : transformString);
+	else if (transformIsDefault) transformString = "none";
+	return transformString;
+}
+// node_modules/motion-dom/dist/es/render/html/utils/build-styles.mjs
+function buildHTMLStyles(state, latestValues, transformTemplate) {
+	const { style, vars, transformOrigin } = state;
+	let hasTransform = false;
+	let hasTransformOrigin = false;
+	/**
+	* Loop over all our latest animated values and decide whether to handle them
+	* as a style or CSS variable.
+	*
+	* Transforms and transform origins are kept separately for further processing.
+	*/
+	for (const key in latestValues) {
+		const value = latestValues[key];
+		if (transformProps.has(key)) {
+			hasTransform = true;
+			continue;
+		} else if (isCSSVariableName(key)) {
+			vars[key] = value;
+			continue;
+		} else {
+			const valueAsType = getValueAsType(value, numberValueTypes[key]);
+			if (key.startsWith("origin")) {
+				hasTransformOrigin = true;
+				transformOrigin[key] = valueAsType;
+			} else style[key] = valueAsType;
+		}
+	}
+	if (!latestValues.transform) {
+		if (hasTransform || transformTemplate) style.transform = buildTransform(latestValues, state.transform, transformTemplate);
+		else if (style.transform)
+ /**
+		* If we have previously created a transform but currently don't have any,
+		* reset transform style to none.
+		*/
+		style.transform = "none";
+	}
+	/**
+	* Build a transformOrigin style. Uses the same defaults as the browser for
+	* undefined origins.
+	*/
+	if (hasTransformOrigin) {
+		const { originX = "50%", originY = "50%", originZ = 0 } = transformOrigin;
+		style.transformOrigin = `${originX} ${originY} ${originZ}`;
+	}
+}
+// node_modules/motion-dom/dist/es/render/html/utils/render.mjs
+function renderHTML(element, { style, vars }, styleProp, projection) {
+	const elementStyle = element.style;
+	let key;
+	for (key in style) elementStyle[key] = style[key];
+	projection?.applyProjectionStyles(elementStyle, styleProp);
+	for (key in vars) elementStyle.setProperty(key, vars[key]);
+}
+// node_modules/motion-dom/dist/es/projection/styles/scale-border-radius.mjs
+function pixelsToPercent(pixels, axis) {
+	if (axis.max === axis.min) return 0;
+	return pixels / (axis.max - axis.min) * 100;
+}
+/**
+* We always correct borderRadius as a percentage rather than pixels to reduce paints.
+* For example, if you are projecting a box that is 100px wide with a 10px borderRadius
+* into a box that is 200px wide with a 20px borderRadius, that is actually a 10%
+* borderRadius in both states. If we animate between the two in pixels that will trigger
+* a paint each time. If we animate between the two in percentage we'll avoid a paint.
+*/
+var correctBorderRadius = { correct: (latest, node) => {
+	if (!node.target) return latest;
+	/**
+	* If latest is a string, if it's a percentage we can return immediately as it's
+	* going to be stretched appropriately. Otherwise, if it's a pixel, convert it to a number.
+	*/
+	if (typeof latest === "string") {
+		if (px.test(latest)) latest = parseFloat(latest);
+		else return latest;
+	}
+	return `${pixelsToPercent(latest, node.target.x)}% ${pixelsToPercent(latest, node.target.y)}%`;
+} };
+// node_modules/motion-dom/dist/es/projection/styles/scale-box-shadow.mjs
+var correctBoxShadow = { correct: (latest, { treeScale, projectionDelta }) => {
+	const original = latest;
+	const shadow = complex.parse(latest);
+	if (shadow.length > 5) return original;
+	const template = complex.createTransformer(latest);
+	const offset = typeof shadow[0] !== "number" ? 1 : 0;
+	const xScale = projectionDelta.x.scale * treeScale.x;
+	const yScale = projectionDelta.y.scale * treeScale.y;
+	shadow[0 + offset] /= xScale;
+	shadow[1 + offset] /= yScale;
+	/**
+	* Ideally we'd correct x and y scales individually, but because blur and
+	* spread apply to both we have to take a scale average and apply that instead.
+	* We could potentially improve the outcome of this by incorporating the ratio between
+	* the two scales.
+	*/
+	const averageScale = mixNumber$1(xScale, yScale, .5);
+	if (typeof shadow[2 + offset] === "number") shadow[2 + offset] /= averageScale;
+	if (typeof shadow[3 + offset] === "number") shadow[3 + offset] /= averageScale;
+	return template(shadow);
+} };
+// node_modules/motion-dom/dist/es/projection/styles/scale-correction.mjs
+var scaleCorrectors = {
+	borderRadius: {
+		...correctBorderRadius,
+		applyTo: [...cornerRadiusProps]
+	},
+	borderTopLeftRadius: correctBorderRadius,
+	borderTopRightRadius: correctBorderRadius,
+	borderBottomLeftRadius: correctBorderRadius,
+	borderBottomRightRadius: correctBorderRadius,
+	boxShadow: correctBoxShadow
+};
+// node_modules/motion-dom/dist/es/render/utils/is-forced-motion-value.mjs
+function isForcedMotionValue(key, { layout, layoutId }) {
+	return transformProps.has(key) || key.startsWith("origin") || (layout || layoutId !== void 0) && (!!scaleCorrectors[key] || key === "opacity");
+}
+// node_modules/motion-dom/dist/es/render/html/utils/scrape-motion-values.mjs
+function scrapeMotionValuesFromProps$1(props, prevProps, visualElement) {
+	const style = props.style;
+	const prevStyle = prevProps?.style;
+	const newValues = {};
+	if (!style) return newValues;
+	for (const key in style) if (isMotionValue(style[key]) || prevStyle && isMotionValue(prevStyle[key]) || isForcedMotionValue(key, props) || visualElement?.getValue(key)?.liveStyle !== void 0) newValues[key] = style[key];
+	return newValues;
+}
+// node_modules/motion-dom/dist/es/render/html/HTMLVisualElement.mjs
+function getComputedStyle$1(element) {
+	return window.getComputedStyle(element);
+}
+var HTMLVisualElement = class extends DOMVisualElement {
+	constructor() {
+		super(...arguments);
+		this.type = "html";
+		this.renderInstance = renderHTML;
+	}
+	mount(instance) {
+		/**
+		* If a custom component forwards its ref to something other than a
+		* HTML/SVG element (a class instance, an imperative handle) there's
+		* nothing for Motion to style, measure or attach gestures to. #2777
+		*/
+		Boolean(instance.style);
+		super.mount(instance);
+	}
+	readValueFromInstance(instance, key) {
+		if (transformProps.has(key)) return this.projection?.isProjecting ? defaultTransformValue(key) : readTransformValue(instance, key);
+		else {
+			const computedStyle = getComputedStyle$1(instance);
+			const value = (isCSSVariableName(key) ? computedStyle.getPropertyValue(key) : computedStyle[key]) || 0;
+			return typeof value === "string" ? value.trim() : value;
+		}
+	}
+	measureInstanceViewportBox(instance, { transformPagePoint }) {
+		return measureViewportBox(instance, transformPagePoint);
+	}
+	build(renderState, latestValues, props) {
+		buildHTMLStyles(renderState, latestValues, props.transformTemplate);
+	}
+	scrapeMotionValuesFromProps(props, prevProps, visualElement) {
+		return scrapeMotionValuesFromProps$1(props, prevProps, visualElement);
+	}
+};
+// node_modules/motion-dom/dist/es/render/svg/utils/path.mjs
+var dashKeys = {
+	offset: "stroke-dashoffset",
+	array: "stroke-dasharray"
+};
+var camelKeys = {
+	offset: "strokeDashoffset",
+	array: "strokeDasharray"
+};
+/**
+* Build SVG path properties. Uses the path's measured length to convert
+* our custom pathLength, pathSpacing and pathOffset into stroke-dashoffset
+* and stroke-dasharray attributes.
+*
+* This function is mutative to reduce per-frame GC.
+*
+* Note: We use unitless values for stroke-dasharray and stroke-dashoffset
+* because Safari incorrectly scales px values when the page is zoomed.
+*/
+function buildSVGPath(attrs, length, spacing = 1, offset = 0, useDashCase = true) {
+	attrs.pathLength = 1;
+	const keys = useDashCase ? dashKeys : camelKeys;
+	attrs[keys.offset] = `${-offset}`;
+	attrs[keys.array] = `${length} ${spacing}`;
+}
+// node_modules/motion-dom/dist/es/render/svg/utils/build-attrs.mjs
+/**
+* CSS Motion Path properties that should remain as CSS styles on SVG elements.
+*/
+var cssMotionPathProperties = [
+	"offsetDistance",
+	"offsetPath",
+	"offsetRotate",
+	"offsetAnchor"
+];
+/**
+* Build SVG visual attributes, like cx and style.transform
+*/
+function buildSVGAttrs(state, { attrX, attrY, attrScale, pathLength, pathSpacing = 1, pathOffset = 0, ...latest }, isSVGTag, transformTemplate, styleProp) {
+	buildHTMLStyles(state, latest, transformTemplate);
+	/**
+	* For svg tags we just want to make sure viewBox is animatable and treat all the styles
+	* as normal HTML tags.
+	*/
+	if (isSVGTag) {
+		if (state.style.viewBox) state.attrs.viewBox = state.style.viewBox;
+		return;
+	}
+	state.attrs = state.style;
+	state.style = {};
+	const { attrs, style } = state;
+	/**
+	* However, we apply transforms as CSS transforms.
+	* So if we detect a transform, transformOrigin we take it from attrs and copy it into style.
+	*/
+	if (attrs.transform) {
+		style.transform = attrs.transform;
+		delete attrs.transform;
+	}
+	if (style.transform || attrs.transformOrigin) {
+		style.transformOrigin = attrs.transformOrigin ?? "50% 50%";
+		delete attrs.transformOrigin;
+	}
+	if (style.transform) {
+		/**
+		* SVG's element transform-origin uses its own median as a reference.
+		* Therefore, transformBox becomes a fill-box
+		*/
+		style.transformBox = styleProp?.transformBox ?? "fill-box";
+		delete attrs.transformBox;
+	}
+	for (const key of cssMotionPathProperties) if (attrs[key] !== void 0) {
+		style[key] = attrs[key];
+		delete attrs[key];
+	}
+	if (attrX !== void 0) attrs.x = attrX;
+	if (attrY !== void 0) attrs.y = attrY;
+	if (attrScale !== void 0) attrs.scale = attrScale;
+	if (pathLength !== void 0) buildSVGPath(attrs, pathLength, pathSpacing, pathOffset, false);
+}
+// node_modules/motion-dom/dist/es/render/svg/utils/camel-case-attrs.mjs
+/**
+* A set of attribute names that are always read/written as camel case.
+*/
+var camelCaseAttributes = /* @__PURE__ */ new Set([
+	"baseFrequency",
+	"diffuseConstant",
+	"kernelMatrix",
+	"kernelUnitLength",
+	"keySplines",
+	"keyTimes",
+	"limitingConeAngle",
+	"markerHeight",
+	"markerWidth",
+	"numOctaves",
+	"targetX",
+	"targetY",
+	"surfaceScale",
+	"specularConstant",
+	"specularExponent",
+	"stdDeviation",
+	"tableValues",
+	"viewBox",
+	"gradientTransform",
+	"pathLength",
+	"startOffset",
+	"textLength",
+	"lengthAdjust"
+]);
+// node_modules/motion-dom/dist/es/render/svg/utils/is-svg-tag.mjs
+var isSVGTag = (tag) => typeof tag === "string" && tag.toLowerCase() === "svg";
+// node_modules/motion-dom/dist/es/render/svg/utils/render.mjs
+function renderSVG(element, renderState, _styleProp, projection) {
+	renderHTML(element, renderState, void 0, projection);
+	for (const key in renderState.attrs) element.setAttribute(!camelCaseAttributes.has(key) ? camelToDash(key) : key, renderState.attrs[key]);
+}
+// node_modules/motion-dom/dist/es/render/svg/utils/scrape-motion-values.mjs
+function scrapeMotionValuesFromProps(props, prevProps, visualElement) {
+	const newValues = scrapeMotionValuesFromProps$1(props, prevProps, visualElement);
+	for (const key in props) if (isMotionValue(props[key]) || isMotionValue(prevProps[key])) {
+		const targetKey = transformPropOrder.indexOf(key) !== -1 ? "attr" + key.charAt(0).toUpperCase() + key.substring(1) : key;
+		newValues[targetKey] = props[key];
+	}
+	return newValues;
+}
+// node_modules/motion-dom/dist/es/render/svg/SVGVisualElement.mjs
+var SVGVisualElement = class extends DOMVisualElement {
+	constructor() {
+		super(...arguments);
+		this.type = "svg";
+		this.isSVGTag = false;
+		this.measureInstanceViewportBox = createBox;
+	}
+	getBaseTargetFromProps(props, key) {
+		return props[key];
+	}
+	readValueFromInstance(instance, key) {
+		if (transformProps.has(key)) {
+			const defaultType = getDefaultValueType(key);
+			return defaultType ? defaultType.default || 0 : 0;
+		}
+		key = !camelCaseAttributes.has(key) ? camelToDash(key) : key;
+		return instance.getAttribute(key);
+	}
+	scrapeMotionValuesFromProps(props, prevProps, visualElement) {
+		return scrapeMotionValuesFromProps(props, prevProps, visualElement);
+	}
+	build(renderState, latestValues, props) {
+		buildSVGAttrs(renderState, latestValues, this.isSVGTag, props.transformTemplate, props.style);
+	}
+	renderInstance(instance, renderState, styleProp, projection) {
+		renderSVG(instance, renderState, styleProp, projection);
+	}
+	mount(instance) {
+		this.isSVGTag = isSVGTag(instance.tagName);
+		super.mount(instance);
+	}
+};
+// node_modules/motion-dom/dist/es/render/utils/get-variant-context.mjs
+var numVariantProps = variantProps.length;
+/**
+* Get variant context from a visual element's parent chain.
+* Uses `any` type for visualElement to avoid circular dependencies.
+*/
+function getVariantContext(visualElement) {
+	if (!visualElement) return void 0;
+	if (!visualElement.isControllingVariants) {
+		const context = visualElement.parent ? getVariantContext(visualElement.parent) || {} : {};
+		if (visualElement.props.initial !== void 0) context.initial = visualElement.props.initial;
+		return context;
+	}
+	const context = {};
+	for (let i = 0; i < numVariantProps; i++) {
+		const name = variantProps[i];
+		const prop = visualElement.props[name];
+		if (isVariantLabel(prop) || prop === false) context[name] = prop;
+	}
+	return context;
+}
+// node_modules/motion-dom/dist/es/render/utils/shallow-compare.mjs
+function shallowCompare(next, prev) {
+	if (!Array.isArray(prev)) return false;
+	const prevLength = prev.length;
+	if (prevLength !== next.length) return false;
+	for (let i = 0; i < prevLength; i++) if (prev[i] !== next[i]) return false;
+	return true;
+}
+// node_modules/motion-dom/dist/es/render/utils/animation-state.mjs
+var reversePriorityOrder = [...variantPriorityOrder].reverse();
+var numAnimationTypes = variantPriorityOrder.length;
+function createAnimateFunction(visualElement) {
+	return (animations) => {
+		return Promise.all(animations.map(({ animation, options }) => animateVisualElement(visualElement, animation, options)));
+	};
+}
+function createAnimationState(visualElement) {
+	let animate = createAnimateFunction(visualElement);
+	let state = createState();
+	let isInitialRender = true;
+	/**
+	* Track whether the animation state has been reset (e.g. via StrictMode
+	* double-invocation or Suspense unmount/remount). On the first
+	* animateChanges() call after a reset we need to behave like the initial
+	* render for variant-inheritance checks, even though isInitialRender is
+	* already false.
+	*/
+	let wasReset = false;
+	/**
+	* This function will be used to reduce the animation definitions for
+	* each active animation type into an object of resolved values for it.
+	*/
+	const buildResolvedTypeValues = (type) => (acc, definition) => {
+		const resolved = resolveVariant(visualElement, definition, type === "exit" ? visualElement.presenceContext?.custom : void 0);
+		if (resolved) {
+			const { transition, transitionEnd, ...target } = resolved;
+			acc = {
+				...acc,
+				...target,
+				...transitionEnd
+			};
+		}
+		return acc;
+	};
+	/**
+	* This just allows us to inject mocked animation functions
+	* @internal
+	*/
+	function setAnimateFunction(makeAnimator) {
+		animate = makeAnimator(visualElement);
+	}
+	/**
+	* When we receive new props, we need to:
+	* 1. Create a list of protected keys for each type. This is a directory of
+	*    value keys that are currently being "handled" by types of a higher priority
+	*    so that whenever an animation is played of a given type, these values are
+	*    protected from being animated.
+	* 2. Determine if an animation type needs animating.
+	* 3. Determine if any values have been removed from a type and figure out
+	*    what to animate those to.
+	*/
+	function animateChanges(changedActiveType) {
+		const { props } = visualElement;
+		const context = getVariantContext(visualElement.parent) || {};
+		/**
+		* A list of animations that we'll build into as we iterate through the animation
+		* types. This will get executed at the end of the function.
+		*/
+		const animations = [];
+		/**
+		* Keep track of which values have been removed. Then, as we hit lower priority
+		* animation types, we can check if they contain removed values and animate to that.
+		*/
+		const removedKeys = /* @__PURE__ */ new Set();
+		/**
+		* A dictionary of all encountered keys. This is an object to let us build into and
+		* copy it without iteration. Each time we hit an animation type we set its protected
+		* keys - the keys its not allowed to animate - to the latest version of this object.
+		*/
+		let encounteredKeys = {};
+		/**
+		* If a variant has been removed at a given index, and this component is controlling
+		* variant animations, we want to ensure lower-priority variants are forced to animate.
+		*/
+		let removedVariantIndex = 1e400;
+		/**
+		* Iterate through all animation types in reverse priority order. For each, we want to
+		* detect which values it's handling and whether or not they've changed (and therefore
+		* need to be animated). If any values have been removed, we want to detect those in
+		* lower priority props and flag for animation.
+		*/
+		for (let i = 0; i < numAnimationTypes; i++) {
+			const type = reversePriorityOrder[i];
+			const typeState = state[type];
+			const prop = props[type] !== void 0 ? props[type] : context[type];
+			const propIsVariant = isVariantLabel(prop);
+			/**
+			* If this type has *just* changed isActive status, set activeDelta
+			* to that status. Otherwise set to null.
+			*/
+			const activeDelta = type === changedActiveType ? typeState.isActive : null;
+			if (activeDelta === false) removedVariantIndex = i;
+			/**
+			* If this prop is an inherited variant, rather than been set directly on the
+			* component itself, we want to make sure we allow the parent to trigger animations.
+			*
+			* TODO: Can probably change this to a !isControllingVariants check
+			*/
+			let isInherited = prop === context[type] && prop !== props[type] && propIsVariant;
+			if (isInherited && (isInitialRender || wasReset) && visualElement.manuallyAnimateOnMount) isInherited = false;
+			/**
+			* Set all encountered keys so far as the protected keys for this type. This will
+			* be any key that has been animated or otherwise handled by active, higher-priortiy types.
+			*/
+			typeState.protectedKeys = { ...encounteredKeys };
+			if (!typeState.isActive && activeDelta === null || !prop && !typeState.prevProp || isAnimationControls(prop) || typeof prop === "boolean") continue;
+			/**
+			* If exit is already active and wasn't just activated, skip
+			* re-processing to prevent interrupting running exit animations.
+			* Re-resolving exit with a changed custom value can start new
+			* value animations that stop the originals, leaving the exit
+			* animation promise unresolved and the component stuck in the DOM.
+			*/
+			if (type === "exit" && typeState.isActive && activeDelta !== true) {
+				if (typeState.prevResolvedValues) encounteredKeys = {
+					...encounteredKeys,
+					...typeState.prevResolvedValues
+				};
+				continue;
+			}
+			/**
+			* As we go look through the values defined on this type, if we detect
+			* a changed value or a value that was removed in a higher priority, we set
+			* this to true and add this prop to the animation list.
+			*/
+			const variantDidChange = checkVariantsDidChange(typeState.prevProp, prop);
+			let shouldAnimateType = variantDidChange || type === changedActiveType && typeState.isActive && !isInherited && propIsVariant || i > removedVariantIndex && propIsVariant;
+			let handledRemovedValues = false;
+			/**
+			* As animations can be set as variant lists, variants or target objects, we
+			* coerce everything to an array if it isn't one already
+			*/
+			const definitionList = Array.isArray(prop) ? prop : [prop];
+			/**
+			* Build an object of all the resolved values. We'll use this in the subsequent
+			* animateChanges calls to determine whether a value has changed.
+			*/
+			let resolvedValues = definitionList.reduce(buildResolvedTypeValues(type), {});
+			if (activeDelta === false) resolvedValues = {};
+			/**
+			* Now we need to loop through all the keys in the prev prop and this prop,
+			* and decide:
+			* 1. If the value has changed, and needs animating
+			* 2. If it has been removed, and needs adding to the removedKeys set
+			* 3. If it has been removed in a higher priority type and needs animating
+			* 4. If it hasn't been removed in a higher priority but hasn't changed, and
+			*    needs adding to the type's protectedKeys list.
+			*/
+			const { prevResolvedValues = {} } = typeState;
+			const allKeys = {
+				...prevResolvedValues,
+				...resolvedValues
+			};
+			const markToAnimate = (key) => {
+				shouldAnimateType = true;
+				if (removedKeys.has(key)) {
+					handledRemovedValues = true;
+					removedKeys.delete(key);
+				}
+				typeState.needsAnimating[key] = true;
+				const motionValue = visualElement.getValue(key);
+				if (motionValue) motionValue.liveStyle = false;
+			};
+			for (const key in allKeys) {
+				const next = resolvedValues[key];
+				const prev = prevResolvedValues[key];
+				if (encounteredKeys.hasOwnProperty(key)) continue;
+				/**
+				* If the value has changed, we probably want to animate it.
+				*/
+				let valueHasChanged = false;
+				if (isKeyframesTarget(next) && isKeyframesTarget(prev)) valueHasChanged = !shallowCompare(next, prev) || variantDidChange;
+				else valueHasChanged = next !== prev;
+				if (valueHasChanged) {
+					if (next !== void 0 && next !== null) markToAnimate(key);
+					else removedKeys.add(key);
+				} else if (next !== void 0 && removedKeys.has(key))
+ /**
+				* If next hasn't changed and it isn't undefined, we want to check if it's
+				* been removed by a higher priority
+				*/
+				markToAnimate(key);
+				else
+ /**
+				* If it hasn't changed, we add it to the list of protected values
+				* to ensure it doesn't get animated.
+				*/
+				typeState.protectedKeys[key] = true;
+			}
+			/**
+			* Update the typeState so next time animateChanges is called we can compare the
+			* latest prop and resolvedValues to these.
+			*/
+			typeState.prevProp = prop;
+			typeState.prevResolvedValues = resolvedValues;
+			if (typeState.isActive) encounteredKeys = {
+				...encounteredKeys,
+				...resolvedValues
+			};
+			if ((isInitialRender || wasReset) && visualElement.blockInitialAnimation) shouldAnimateType = false;
+			/**
+			* If this is an inherited prop we want to skip this animation
+			* unless the inherited variants haven't changed on this render.
+			*/
+			const willAnimateViaParent = isInherited && variantDidChange;
+			if (shouldAnimateType && (!willAnimateViaParent || handledRemovedValues)) animations.push(...definitionList.map((animation) => {
+				const options = { type };
+				/**
+				* If we're performing the initial animation, but we're not
+				* rendering at the same time as the variant-controlling parent,
+				* we want to use the parent's transition to calculate the stagger.
+				*/
+				if (typeof animation === "string" && (isInitialRender || wasReset) && !willAnimateViaParent && visualElement.manuallyAnimateOnMount && visualElement.parent) {
+					const { parent } = visualElement;
+					const parentVariant = resolveVariant(parent, animation);
+					if (parent.enteringChildren && parentVariant) {
+						const { delayChildren } = parentVariant.transition || {};
+						options.delay = calcChildStagger(parent.enteringChildren, visualElement, delayChildren);
+					}
+				}
+				return {
+					animation,
+					options
+				};
+			}));
+		}
+		/**
+		* If there are some removed value that haven't been dealt with,
+		* we need to create a new animation that falls back either to the value
+		* defined in the style prop, or the last read value.
+		*/
+		if (removedKeys.size) {
+			const fallbackAnimation = {};
+			/**
+			* If the initial prop contains a transition we can use that, otherwise
+			* allow the animation function to use the visual element's default.
+			*/
+			if (typeof props.initial !== "boolean") {
+				const initialTransition = resolveVariant(visualElement, Array.isArray(props.initial) ? props.initial[0] : props.initial);
+				if (initialTransition && initialTransition.transition) fallbackAnimation.transition = initialTransition.transition;
+			}
+			removedKeys.forEach((key) => {
+				const fallbackTarget = visualElement.getBaseTarget(key);
+				const motionValue = visualElement.getValue(key);
+				if (motionValue) motionValue.liveStyle = true;
+				fallbackAnimation[key] = fallbackTarget ?? null;
+			});
+			animations.push({ animation: fallbackAnimation });
+		}
+		let shouldAnimate = Boolean(animations.length);
+		if (isInitialRender && (props.initial === false || props.initial === props.animate) && !visualElement.manuallyAnimateOnMount) shouldAnimate = false;
+		isInitialRender = false;
+		wasReset = false;
+		return shouldAnimate ? animate(animations) : Promise.resolve();
+	}
+	/**
+	* Change whether a certain animation type is active.
+	*/
+	function setActive(type, isActive) {
+		if (state[type].isActive === isActive) return Promise.resolve();
+		visualElement.variantChildren?.forEach((child) => child.animationState?.setActive(type, isActive));
+		state[type].isActive = isActive;
+		const animations = animateChanges(type);
+		for (const key in state) state[key].protectedKeys = {};
+		return animations;
+	}
+	return {
+		animateChanges,
+		setActive,
+		setAnimateFunction,
+		getState: () => state,
+		reset: () => {
+			state = createState();
+			wasReset = true;
+		}
+	};
+}
+function checkVariantsDidChange(prev, next) {
+	if (typeof next === "string") return next !== prev;
+	else if (Array.isArray(next)) return !shallowCompare(next, prev);
+	return false;
+}
+function createTypeState(isActive = false) {
+	return {
+		isActive,
+		protectedKeys: {},
+		needsAnimating: {},
+		prevResolvedValues: {}
+	};
+}
+function createState() {
+	return {
+		animate: createTypeState(true),
+		whileInView: createTypeState(),
+		whileHover: createTypeState(),
+		whileTap: createTypeState(),
+		whileDrag: createTypeState(),
+		whileFocus: createTypeState(),
+		exit: createTypeState()
+	};
+}
+// node_modules/motion-dom/dist/es/projection/geometry/copy.mjs
+/**
+* Reset an axis to the provided origin box.
+*
+* This is a mutative operation.
+*/
+function copyAxisInto(axis, originAxis) {
+	axis.min = originAxis.min;
+	axis.max = originAxis.max;
+}
+/**
+* Reset a box to the provided origin box.
+*
+* This is a mutative operation.
+*/
+function copyBoxInto(box, originBox) {
+	copyAxisInto(box.x, originBox.x);
+	copyAxisInto(box.y, originBox.y);
+}
+/**
+* Reset a delta to the provided origin box.
+*
+* This is a mutative operation.
+*/
+function copyAxisDeltaInto(delta, originDelta) {
+	delta.translate = originDelta.translate;
+	delta.scale = originDelta.scale;
+	delta.originPoint = originDelta.originPoint;
+	delta.origin = originDelta.origin;
+}
+// node_modules/motion-dom/dist/es/projection/geometry/delta-calc.mjs
+var SCALE_MIN = .9999;
+var SCALE_MAX = 1.0001;
+var TRANSLATE_MIN = -.01;
+var TRANSLATE_MAX = .01;
+function calcLength(axis) {
+	return axis.max - axis.min;
+}
+function isNear(value, target, maxDistance) {
+	return Math.abs(value - target) <= maxDistance;
+}
+function calcAxisDelta(delta, source, target, origin = .5) {
+	delta.origin = origin;
+	delta.originPoint = mixNumber$1(source.min, source.max, delta.origin);
+	delta.scale = calcLength(target) / calcLength(source);
+	delta.translate = mixNumber$1(target.min, target.max, delta.origin) - delta.originPoint;
+	if (delta.scale >= SCALE_MIN && delta.scale <= SCALE_MAX || isNaN(delta.scale)) delta.scale = 1;
+	if (delta.translate >= TRANSLATE_MIN && delta.translate <= TRANSLATE_MAX || isNaN(delta.translate)) delta.translate = 0;
+}
+function calcBoxDelta(delta, source, target, origin) {
+	calcAxisDelta(delta.x, source.x, target.x, origin ? origin.originX : void 0);
+	calcAxisDelta(delta.y, source.y, target.y, origin ? origin.originY : void 0);
+}
+function calcRelativeAxis(target, relative, parent, anchor = 0) {
+	target.min = (anchor ? mixNumber$1(parent.min, parent.max, anchor) : parent.min) + relative.min;
+	target.max = target.min + calcLength(relative);
+}
+function calcRelativeBox(target, relative, parent, anchor) {
+	calcRelativeAxis(target.x, relative.x, parent.x, anchor?.x);
+	calcRelativeAxis(target.y, relative.y, parent.y, anchor?.y);
+}
+function calcRelativeAxisPosition(target, layout, parent, anchor = 0) {
+	const anchorPoint = anchor ? mixNumber$1(parent.min, parent.max, anchor) : parent.min;
+	target.min = layout.min - anchorPoint;
+	target.max = target.min + calcLength(layout);
+}
+function calcRelativePosition(target, layout, parent, anchor) {
+	calcRelativeAxisPosition(target.x, layout.x, parent.x, anchor?.x);
+	calcRelativeAxisPosition(target.y, layout.y, parent.y, anchor?.y);
+}
+// node_modules/motion-dom/dist/es/projection/geometry/delta-remove.mjs
+/**
+* Remove a delta from a point. This is essentially the steps of applyPointDelta in reverse
+*/
+function removePointDelta(point, translate, scale, originPoint, boxScale) {
+	point -= translate;
+	point = scalePoint(point, 1 / scale, originPoint);
+	if (boxScale !== void 0) point = scalePoint(point, 1 / boxScale, originPoint);
+	return point;
+}
+/**
+* Remove a delta from an axis. This is essentially the steps of applyAxisDelta in reverse
+*/
+function removeAxisDelta(axis, translate = 0, scale = 1, origin = .5, boxScale, originAxis = axis, sourceAxis = axis) {
+	if (percent.test(translate)) {
+		translate = parseFloat(translate);
+		translate = mixNumber$1(sourceAxis.min, sourceAxis.max, translate / 100) - sourceAxis.min;
+	}
+	if (typeof translate !== "number") return;
+	let originPoint = mixNumber$1(originAxis.min, originAxis.max, origin);
+	if (axis === originAxis) originPoint -= translate;
+	axis.min = removePointDelta(axis.min, translate, scale, originPoint, boxScale);
+	axis.max = removePointDelta(axis.max, translate, scale, originPoint, boxScale);
+}
+/**
+* Remove a transforms from an axis. This is essentially the steps of applyAxisTransforms in reverse
+* and acts as a bridge between motion values and removeAxisDelta
+*/
+function removeAxisTransforms(axis, transforms, [key, scaleKey, originKey], origin, sourceAxis) {
+	removeAxisDelta(axis, transforms[key], transforms[scaleKey], transforms[originKey], transforms.scale, origin, sourceAxis);
+}
+/**
+* The names of the motion values we want to apply as translation, scale and origin.
+*/
+var xKeys = [
+	"x",
+	"scaleX",
+	"originX"
+];
+var yKeys = [
+	"y",
+	"scaleY",
+	"originY"
+];
+/**
+* Remove a transforms from an box. This is essentially the steps of applyAxisBox in reverse
+* and acts as a bridge between motion values and removeAxisDelta
+*/
+function removeBoxTransforms(box, transforms, originBox, sourceBox) {
+	removeAxisTransforms(box.x, transforms, xKeys, originBox ? originBox.x : void 0, sourceBox ? sourceBox.x : void 0);
+	removeAxisTransforms(box.y, transforms, yKeys, originBox ? originBox.y : void 0, sourceBox ? sourceBox.y : void 0);
+}
+// node_modules/motion-dom/dist/es/projection/geometry/utils.mjs
+function isAxisDeltaZero(delta) {
+	return delta.translate === 0 && delta.scale === 1;
+}
+function isDeltaZero(delta) {
+	return isAxisDeltaZero(delta.x) && isAxisDeltaZero(delta.y);
+}
+function axisEquals(a, b) {
+	return a.min === b.min && a.max === b.max;
+}
+function boxEquals(a, b) {
+	return axisEquals(a.x, b.x) && axisEquals(a.y, b.y);
+}
+function axisEqualsRounded(a, b) {
+	return Math.round(a.min) === Math.round(b.min) && Math.round(a.max) === Math.round(b.max);
+}
+function boxEqualsRounded(a, b) {
+	return axisEqualsRounded(a.x, b.x) && axisEqualsRounded(a.y, b.y);
+}
+function aspectRatio(box) {
+	return calcLength(box.x) / calcLength(box.y);
+}
+function axisDeltaEquals(a, b) {
+	return a.translate === b.translate && a.scale === b.scale && a.originPoint === b.originPoint;
+}
+// node_modules/motion-dom/dist/es/projection/utils/each-axis.mjs
+function eachAxis(callback) {
+	return [callback("x"), callback("y")];
+}
+// node_modules/motion-dom/dist/es/projection/styles/transform.mjs
+function buildProjectionTransform(delta, treeScale, latestTransform) {
+	let transform = "";
+	/**
+	* The translations we use to calculate are always relative to the viewport coordinate space.
+	* But when we apply scales, we also scale the coordinate space of an element and its children.
+	* For instance if we have a treeScale (the culmination of all parent scales) of 0.5 and we need
+	* to move an element 100 pixels, we actually need to move it 200 in within that scaled space.
+	*/
+	const xTranslate = delta.x.translate / treeScale.x;
+	const yTranslate = delta.y.translate / treeScale.y;
+	const zTranslate = latestTransform?.z || 0;
+	if (xTranslate || yTranslate || zTranslate) transform = `translate3d(${xTranslate}px, ${yTranslate}px, ${zTranslate}px) `;
+	/**
+	* Apply scale correction for the tree transform.
+	* This will apply scale to the screen-orientated axes.
+	*/
+	if (treeScale.x !== 1 || treeScale.y !== 1) transform += `scale(${1 / treeScale.x}, ${1 / treeScale.y}) `;
+	if (latestTransform) {
+		const { transformPerspective, rotate, pathRotation, rotateX, rotateY, skewX, skewY } = latestTransform;
+		if (transformPerspective) transform = `perspective(${transformPerspective}px) ${transform}`;
+		if (rotate) transform += `rotate(${rotate}deg) `;
+		if (pathRotation) transform += `rotate(${pathRotation}deg) `;
+		if (rotateX) transform += `rotateX(${rotateX}deg) `;
+		if (rotateY) transform += `rotateY(${rotateY}deg) `;
+		if (skewX) transform += `skewX(${skewX}deg) `;
+		if (skewY) transform += `skewY(${skewY}deg) `;
+	}
+	/**
+	* Apply scale to match the size of the element to the size we want it.
+	* This will apply scale to the element-orientated axes.
+	*/
+	const elementScaleX = delta.x.scale * treeScale.x;
+	const elementScaleY = delta.y.scale * treeScale.y;
+	if (elementScaleX !== 1 || elementScaleY !== 1) transform += `scale(${elementScaleX}, ${elementScaleY})`;
+	return transform || "none";
+}
+// node_modules/motion-dom/dist/es/projection/animation/mix-values.mjs
+var numBorders = cornerRadiusProps.length;
+var asNumber = (value) => typeof value === "string" ? parseFloat(value) : value;
+var isPx = (value) => typeof value === "number" || px.test(value);
+function mixValues(target, follow, lead, progress, shouldCrossfadeOpacity, isOnlyMember) {
+	if (shouldCrossfadeOpacity) {
+		target.opacity = mixNumber$1(0, lead.opacity ?? 1, easeCrossfadeIn(progress));
+		target.opacityExit = mixNumber$1(follow.opacity ?? 1, 0, easeCrossfadeOut(progress));
+	} else if (isOnlyMember) target.opacity = mixNumber$1(follow.opacity ?? 1, lead.opacity ?? 1, progress);
+	/**
+	* Mix border radius
+	*/
+	for (let i = 0; i < numBorders; i++) {
+		const borderLabel = cornerRadiusProps[i];
+		let followRadius = getRadius(follow, borderLabel);
+		let leadRadius = getRadius(lead, borderLabel);
+		if (followRadius === void 0 && leadRadius === void 0) continue;
+		followRadius || (followRadius = 0);
+		leadRadius || (leadRadius = 0);
+		if (followRadius === 0 || leadRadius === 0 || isPx(followRadius) === isPx(leadRadius)) {
+			target[borderLabel] = Math.max(mixNumber$1(asNumber(followRadius), asNumber(leadRadius), progress), 0);
+			if (percent.test(leadRadius) || percent.test(followRadius)) target[borderLabel] += "%";
+		} else target[borderLabel] = leadRadius;
+	}
+	/**
+	* Mix rotation
+	*/
+	if (follow.rotate || lead.rotate) target.rotate = mixNumber$1(follow.rotate || 0, lead.rotate || 0, progress);
+}
+function getRadius(values, radiusName) {
+	return values[radiusName] !== void 0 ? values[radiusName] : values.borderRadius;
+}
+var easeCrossfadeIn = /*@__PURE__*/ compress(0, .5, circOut);
+var easeCrossfadeOut = /*@__PURE__*/ compress(.5, .95, noop);
+function compress(min, max, easing) {
+	return (p) => {
+		if (p < min) return 0;
+		if (p > max) return 1;
+		return easing(/* @__PURE__ */ progress(min, max, p));
+	};
+}
+// node_modules/motion-dom/dist/es/animation/animate/single-value.mjs
+function animateSingleValue(value, keyframes, options) {
+	const motionValue$1 = isMotionValue(value) ? value : motionValue(value);
+	motionValue$1.start(animateMotionValue("", motionValue$1, keyframes, options));
+	return motionValue$1.animation;
+}
+// node_modules/motion-dom/dist/es/events/add-dom-event.mjs
+function addDomEvent(target, eventName, handler, options = { passive: true }) {
+	target.addEventListener(eventName, handler, options);
+	return () => target.removeEventListener(eventName, handler, options);
+}
+// node_modules/motion-dom/dist/es/projection/utils/compare-by-depth.mjs
+var compareByDepth = (a, b) => a.depth - b.depth;
+// node_modules/motion-dom/dist/es/projection/utils/flat-tree.mjs
+var FlatTree = class {
+	constructor() {
+		this.children = [];
+		this.isDirty = false;
+	}
+	add(child) {
+		addUniqueItem(this.children, child);
+		this.isDirty = true;
+	}
+	remove(child) {
+		removeItem(this.children, child);
+		this.isDirty = true;
+	}
+	forEach(callback) {
+		this.isDirty && this.children.sort(compareByDepth);
+		this.isDirty = false;
+		this.children.forEach(callback);
+	}
+};
+// node_modules/motion-dom/dist/es/utils/delay.mjs
+/**
+* Timeout defined in ms
+*/
+function delay(callback, timeout) {
+	const start = time.now();
+	const checkElapsed = ({ timestamp }) => {
+		const elapsed = timestamp - start;
+		if (elapsed >= timeout) {
+			cancelFrame(checkElapsed);
+			callback(elapsed - timeout);
+		}
+	};
+	frame.setup(checkElapsed, true);
+	return () => cancelFrame(checkElapsed);
+}
+// node_modules/motion-dom/dist/es/value/utils/resolve-motion-value.mjs
+/**
+* If the provided value is a MotionValue, this returns the actual value, otherwise just the value itself
+*/
+function resolveMotionValue(value) {
+	return isMotionValue(value) ? value.get() : value;
+}
+// node_modules/motion-dom/dist/es/projection/shared/stack.mjs
+var NodeStack = class {
+	constructor() {
+		this.members = [];
+	}
+	add(node) {
+		addUniqueItem(this.members, node);
+		for (let i = this.members.length - 1; i >= 0; i--) {
+			const member = this.members[i];
+			if (member === node || member === this.lead || member === this.prevLead) continue;
+			const inst = member.instance;
+			if ((!inst || inst.isConnected === false) && !member.snapshot) {
+				removeItem(this.members, member);
+				member.unmount();
+			}
+		}
+		node.scheduleRender();
+	}
+	remove(node) {
+		removeItem(this.members, node);
+		if (node === this.prevLead) this.prevLead = void 0;
+		if (node === this.lead) {
+			const prevLead = this.members[this.members.length - 1];
+			if (prevLead) this.promote(prevLead);
+		}
+	}
+	relegate(node) {
+		for (let i = this.members.indexOf(node) - 1; i >= 0; i--) {
+			const member = this.members[i];
+			if (member.isPresent !== false && member.instance?.isConnected !== false) {
+				this.promote(member);
+				return true;
+			}
+		}
+		return false;
+	}
+	promote(node, preserveFollowOpacity) {
+		const prevLead = this.lead;
+		if (node === prevLead) return;
+		this.prevLead = prevLead;
+		this.lead = node;
+		node.show();
+		if (prevLead) {
+			prevLead.updateSnapshot();
+			node.scheduleRender();
+			const { layoutDependency: prevDep } = prevLead.options;
+			const { layoutDependency: nextDep } = node.options;
+			if (prevDep === void 0 || prevDep !== nextDep) {
+				node.resumeFrom = prevLead;
+				if (preserveFollowOpacity) prevLead.preserveOpacity = true;
+				if (prevLead.snapshot) {
+					node.snapshot = prevLead.snapshot;
+					node.snapshot.latestValues = prevLead.animationValues || prevLead.latestValues;
+				}
+				if (node.root?.isUpdating) node.isLayoutDirty = true;
+			}
+			if (node.options.crossfade === false) prevLead.hide();
+		}
+	}
+	exitAnimationComplete() {
+		this.members.forEach((member) => {
+			member.options.onExitComplete?.();
+			member.resumingFrom?.options.onExitComplete?.();
+		});
+	}
+	scheduleRender() {
+		this.members.forEach((member) => member.instance && member.scheduleRender(false));
+	}
+	removeLeadSnapshot() {
+		if (this.lead?.snapshot) this.lead.snapshot = void 0;
+	}
+};
+// node_modules/motion-dom/dist/es/projection/node/state.mjs
+/**
+* This should only ever be modified on the client otherwise it'll
+* persist through server requests. If we need instanced states we
+* could lazy-init via root.
+*/
+var globalProjectionState = {
+	/**
+	* Global flag as to whether the tree has animated since the last time
+	* we resized the window
+	*/
+	hasAnimatedSinceResize: true,
+	/**
+	* We set this to true once, on the first update. Any nodes added to the tree beyond that
+	* update will be given a `data-projection-id` attribute.
+	*/
+	hasEverUpdated: false
+};
+// node_modules/motion-dom/dist/es/projection/node/create-projection-node.mjs
+var metrics = {
+	nodes: 0,
+	calculatedTargetDeltas: 0,
+	calculatedProjections: 0
+};
+var transformAxes = [
+	"",
+	"X",
+	"Y",
+	"Z"
+];
+/**
+* We use 1000 as the animation target as 0-1000 maps better to pixels than 0-1
+* which has a noticeable difference in spring animations
+*/
+var animationTarget = 1e3;
+var id$1 = 0;
+function resetDistortingTransform(key, visualElement, values, sharedAnimationValues) {
+	const { latestValues } = visualElement;
+	if (latestValues[key]) {
+		values[key] = latestValues[key];
+		visualElement.setStaticValue(key, 0);
+		if (sharedAnimationValues) sharedAnimationValues[key] = 0;
+	}
+}
+function cancelTreeOptimisedTransformAnimations(projectionNode) {
+	projectionNode.hasCheckedOptimisedAppear = true;
+	if (projectionNode.root === projectionNode) return;
+	const { visualElement } = projectionNode.options;
+	if (!visualElement) return;
+	const appearId = getOptimisedAppearId(visualElement);
+	if (window.MotionHasOptimisedAnimation(appearId, "transform")) {
+		const { layout, layoutId } = projectionNode.options;
+		window.MotionCancelOptimisedAnimation(appearId, "transform", frame, !(layout || layoutId));
+	}
+	const { parent } = projectionNode;
+	if (parent && !parent.hasCheckedOptimisedAppear) cancelTreeOptimisedTransformAnimations(parent);
+}
+function createProjectionNode$1({ attachResizeListener, defaultParent, measureScroll, checkIsScrollRoot, resetTransform }) {
+	return class ProjectionNode {
+		constructor(latestValues = {}, parent = defaultParent?.()) {
+			/**
+			* A unique ID generated for every projection node.
+			*/
+			this.id = id$1++;
+			/**
+			* An id that represents a unique session instigated by startUpdate.
+			*/
+			this.animationId = 0;
+			this.animationCommitId = 0;
+			/**
+			* A Set containing all this component's children. This is used to iterate
+			* through the children.
+			*
+			* TODO: This could be faster to iterate as a flat array stored on the root node.
+			*/
+			this.children = /* @__PURE__ */ new Set();
+			/**
+			* Options for the node. We use this to configure what kind of layout animations
+			* we should perform (if any).
+			*/
+			this.options = {};
+			/**
+			* We use this to detect when its safe to shut down part of a projection tree.
+			* We have to keep projecting children for scale correction and relative projection
+			* until all their parents stop performing layout animations.
+			*/
+			this.isTreeAnimating = false;
+			this.isAnimationBlocked = false;
+			/**
+			* Flag to true if we think this layout has been changed. We can't always know this,
+			* currently we set it to true every time a component renders, or if it has a layoutDependency
+			* if that has changed between renders. Additionally, components can be grouped by LayoutGroup
+			* and if one node is dirtied, they all are.
+			*/
+			this.isLayoutDirty = false;
+			/**
+			* Flag to true if we think the projection calculations for this node needs
+			* recalculating as a result of an updated transform or layout animation.
+			*/
+			this.isProjectionDirty = false;
+			/**
+			* Flag to true if the layout *or* transform has changed. This then gets propagated
+			* throughout the projection tree, forcing any element below to recalculate on the next frame.
+			*/
+			this.isSharedProjectionDirty = false;
+			/**
+			* Flag transform dirty. This gets propagated throughout the whole tree but is only
+			* respected by shared nodes.
+			*/
+			this.isTransformDirty = false;
+			/**
+			* Block layout updates for instant layout transitions throughout the tree.
+			*/
+			this.updateManuallyBlocked = false;
+			this.updateBlockedByResize = false;
+			/**
+			* Set to true between the start of the first `willUpdate` call and the end of the `didUpdate`
+			* call.
+			*/
+			this.isUpdating = false;
+			/**
+			* If this is an SVG element we currently disable projection transforms
+			*/
+			this.isSVG = false;
+			/**
+			* Flag to true (during promotion) if a node doing an instant layout transition needs to reset
+			* its projection styles.
+			*/
+			this.needsReset = false;
+			/**
+			* Flags whether this node should have its transform reset prior to measuring.
+			*/
+			this.shouldResetTransform = false;
+			/**
+			* Store whether this node has been checked for optimised appear animations. As
+			* effects fire bottom-up, and we want to look up the tree for appear animations,
+			* this makes sure we only check each path once, stopping at nodes that
+			* have already been checked.
+			*/
+			this.hasCheckedOptimisedAppear = false;
+			/**
+			* An object representing the calculated contextual/accumulated/tree scale.
+			* This will be used to scale calculcated projection transforms, as these are
+			* calculated in screen-space but need to be scaled for elements to layoutly
+			* make it to their calculated destinations.
+			*
+			* TODO: Lazy-init
+			*/
+			this.treeScale = {
+				x: 1,
+				y: 1
+			};
+			/**
+			*
+			*/
+			this.eventHandlers = /* @__PURE__ */ new Map();
+			this.hasTreeAnimated = false;
+			this.layoutVersion = 0;
+			this.updateScheduled = false;
+			this.scheduleUpdate = () => this.update();
+			this.projectionUpdateScheduled = false;
+			this.checkUpdateFailed = () => {
+				if (this.isUpdating) {
+					this.isUpdating = false;
+					this.clearAllSnapshots();
+				}
+			};
+			/**
+			* This is a multi-step process as shared nodes might be of different depths. Nodes
+			* are sorted by depth order, so we need to resolve the entire tree before moving to
+			* the next step.
+			*/
+			this.updateProjection = () => {
+				this.projectionUpdateScheduled = false;
+				/**
+				* Reset debug counts. Manually resetting rather than creating a new
+				* object each frame.
+				*/
+				if (statsBuffer.value) metrics.nodes = metrics.calculatedTargetDeltas = metrics.calculatedProjections = 0;
+				this.nodes.forEach(propagateDirtyNodes);
+				this.nodes.forEach(resolveTargetDelta);
+				this.nodes.forEach(calcProjection);
+				this.nodes.forEach(cleanDirtyNodes);
+				if (statsBuffer.addProjectionMetrics) statsBuffer.addProjectionMetrics(metrics);
+			};
+			/**
+			* Frame calculations
+			*/
+			this.resolvedRelativeTargetAt = 0;
+			this.linkedParentVersion = 0;
+			this.hasProjected = false;
+			this.isVisible = true;
+			this.animationProgress = 0;
+			/**
+			* Shared layout
+			*/
+			this.sharedNodes = /* @__PURE__ */ new Map();
+			this.latestValues = latestValues;
+			this.root = parent ? parent.root || parent : this;
+			this.path = parent ? [...parent.path, parent] : [];
+			this.parent = parent;
+			this.depth = parent ? parent.depth + 1 : 0;
+			for (let i = 0; i < this.path.length; i++) this.path[i].shouldResetTransform = true;
+			if (this.root === this) this.nodes = new FlatTree();
+		}
+		addEventListener(name, handler) {
+			if (!this.eventHandlers.has(name)) this.eventHandlers.set(name, new SubscriptionManager());
+			return this.eventHandlers.get(name).add(handler);
+		}
+		notifyListeners(name, ...args) {
+			const subscriptionManager = this.eventHandlers.get(name);
+			subscriptionManager && subscriptionManager.notify(...args);
+		}
+		hasListeners(name) {
+			return this.eventHandlers.has(name);
+		}
+		/**
+		* Lifecycles
+		*/
+		mount(instance) {
+			if (this.instance) return;
+			this.isSVG = isSVGElement(instance) && !isSVGSVGElement(instance);
+			this.instance = instance;
+			const { layoutId, layout, visualElement } = this.options;
+			if (visualElement && !visualElement.current) visualElement.mount(instance);
+			this.root.nodes.add(this);
+			this.parent && this.parent.children.add(this);
+			if (this.root.hasTreeAnimated && (layout || layoutId)) this.isLayoutDirty = true;
+			if (attachResizeListener) {
+				let cancelDelay;
+				let innerWidth = 0;
+				const resizeUnblockUpdate = () => this.root.updateBlockedByResize = false;
+				frame.read(() => {
+					innerWidth = window.innerWidth;
+				});
+				attachResizeListener(instance, () => {
+					const newInnerWidth = window.innerWidth;
+					if (newInnerWidth === innerWidth) return;
+					innerWidth = newInnerWidth;
+					this.root.updateBlockedByResize = true;
+					cancelDelay && cancelDelay();
+					cancelDelay = delay(resizeUnblockUpdate, 250);
+					if (globalProjectionState.hasAnimatedSinceResize) {
+						globalProjectionState.hasAnimatedSinceResize = false;
+						this.nodes.forEach(finishAnimation);
+					}
+				});
+			}
+			if (layoutId) this.root.registerSharedNode(layoutId, this);
+			if (this.options.animate !== false && visualElement && (layoutId || layout)) this.addEventListener("didUpdate", ({ delta, hasLayoutChanged, hasRelativeLayoutChanged, layout: newLayout }) => {
+				if (this.isTreeAnimationBlocked()) {
+					this.target = void 0;
+					this.relativeTarget = void 0;
+					return;
+				}
+				const layoutTransition = this.options.transition || visualElement.getDefaultTransition() || defaultLayoutTransition;
+				const { onLayoutAnimationStart, onLayoutAnimationComplete } = visualElement.getProps();
+				/**
+				* The target layout of the element might stay the same,
+				* but its position relative to its parent has changed.
+				*/
+				const hasTargetChanged = !this.targetLayout || !boxEqualsRounded(this.targetLayout, newLayout);
+				/**
+				* If the layout hasn't seemed to have changed, it might be that the
+				* element is visually in the same place in the document but its position
+				* relative to its parent has indeed changed. So here we check for that.
+				*/
+				const hasOnlyRelativeTargetChanged = !hasLayoutChanged && hasRelativeLayoutChanged;
+				if (this.options.layoutRoot || this.resumeFrom || hasOnlyRelativeTargetChanged || hasLayoutChanged && (hasTargetChanged || !this.currentAnimation)) {
+					if (this.resumeFrom) {
+						this.resumingFrom = this.resumeFrom;
+						this.resumingFrom.resumingFrom = void 0;
+					}
+					const animationOptions = {
+						...getValueTransition(layoutTransition, "layout"),
+						onPlay: onLayoutAnimationStart,
+						onComplete: onLayoutAnimationComplete
+					};
+					if (visualElement.shouldReduceMotion || this.options.layoutRoot) {
+						animationOptions.delay = 0;
+						animationOptions.type = false;
+					}
+					this.startAnimation(animationOptions);
+					/**
+					* Set animation origin after starting animation to avoid layout jump
+					* caused by stopping previous layout animation
+					*/
+					this.setAnimationOrigin(delta, hasOnlyRelativeTargetChanged, animationOptions.path);
+				} else {
+					/**
+					* If the layout hasn't changed and we have an animation that hasn't started yet,
+					* finish it immediately. Otherwise it will be animating from a location
+					* that was probably never committed to screen and look like a jumpy box.
+					*/
+					if (!hasLayoutChanged) finishAnimation(this);
+					if (this.isLead() && this.options.onExitComplete) this.options.onExitComplete();
+				}
+				this.targetLayout = newLayout;
+			});
+		}
+		unmount() {
+			this.options.layoutId && this.willUpdate();
+			this.root.nodes.remove(this);
+			const stack = this.getStack();
+			stack && stack.remove(this);
+			this.parent && this.parent.children.delete(this);
+			this.instance = void 0;
+			this.eventHandlers.clear();
+			cancelFrame(this.updateProjection);
+		}
+		blockUpdate() {
+			this.updateManuallyBlocked = true;
+		}
+		unblockUpdate() {
+			this.updateManuallyBlocked = false;
+		}
+		isUpdateBlocked() {
+			return this.updateManuallyBlocked || this.updateBlockedByResize;
+		}
+		isTreeAnimationBlocked() {
+			return this.isAnimationBlocked || this.parent && this.parent.isTreeAnimationBlocked() || false;
+		}
+		startUpdate() {
+			if (this.isUpdateBlocked()) return;
+			this.isUpdating = true;
+			this.nodes && this.nodes.forEach(resetSkewAndRotation);
+			this.animationId++;
+		}
+		getTransformTemplate() {
+			const { visualElement } = this.options;
+			return visualElement && visualElement.getProps().transformTemplate;
+		}
+		willUpdate(shouldNotifyListeners = true) {
+			this.root.hasTreeAnimated = true;
+			if (this.root.isUpdateBlocked()) {
+				this.options.onExitComplete && this.options.onExitComplete();
+				return;
+			}
+			/**
+			* If we're running optimised appear animations then these must be
+			* cancelled before measuring the DOM. This is so we can measure
+			* the true layout of the element rather than the WAAPI animation
+			* which will be unaffected by the resetSkewAndRotate step.
+			*
+			* Note: This is a DOM write. Worst case scenario is this is sandwiched
+			* between other snapshot reads which will cause unnecessary style recalculations.
+			* This has to happen here though, as we don't yet know which nodes will need
+			* snapshots in startUpdate(), but we only want to cancel optimised animations
+			* if a layout animation measurement is actually going to be affected by them.
+			*/
+			if (window.MotionCancelOptimisedAnimation && !this.hasCheckedOptimisedAppear) cancelTreeOptimisedTransformAnimations(this);
+			!this.root.isUpdating && this.root.startUpdate();
+			if (this.isLayoutDirty) return;
+			this.isLayoutDirty = true;
+			for (let i = 0; i < this.path.length; i++) {
+				const node = this.path[i];
+				node.shouldResetTransform = true;
+				/**
+				* Percentage translates resolve against layoutBox dimensions,
+				* so ancestors with them must be re-measured after transform reset.
+				*/
+				if (typeof node.latestValues.x === "string" || typeof node.latestValues.y === "string") node.isLayoutDirty = true;
+				node.updateScroll("snapshot");
+				if (node.options.layoutRoot) node.willUpdate(false);
+			}
+			const { layoutId, layout } = this.options;
+			if (layoutId === void 0 && !layout) return;
+			const transformTemplate = this.getTransformTemplate();
+			this.prevTransformTemplateValue = transformTemplate ? transformTemplate(this.latestValues, "") : void 0;
+			this.updateSnapshot();
+			shouldNotifyListeners && this.notifyListeners("willUpdate");
+		}
+		update() {
+			this.updateScheduled = false;
+			if (this.isUpdateBlocked()) {
+				const wasBlockedByResize = this.updateBlockedByResize;
+				this.unblockUpdate();
+				this.updateBlockedByResize = false;
+				this.clearAllSnapshots();
+				/**
+				* When blocked by resize, still measure layouts so
+				* callbacks like onLayoutMeasure fire (e.g. Reorder).
+				* Skip notifyLayoutUpdate to prevent animations.
+				*/
+				if (wasBlockedByResize) this.nodes.forEach(forceLayoutMeasure);
+				this.nodes.forEach(clearMeasurements);
+				return;
+			}
+			/**
+			* If this is a repeat of didUpdate then ignore the animation.
+			*/
+			if (this.animationId <= this.animationCommitId) {
+				this.nodes.forEach(clearIsLayoutDirty);
+				return;
+			}
+			this.animationCommitId = this.animationId;
+			if (!this.isUpdating) this.nodes.forEach(clearIsLayoutDirty);
+			else {
+				this.isUpdating = false;
+				/**
+				* Ensure animation-blocked nodes (e.g. during drag)
+				* get measured even when memoized (willUpdate skipped).
+				*/
+				this.nodes.forEach(ensureDraggedNodesSnapshotted);
+				/**
+				* Write
+				*/
+				this.nodes.forEach(resetTransformStyle);
+				/**
+				* Read ==================
+				*/
+				this.nodes.forEach(updateLayout);
+				/**
+				* Write
+				*/
+				this.nodes.forEach(notifyLayoutUpdate);
+			}
+			this.clearAllSnapshots();
+			/**
+			* Manually flush any pending updates. Ideally
+			* we could leave this to the following requestAnimationFrame but this seems
+			* to leave a flash of incorrectly styled content.
+			*/
+			const now = time.now();
+			frameData.delta = clamp(0, 1e3 / 60, now - frameData.timestamp);
+			frameData.timestamp = now;
+			frameData.isProcessing = true;
+			frameSteps.update.process(frameData);
+			frameSteps.preRender.process(frameData);
+			frameSteps.render.process(frameData);
+			frameData.isProcessing = false;
+		}
+		didUpdate() {
+			if (!this.updateScheduled) {
+				this.updateScheduled = true;
+				microtask.read(this.scheduleUpdate);
+			}
+		}
+		clearAllSnapshots() {
+			this.nodes.forEach(clearSnapshot);
+			this.sharedNodes.forEach(removeLeadSnapshots);
+		}
+		scheduleUpdateProjection() {
+			if (!this.projectionUpdateScheduled) {
+				this.projectionUpdateScheduled = true;
+				frame.preRender(this.updateProjection, false, true);
+			}
+		}
+		scheduleCheckAfterUnmount() {
+			/**
+			* If the unmounting node is in a layoutGroup and did trigger a willUpdate,
+			* we manually call didUpdate to give a chance to the siblings to animate.
+			* Otherwise, cleanup all snapshots to prevents future nodes from reusing them.
+			*/
+			frame.postRender(() => {
+				if (this.isLayoutDirty) this.root.didUpdate();
+				else this.root.checkUpdateFailed();
+			});
+		}
+		/**
+		* Update measurements
+		*/
+		updateSnapshot() {
+			if (this.snapshot || !this.instance) return;
+			this.snapshot = this.measure();
+			if (this.snapshot && !calcLength(this.snapshot.measuredBox.x) && !calcLength(this.snapshot.measuredBox.y)) this.snapshot = void 0;
+		}
+		updateLayout() {
+			if (!this.instance) return;
+			this.updateScroll();
+			if (!(this.options.alwaysMeasureLayout && this.isLead()) && !this.isLayoutDirty) return;
+			/**
+			* When a node is mounted, it simply resumes from the prevLead's
+			* snapshot instead of taking a new one, but the ancestors scroll
+			* might have updated while the prevLead is unmounted. We need to
+			* update the scroll again to make sure the layout we measure is
+			* up to date.
+			*/
+			if (this.resumeFrom && !this.resumeFrom.instance) for (let i = 0; i < this.path.length; i++) this.path[i].updateScroll();
+			const prevLayout = this.layout;
+			this.layout = this.measure(false);
+			this.layoutVersion++;
+			if (!this.layoutCorrected) this.layoutCorrected = createBox();
+			this.isLayoutDirty = false;
+			this.projectionDelta = void 0;
+			this.notifyListeners("measure", this.layout.layoutBox);
+			const { visualElement } = this.options;
+			visualElement && visualElement.notify("LayoutMeasure", this.layout.layoutBox, prevLayout ? prevLayout.layoutBox : void 0);
+		}
+		updateScroll(phase = "measure") {
+			let needsMeasurement = Boolean(this.options.layoutScroll && this.instance);
+			if (this.scroll && this.scroll.animationId === this.root.animationId && this.scroll.phase === phase) needsMeasurement = false;
+			if (needsMeasurement && this.instance) {
+				const isRoot = checkIsScrollRoot(this.instance);
+				this.scroll = {
+					animationId: this.root.animationId,
+					phase,
+					isRoot,
+					offset: measureScroll(this.instance),
+					wasRoot: this.scroll ? this.scroll.isRoot : isRoot
+				};
+			}
+		}
+		resetTransform() {
+			if (!resetTransform) return;
+			const isResetRequested = this.isLayoutDirty || this.shouldResetTransform || this.options.alwaysMeasureLayout;
+			const hasProjection = this.projectionDelta && !isDeltaZero(this.projectionDelta);
+			const transformTemplate = this.getTransformTemplate();
+			const transformTemplateValue = transformTemplate ? transformTemplate(this.latestValues, "") : void 0;
+			const transformTemplateHasChanged = transformTemplateValue !== this.prevTransformTemplateValue;
+			if (isResetRequested && this.instance && (hasProjection || hasTransform(this.latestValues) || transformTemplateHasChanged)) {
+				resetTransform(this.instance, transformTemplateValue);
+				this.shouldResetTransform = false;
+				this.scheduleRender();
+			}
+		}
+		measure(removeTransform = true) {
+			const pageBox = this.measurePageBox();
+			let layoutBox = this.removeElementScroll(pageBox);
+			/**
+			* Measurements taken during the pre-render stage
+			* still have transforms applied so we remove them
+			* via calculation.
+			*/
+			if (removeTransform) layoutBox = this.removeTransform(layoutBox);
+			roundBox(layoutBox);
+			return {
+				animationId: this.root.animationId,
+				measuredBox: pageBox,
+				layoutBox,
+				latestValues: {},
+				source: this.id
+			};
+		}
+		measurePageBox() {
+			const { visualElement } = this.options;
+			if (!visualElement) return createBox();
+			const box = visualElement.measureViewportBox();
+			if (!(this.scroll?.wasRoot || this.path.some(checkNodeWasScrollRoot))) {
+				const { scroll } = this.root;
+				if (scroll) {
+					translateAxis(box.x, scroll.offset.x);
+					translateAxis(box.y, scroll.offset.y);
+				}
+			}
+			return box;
+		}
+		removeElementScroll(box) {
+			const boxWithoutScroll = createBox();
+			copyBoxInto(boxWithoutScroll, box);
+			if (this.scroll?.wasRoot) return boxWithoutScroll;
+			/**
+			* Performance TODO: Keep a cumulative scroll offset down the tree
+			* rather than loop back up the path.
+			*/
+			for (let i = 0; i < this.path.length; i++) {
+				const node = this.path[i];
+				const { scroll, options } = node;
+				if (node !== this.root && scroll && options.layoutScroll) {
+					/**
+					* If this is a new scroll root, we want to remove all previous scrolls
+					* from the viewport box.
+					*/
+					if (scroll.wasRoot) copyBoxInto(boxWithoutScroll, box);
+					translateAxis(boxWithoutScroll.x, scroll.offset.x);
+					translateAxis(boxWithoutScroll.y, scroll.offset.y);
+				}
+			}
+			return boxWithoutScroll;
+		}
+		applyTransform(box, transformOnly = false, output) {
+			const withTransforms = output || createBox();
+			copyBoxInto(withTransforms, box);
+			for (let i = 0; i < this.path.length; i++) {
+				const node = this.path[i];
+				if (!transformOnly && node.options.layoutScroll && node.scroll && node !== node.root) {
+					translateAxis(withTransforms.x, -node.scroll.offset.x);
+					translateAxis(withTransforms.y, -node.scroll.offset.y);
+				}
+				if (!hasTransform(node.latestValues)) continue;
+				transformBox(withTransforms, node.latestValues, node.layout?.layoutBox);
+			}
+			if (hasTransform(this.latestValues)) transformBox(withTransforms, this.latestValues, this.layout?.layoutBox);
+			return withTransforms;
+		}
+		removeTransform(box) {
+			const boxWithoutTransform = createBox();
+			copyBoxInto(boxWithoutTransform, box);
+			for (let i = 0; i < this.path.length; i++) {
+				const node = this.path[i];
+				if (!hasTransform(node.latestValues)) continue;
+				let sourceBox;
+				if (node.instance) {
+					hasScale(node.latestValues) && node.updateSnapshot();
+					sourceBox = createBox();
+					copyBoxInto(sourceBox, node.measurePageBox());
+				}
+				removeBoxTransforms(boxWithoutTransform, node.latestValues, node.snapshot?.layoutBox, sourceBox);
+			}
+			if (hasTransform(this.latestValues)) removeBoxTransforms(boxWithoutTransform, this.latestValues);
+			return boxWithoutTransform;
+		}
+		setTargetDelta(delta) {
+			this.targetDelta = delta;
+			this.root.scheduleUpdateProjection();
+			this.isProjectionDirty = true;
+		}
+		setOptions(options) {
+			this.options = {
+				...this.options,
+				...options,
+				crossfade: options.crossfade !== void 0 ? options.crossfade : true
+			};
+		}
+		clearMeasurements() {
+			this.scroll = void 0;
+			this.layout = void 0;
+			this.snapshot = void 0;
+			this.prevTransformTemplateValue = void 0;
+			this.targetDelta = void 0;
+			this.target = void 0;
+			this.isLayoutDirty = false;
+		}
+		forceRelativeParentToResolveTarget() {
+			if (!this.relativeParent) return;
+			/**
+			* If the parent target isn't up-to-date, force it to update.
+			* This is an unfortunate de-optimisation as it means any updating relative
+			* projection will cause all the relative parents to recalculate back
+			* up the tree.
+			*/
+			if (this.relativeParent.resolvedRelativeTargetAt !== frameData.timestamp) this.relativeParent.resolveTargetDelta(true);
+		}
+		resolveTargetDelta(forceRecalculation = false) {
+			/**
+			* Once the dirty status of nodes has been spread through the tree, we also
+			* need to check if we have a shared node of a different depth that has itself
+			* been dirtied.
+			*/
+			const lead = this.getLead();
+			this.isProjectionDirty || (this.isProjectionDirty = lead.isProjectionDirty);
+			this.isTransformDirty || (this.isTransformDirty = lead.isTransformDirty);
+			this.isSharedProjectionDirty || (this.isSharedProjectionDirty = lead.isSharedProjectionDirty);
+			const isShared = Boolean(this.resumingFrom) || this !== lead;
+			if (!(forceRecalculation || isShared && this.isSharedProjectionDirty || this.isProjectionDirty || this.parent?.isProjectionDirty || this.attemptToResolveRelativeTarget || this.root.updateBlockedByResize)) return;
+			const { layout, layoutId } = this.options;
+			/**
+			* If we have no layout, we can't perform projection, so early return
+			*/
+			if (!this.layout || !(layout || layoutId)) return;
+			this.resolvedRelativeTargetAt = frameData.timestamp;
+			const relativeParent = this.getClosestProjectingParent();
+			if (relativeParent && this.linkedParentVersion !== relativeParent.layoutVersion && !relativeParent.options.layoutRoot) this.removeRelativeTarget();
+			/**
+			* If we don't have a targetDelta but do have a layout, we can attempt to resolve
+			* a relativeParent. This will allow a component to perform scale correction
+			* even if no animation has started.
+			*/
+			if (!this.targetDelta && !this.relativeTarget) {
+				if (this.options.layoutAnchor !== false && relativeParent && relativeParent.layout) this.createRelativeTarget(relativeParent, this.layout.layoutBox, relativeParent.layout.layoutBox);
+				else this.removeRelativeTarget();
+			}
+			/**
+			* If we have no relative target or no target delta our target isn't valid
+			* for this frame.
+			*/
+			if (!this.relativeTarget && !this.targetDelta) return;
+			/**
+			* Lazy-init target data structure
+			*/
+			if (!this.target) {
+				this.target = createBox();
+				this.targetWithTransforms = createBox();
+			}
+			/**
+			* If we've got a relative box for this component, resolve it into a target relative to the parent.
+			*/
+			if (this.relativeTarget && this.relativeTargetOrigin && this.relativeParent && this.relativeParent.target) {
+				this.forceRelativeParentToResolveTarget();
+				calcRelativeBox(this.target, this.relativeTarget, this.relativeParent.target, this.options.layoutAnchor || void 0);
+			} else if (this.targetDelta) {
+				if (Boolean(this.resumingFrom)) this.applyTransform(this.layout.layoutBox, false, this.target);
+				else copyBoxInto(this.target, this.layout.layoutBox);
+				applyBoxDelta(this.target, this.targetDelta);
+			} else
+ /**
+			* If no target, use own layout as target
+			*/
+			copyBoxInto(this.target, this.layout.layoutBox);
+			/**
+			* If we've been told to attempt to resolve a relative target, do so.
+			*/
+			if (this.attemptToResolveRelativeTarget) {
+				this.attemptToResolveRelativeTarget = false;
+				if (this.options.layoutAnchor !== false && relativeParent && Boolean(relativeParent.resumingFrom) === Boolean(this.resumingFrom) && !relativeParent.options.layoutScroll && relativeParent.target && this.animationProgress !== 1) this.createRelativeTarget(relativeParent, this.target, relativeParent.target);
+				else this.relativeParent = this.relativeTarget = void 0;
+			}
+			/**
+			* Increase debug counter for resolved target deltas
+			*/
+			if (statsBuffer.value) metrics.calculatedTargetDeltas++;
+		}
+		getClosestProjectingParent() {
+			if (!this.parent || hasScale(this.parent.latestValues) || has2DTranslate(this.parent.latestValues)) return;
+			if (this.parent.isProjecting()) return this.parent;
+			else return this.parent.getClosestProjectingParent();
+		}
+		isProjecting() {
+			return Boolean((this.relativeTarget || this.targetDelta || this.options.layoutRoot) && this.layout);
+		}
+		createRelativeTarget(relativeParent, layout, parentLayout) {
+			this.relativeParent = relativeParent;
+			this.linkedParentVersion = relativeParent.layoutVersion;
+			this.forceRelativeParentToResolveTarget();
+			this.relativeTarget = createBox();
+			this.relativeTargetOrigin = createBox();
+			calcRelativePosition(this.relativeTargetOrigin, layout, parentLayout, this.options.layoutAnchor || void 0);
+			copyBoxInto(this.relativeTarget, this.relativeTargetOrigin);
+		}
+		removeRelativeTarget() {
+			this.relativeParent = this.relativeTarget = void 0;
+		}
+		calcProjection() {
+			const lead = this.getLead();
+			const isShared = Boolean(this.resumingFrom) || this !== lead;
+			let canSkip = true;
+			/**
+			* If this is a normal layout animation and neither this node nor its nearest projecting
+			* is dirty then we can't skip.
+			*/
+			if (this.isProjectionDirty || this.parent?.isProjectionDirty) canSkip = false;
+			/**
+			* If this is a shared layout animation and this node's shared projection is dirty then
+			* we can't skip.
+			*/
+			if (isShared && (this.isSharedProjectionDirty || this.isTransformDirty)) canSkip = false;
+			/**
+			* If we have resolved the target this frame we must recalculate the
+			* projection to ensure it visually represents the internal calculations.
+			*/
+			if (this.resolvedRelativeTargetAt === frameData.timestamp) canSkip = false;
+			if (canSkip) return;
+			const { layout, layoutId } = this.options;
+			/**
+			* If this section of the tree isn't animating we can
+			* delete our target sources for the following frame.
+			*/
+			this.isTreeAnimating = Boolean(this.parent && this.parent.isTreeAnimating || this.currentAnimation || this.pendingAnimation);
+			if (!this.isTreeAnimating) this.targetDelta = this.relativeTarget = void 0;
+			if (!this.layout || !(layout || layoutId)) return;
+			/**
+			* Reset the corrected box with the latest values from box, as we're then going
+			* to perform mutative operations on it.
+			*/
+			copyBoxInto(this.layoutCorrected, this.layout.layoutBox);
+			/**
+			* Record previous tree scales before updating.
+			*/
+			const prevTreeScaleX = this.treeScale.x;
+			const prevTreeScaleY = this.treeScale.y;
+			/**
+			* Apply all the parent deltas to this box to produce the corrected box. This
+			* is the layout box, as it will appear on screen as a result of the transforms of its parents.
+			*/
+			applyTreeDeltas(this.layoutCorrected, this.treeScale, this.path, isShared);
+			/**
+			* If this layer needs to perform scale correction but doesn't have a target,
+			* use the layout as the target.
+			*/
+			if (lead.layout && !lead.target && (this.treeScale.x !== 1 || this.treeScale.y !== 1)) {
+				lead.target = lead.layout.layoutBox;
+				lead.targetWithTransforms = createBox();
+			}
+			const { target } = lead;
+			if (!target) {
+				/**
+				* If we don't have a target to project into, but we were previously
+				* projecting, we want to remove the stored transform and schedule
+				* a render to ensure the elements reflect the removed transform.
+				*/
+				if (this.prevProjectionDelta) {
+					this.createProjectionDeltas();
+					this.scheduleRender();
+				}
+				return;
+			}
+			if (!this.projectionDelta || !this.prevProjectionDelta) this.createProjectionDeltas();
+			else {
+				copyAxisDeltaInto(this.prevProjectionDelta.x, this.projectionDelta.x);
+				copyAxisDeltaInto(this.prevProjectionDelta.y, this.projectionDelta.y);
+			}
+			/**
+			* Update the delta between the corrected box and the target box before user-set transforms were applied.
+			* This will allow us to calculate the corrected borderRadius and boxShadow to compensate
+			* for our layout reprojection, but still allow them to be scaled correctly by the user.
+			* It might be that to simplify this we may want to accept that user-set scale is also corrected
+			* and we wouldn't have to keep and calc both deltas, OR we could support a user setting
+			* to allow people to choose whether these styles are corrected based on just the
+			* layout reprojection or the final bounding box.
+			*/
+			calcBoxDelta(this.projectionDelta, this.layoutCorrected, target, this.latestValues);
+			if (this.treeScale.x !== prevTreeScaleX || this.treeScale.y !== prevTreeScaleY || !axisDeltaEquals(this.projectionDelta.x, this.prevProjectionDelta.x) || !axisDeltaEquals(this.projectionDelta.y, this.prevProjectionDelta.y)) {
+				this.hasProjected = true;
+				this.scheduleRender();
+				this.notifyListeners("projectionUpdate", target);
+			}
+			/**
+			* Increase debug counter for recalculated projections
+			*/
+			if (statsBuffer.value) metrics.calculatedProjections++;
+		}
+		hide() {
+			this.isVisible = false;
+		}
+		show() {
+			this.isVisible = true;
+		}
+		scheduleRender(notifyAll = true) {
+			this.options.visualElement?.scheduleRender();
+			if (notifyAll) {
+				const stack = this.getStack();
+				stack && stack.scheduleRender();
+			}
+			if (this.resumingFrom && !this.resumingFrom.instance) this.resumingFrom = void 0;
+		}
+		createProjectionDeltas() {
+			this.prevProjectionDelta = createDelta();
+			this.projectionDelta = createDelta();
+			this.projectionDeltaWithTransform = createDelta();
+		}
+		setAnimationOrigin(delta, hasOnlyRelativeTargetChanged = false, pathFn) {
+			const snapshot = this.snapshot;
+			const snapshotLatestValues = snapshot ? snapshot.latestValues : {};
+			const mixedValues = { ...this.latestValues };
+			const targetDelta = createDelta();
+			if (!this.relativeParent || !this.relativeParent.options.layoutRoot) this.relativeTarget = this.relativeTargetOrigin = void 0;
+			this.attemptToResolveRelativeTarget = !hasOnlyRelativeTargetChanged;
+			const relativeLayout = createBox();
+			const isSharedLayoutAnimation = (snapshot ? snapshot.source : void 0) !== (this.layout ? this.layout.source : void 0);
+			const stack = this.getStack();
+			const isOnlyMember = !stack || stack.members.length <= 1;
+			const shouldCrossfadeOpacity = Boolean(isSharedLayoutAnimation && !isOnlyMember && this.options.crossfade === true && !this.path.some(hasOpacityCrossfade));
+			this.animationProgress = 0;
+			let prevRelativeTarget;
+			const interpolate = pathFn?.interpolateProjection(delta);
+			this.mixTargetDelta = (latest) => {
+				const progress = latest / 1e3;
+				const point = interpolate?.(progress);
+				if (point) {
+					targetDelta.x.translate = point.x;
+					targetDelta.x.scale = mixNumber$1(delta.x.scale, 1, progress);
+					targetDelta.x.origin = delta.x.origin;
+					targetDelta.x.originPoint = delta.x.originPoint;
+					targetDelta.y.translate = point.y;
+					targetDelta.y.scale = mixNumber$1(delta.y.scale, 1, progress);
+					targetDelta.y.origin = delta.y.origin;
+					targetDelta.y.originPoint = delta.y.originPoint;
+				} else {
+					mixAxisDeltaLinear(targetDelta.x, delta.x, progress);
+					mixAxisDeltaLinear(targetDelta.y, delta.y, progress);
+				}
+				this.setTargetDelta(targetDelta);
+				if (this.relativeTarget && this.relativeTargetOrigin && this.layout && this.relativeParent && this.relativeParent.layout) {
+					calcRelativePosition(relativeLayout, this.layout.layoutBox, this.relativeParent.layout.layoutBox, this.options.layoutAnchor || void 0);
+					mixBox(this.relativeTarget, this.relativeTargetOrigin, relativeLayout, progress);
+					/**
+					* If this is an unchanged relative target we can consider the
+					* projection not dirty.
+					*/
+					if (prevRelativeTarget && boxEquals(this.relativeTarget, prevRelativeTarget)) this.isProjectionDirty = false;
+					if (!prevRelativeTarget) prevRelativeTarget = createBox();
+					copyBoxInto(prevRelativeTarget, this.relativeTarget);
+				}
+				if (isSharedLayoutAnimation) {
+					this.animationValues = mixedValues;
+					mixValues(mixedValues, snapshotLatestValues, this.latestValues, progress, shouldCrossfadeOpacity, isOnlyMember);
+				}
+				if (point && point.rotate !== void 0) {
+					if (!this.animationValues) this.animationValues = mixedValues;
+					this.animationValues.pathRotation = point.rotate;
+				}
+				this.root.scheduleUpdateProjection();
+				this.scheduleRender();
+				this.animationProgress = progress;
+			};
+			this.mixTargetDelta(this.options.layoutRoot ? 1e3 : 0);
+		}
+		startAnimation(options) {
+			this.notifyListeners("animationStart");
+			this.currentAnimation?.stop();
+			this.resumingFrom?.currentAnimation?.stop();
+			if (this.pendingAnimation) {
+				cancelFrame(this.pendingAnimation);
+				this.pendingAnimation = void 0;
+			}
+			/**
+			* Start the animation in the next frame to have a frame with progress 0,
+			* where the target is the same as when the animation started, so we can
+			* calculate the relative positions correctly for instant transitions.
+			*/
+			this.pendingAnimation = frame.update(() => {
+				globalProjectionState.hasAnimatedSinceResize = true;
+				this.motionValue || (this.motionValue = motionValue(0));
+				this.motionValue.jump(0, false);
+				this.currentAnimation = animateSingleValue(this.motionValue, [0, 1e3], {
+					...options,
+					velocity: 0,
+					isSync: true,
+					onUpdate: (latest) => {
+						this.mixTargetDelta(latest);
+						options.onUpdate && options.onUpdate(latest);
+					},
+					onComplete: () => {
+						options.onComplete && options.onComplete();
+						this.completeAnimation();
+					}
+				});
+				if (this.resumingFrom) this.resumingFrom.currentAnimation = this.currentAnimation;
+				this.pendingAnimation = void 0;
+			});
+		}
+		completeAnimation() {
+			if (this.resumingFrom) {
+				this.resumingFrom.currentAnimation = void 0;
+				this.resumingFrom.preserveOpacity = void 0;
+			}
+			const stack = this.getStack();
+			stack && stack.exitAnimationComplete();
+			this.resumingFrom = this.currentAnimation = this.animationValues = void 0;
+			this.notifyListeners("animationComplete");
+		}
+		finishAnimation() {
+			if (this.currentAnimation) {
+				this.mixTargetDelta && this.mixTargetDelta(animationTarget);
+				this.currentAnimation.stop();
+			}
+			this.completeAnimation();
+		}
+		applyTransformsToTarget() {
+			const lead = this.getLead();
+			let { targetWithTransforms, target, layout, latestValues } = lead;
+			if (!targetWithTransforms || !target || !layout) return;
+			/**
+			* If we're only animating position, and this element isn't the lead element,
+			* then instead of projecting into the lead box we instead want to calculate
+			* a new target that aligns the two boxes but maintains the layout shape.
+			*/
+			if (this !== lead && this.layout && layout && shouldAnimatePositionOnly(this.options.animationType, this.layout.layoutBox, layout.layoutBox)) {
+				target = this.target || createBox();
+				const xLength = calcLength(this.layout.layoutBox.x);
+				target.x.min = lead.target.x.min;
+				target.x.max = target.x.min + xLength;
+				const yLength = calcLength(this.layout.layoutBox.y);
+				target.y.min = lead.target.y.min;
+				target.y.max = target.y.min + yLength;
+			}
+			copyBoxInto(targetWithTransforms, target);
+			/**
+			* Apply the latest user-set transforms to the targetBox to produce the targetBoxFinal.
+			* This is the final box that we will then project into by calculating a transform delta and
+			* applying it to the corrected box.
+			*/
+			transformBox(targetWithTransforms, latestValues);
+			/**
+			* Update the delta between the corrected box and the final target box, after
+			* user-set transforms are applied to it. This will be used by the renderer to
+			* create a transform style that will reproject the element from its layout layout
+			* into the desired bounding box.
+			*/
+			calcBoxDelta(this.projectionDeltaWithTransform, this.layoutCorrected, targetWithTransforms, latestValues);
+		}
+		registerSharedNode(layoutId, node) {
+			if (!this.sharedNodes.has(layoutId)) this.sharedNodes.set(layoutId, new NodeStack());
+			this.sharedNodes.get(layoutId).add(node);
+			const config = node.options.initialPromotionConfig;
+			node.promote({
+				transition: config ? config.transition : void 0,
+				preserveFollowOpacity: config && config.shouldPreserveFollowOpacity ? config.shouldPreserveFollowOpacity(node) : void 0
+			});
+		}
+		isLead() {
+			const stack = this.getStack();
+			return stack ? stack.lead === this : true;
+		}
+		getLead() {
+			const { layoutId } = this.options;
+			return layoutId ? this.getStack()?.lead || this : this;
+		}
+		getPrevLead() {
+			const { layoutId } = this.options;
+			return layoutId ? this.getStack()?.prevLead : void 0;
+		}
+		getStack() {
+			const { layoutId } = this.options;
+			if (layoutId) return this.root.sharedNodes.get(layoutId);
+		}
+		promote({ needsReset, transition, preserveFollowOpacity } = {}) {
+			const stack = this.getStack();
+			if (stack) stack.promote(this, preserveFollowOpacity);
+			if (needsReset) {
+				this.projectionDelta = void 0;
+				this.needsReset = true;
+			}
+			if (transition) this.setOptions({ transition });
+		}
+		relegate() {
+			const stack = this.getStack();
+			if (stack) return stack.relegate(this);
+			else return false;
+		}
+		resetSkewAndRotation() {
+			const { visualElement } = this.options;
+			if (!visualElement) return;
+			let hasDistortingTransform = false;
+			/**
+			* An unrolled check for rotation values. Most elements don't have any rotation and
+			* skipping the nested loop and new object creation is 50% faster.
+			*/
+			const { latestValues } = visualElement;
+			if (latestValues.z || latestValues.rotate || latestValues.rotateX || latestValues.rotateY || latestValues.rotateZ || latestValues.skewX || latestValues.skewY) hasDistortingTransform = true;
+			if (!hasDistortingTransform) return;
+			const resetValues = {};
+			if (latestValues.z) resetDistortingTransform("z", visualElement, resetValues, this.animationValues);
+			for (let i = 0; i < transformAxes.length; i++) {
+				resetDistortingTransform(`rotate${transformAxes[i]}`, visualElement, resetValues, this.animationValues);
+				resetDistortingTransform(`skew${transformAxes[i]}`, visualElement, resetValues, this.animationValues);
+			}
+			visualElement.render();
+			for (const key in resetValues) {
+				visualElement.setStaticValue(key, resetValues[key]);
+				if (this.animationValues) this.animationValues[key] = resetValues[key];
+			}
+			visualElement.scheduleRender();
+		}
+		applyProjectionStyles(targetStyle, styleProp) {
+			if (!this.instance || this.isSVG) return;
+			if (!this.isVisible) {
+				targetStyle.visibility = "hidden";
+				return;
+			}
+			const transformTemplate = this.getTransformTemplate();
+			if (this.needsReset) {
+				this.needsReset = false;
+				targetStyle.visibility = "";
+				targetStyle.opacity = "";
+				targetStyle.pointerEvents = resolveMotionValue(styleProp?.pointerEvents) || "";
+				targetStyle.transform = transformTemplate ? transformTemplate(this.latestValues, "") : "none";
+				return;
+			}
+			const lead = this.getLead();
+			if (!this.projectionDelta || !this.layout || !lead.target) {
+				if (this.options.layoutId) {
+					targetStyle.opacity = this.latestValues.opacity !== void 0 ? this.latestValues.opacity : 1;
+					targetStyle.pointerEvents = resolveMotionValue(styleProp?.pointerEvents) || "";
+				}
+				if (this.hasProjected && !hasTransform(this.latestValues)) {
+					targetStyle.transform = transformTemplate ? transformTemplate({}, "") : "none";
+					this.hasProjected = false;
+				}
+				return;
+			}
+			targetStyle.visibility = "";
+			const valuesToRender = lead.animationValues || lead.latestValues;
+			this.applyTransformsToTarget();
+			let transform = buildProjectionTransform(this.projectionDeltaWithTransform, this.treeScale, valuesToRender);
+			if (transformTemplate) transform = transformTemplate(valuesToRender, transform);
+			targetStyle.transform = transform;
+			const { x, y } = this.projectionDelta;
+			targetStyle.transformOrigin = `${x.origin * 100}% ${y.origin * 100}% 0`;
+			if (lead.animationValues)
+ /**
+			* If the lead component is animating, assign this either the entering/leaving
+			* opacity
+			*/
+			targetStyle.opacity = lead === this ? valuesToRender.opacity ?? this.latestValues.opacity ?? 1 : this.preserveOpacity ? this.latestValues.opacity : valuesToRender.opacityExit;
+			else
+ /**
+			* Or we're not animating at all, set the lead component to its layout
+			* opacity and other components to hidden.
+			*/
+			targetStyle.opacity = lead === this ? valuesToRender.opacity !== void 0 ? valuesToRender.opacity : "" : valuesToRender.opacityExit !== void 0 ? valuesToRender.opacityExit : 0;
+			/**
+			* Apply scale correction
+			*/
+			for (const key in scaleCorrectors) {
+				if (valuesToRender[key] === void 0) continue;
+				const { correct, applyTo, isCSSVariable } = scaleCorrectors[key];
+				/**
+				* Only apply scale correction to the value if we have an
+				* active projection transform. Otherwise these values become
+				* vulnerable to distortion if the element changes size without
+				* a corresponding layout animation.
+				*/
+				const corrected = transform === "none" ? valuesToRender[key] : correct(valuesToRender[key], lead);
+				if (applyTo) {
+					const num = applyTo.length;
+					for (let i = 0; i < num; i++) targetStyle[applyTo[i]] = corrected;
+				} else if (isCSSVariable) this.options.visualElement.renderState.vars[key] = corrected;
+				else targetStyle[key] = corrected;
+			}
+			/**
+			* Disable pointer events on follow components. This is to ensure
+			* that if a follow component covers a lead component it doesn't block
+			* pointer events on the lead.
+			*/
+			if (this.options.layoutId) targetStyle.pointerEvents = lead === this ? resolveMotionValue(styleProp?.pointerEvents) || "" : "none";
+		}
+		clearSnapshot() {
+			this.resumeFrom = this.snapshot = void 0;
+		}
+		resetTree() {
+			this.root.nodes.forEach((node) => node.currentAnimation?.stop());
+			this.root.nodes.forEach(clearMeasurements);
+			this.root.sharedNodes.clear();
+		}
+	};
+}
+function updateLayout(node) {
+	node.updateLayout();
+}
+function notifyLayoutUpdate(node) {
+	const snapshot = node.resumeFrom?.snapshot || node.snapshot;
+	if (node.isLead() && node.layout && snapshot && node.hasListeners("didUpdate")) {
+		const { layoutBox: layout, measuredBox: measuredLayout } = node.layout;
+		const { animationType } = node.options;
+		const isShared = snapshot.source !== node.layout.source;
+		if (animationType === "size") eachAxis((axis) => {
+			const axisSnapshot = isShared ? snapshot.measuredBox[axis] : snapshot.layoutBox[axis];
+			const length = calcLength(axisSnapshot);
+			axisSnapshot.min = layout[axis].min;
+			axisSnapshot.max = axisSnapshot.min + length;
+		});
+		else if (animationType === "x" || animationType === "y") {
+			const snapAxis = animationType === "x" ? "y" : "x";
+			copyAxisInto(isShared ? snapshot.measuredBox[snapAxis] : snapshot.layoutBox[snapAxis], layout[snapAxis]);
+		} else if (shouldAnimatePositionOnly(animationType, snapshot.layoutBox, layout)) eachAxis((axis) => {
+			const axisSnapshot = isShared ? snapshot.measuredBox[axis] : snapshot.layoutBox[axis];
+			const length = calcLength(layout[axis]);
+			axisSnapshot.max = axisSnapshot.min + length;
+			/**
+			* Ensure relative target gets resized and rerendererd
+			*/
+			if (node.relativeTarget && !node.currentAnimation) {
+				node.isProjectionDirty = true;
+				node.relativeTarget[axis].max = node.relativeTarget[axis].min + length;
+			}
+		});
+		const layoutDelta = createDelta();
+		calcBoxDelta(layoutDelta, layout, snapshot.layoutBox);
+		const visualDelta = createDelta();
+		if (isShared) calcBoxDelta(visualDelta, node.applyTransform(measuredLayout, true), snapshot.measuredBox);
+		else calcBoxDelta(visualDelta, layout, snapshot.layoutBox);
+		const hasLayoutChanged = !isDeltaZero(layoutDelta);
+		let hasRelativeLayoutChanged = false;
+		if (!node.resumeFrom) {
+			const relativeParent = node.getClosestProjectingParent();
+			/**
+			* If the relativeParent is itself resuming from a different element then
+			* the relative snapshot is not relavent
+			*/
+			if (relativeParent && !relativeParent.resumeFrom) {
+				const { snapshot: parentSnapshot, layout: parentLayout } = relativeParent;
+				if (parentSnapshot && parentLayout) {
+					const anchor = node.options.layoutAnchor || void 0;
+					const relativeSnapshot = createBox();
+					calcRelativePosition(relativeSnapshot, snapshot.layoutBox, parentSnapshot.layoutBox, anchor);
+					const relativeLayout = createBox();
+					calcRelativePosition(relativeLayout, layout, parentLayout.layoutBox, anchor);
+					if (!boxEqualsRounded(relativeSnapshot, relativeLayout)) hasRelativeLayoutChanged = true;
+					if (relativeParent.options.layoutRoot) {
+						node.relativeTarget = relativeLayout;
+						node.relativeTargetOrigin = relativeSnapshot;
+						node.relativeParent = relativeParent;
+					}
+				}
+			}
+		}
+		node.notifyListeners("didUpdate", {
+			layout,
+			snapshot,
+			delta: visualDelta,
+			layoutDelta,
+			hasLayoutChanged,
+			hasRelativeLayoutChanged
+		});
+	} else if (node.isLead()) {
+		const { onExitComplete } = node.options;
+		onExitComplete && onExitComplete();
+	}
+	/**
+	* Clearing transition
+	* TODO: Investigate why this transition is being passed in as {type: false } from Framer
+	* and why we need it at all
+	*/
+	node.options.transition = void 0;
+}
+function propagateDirtyNodes(node) {
+	/**
+	* Increase debug counter for nodes encountered this frame
+	*/
+	if (statsBuffer.value) metrics.nodes++;
+	if (!node.parent) return;
+	/**
+	* If this node isn't projecting, propagate isProjectionDirty. It will have
+	* no performance impact but it will allow the next child that *is* projecting
+	* but *isn't* dirty to just check its parent to see if *any* ancestor needs
+	* correcting.
+	*/
+	if (!node.isProjecting()) node.isProjectionDirty = node.parent.isProjectionDirty;
+	/**
+	* Propagate isSharedProjectionDirty and isTransformDirty
+	* throughout the whole tree. A future revision can take another look at
+	* this but for safety we still recalcualte shared nodes.
+	*/
+	node.isSharedProjectionDirty || (node.isSharedProjectionDirty = Boolean(node.isProjectionDirty || node.parent.isProjectionDirty || node.parent.isSharedProjectionDirty));
+	node.isTransformDirty || (node.isTransformDirty = node.parent.isTransformDirty);
+}
+function cleanDirtyNodes(node) {
+	node.isProjectionDirty = node.isSharedProjectionDirty = node.isTransformDirty = false;
+}
+function clearSnapshot(node) {
+	node.clearSnapshot();
+}
+function clearMeasurements(node) {
+	node.clearMeasurements();
+}
+function forceLayoutMeasure(node) {
+	node.isLayoutDirty = true;
+	node.updateLayout();
+}
+function clearIsLayoutDirty(node) {
+	node.isLayoutDirty = false;
+}
+/**
+* When a node is animation-blocked (e.g. during drag) and its component
+* didn't re-render (memoized), willUpdate() is never called so there's
+* no snapshot. Use the previous layout as a snapshot and mark dirty so
+* resetTransform/updateLayout/notifyLayoutUpdate process it normally.
+*/
+function ensureDraggedNodesSnapshotted(node) {
+	if (node.isAnimationBlocked && node.layout && !node.isLayoutDirty) {
+		node.snapshot = node.layout;
+		node.isLayoutDirty = true;
+	}
+}
+function resetTransformStyle(node) {
+	const { visualElement } = node.options;
+	if (visualElement && visualElement.getProps().onBeforeLayoutMeasure) visualElement.notify("BeforeLayoutMeasure");
+	node.resetTransform();
+}
+function finishAnimation(node) {
+	node.finishAnimation();
+	node.targetDelta = node.relativeTarget = node.target = void 0;
+	node.isProjectionDirty = true;
+}
+function resolveTargetDelta(node) {
+	node.resolveTargetDelta();
+}
+function calcProjection(node) {
+	node.calcProjection();
+}
+function resetSkewAndRotation(node) {
+	node.resetSkewAndRotation();
+}
+function removeLeadSnapshots(stack) {
+	stack.removeLeadSnapshot();
+}
+function mixAxisDeltaLinear(output, delta, p) {
+	output.translate = mixNumber$1(delta.translate, 0, p);
+	output.scale = mixNumber$1(delta.scale, 1, p);
+	output.origin = delta.origin;
+	output.originPoint = delta.originPoint;
+}
+function mixAxis(output, from, to, p) {
+	output.min = mixNumber$1(from.min, to.min, p);
+	output.max = mixNumber$1(from.max, to.max, p);
+}
+function mixBox(output, from, to, p) {
+	mixAxis(output.x, from.x, to.x, p);
+	mixAxis(output.y, from.y, to.y, p);
+}
+function hasOpacityCrossfade(node) {
+	return node.animationValues && node.animationValues.opacityExit !== void 0;
+}
+var defaultLayoutTransition = {
+	duration: .45,
+	ease: [
+		.4,
+		0,
+		.1,
+		1
+	]
+};
+var userAgentContains = (string) => typeof navigator !== "undefined" && navigator.userAgent && navigator.userAgent.toLowerCase().includes(string);
+/**
+* Measured bounding boxes must be rounded in Safari and
+* left untouched in Chrome, otherwise non-integer layouts within scaled-up elements
+* can appear to jump.
+*/
+var roundPoint = userAgentContains("applewebkit/") && !userAgentContains("chrome/") ? Math.round : noop;
+function roundAxis(axis) {
+	axis.min = roundPoint(axis.min);
+	axis.max = roundPoint(axis.max);
+}
+function roundBox(box) {
+	roundAxis(box.x);
+	roundAxis(box.y);
+}
+function shouldAnimatePositionOnly(animationType, snapshot, layout) {
+	return animationType === "position" || animationType === "preserve-aspect" && !isNear(aspectRatio(snapshot), aspectRatio(layout), .2);
+}
+function checkNodeWasScrollRoot(node) {
+	return node !== node.root && node.scroll?.wasRoot;
+}
+// node_modules/motion-dom/dist/es/projection/node/DocumentProjectionNode.mjs
+var DocumentProjectionNode = createProjectionNode$1({
+	attachResizeListener: (ref, notify) => addDomEvent(ref, "resize", notify),
+	measureScroll: () => ({
+		x: document.documentElement.scrollLeft || document.body?.scrollLeft || 0,
+		y: document.documentElement.scrollTop || document.body?.scrollTop || 0
+	}),
+	checkIsScrollRoot: () => true
+});
+// node_modules/motion-dom/dist/es/projection/node/HTMLProjectionNode.mjs
+var rootProjectionNode = { current: void 0 };
+var HTMLProjectionNode = createProjectionNode$1({
+	measureScroll: (instance) => ({
+		x: instance.scrollLeft,
+		y: instance.scrollTop
+	}),
+	defaultParent: () => {
+		if (!rootProjectionNode.current) {
+			const documentNode = new DocumentProjectionNode({});
+			documentNode.mount(window);
+			documentNode.setOptions({ layoutScroll: true });
+			rootProjectionNode.current = documentNode;
+		}
+		return rootProjectionNode.current;
+	},
+	resetTransform: (instance, value) => {
+		instance.style.transform = value !== void 0 ? value : "none";
+	},
+	checkIsScrollRoot: (instance) => Boolean(window.getComputedStyle(instance).position === "fixed")
+});
+// node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs
+/**
+* @public
+*/
+var MotionConfigContext = (0, import_react.createContext)({
+	transformPagePoint: (p) => p,
+	isStatic: false,
+	reducedMotion: "never"
+});
+// node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence.mjs
+/**
+* When a component is the child of `AnimatePresence`, it can use `usePresence`
+* to access information about whether it's still present in the React tree.
+*
+* ```jsx
+* import { usePresence } from "framer-motion"
+*
+* export const Component = () => {
+*   const [isPresent, safeToRemove] = usePresence()
+*
+*   useEffect(() => {
+*     !isPresent && setTimeout(safeToRemove, 1000)
+*   }, [isPresent])
+*
+*   return <div />
+* }
+* ```
+*
+* If `isPresent` is `false`, it means that a component has been removed from the tree,
+* but `AnimatePresence` won't really remove it until `safeToRemove` has been called.
+*
+* @public
+*/
+function usePresence(subscribe = true) {
+	const context = (0, import_react.useContext)(PresenceContext);
+	if (context === null) return [true, null];
+	const { isPresent, onExitComplete, register } = context;
+	const id = (0, import_react.useId)();
+	(0, import_react.useEffect)(() => {
+		if (subscribe) return register(id);
+	}, [subscribe]);
+	const safeToRemove = (0, import_react.useCallback)(() => subscribe && onExitComplete && onExitComplete(id), [
+		id,
+		onExitComplete,
+		subscribe
+	]);
+	return !isPresent && onExitComplete ? [false, safeToRemove] : [true];
+}
+// node_modules/framer-motion/dist/es/context/LazyContext.mjs
+var LazyContext = (0, import_react.createContext)({ strict: false });
+// node_modules/framer-motion/dist/es/motion/features/definitions.mjs
+var featureProps = {
+	animation: [
+		"animate",
+		"variants",
+		"whileHover",
+		"whileTap",
+		"exit",
+		"whileInView",
+		"whileFocus",
+		"whileDrag"
+	],
+	exit: ["exit"],
+	drag: ["drag", "dragControls"],
+	focus: ["whileFocus"],
+	hover: [
+		"whileHover",
+		"onHoverStart",
+		"onHoverEnd"
+	],
+	tap: [
+		"whileTap",
+		"onTap",
+		"onTapStart",
+		"onTapCancel"
+	],
+	pan: [
+		"onPan",
+		"onPanStart",
+		"onPanSessionStart",
+		"onPanEnd"
+	],
+	inView: [
+		"whileInView",
+		"onViewportEnter",
+		"onViewportLeave"
+	],
+	layout: ["layout", "layoutId"]
+};
+var isInitialized = false;
+/**
+* Initialize feature definitions with isEnabled checks.
+* This must be called before any motion components are rendered.
+*/
+function initFeatureDefinitions() {
+	if (isInitialized) return;
+	const initialFeatureDefinitions = {};
+	for (const key in featureProps) initialFeatureDefinitions[key] = { isEnabled: (props) => featureProps[key].some((name) => !!props[name]) };
+	setFeatureDefinitions(initialFeatureDefinitions);
+	isInitialized = true;
+}
+/**
+* Get the current feature definitions, initializing if needed.
+*/
+function getInitializedFeatureDefinitions() {
+	initFeatureDefinitions();
+	return getFeatureDefinitions();
+}
+// node_modules/framer-motion/dist/es/motion/features/load-features.mjs
+function loadFeatures(features) {
+	const featureDefinitions = getInitializedFeatureDefinitions();
+	for (const key in features) featureDefinitions[key] = {
+		...featureDefinitions[key],
+		...features[key]
+	};
+	setFeatureDefinitions(featureDefinitions);
+}
+// node_modules/framer-motion/dist/es/motion/utils/valid-prop.mjs
+/**
+* A list of all valid MotionProps.
+*
+* @privateRemarks
+* This doesn't throw if a `MotionProp` name is missing - it should.
+*/
+var validMotionProps = /* @__PURE__ */ new Set([
+	"animate",
+	"exit",
+	"variants",
+	"initial",
+	"style",
+	"values",
+	"variants",
+	"transition",
+	"transformTemplate",
+	"custom",
+	"inherit",
+	"onBeforeLayoutMeasure",
+	"onAnimationStart",
+	"onAnimationComplete",
+	"onUpdate",
+	"onDragStart",
+	"onDrag",
+	"onDragEnd",
+	"onMeasureDragConstraints",
+	"onDirectionLock",
+	"onDragTransitionEnd",
+	"_dragX",
+	"_dragY",
+	"onHoverStart",
+	"onHoverEnd",
+	"onViewportEnter",
+	"onViewportLeave",
+	"globalTapTarget",
+	"propagate",
+	"ignoreStrict",
+	"viewport"
+]);
+/**
+* Check whether a prop name is a valid `MotionProp` key.
+*
+* @param key - Name of the property to check
+* @returns `true` is key is a valid `MotionProp`.
+*
+* @public
+*/
+function isValidMotionProp(key) {
+	return key.startsWith("while") || key.startsWith("drag") && key !== "draggable" || key.startsWith("layout") || key.startsWith("onTap") || key.startsWith("onPan") || key.startsWith("onLayout") || validMotionProps.has(key);
+}
+// __vite-optional-peer-dep:@emotion/is-prop-valid:framer-motion
+var is_prop_valid_framer_motion_exports = /* @__PURE__ */ __exportAll({ default: () => is_prop_valid_framer_motion_default });
+var is_prop_valid_framer_motion_default;
+var init_is_prop_valid_framer_motion = __esmMin((() => {
+	is_prop_valid_framer_motion_default = {};
+	throw new Error(`Could not resolve "@emotion/is-prop-valid" imported by "framer-motion". Is it installed?`);
+}));
+// node_modules/framer-motion/dist/es/render/dom/utils/filter-props.mjs
+var shouldForward = (key) => !isValidMotionProp(key);
+function loadExternalIsValidProp(isValidProp) {
+	if (typeof isValidProp !== "function") return;
+	shouldForward = (key) => key.startsWith("on") ? !isValidMotionProp(key) : isValidProp(key);
+}
+/**
+* Emotion and Styled Components both allow users to pass through arbitrary props to their components
+* to dynamically generate CSS. They both use the `@emotion/is-prop-valid` package to determine which
+* of these should be passed to the underlying DOM node.
+*
+* However, when styling a Motion component `styled(motion.div)`, both packages pass through *all* props
+* as it's seen as an arbitrary component rather than a DOM node. Motion only allows arbitrary props
+* passed through the `custom` prop so it doesn't *need* the payload or computational overhead of
+* `@emotion/is-prop-valid`, however to fix this problem we need to use it.
+*
+* By making it an optionalDependency we can offer this functionality only in the situations where it's
+* actually required.
+*/
+try {
+	loadExternalIsValidProp((init_is_prop_valid_framer_motion(), __toCommonJS(is_prop_valid_framer_motion_exports)).default);
+} catch {}
+function filterProps(props, isDom, forwardMotionProps) {
+	const filteredProps = {};
+	for (const key in props) {
+		/**
+		* values is considered a valid prop by Emotion, so if it's present
+		* this will be rendered out to the DOM unless explicitly filtered.
+		*
+		* We check the type as it could be used with the `feColorMatrix`
+		* element, which we support.
+		*/
+		if (key === "values" && typeof props.values === "object") continue;
+		if (isMotionValue(props[key])) continue;
+		if (shouldForward(key) || forwardMotionProps === true && isValidMotionProp(key) || !isDom && !isValidMotionProp(key) || props["draggable"] && key.startsWith("onDrag")) filteredProps[key] = props[key];
+	}
+	return filteredProps;
+}
+// node_modules/framer-motion/dist/es/context/MotionContext/index.mjs
+var MotionContext = /* @__PURE__ */ (0, import_react.createContext)({});
+// node_modules/framer-motion/dist/es/context/MotionContext/utils.mjs
+function getCurrentTreeVariants(props, context) {
+	if (isControllingVariants(props)) {
+		const { initial, animate } = props;
+		return {
+			initial: initial === false || isVariantLabel(initial) ? initial : void 0,
+			animate: isVariantLabel(animate) ? animate : void 0
+		};
+	}
+	return props.inherit !== false ? context : {};
+}
+// node_modules/framer-motion/dist/es/context/MotionContext/create.mjs
+function useCreateMotionContext(props) {
+	const { initial, animate } = getCurrentTreeVariants(props, (0, import_react.useContext)(MotionContext));
+	return (0, import_react.useMemo)(() => ({
+		initial,
+		animate
+	}), [variantLabelsAsDependency(initial), variantLabelsAsDependency(animate)]);
+}
+function variantLabelsAsDependency(prop) {
+	return Array.isArray(prop) ? prop.join(" ") : prop;
+}
+// node_modules/framer-motion/dist/es/render/html/utils/create-render-state.mjs
+var createHtmlRenderState = () => ({
+	style: {},
+	transform: {},
+	transformOrigin: {},
+	vars: {}
+});
+// node_modules/framer-motion/dist/es/render/html/use-props.mjs
+function copyRawValuesOnly(target, source, props) {
+	for (const key in source) if (!isMotionValue(source[key]) && !isForcedMotionValue(key, props)) target[key] = source[key];
+}
+function useInitialMotionValues({ transformTemplate }, visualState) {
+	return (0, import_react.useMemo)(() => {
+		const state = createHtmlRenderState();
+		buildHTMLStyles(state, visualState, transformTemplate);
+		return Object.assign({}, state.vars, state.style);
+	}, [visualState]);
+}
+function useStyle(props, visualState) {
+	const styleProp = props.style || {};
+	const style = {};
+	/**
+	* Copy non-Motion Values straight into style
+	*/
+	copyRawValuesOnly(style, styleProp, props);
+	Object.assign(style, useInitialMotionValues(props, visualState));
+	return style;
+}
+function useHTMLProps(props, visualState) {
+	const htmlProps = {};
+	const style = useStyle(props, visualState);
+	if (props.drag && props.dragListener !== false) {
+		htmlProps.draggable = false;
+		style.userSelect = style.WebkitUserSelect = style.WebkitTouchCallout = "none";
+		style.touchAction = props.drag === true ? "none" : `pan-${props.drag === "x" ? "y" : "x"}`;
+	}
+	if (props.tabIndex === void 0 && (props.onTap || props.onTapStart || props.whileTap)) htmlProps.tabIndex = 0;
+	htmlProps.style = style;
+	return htmlProps;
+}
+// node_modules/framer-motion/dist/es/render/svg/utils/create-render-state.mjs
+var createSvgRenderState = () => ({
+	...createHtmlRenderState(),
+	attrs: {}
+});
+// node_modules/framer-motion/dist/es/render/svg/use-props.mjs
+function useSVGProps(props, visualState, _isStatic, Component) {
+	const visualProps = (0, import_react.useMemo)(() => {
+		const state = createSvgRenderState();
+		buildSVGAttrs(state, visualState, isSVGTag(Component), props.transformTemplate, props.style);
+		return {
+			...state.attrs,
+			style: { ...state.style }
+		};
+	}, [visualState]);
+	if (props.style) {
+		const rawStyles = {};
+		copyRawValuesOnly(rawStyles, props.style, props);
+		visualProps.style = {
+			...rawStyles,
+			...visualProps.style
+		};
+	}
+	return visualProps;
+}
+// node_modules/framer-motion/dist/es/render/svg/lowercase-elements.mjs
+/**
+* We keep these listed separately as we use the lowercase tag names as part
+* of the runtime bundle to detect SVG components
+*/
+var lowercaseSVGElements = [
+	"animate",
+	"circle",
+	"defs",
+	"desc",
+	"ellipse",
+	"g",
+	"image",
+	"line",
+	"filter",
+	"marker",
+	"mask",
+	"metadata",
+	"path",
+	"pattern",
+	"polygon",
+	"polyline",
+	"rect",
+	"stop",
+	"switch",
+	"symbol",
+	"svg",
+	"text",
+	"tspan",
+	"use",
+	"view"
+];
+// node_modules/framer-motion/dist/es/render/dom/utils/is-svg-component.mjs
+function isSVGComponent(Component) {
+	if (typeof Component !== "string" || Component.includes("-")) return false;
+	else if (lowercaseSVGElements.indexOf(Component) > -1 || /[A-Z]/u.test(Component)) return true;
+	return false;
+}
+// node_modules/framer-motion/dist/es/render/dom/use-render.mjs
+function useRender(Component, props, ref, { latestValues }, isStatic, forwardMotionProps = false, isSVG) {
+	const visualProps = (isSVG ?? isSVGComponent(Component) ? useSVGProps : useHTMLProps)(props, latestValues, isStatic, Component);
+	const filteredProps = filterProps(props, typeof Component === "string", forwardMotionProps);
+	const elementProps = Component !== import_react.Fragment ? {
+		...filteredProps,
+		...visualProps,
+		ref
+	} : {};
+	/**
+	* If component has been handed a motion value as its child,
+	* memoise its initial value and render that. Subsequent updates
+	* will be handled by the onChange handler
+	*/
+	const { children } = props;
+	const renderedChildren = (0, import_react.useMemo)(() => isMotionValue(children) ? children.get() : children, [children]);
+	return (0, import_react.createElement)(Component, {
+		...elementProps,
+		children: renderedChildren
+	});
+}
+// node_modules/framer-motion/dist/es/motion/utils/use-visual-state.mjs
+function makeState({ scrapeMotionValuesFromProps, createRenderState }, props, context, presenceContext) {
+	return {
+		latestValues: makeLatestValues(props, context, presenceContext, scrapeMotionValuesFromProps),
+		renderState: createRenderState()
+	};
+}
+function makeLatestValues(props, context, presenceContext, scrapeMotionValues) {
+	const values = {};
+	const motionValues = scrapeMotionValues(props, {});
+	for (const key in motionValues) values[key] = resolveMotionValue(motionValues[key]);
+	let { initial, animate } = props;
+	const isControllingVariants$1 = isControllingVariants(props);
+	const isVariantNode$1 = isVariantNode(props);
+	if (context && isVariantNode$1 && !isControllingVariants$1 && props.inherit !== false) {
+		if (initial === void 0) initial = context.initial;
+		if (animate === void 0) animate = context.animate;
+	}
+	let isInitialAnimationBlocked = presenceContext ? presenceContext.initial === false : false;
+	isInitialAnimationBlocked = isInitialAnimationBlocked || initial === false;
+	const variantToSet = isInitialAnimationBlocked ? animate : initial;
+	if (variantToSet && typeof variantToSet !== "boolean" && !isAnimationControls(variantToSet)) {
+		const list = Array.isArray(variantToSet) ? variantToSet : [variantToSet];
+		for (let i = 0; i < list.length; i++) {
+			const resolved = resolveVariantFromProps(props, list[i]);
+			if (resolved) {
+				const { transitionEnd, transition, ...target } = resolved;
+				for (const key in target) {
+					let valueTarget = target[key];
+					if (Array.isArray(valueTarget)) {
+						/**
+						* Take final keyframe if the initial animation is blocked because
+						* we want to initialise at the end of that blocked animation.
+						*/
+						const index = isInitialAnimationBlocked ? valueTarget.length - 1 : 0;
+						valueTarget = valueTarget[index];
+					}
+					if (valueTarget !== null) values[key] = valueTarget;
+				}
+				for (const key in transitionEnd) values[key] = transitionEnd[key];
+			}
+		}
+	}
+	return values;
+}
+var makeUseVisualState = (config) => (props, isStatic) => {
+	const context = (0, import_react.useContext)(MotionContext);
+	const presenceContext = (0, import_react.useContext)(PresenceContext);
+	const make = () => makeState(config, props, context, presenceContext);
+	return isStatic ? make() : useConstant(make);
+};
+// node_modules/framer-motion/dist/es/render/html/use-html-visual-state.mjs
+var useHTMLVisualState = /*@__PURE__*/ makeUseVisualState({
+	scrapeMotionValuesFromProps: scrapeMotionValuesFromProps$1,
+	createRenderState: createHtmlRenderState
+});
+// node_modules/framer-motion/dist/es/render/svg/use-svg-visual-state.mjs
+var useSVGVisualState = /*@__PURE__*/ makeUseVisualState({
+	scrapeMotionValuesFromProps,
+	createRenderState: createSvgRenderState
+});
+// node_modules/framer-motion/dist/es/motion/utils/symbol.mjs
+var motionComponentSymbol = Symbol.for("motionComponentSymbol");
+// node_modules/framer-motion/dist/es/motion/utils/use-motion-ref.mjs
+/**
+* Creates a ref function that, when called, hydrates the provided
+* external ref and VisualElement.
+*/
+function useMotionRef(visualState, visualElement, externalRef) {
+	/**
+	* Store externalRef in a ref to avoid including it in the useCallback
+	* dependency array. Including externalRef in dependencies causes issues
+	* with libraries like Radix UI that create new callback refs on each render
+	* when using asChild - this would cause the callback to be recreated,
+	* triggering element remounts and breaking AnimatePresence exit animations.
+	*/
+	const externalRefContainer = (0, import_react.useRef)(externalRef);
+	(0, import_react.useInsertionEffect)(() => {
+		externalRefContainer.current = externalRef;
+	});
+	const refCleanup = (0, import_react.useRef)(null);
+	return (0, import_react.useCallback)((instance) => {
+		if (instance) visualState.onMount?.(instance);
+		if (visualElement) instance ? visualElement.mount(instance) : visualElement.unmount();
+		const ref = externalRefContainer.current;
+		if (typeof ref === "function") {
+			if (instance) {
+				const cleanup = ref(instance);
+				if (typeof cleanup === "function") refCleanup.current = cleanup;
+			} else if (refCleanup.current) {
+				refCleanup.current();
+				refCleanup.current = null;
+			} else ref(instance);
+		} else if (ref) ref.current = instance;
+	}, [visualElement]);
+}
+// node_modules/framer-motion/dist/es/context/SwitchLayoutGroupContext.mjs
+/**
+* Internal, exported only for usage in Framer
+*/
+var SwitchLayoutGroupContext = (0, import_react.createContext)({});
+// node_modules/framer-motion/dist/es/utils/is-ref-object.mjs
+function isRefObject(ref) {
+	return ref && typeof ref === "object" && Object.prototype.hasOwnProperty.call(ref, "current");
+}
+// node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs
+function useVisualElement(Component, visualState, props, createVisualElement, ProjectionNodeConstructor, isSVG) {
+	const { visualElement: parent } = (0, import_react.useContext)(MotionContext);
+	const lazyContext = (0, import_react.useContext)(LazyContext);
+	const presenceContext = (0, import_react.useContext)(PresenceContext);
+	const motionConfig = (0, import_react.useContext)(MotionConfigContext);
+	const reducedMotionConfig = motionConfig.reducedMotion;
+	const skipAnimations = motionConfig.skipAnimations;
+	const visualElementRef = (0, import_react.useRef)(null);
+	/**
+	* Track whether the component has been through React's commit phase.
+	* Used to detect when LazyMotion features load after the component has mounted.
+	*/
+	const hasMountedOnce = (0, import_react.useRef)(false);
+	/**
+	* If we haven't preloaded a renderer, check to see if we have one lazy-loaded
+	*/
+	createVisualElement = createVisualElement || lazyContext.renderer;
+	if (!visualElementRef.current && createVisualElement) {
+		visualElementRef.current = createVisualElement(Component, {
+			visualState,
+			parent,
+			props,
+			presenceContext,
+			blockInitialAnimation: presenceContext ? presenceContext.initial === false : false,
+			reducedMotionConfig,
+			skipAnimations,
+			isSVG
+		});
+		/**
+		* If the component has already mounted before features loaded (e.g. via
+		* LazyMotion with async feature loading), we need to force the initial
+		* animation to run. Otherwise state changes that occurred before features
+		* loaded will be lost and the element will snap to its final state.
+		*/
+		if (hasMountedOnce.current && visualElementRef.current) visualElementRef.current.manuallyAnimateOnMount = true;
+	}
+	const visualElement = visualElementRef.current;
+	/**
+	* Load Motion gesture and animation features. These are rendered as renderless
+	* components so each feature can optionally make use of React lifecycle methods.
+	*/
+	const initialLayoutGroupConfig = (0, import_react.useContext)(SwitchLayoutGroupContext);
+	if (visualElement && !visualElement.projection && ProjectionNodeConstructor && (visualElement.type === "html" || visualElement.type === "svg")) createProjectionNode(visualElementRef.current, props, ProjectionNodeConstructor, initialLayoutGroupConfig);
+	const isMounted = (0, import_react.useRef)(false);
+	(0, import_react.useInsertionEffect)(() => {
+		/**
+		* Check the component has already mounted before calling
+		* `update` unnecessarily. This ensures we skip the initial update.
+		*/
+		if (visualElement && isMounted.current) visualElement.update(props, presenceContext);
+	});
+	/**
+	* Cache this value as we want to know whether HandoffAppearAnimations
+	* was present on initial render - it will be deleted after this.
+	*/
+	const optimisedAppearId = props[optimizedAppearDataAttribute];
+	const wantsHandoff = (0, import_react.useRef)(Boolean(optimisedAppearId) && typeof window !== "undefined" && !window.MotionHandoffIsComplete?.(optimisedAppearId) && window.MotionHasOptimisedAnimation?.(optimisedAppearId));
+	useIsomorphicLayoutEffect(() => {
+		/**
+		* Track that this component has mounted. This is used to detect when
+		* LazyMotion features load after the component has already committed.
+		*/
+		hasMountedOnce.current = true;
+		if (!visualElement) return;
+		isMounted.current = true;
+		window.MotionIsMounted = true;
+		visualElement.updateFeatures();
+		visualElement.scheduleRenderMicrotask();
+		/**
+		* Ideally this function would always run in a useEffect.
+		*
+		* However, if we have optimised appear animations to handoff from,
+		* it needs to happen synchronously to ensure there's no flash of
+		* incorrect styles in the event of a hydration error.
+		*
+		* So if we detect a situtation where optimised appear animations
+		* are running, we use useLayoutEffect to trigger animations.
+		*/
+		if (wantsHandoff.current && visualElement.animationState) visualElement.animationState.animateChanges();
+	});
+	(0, import_react.useEffect)(() => {
+		if (!visualElement) return;
+		if (!wantsHandoff.current && visualElement.animationState) visualElement.animationState.animateChanges();
+		if (wantsHandoff.current) {
+			queueMicrotask(() => {
+				window.MotionHandoffMarkAsComplete?.(optimisedAppearId);
+			});
+			wantsHandoff.current = false;
+		}
+		/**
+		* Now we've finished triggering animations for this element we
+		* can wipe the enteringChildren set for the next render.
+		*/
+		visualElement.enteringChildren = void 0;
+	});
+	return visualElement;
+}
+function createProjectionNode(visualElement, props, ProjectionNodeConstructor, initialPromotionConfig) {
+	const { layoutId, layout, drag, dragConstraints, layoutScroll, layoutRoot, layoutAnchor, layoutCrossfade } = props;
+	visualElement.projection = new ProjectionNodeConstructor(visualElement.latestValues, props["data-framer-portal-id"] ? void 0 : getClosestProjectingNode(visualElement.parent));
+	visualElement.projection.setOptions({
+		layoutId,
+		layout,
+		alwaysMeasureLayout: Boolean(drag) || dragConstraints && isRefObject(dragConstraints),
+		visualElement,
+		/**
+		* TODO: Update options in an effect. This could be tricky as it'll be too late
+		* to update by the time layout animations run.
+		* We also need to fix this safeToRemove by linking it up to the one returned by usePresence,
+		* ensuring it gets called if there's no potential layout animations.
+		*
+		*/
+		animationType: typeof layout === "string" ? layout : "both",
+		initialPromotionConfig,
+		crossfade: layoutCrossfade,
+		layoutScroll,
+		layoutRoot,
+		layoutAnchor
+	});
+}
+function getClosestProjectingNode(visualElement) {
+	if (!visualElement) return void 0;
+	return visualElement.options.allowProjection !== false ? visualElement.projection : getClosestProjectingNode(visualElement.parent);
+}
+// node_modules/framer-motion/dist/es/motion/index.mjs
+/**
+* Create a `motion` component.
+*
+* This function accepts a Component argument, which can be either a string (ie "div"
+* for `motion.div`), or an actual React component.
+*
+* Alongside this is a config option which provides a way of rendering the provided
+* component "offline", or outside the React render cycle.
+*/
+function createMotionComponent(Component, { forwardMotionProps = false, type } = {}, preloadedFeatures, createVisualElement) {
+	preloadedFeatures && loadFeatures(preloadedFeatures);
+	/**
+	* Determine whether to use SVG or HTML rendering based on:
+	* 1. Explicit `type` option (highest priority)
+	* 2. Auto-detection via `isSVGComponent`
+	*/
+	const isSVG = type ? type === "svg" : isSVGComponent(Component);
+	const useVisualState = isSVG ? useSVGVisualState : useHTMLVisualState;
+	function MotionDOMComponent(props, externalRef) {
+		/**
+		* If we need to measure the element we load this functionality in a
+		* separate class component in order to gain access to getSnapshotBeforeUpdate.
+		*/
+		let MeasureLayout;
+		const configAndProps = {
+			...(0, import_react.useContext)(MotionConfigContext),
+			...props,
+			layoutId: useLayoutId(props)
+		};
+		const { isStatic } = configAndProps;
+		const context = useCreateMotionContext(props);
+		const visualState = useVisualState(props, isStatic);
+		if (!isStatic && typeof window !== "undefined") {
+			useStrictMode(configAndProps, preloadedFeatures);
+			const layoutProjection = getProjectionFunctionality(configAndProps);
+			MeasureLayout = layoutProjection.MeasureLayout;
+			/**
+			* Create a VisualElement for this component. A VisualElement provides a common
+			* interface to renderer-specific APIs (ie DOM/Three.js etc) as well as
+			* providing a way of rendering to these APIs outside of the React render loop
+			* for more performant animations and interactions
+			*/
+			context.visualElement = useVisualElement(Component, visualState, configAndProps, createVisualElement, layoutProjection.ProjectionNode, isSVG);
+		}
+		/**
+		* The mount order and hierarchy is specific to ensure our element ref
+		* is hydrated by the time features fire their effects.
+		*/
+		return (0, import_jsx_runtime.jsxs)(MotionContext.Provider, {
+			value: context,
+			children: [MeasureLayout && context.visualElement ? (0, import_jsx_runtime.jsx)(MeasureLayout, {
+				visualElement: context.visualElement,
+				...configAndProps
+			}) : null, useRender(Component, props, useMotionRef(visualState, context.visualElement, externalRef), visualState, isStatic, forwardMotionProps, isSVG)]
+		});
+	}
+	MotionDOMComponent.displayName = `motion.${typeof Component === "string" ? Component : `create(${Component.displayName ?? Component.name ?? ""})`}`;
+	const ForwardRefMotionComponent = (0, import_react.forwardRef)(MotionDOMComponent);
+	ForwardRefMotionComponent[motionComponentSymbol] = Component;
+	return ForwardRefMotionComponent;
+}
+function useLayoutId({ layoutId }) {
+	const layoutGroupId = (0, import_react.useContext)(LayoutGroupContext).id;
+	return layoutGroupId && layoutId !== void 0 ? layoutGroupId + "-" + layoutId : layoutId;
+}
+function useStrictMode(configAndProps, preloadedFeatures) {
+	(0, import_react.useContext)(LazyContext).strict;
+}
+function getProjectionFunctionality(props) {
+	const { drag, layout } = getInitializedFeatureDefinitions();
+	if (!drag && !layout) return {};
+	const combined = {
+		...drag,
+		...layout
+	};
+	return {
+		MeasureLayout: drag?.isEnabled(props) || layout?.isEnabled(props) ? combined.MeasureLayout : void 0,
+		ProjectionNode: combined.ProjectionNode
+	};
+}
+// node_modules/framer-motion/dist/es/render/components/create-proxy.mjs
+function createMotionProxy(preloadedFeatures, createVisualElement) {
+	if (typeof Proxy === "undefined") return createMotionComponent;
+	/**
+	* A cache of generated `motion` components, e.g `motion.div`, `motion.input` etc.
+	* Rather than generating them anew every render.
+	*/
+	const componentCache = /* @__PURE__ */ new Map();
+	const factory = (Component, options) => {
+		return createMotionComponent(Component, options, preloadedFeatures, createVisualElement);
+	};
+	/**
+	* Support for deprecated`motion(Component)` pattern
+	*/
+	const deprecatedFactoryFunction = (Component, options) => {
+		return factory(Component, options);
+	};
+	return new Proxy(deprecatedFactoryFunction, { 
+	/**
+	* Called when `motion` is referenced with a prop: `motion.div`, `motion.input` etc.
+	* The prop name is passed through as `key` and we can use that to generate a `motion`
+	* DOM component with that name.
+	*/
+get: (_target, key) => {
+		if (key === "create") return factory;
+		/**
+		* If this element doesn't exist in the component cache, create it and cache.
+		*/
+		if (!componentCache.has(key)) componentCache.set(key, createMotionComponent(key, void 0, preloadedFeatures, createVisualElement));
+		return componentCache.get(key);
+	} });
+}
+// node_modules/framer-motion/dist/es/render/dom/create-visual-element.mjs
+var createDomVisualElement = (Component, options) => {
+	return options.isSVG ?? isSVGComponent(Component) ? new SVGVisualElement(options) : new HTMLVisualElement(options, { allowProjection: Component !== import_react.Fragment });
+};
+// node_modules/framer-motion/dist/es/motion/features/animation/index.mjs
+var AnimationFeature = class extends Feature {
+	/**
+	* We dynamically generate the AnimationState manager as it contains a reference
+	* to the underlying animation library. We only want to load that if we load this,
+	* so people can optionally code split it out using the `m` component.
+	*/
+	constructor(node) {
+		super(node);
+		node.animationState || (node.animationState = createAnimationState(node));
+	}
+	updateAnimationControlsSubscription() {
+		const { animate } = this.node.getProps();
+		if (isAnimationControls(animate)) this.unmountControls = animate.subscribe(this.node);
+	}
+	/**
+	* Subscribe any provided AnimationControls to the component's VisualElement
+	*/
+	mount() {
+		this.updateAnimationControlsSubscription();
+	}
+	update() {
+		const { animate } = this.node.getProps();
+		const { animate: prevAnimate } = this.node.prevProps || {};
+		if (animate !== prevAnimate) this.updateAnimationControlsSubscription();
+	}
+	unmount() {
+		this.node.animationState.reset();
+		this.unmountControls?.();
+	}
+};
+// node_modules/framer-motion/dist/es/motion/features/animation/exit.mjs
+var id = 0;
+var ExitAnimationFeature = class extends Feature {
+	constructor() {
+		super(...arguments);
+		this.id = id++;
+		this.isExitComplete = false;
+	}
+	update() {
+		if (!this.node.presenceContext) return;
+		const { isPresent, onExitComplete } = this.node.presenceContext;
+		const { isPresent: prevIsPresent } = this.node.prevPresenceContext || {};
+		if (!this.node.animationState || isPresent === prevIsPresent) return;
+		if (isPresent && prevIsPresent === false) {
+			/**
+			* When re-entering, if the exit animation already completed
+			* (element is at rest), reset to initial values so the enter
+			* animation replays from the correct position.
+			*/
+			if (this.isExitComplete) {
+				const { initial, custom } = this.node.getProps();
+				if (typeof initial === "string" || typeof initial === "object" && initial !== null && !Array.isArray(initial)) {
+					const resolved = resolveVariant(this.node, initial, custom);
+					if (resolved) {
+						const { transition, transitionEnd, ...target } = resolved;
+						for (const key in target) this.node.getValue(key)?.jump(target[key]);
+					}
+				}
+				this.node.animationState.reset();
+				this.node.animationState.animateChanges();
+			} else this.node.animationState.setActive("exit", false);
+			this.isExitComplete = false;
+			return;
+		}
+		const exitAnimation = this.node.animationState.setActive("exit", !isPresent);
+		if (onExitComplete && !isPresent) exitAnimation.then(() => {
+			this.isExitComplete = true;
+			onExitComplete(this.id);
+		});
+	}
+	mount() {
+		const { register, onExitComplete } = this.node.presenceContext || {};
+		if (onExitComplete) onExitComplete(this.id);
+		if (register) this.unmount = register(this.id);
+	}
+	unmount() {}
+};
+// node_modules/framer-motion/dist/es/motion/features/animations.mjs
+var animations = {
+	animation: { Feature: AnimationFeature },
+	exit: { Feature: ExitAnimationFeature }
+};
+// node_modules/framer-motion/dist/es/events/event-info.mjs
+function extractEventInfo(event) {
+	return { point: {
+		x: event.pageX,
+		y: event.pageY
+	} };
+}
+var addPointerInfo = (handler) => (event) => isPrimaryPointer(event) && handler(event, extractEventInfo(event));
+// node_modules/framer-motion/dist/es/events/add-pointer-event.mjs
+function addPointerEvent(target, eventName, handler, options) {
+	return addDomEvent(target, eventName, addPointerInfo(handler), options);
+}
+// node_modules/framer-motion/dist/es/utils/get-context-window.mjs
+var getContextWindow = ({ current }) => {
+	return current ? current.ownerDocument.defaultView : null;
+};
+// node_modules/framer-motion/dist/es/utils/distance.mjs
+var distance = (a, b) => Math.abs(a - b);
+function distance2D(a, b) {
+	const xDelta = distance(a.x, b.x);
+	const yDelta = distance(a.y, b.y);
+	return Math.sqrt(xDelta ** 2 + yDelta ** 2);
+}
+// node_modules/framer-motion/dist/es/gestures/pan/PanSession.mjs
+var overflowStyles = /*#__PURE__*/ new Set(["auto", "scroll"]);
+/**
+* @internal
+*/
+var PanSession = class {
+	constructor(event, handlers, { transformPagePoint, contextWindow = window, dragSnapToOrigin = false, distanceThreshold = 3, element } = {}) {
+		/**
+		* @internal
+		*/
+		this.startEvent = null;
+		/**
+		* @internal
+		*/
+		this.lastMoveEvent = null;
+		/**
+		* @internal
+		*/
+		this.lastMoveEventInfo = null;
+		/**
+		* Raw (untransformed) event info, re-transformed each frame
+		* so transformPagePoint sees the current parent matrix.
+		* @internal
+		*/
+		this.lastRawMoveEventInfo = null;
+		/**
+		* @internal
+		*/
+		this.handlers = {};
+		/**
+		* @internal
+		*/
+		this.contextWindow = window;
+		/**
+		* Scroll positions of scrollable ancestors and window.
+		* @internal
+		*/
+		this.scrollPositions = /* @__PURE__ */ new Map();
+		/**
+		* Cleanup function for scroll listeners.
+		* @internal
+		*/
+		this.removeScrollListeners = null;
+		this.onElementScroll = (event) => {
+			this.handleScroll(event.target);
+		};
+		this.onWindowScroll = () => {
+			this.handleScroll(window);
+		};
+		this.updatePoint = () => {
+			if (!(this.lastMoveEvent && this.lastMoveEventInfo)) return;
+			if (this.lastRawMoveEventInfo) this.lastMoveEventInfo = transformPoint(this.lastRawMoveEventInfo, this.transformPagePoint);
+			const info = getPanInfo(this.lastMoveEventInfo, this.history);
+			const isPanStarted = this.startEvent !== null;
+			const isDistancePastThreshold = distance2D(info.offset, {
+				x: 0,
+				y: 0
+			}) >= this.distanceThreshold;
+			if (!isPanStarted && !isDistancePastThreshold) return;
+			const { point } = info;
+			const { timestamp } = frameData;
+			this.history.push({
+				...point,
+				timestamp
+			});
+			const { onStart, onMove } = this.handlers;
+			if (!isPanStarted) {
+				onStart && onStart(this.lastMoveEvent, info);
+				this.startEvent = this.lastMoveEvent;
+			}
+			onMove && onMove(this.lastMoveEvent, info);
+		};
+		this.handlePointerMove = (event, info) => {
+			this.lastMoveEvent = event;
+			this.lastRawMoveEventInfo = info;
+			this.lastMoveEventInfo = transformPoint(info, this.transformPagePoint);
+			frame.update(this.updatePoint, true);
+		};
+		this.handlePointerUp = (event, info) => {
+			this.end();
+			const { onEnd, onSessionEnd, resumeAnimation } = this.handlers;
+			if (this.dragSnapToOrigin || !this.startEvent) resumeAnimation && resumeAnimation();
+			if (!(this.lastMoveEvent && this.lastMoveEventInfo)) return;
+			const panInfo = getPanInfo(event.type === "pointercancel" ? this.lastMoveEventInfo : transformPoint(info, this.transformPagePoint), this.history);
+			if (this.startEvent && onEnd) onEnd(event, panInfo);
+			onSessionEnd && onSessionEnd(event, panInfo);
+		};
+		if (!isPrimaryPointer(event)) return;
+		this.dragSnapToOrigin = dragSnapToOrigin;
+		this.handlers = handlers;
+		this.transformPagePoint = transformPagePoint;
+		this.distanceThreshold = distanceThreshold;
+		this.contextWindow = contextWindow || window;
+		const initialInfo = transformPoint(extractEventInfo(event), this.transformPagePoint);
+		const { point } = initialInfo;
+		const { timestamp } = frameData;
+		this.history = [{
+			...point,
+			timestamp
+		}];
+		const { onSessionStart } = handlers;
+		onSessionStart && onSessionStart(event, getPanInfo(initialInfo, this.history));
+		const eventOptions = {
+			passive: true,
+			capture: true
+		};
+		this.removeListeners = pipe(addPointerEvent(this.contextWindow, "pointermove", this.handlePointerMove, eventOptions), addPointerEvent(this.contextWindow, "pointerup", this.handlePointerUp, eventOptions), addPointerEvent(this.contextWindow, "pointercancel", this.handlePointerUp, eventOptions));
+		if (element) this.startScrollTracking(element);
+	}
+	/**
+	* Start tracking scroll on ancestors and window.
+	*/
+	startScrollTracking(element) {
+		let current = element.parentElement;
+		while (current) {
+			const style = getComputedStyle(current);
+			if (overflowStyles.has(style.overflowX) || overflowStyles.has(style.overflowY)) this.scrollPositions.set(current, {
+				x: current.scrollLeft,
+				y: current.scrollTop
+			});
+			current = current.parentElement;
+		}
+		this.scrollPositions.set(window, {
+			x: window.scrollX,
+			y: window.scrollY
+		});
+		window.addEventListener("scroll", this.onElementScroll, { capture: true });
+		window.addEventListener("scroll", this.onWindowScroll);
+		this.removeScrollListeners = () => {
+			window.removeEventListener("scroll", this.onElementScroll, { capture: true });
+			window.removeEventListener("scroll", this.onWindowScroll);
+		};
+	}
+	/**
+	* Handle scroll compensation during drag.
+	*
+	* For element scroll: adjusts history origin since pageX/pageY doesn't change.
+	* For window scroll: adjusts lastMoveEventInfo since pageX/pageY would change.
+	*/
+	handleScroll(target) {
+		const initial = this.scrollPositions.get(target);
+		if (!initial) return;
+		const isWindow = target === window;
+		const current = isWindow ? {
+			x: window.scrollX,
+			y: window.scrollY
+		} : {
+			x: target.scrollLeft,
+			y: target.scrollTop
+		};
+		const delta = {
+			x: current.x - initial.x,
+			y: current.y - initial.y
+		};
+		if (delta.x === 0 && delta.y === 0) return;
+		if (isWindow) {
+			if (this.lastMoveEventInfo) {
+				this.lastMoveEventInfo.point.x += delta.x;
+				this.lastMoveEventInfo.point.y += delta.y;
+			}
+		} else if (this.history.length > 0) {
+			this.history[0].x -= delta.x;
+			this.history[0].y -= delta.y;
+		}
+		this.scrollPositions.set(target, current);
+		frame.update(this.updatePoint, true);
+	}
+	updateHandlers(handlers) {
+		this.handlers = handlers;
+	}
+	end() {
+		this.removeListeners && this.removeListeners();
+		this.removeScrollListeners && this.removeScrollListeners();
+		this.scrollPositions.clear();
+		cancelFrame(this.updatePoint);
+	}
+};
+function transformPoint(info, transformPagePoint) {
+	return transformPagePoint ? { point: transformPagePoint(info.point) } : info;
+}
+function subtractPoint(a, b) {
+	return {
+		x: a.x - b.x,
+		y: a.y - b.y
+	};
+}
+function getPanInfo({ point }, history) {
+	return {
+		point,
+		delta: subtractPoint(point, lastDevicePoint(history)),
+		offset: subtractPoint(point, startDevicePoint(history)),
+		velocity: getVelocity(history, .1)
+	};
+}
+function startDevicePoint(history) {
+	return history[0];
+}
+function lastDevicePoint(history) {
+	return history[history.length - 1];
+}
+function getVelocity(history, timeDelta) {
+	if (history.length < 2) return {
+		x: 0,
+		y: 0
+	};
+	let i = history.length - 1;
+	let timestampedPoint = null;
+	const lastPoint = lastDevicePoint(history);
+	while (i >= 0) {
+		timestampedPoint = history[i];
+		if (lastPoint.timestamp - timestampedPoint.timestamp > /* @__PURE__ */ secondsToMilliseconds(timeDelta)) break;
+		i--;
+	}
+	if (!timestampedPoint) return {
+		x: 0,
+		y: 0
+	};
+	/**
+	* If the selected point is the pointer-down origin (history[0]),
+	* there are better movement points available, and the time gap
+	* is suspiciously large (>2x timeDelta), use the next point instead.
+	* This prevents stale pointer-down points from diluting velocity
+	* in hold-then-flick gestures.
+	*/
+	if (timestampedPoint === history[0] && history.length > 2 && lastPoint.timestamp - timestampedPoint.timestamp > /* @__PURE__ */ secondsToMilliseconds(timeDelta) * 2) timestampedPoint = history[1];
+	const time = /* @__PURE__ */ millisecondsToSeconds(lastPoint.timestamp - timestampedPoint.timestamp);
+	if (time === 0) return {
+		x: 0,
+		y: 0
+	};
+	const currentVelocity = {
+		x: (lastPoint.x - timestampedPoint.x) / time,
+		y: (lastPoint.y - timestampedPoint.y) / time
+	};
+	if (currentVelocity.x === 1e400) currentVelocity.x = 0;
+	if (currentVelocity.y === 1e400) currentVelocity.y = 0;
+	return currentVelocity;
+}
+// node_modules/framer-motion/dist/es/gestures/drag/utils/constraints.mjs
+/**
+* Apply constraints to a point. These constraints are both physical along an
+* axis, and an elastic factor that determines how much to constrain the point
+* by if it does lie outside the defined parameters.
+*/
+function applyConstraints(point, { min, max }, elastic) {
+	if (min !== void 0 && point < min) point = elastic ? mixNumber$1(min, point, elastic.min) : Math.max(point, min);
+	else if (max !== void 0 && point > max) point = elastic ? mixNumber$1(max, point, elastic.max) : Math.min(point, max);
+	return point;
+}
+/**
+* Calculate constraints in terms of the viewport when defined relatively to the
+* measured axis. This is measured from the nearest edge, so a max constraint of 200
+* on an axis with a max value of 300 would return a constraint of 500 - axis length
+*/
+function calcRelativeAxisConstraints(axis, min, max) {
+	return {
+		min: min !== void 0 ? axis.min + min : void 0,
+		max: max !== void 0 ? axis.max + max - (axis.max - axis.min) : void 0
+	};
+}
+/**
+* Calculate constraints in terms of the viewport when
+* defined relatively to the measured bounding box.
+*/
+function calcRelativeConstraints(layoutBox, { top, left, bottom, right }) {
+	return {
+		x: calcRelativeAxisConstraints(layoutBox.x, left, right),
+		y: calcRelativeAxisConstraints(layoutBox.y, top, bottom)
+	};
+}
+/**
+* Calculate viewport constraints when defined as another viewport-relative axis
+*/
+function calcViewportAxisConstraints(layoutAxis, constraintsAxis) {
+	let min = constraintsAxis.min - layoutAxis.min;
+	let max = constraintsAxis.max - layoutAxis.max;
+	if (constraintsAxis.max - constraintsAxis.min < layoutAxis.max - layoutAxis.min) [min, max] = [max, min];
+	return {
+		min,
+		max
+	};
+}
+/**
+* Calculate viewport constraints when defined as another viewport-relative box
+*/
+function calcViewportConstraints(layoutBox, constraintsBox) {
+	return {
+		x: calcViewportAxisConstraints(layoutBox.x, constraintsBox.x),
+		y: calcViewportAxisConstraints(layoutBox.y, constraintsBox.y)
+	};
+}
+/**
+* Calculate a transform origin relative to the source axis, between 0-1, that results
+* in an asthetically pleasing scale/transform needed to project from source to target.
+*/
+function calcOrigin(source, target) {
+	let origin = .5;
+	const sourceLength = calcLength(source);
+	const targetLength = calcLength(target);
+	if (targetLength > sourceLength) origin = /* @__PURE__ */ progress(target.min, target.max - sourceLength, source.min);
+	else if (sourceLength > targetLength) origin = /* @__PURE__ */ progress(source.min, source.max - targetLength, target.min);
+	return clamp(0, 1, origin);
+}
+/**
+* Rebase the calculated viewport constraints relative to the layout.min point.
+*/
+function rebaseAxisConstraints(layout, constraints) {
+	const relativeConstraints = {};
+	if (constraints.min !== void 0) relativeConstraints.min = constraints.min - layout.min;
+	if (constraints.max !== void 0) relativeConstraints.max = constraints.max - layout.min;
+	return relativeConstraints;
+}
+var defaultElastic = .35;
+/**
+* Accepts a dragElastic prop and returns resolved elastic values for each axis.
+*/
+function resolveDragElastic(dragElastic = defaultElastic) {
+	if (dragElastic === false) dragElastic = 0;
+	else if (dragElastic === true) dragElastic = defaultElastic;
+	return {
+		x: resolveAxisElastic(dragElastic, "left", "right"),
+		y: resolveAxisElastic(dragElastic, "top", "bottom")
+	};
+}
+function resolveAxisElastic(dragElastic, minLabel, maxLabel) {
+	return {
+		min: resolvePointElastic(dragElastic, minLabel),
+		max: resolvePointElastic(dragElastic, maxLabel)
+	};
+}
+function resolvePointElastic(dragElastic, label) {
+	return typeof dragElastic === "number" ? dragElastic : dragElastic[label] || 0;
+}
+// node_modules/framer-motion/dist/es/gestures/drag/VisualElementDragControls.mjs
+var elementDragControls = /* @__PURE__ */ new WeakMap();
+var VisualElementDragControls = class {
+	constructor(visualElement) {
+		this.openDragLock = null;
+		this.isDragging = false;
+		this.currentDirection = null;
+		this.originPoint = {
+			x: 0,
+			y: 0
+		};
+		/**
+		* The permitted boundaries of travel, in pixels.
+		*/
+		this.constraints = false;
+		this.hasMutatedConstraints = false;
+		/**
+		* The per-axis resolved elastic values.
+		*/
+		this.elastic = createBox();
+		/**
+		* The latest pointer event. Used as fallback when the `cancel` and `stop` functions are called without arguments.
+		*/
+		this.latestPointerEvent = null;
+		/**
+		* The latest pan info. Used as fallback when the `cancel` and `stop` functions are called without arguments.
+		*/
+		this.latestPanInfo = null;
+		this.visualElement = visualElement;
+	}
+	start(originEvent, { snapToCursor = false, distanceThreshold } = {}) {
+		/**
+		* Don't start dragging if this component is exiting
+		*/
+		const { presenceContext } = this.visualElement;
+		if (presenceContext && presenceContext.isPresent === false) return;
+		const onSessionStart = (event) => {
+			if (snapToCursor) this.snapToCursor(extractEventInfo(event).point);
+			this.stopAnimation();
+		};
+		const onStart = (event, info) => {
+			const { drag, dragPropagation, onDragStart } = this.getProps();
+			if (drag && !dragPropagation) {
+				if (this.openDragLock) this.openDragLock();
+				this.openDragLock = setDragLock(drag);
+				if (!this.openDragLock) return;
+			}
+			this.latestPointerEvent = event;
+			this.latestPanInfo = info;
+			this.isDragging = true;
+			this.currentDirection = null;
+			this.resolveConstraints();
+			if (this.visualElement.projection) {
+				this.visualElement.projection.isAnimationBlocked = true;
+				this.visualElement.projection.target = void 0;
+			}
+			/**
+			* Record gesture origin and pointer offset
+			*/
+			eachAxis((axis) => {
+				let current = this.getAxisMotionValue(axis).get() || 0;
+				/**
+				* If the MotionValue is a percentage value convert to px
+				*/
+				if (percent.test(current)) {
+					const { projection } = this.visualElement;
+					if (projection && projection.layout) {
+						const measuredAxis = projection.layout.layoutBox[axis];
+						if (measuredAxis) current = calcLength(measuredAxis) * (parseFloat(current) / 100);
+					}
+				}
+				this.originPoint[axis] = current;
+			});
+			if (onDragStart) frame.update(() => onDragStart(event, info), false, true);
+			addValueToWillChange(this.visualElement, "transform");
+			const { animationState } = this.visualElement;
+			animationState && animationState.setActive("whileDrag", true);
+		};
+		const onMove = (event, info) => {
+			this.latestPointerEvent = event;
+			this.latestPanInfo = info;
+			const { dragPropagation, dragDirectionLock, onDirectionLock, onDrag } = this.getProps();
+			if (!dragPropagation && !this.openDragLock) return;
+			const { offset } = info;
+			if (dragDirectionLock && this.currentDirection === null) {
+				this.currentDirection = getCurrentDirection(offset);
+				if (this.currentDirection !== null) onDirectionLock && onDirectionLock(this.currentDirection);
+				return;
+			}
+			this.updateAxis("x", info.point, offset);
+			this.updateAxis("y", info.point, offset);
+			/**
+			* Ideally we would leave the renderer to fire naturally at the end of
+			* this frame but if the element is about to change layout as the result
+			* of a re-render we want to ensure the browser can read the latest
+			* bounding box to ensure the pointer and element don't fall out of sync.
+			*/
+			this.visualElement.render();
+			/**
+			* This must fire after the render call as it might trigger a state
+			* change which itself might trigger a layout update.
+			*/
+			if (onDrag) frame.update(() => onDrag(event, info), false, true);
+		};
+		const onSessionEnd = (event, info) => {
+			this.latestPointerEvent = event;
+			this.latestPanInfo = info;
+			this.stop(event, info);
+			this.latestPointerEvent = null;
+			this.latestPanInfo = null;
+		};
+		const resumeAnimation = () => {
+			const { dragSnapToOrigin: snap } = this.getProps();
+			if (snap || this.constraints) this.startAnimation({
+				x: 0,
+				y: 0
+			});
+		};
+		const { dragSnapToOrigin } = this.getProps();
+		this.panSession = new PanSession(originEvent, {
+			onSessionStart,
+			onStart,
+			onMove,
+			onSessionEnd,
+			resumeAnimation
+		}, {
+			transformPagePoint: this.visualElement.getTransformPagePoint(),
+			dragSnapToOrigin,
+			distanceThreshold,
+			contextWindow: getContextWindow(this.visualElement),
+			element: this.visualElement.current
+		});
+	}
+	/**
+	* @internal
+	*/
+	stop(event, panInfo) {
+		const finalEvent = event || this.latestPointerEvent;
+		const finalPanInfo = panInfo || this.latestPanInfo;
+		const isDragging = this.isDragging;
+		this.cancel();
+		if (!isDragging || !finalPanInfo || !finalEvent) return;
+		const { velocity } = finalPanInfo;
+		this.startAnimation(velocity);
+		const { onDragEnd } = this.getProps();
+		if (onDragEnd) frame.postRender(() => onDragEnd(finalEvent, finalPanInfo));
+	}
+	/**
+	* @internal
+	*/
+	cancel() {
+		this.isDragging = false;
+		const { projection, animationState } = this.visualElement;
+		if (projection) projection.isAnimationBlocked = false;
+		this.endPanSession();
+		const { dragPropagation } = this.getProps();
+		if (!dragPropagation && this.openDragLock) {
+			this.openDragLock();
+			this.openDragLock = null;
+		}
+		animationState && animationState.setActive("whileDrag", false);
+	}
+	/**
+	* Clean up the pan session without modifying other drag state.
+	* This is used during unmount to ensure event listeners are removed
+	* without affecting projection animations or drag locks.
+	* @internal
+	*/
+	endPanSession() {
+		this.panSession && this.panSession.end();
+		this.panSession = void 0;
+	}
+	updateAxis(axis, _point, offset) {
+		const { drag } = this.getProps();
+		if (!offset || !shouldDrag(axis, drag, this.currentDirection)) return;
+		const axisValue = this.getAxisMotionValue(axis);
+		let next = this.originPoint[axis] + offset[axis];
+		if (this.constraints && this.constraints[axis]) next = applyConstraints(next, this.constraints[axis], this.elastic[axis]);
+		axisValue.set(next);
+	}
+	resolveConstraints() {
+		const { dragConstraints, dragElastic } = this.getProps();
+		const layout = this.visualElement.projection && !this.visualElement.projection.layout ? this.visualElement.projection.measure(false) : this.visualElement.projection?.layout;
+		const prevConstraints = this.constraints;
+		if (dragConstraints && isRefObject(dragConstraints)) {
+			if (!this.constraints) this.constraints = this.resolveRefConstraints();
+		} else if (dragConstraints && layout) this.constraints = calcRelativeConstraints(layout.layoutBox, dragConstraints);
+		else this.constraints = false;
+		this.elastic = resolveDragElastic(dragElastic);
+		/**
+		* If we're outputting to external MotionValues, we want to rebase the measured constraints
+		* from viewport-relative to component-relative. This only applies to relative (non-ref)
+		* constraints, as ref-based constraints from calcViewportConstraints are already in the
+		* correct coordinate space for the motion value transform offset.
+		*/
+		if (prevConstraints !== this.constraints && !isRefObject(dragConstraints) && layout && this.constraints && !this.hasMutatedConstraints) eachAxis((axis) => {
+			if (this.constraints !== false && this.getAxisMotionValue(axis)) this.constraints[axis] = rebaseAxisConstraints(layout.layoutBox[axis], this.constraints[axis]);
+		});
+	}
+	resolveRefConstraints() {
+		const { dragConstraints: constraints, onMeasureDragConstraints } = this.getProps();
+		if (!constraints || !isRefObject(constraints)) return false;
+		const constraintsElement = constraints.current;
+		const { projection } = this.visualElement;
+		if (!projection || !projection.layout) return false;
+		/**
+		* Refresh the root scroll offset so the constraint's viewport box
+		* translates to correct page coordinates. The scroll captured at
+		* drag mount can be stale if the document was scrolled afterwards —
+		* e.g. via the browser restoring scroll on refresh, or an ancestor
+		* layout effect running after this element's mount (#2829).
+		*
+		* Clear the cached scroll first so `updateScroll` bypasses its
+		* per-animationId cache and re-reads the live value.
+		*/
+		if (projection.root) {
+			projection.root.scroll = void 0;
+			projection.root.updateScroll();
+		}
+		const constraintsBox = measurePageBox(constraintsElement, projection.root, this.visualElement.getTransformPagePoint());
+		let measuredConstraints = calcViewportConstraints(projection.layout.layoutBox, constraintsBox);
+		/**
+		* If there's an onMeasureDragConstraints listener we call it and
+		* if different constraints are returned, set constraints to that
+		*/
+		if (onMeasureDragConstraints) {
+			const userConstraints = onMeasureDragConstraints(convertBoxToBoundingBox(measuredConstraints));
+			this.hasMutatedConstraints = !!userConstraints;
+			if (userConstraints) measuredConstraints = convertBoundingBoxToBox(userConstraints);
+		}
+		return measuredConstraints;
+	}
+	startAnimation(velocity) {
+		const { drag, dragMomentum, dragElastic, dragTransition, dragSnapToOrigin, onDragTransitionEnd } = this.getProps();
+		const constraints = this.constraints || {};
+		const momentumAnimations = eachAxis((axis) => {
+			if (!shouldDrag(axis, drag, this.currentDirection)) return;
+			let transition = constraints && constraints[axis] || {};
+			if (dragSnapToOrigin === true || dragSnapToOrigin === axis) transition = {
+				min: 0,
+				max: 0
+			};
+			/**
+			* Overdamp the boundary spring if `dragElastic` is disabled. There's still a frame
+			* of spring animations so we should look into adding a disable spring option to `inertia`.
+			* We could do something here where we affect the `bounceStiffness` and `bounceDamping`
+			* using the value of `dragElastic`.
+			*/
+			const bounceStiffness = dragElastic ? 200 : 1e6;
+			const bounceDamping = dragElastic ? 40 : 1e7;
+			const inertia = {
+				type: "inertia",
+				velocity: dragMomentum ? velocity[axis] : 0,
+				bounceStiffness,
+				bounceDamping,
+				timeConstant: 750,
+				restDelta: 1,
+				restSpeed: 10,
+				...dragTransition,
+				...transition
+			};
+			return this.startAxisValueAnimation(axis, inertia);
+		});
+		return Promise.all(momentumAnimations).then(onDragTransitionEnd);
+	}
+	startAxisValueAnimation(axis, transition) {
+		const axisValue = this.getAxisMotionValue(axis);
+		addValueToWillChange(this.visualElement, axis);
+		return axisValue.start(animateMotionValue(axis, axisValue, 0, transition, this.visualElement, false));
+	}
+	stopAnimation() {
+		eachAxis((axis) => this.getAxisMotionValue(axis).stop());
+	}
+	/**
+	* Drag works differently depending on which props are provided.
+	*
+	* - If _dragX and _dragY are provided, we output the gesture delta directly to those motion values.
+	* - Otherwise, we apply the delta to the x/y motion values.
+	*/
+	getAxisMotionValue(axis) {
+		const dragKey = `_drag${axis.toUpperCase()}`;
+		const externalMotionValue = this.visualElement.getProps()[dragKey];
+		return externalMotionValue ? externalMotionValue : this.visualElement.getValue(axis, this.visualElement.latestValues[axis] ?? 0);
+	}
+	snapToCursor(point) {
+		eachAxis((axis) => {
+			const { drag } = this.getProps();
+			if (!shouldDrag(axis, drag, this.currentDirection)) return;
+			const { projection } = this.visualElement;
+			const axisValue = this.getAxisMotionValue(axis);
+			if (projection && projection.layout) {
+				const { min, max } = projection.layout.layoutBox[axis];
+				/**
+				* The layout measurement includes the current transform value,
+				* so we need to add it back to get the correct snap position.
+				* This fixes an issue where elements with initial coordinates
+				* would snap to the wrong position on the first drag.
+				*/
+				const current = axisValue.get() || 0;
+				axisValue.set(point[axis] - mixNumber$1(min, max, .5) + current);
+			}
+		});
+	}
+	/**
+	* When the viewport resizes we want to check if the measured constraints
+	* have changed and, if so, reposition the element within those new constraints
+	* relative to where it was before the resize.
+	*/
+	scalePositionWithinConstraints() {
+		if (!this.visualElement.current) return;
+		const { drag, dragConstraints } = this.getProps();
+		const { projection } = this.visualElement;
+		if (!isRefObject(dragConstraints) || !projection || !this.constraints) return;
+		/**
+		* Stop current animations as there can be visual glitching if we try to do
+		* this mid-animation
+		*/
+		this.stopAnimation();
+		/**
+		* Record the relative position of the dragged element relative to the
+		* constraints box and save as a progress value.
+		*/
+		const boxProgress = {
+			x: 0,
+			y: 0
+		};
+		eachAxis((axis) => {
+			const axisValue = this.getAxisMotionValue(axis);
+			if (axisValue && this.constraints !== false) {
+				const latest = axisValue.get();
+				boxProgress[axis] = calcOrigin({
+					min: latest,
+					max: latest
+				}, this.constraints[axis]);
+			}
+		});
+		/**
+		* Update the layout of this element and resolve the latest drag constraints
+		*/
+		const { transformTemplate } = this.visualElement.getProps();
+		this.visualElement.current.style.transform = transformTemplate ? transformTemplate({}, "") : "none";
+		projection.root && projection.root.updateScroll();
+		projection.updateLayout();
+		/**
+		* Reset constraints so resolveConstraints() will recalculate them
+		* with the freshly measured layout rather than returning the cached value.
+		*/
+		this.constraints = false;
+		this.resolveConstraints();
+		/**
+		* For each axis, calculate the current progress of the layout axis
+		* within the new constraints.
+		*/
+		eachAxis((axis) => {
+			if (!shouldDrag(axis, drag, null)) return;
+			/**
+			* Calculate a new transform based on the previous box progress
+			*/
+			const axisValue = this.getAxisMotionValue(axis);
+			const { min, max } = this.constraints[axis];
+			axisValue.set(mixNumber$1(min, max, boxProgress[axis]));
+		});
+		/**
+		* Flush the updated transform to the DOM synchronously to prevent
+		* a visual flash at the element's CSS layout position (0,0) when
+		* the transform was stripped for measurement.
+		*/
+		this.visualElement.render();
+	}
+	addListeners() {
+		if (!this.visualElement.current) return;
+		elementDragControls.set(this.visualElement, this);
+		const element = this.visualElement.current;
+		/**
+		* Attach a pointerdown event listener on this DOM element to initiate drag tracking.
+		*/
+		const stopPointerListener = addPointerEvent(element, "pointerdown", (event) => {
+			const { drag, dragListener = true } = this.getProps();
+			const target = event.target;
+			/**
+			* Only block drag if clicking on a text input child element
+			* (input, textarea, select, contenteditable) where users might
+			* want to select text or interact with the control.
+			*
+			* Buttons and links don't block drag since they don't have
+			* click-and-move actions of their own.
+			*/
+			const isClickingTextInputChild = target !== element && isElementTextInput(target);
+			if (drag && dragListener && !isClickingTextInputChild) this.start(event);
+		});
+		/**
+		* If using ref-based constraints, observe both the draggable element
+		* and the constraint container for size changes via ResizeObserver.
+		* Setup is deferred because dragConstraints.current is null when
+		* addListeners first runs (React hasn't committed the ref yet).
+		*/
+		let stopResizeObservers;
+		const measureDragConstraints = () => {
+			const { dragConstraints } = this.getProps();
+			if (isRefObject(dragConstraints) && dragConstraints.current) {
+				this.constraints = this.resolveRefConstraints();
+				if (!stopResizeObservers) stopResizeObservers = startResizeObservers(element, dragConstraints.current, () => this.scalePositionWithinConstraints());
+			}
+		};
+		const { projection } = this.visualElement;
+		const stopMeasureLayoutListener = projection.addEventListener("measure", measureDragConstraints);
+		if (projection && !projection.layout) {
+			projection.root && projection.root.updateScroll();
+			projection.updateLayout();
+		}
+		frame.read(measureDragConstraints);
+		/**
+		* Attach a window resize listener to scale the draggable target within its defined
+		* constraints as the window resizes.
+		*/
+		const stopResizeListener = addDomEvent(window, "resize", () => this.scalePositionWithinConstraints());
+		/**
+		* If the element's layout changes, calculate the delta and apply that to
+		* the drag gesture's origin point.
+		*/
+		const stopLayoutUpdateListener = projection.addEventListener("didUpdate", (({ delta, hasLayoutChanged }) => {
+			if (this.isDragging && hasLayoutChanged) {
+				eachAxis((axis) => {
+					const motionValue = this.getAxisMotionValue(axis);
+					if (!motionValue) return;
+					this.originPoint[axis] += delta[axis].translate;
+					motionValue.set(motionValue.get() + delta[axis].translate);
+				});
+				this.visualElement.render();
+			}
+		}));
+		return () => {
+			stopResizeListener();
+			stopPointerListener();
+			stopMeasureLayoutListener();
+			stopLayoutUpdateListener && stopLayoutUpdateListener();
+			stopResizeObservers && stopResizeObservers();
+		};
+	}
+	getProps() {
+		const props = this.visualElement.getProps();
+		const { drag = false, dragDirectionLock = false, dragPropagation = false, dragConstraints = false, dragElastic = defaultElastic, dragMomentum = true } = props;
+		return {
+			...props,
+			drag,
+			dragDirectionLock,
+			dragPropagation,
+			dragConstraints,
+			dragElastic,
+			dragMomentum
+		};
+	}
+};
+function skipFirstCall(callback) {
+	let isFirst = true;
+	return () => {
+		if (isFirst) {
+			isFirst = false;
+			return;
+		}
+		callback();
+	};
+}
+function startResizeObservers(element, constraintsElement, onResize) {
+	const stopElement = resize(element, skipFirstCall(onResize));
+	const stopContainer = resize(constraintsElement, skipFirstCall(onResize));
+	return () => {
+		stopElement();
+		stopContainer();
+	};
+}
+function shouldDrag(direction, drag, currentDirection) {
+	return (drag === true || drag === direction) && (currentDirection === null || currentDirection === direction);
+}
+/**
+* Based on an x/y offset determine the current drag direction. If both axis' offsets are lower
+* than the provided threshold, return `null`.
+*
+* @param offset - The x/y offset from origin.
+* @param lockThreshold - (Optional) - the minimum absolute offset before we can determine a drag direction.
+*/
+function getCurrentDirection(offset, lockThreshold = 10) {
+	let direction = null;
+	if (Math.abs(offset.y) > lockThreshold) direction = "y";
+	else if (Math.abs(offset.x) > lockThreshold) direction = "x";
+	return direction;
+}
+// node_modules/framer-motion/dist/es/gestures/drag/index.mjs
+var DragGesture = class extends Feature {
+	constructor(node) {
+		super(node);
+		this.removeGroupControls = noop;
+		this.removeListeners = noop;
+		this.controls = new VisualElementDragControls(node);
+	}
+	mount() {
+		const { dragControls } = this.node.getProps();
+		if (dragControls) this.removeGroupControls = dragControls.subscribe(this.controls);
+		this.removeListeners = this.controls.addListeners() || noop;
+	}
+	update() {
+		const { dragControls } = this.node.getProps();
+		const { dragControls: prevDragControls } = this.node.prevProps || {};
+		if (dragControls !== prevDragControls) {
+			this.removeGroupControls();
+			if (dragControls) this.removeGroupControls = dragControls.subscribe(this.controls);
+		}
+	}
+	unmount() {
+		this.removeGroupControls();
+		this.removeListeners();
+		/**
+		* In React 19, during list reorder reconciliation, components may
+		* briefly unmount and remount while the drag is still active. If we're
+		* actively dragging, we should NOT end the pan session - it will
+		* continue tracking pointer events via its window-level listeners.
+		*
+		* The pan session will be properly cleaned up when:
+		* 1. The drag ends naturally (pointerup/pointercancel)
+		* 2. The component is truly removed from the DOM
+		*/
+		if (!this.controls.isDragging) this.controls.endPanSession();
+	}
+};
+// node_modules/framer-motion/dist/es/gestures/pan/index.mjs
+var asyncHandler = (handler) => (event, info) => {
+	if (handler) frame.update(() => handler(event, info), false, true);
+};
+var PanGesture = class extends Feature {
+	constructor() {
+		super(...arguments);
+		this.removePointerDownListener = noop;
+	}
+	onPointerDown(pointerDownEvent) {
+		this.session = new PanSession(pointerDownEvent, this.createPanHandlers(), {
+			transformPagePoint: this.node.getTransformPagePoint(),
+			contextWindow: getContextWindow(this.node)
+		});
+	}
+	createPanHandlers() {
+		const { onPanSessionStart, onPanStart, onPan, onPanEnd } = this.node.getProps();
+		return {
+			onSessionStart: asyncHandler(onPanSessionStart),
+			onStart: asyncHandler(onPanStart),
+			onMove: asyncHandler(onPan),
+			onEnd: (event, info) => {
+				delete this.session;
+				if (onPanEnd) frame.postRender(() => onPanEnd(event, info));
+			}
+		};
+	}
+	mount() {
+		this.removePointerDownListener = addPointerEvent(this.node.current, "pointerdown", (event) => this.onPointerDown(event));
+	}
+	update() {
+		this.session && this.session.updateHandlers(this.createPanHandlers());
+	}
+	unmount() {
+		this.removePointerDownListener();
+		this.session && this.session.end();
+	}
+};
+// node_modules/framer-motion/dist/es/motion/features/layout/MeasureLayout.mjs
+/**
+* Track whether we've taken any snapshots yet. If not,
+* we can safely skip notification of didUpdate.
+*
+* Difficult to capture in a test but to prevent flickering
+* we must set this to true either on update or unmount.
+* Running `next-env/layout-id` in Safari will show this behaviour if broken.
+*/
+var hasTakenAnySnapshot = false;
+var MeasureLayoutWithContext = class extends import_react.Component {
+	/**
+	* This only mounts projection nodes for components that
+	* need measuring, we might want to do it for all components
+	* in order to incorporate transforms
+	*/
+	componentDidMount() {
+		const { visualElement, layoutGroup, switchLayoutGroup, layoutId } = this.props;
+		const { projection } = visualElement;
+		if (projection) {
+			if (layoutGroup.group) layoutGroup.group.add(projection);
+			if (switchLayoutGroup && switchLayoutGroup.register && layoutId) switchLayoutGroup.register(projection);
+			if (hasTakenAnySnapshot) projection.root.didUpdate();
+			projection.addEventListener("animationComplete", () => {
+				this.safeToRemove();
+			});
+			projection.setOptions({
+				...projection.options,
+				layoutDependency: this.props.layoutDependency,
+				onExitComplete: () => this.safeToRemove()
+			});
+		}
+		globalProjectionState.hasEverUpdated = true;
+	}
+	getSnapshotBeforeUpdate(prevProps) {
+		const { layoutDependency, visualElement, drag, isPresent } = this.props;
+		const { projection } = visualElement;
+		if (!projection) return null;
+		/**
+		* TODO: We use this data in relegate to determine whether to
+		* promote a previous element. There's no guarantee its presence data
+		* will have updated by this point - if a bug like this arises it will
+		* have to be that we markForRelegation and then find a new lead some other way,
+		* perhaps in didUpdate
+		*/
+		projection.isPresent = isPresent;
+		if (prevProps.layoutDependency !== layoutDependency) projection.setOptions({
+			...projection.options,
+			layoutDependency
+		});
+		hasTakenAnySnapshot = true;
+		if (drag || prevProps.layoutDependency !== layoutDependency || layoutDependency === void 0 || prevProps.isPresent !== isPresent) projection.willUpdate();
+		else this.safeToRemove();
+		if (prevProps.isPresent !== isPresent) {
+			if (isPresent) projection.promote();
+			else if (!projection.relegate())
+ /**
+			* If there's another stack member taking over from this one,
+			* it's in charge of the exit animation and therefore should
+			* be in charge of the safe to remove. Otherwise we call it here.
+			*/
+			frame.postRender(() => {
+				const stack = projection.getStack();
+				if (!stack || !stack.members.length) this.safeToRemove();
+			});
+		}
+		return null;
+	}
+	componentDidUpdate() {
+		const { visualElement, layoutAnchor } = this.props;
+		const { projection } = visualElement;
+		if (projection) {
+			projection.options.layoutAnchor = layoutAnchor;
+			projection.root.didUpdate();
+			microtask.postRender(() => {
+				if (!projection.currentAnimation && projection.isLead()) this.safeToRemove();
+			});
+		}
+	}
+	componentWillUnmount() {
+		const { visualElement, layoutGroup, switchLayoutGroup: promoteContext } = this.props;
+		const { projection } = visualElement;
+		hasTakenAnySnapshot = true;
+		if (projection) {
+			projection.scheduleCheckAfterUnmount();
+			if (layoutGroup && layoutGroup.group) layoutGroup.group.remove(projection);
+			if (promoteContext && promoteContext.deregister) promoteContext.deregister(projection);
+		}
+	}
+	safeToRemove() {
+		const { safeToRemove } = this.props;
+		safeToRemove && safeToRemove();
+	}
+	render() {
+		return null;
+	}
+};
+function MeasureLayout(props) {
+	const [isPresent, safeToRemove] = usePresence();
+	const layoutGroup = (0, import_react.useContext)(LayoutGroupContext);
+	return (0, import_jsx_runtime.jsx)(MeasureLayoutWithContext, {
+		...props,
+		layoutGroup,
+		switchLayoutGroup: (0, import_react.useContext)(SwitchLayoutGroupContext),
+		isPresent,
+		safeToRemove
+	});
+}
+// node_modules/framer-motion/dist/es/motion/features/drag.mjs
+var drag = {
+	pan: { Feature: PanGesture },
+	drag: {
+		Feature: DragGesture,
+		ProjectionNode: HTMLProjectionNode,
+		MeasureLayout
+	}
+};
+// node_modules/framer-motion/dist/es/gestures/hover.mjs
+function handleHoverEvent(node, event, lifecycle) {
+	const { props } = node;
+	if (node.animationState && props.whileHover) node.animationState.setActive("whileHover", lifecycle === "Start");
+	const callback = props["onHover" + lifecycle];
+	if (callback) frame.postRender(() => callback(event, extractEventInfo(event)));
+}
+var HoverGesture = class extends Feature {
+	mount() {
+		const { current } = this.node;
+		if (!current) return;
+		this.unmount = hover(current, (_element, startEvent) => {
+			handleHoverEvent(this.node, startEvent, "Start");
+			return (endEvent) => handleHoverEvent(this.node, endEvent, "End");
+		});
+	}
+	unmount() {}
+};
+// node_modules/framer-motion/dist/es/gestures/focus.mjs
+var FocusGesture = class extends Feature {
+	constructor() {
+		super(...arguments);
+		this.isActive = false;
+	}
+	onFocus() {
+		let isFocusVisible = false;
+		/**
+		* If this element doesn't match focus-visible then don't
+		* apply whileHover. But, if matches throws that focus-visible
+		* is not a valid selector then in that browser outline styles will be applied
+		* to the element by default and we want to match that behaviour with whileFocus.
+		*/
+		try {
+			isFocusVisible = this.node.current.matches(":focus-visible");
+		} catch (e) {
+			isFocusVisible = true;
+		}
+		if (!isFocusVisible || !this.node.animationState) return;
+		this.node.animationState.setActive("whileFocus", true);
+		this.isActive = true;
+	}
+	onBlur() {
+		if (!this.isActive || !this.node.animationState) return;
+		this.node.animationState.setActive("whileFocus", false);
+		this.isActive = false;
+	}
+	mount() {
+		this.unmount = pipe(addDomEvent(this.node.current, "focus", () => this.onFocus()), addDomEvent(this.node.current, "blur", () => this.onBlur()));
+	}
+	unmount() {}
+};
+// node_modules/framer-motion/dist/es/gestures/press.mjs
+function handlePressEvent(node, event, lifecycle) {
+	const { props } = node;
+	if (node.current instanceof HTMLButtonElement && node.current.disabled) return;
+	if (node.animationState && props.whileTap) node.animationState.setActive("whileTap", lifecycle === "Start");
+	const callback = props["onTap" + (lifecycle === "End" ? "" : lifecycle)];
+	if (callback) frame.postRender(() => callback(event, extractEventInfo(event)));
+}
+var PressGesture = class extends Feature {
+	mount() {
+		const { current } = this.node;
+		if (!current) return;
+		const { globalTapTarget, propagate } = this.node.props;
+		this.unmount = press(current, (_element, startEvent) => {
+			handlePressEvent(this.node, startEvent, "Start");
+			return (endEvent, { success }) => handlePressEvent(this.node, endEvent, success ? "End" : "Cancel");
+		}, {
+			useGlobalTarget: globalTapTarget,
+			stopPropagation: propagate?.tap === false
+		});
+	}
+	unmount() {}
+};
+// node_modules/framer-motion/dist/es/motion/features/viewport/observers.mjs
+/**
+* Map an IntersectionHandler callback to an element. We only ever make one handler for one
+* element, so even though these handlers might all be triggered by different
+* observers, we can keep them in the same map.
+*/
+var observerCallbacks = /* @__PURE__ */ new WeakMap();
+/**
+* Multiple observers can be created for multiple element/document roots. Each with
+* different settings. So here we store dictionaries of observers to each root,
+* using serialised settings (threshold/margin) as lookup keys.
+*/
+var observers = /* @__PURE__ */ new WeakMap();
+var fireObserverCallback = (entry) => {
+	const callback = observerCallbacks.get(entry.target);
+	callback && callback(entry);
+};
+var fireAllObserverCallbacks = (entries) => {
+	entries.forEach(fireObserverCallback);
+};
+function initIntersectionObserver({ root, ...options }) {
+	const lookupRoot = root || document;
+	/**
+	* If we don't have an observer lookup map for this root, create one.
+	*/
+	if (!observers.has(lookupRoot)) observers.set(lookupRoot, {});
+	const rootObservers = observers.get(lookupRoot);
+	const key = JSON.stringify(options);
+	/**
+	* If we don't have an observer for this combination of root and settings,
+	* create one.
+	*/
+	if (!rootObservers[key]) rootObservers[key] = new IntersectionObserver(fireAllObserverCallbacks, {
+		root,
+		...options
+	});
+	return rootObservers[key];
+}
+function observeIntersection(element, options, callback) {
+	const rootInteresectionObserver = initIntersectionObserver(options);
+	observerCallbacks.set(element, callback);
+	rootInteresectionObserver.observe(element);
+	return () => {
+		observerCallbacks.delete(element);
+		rootInteresectionObserver.unobserve(element);
+	};
+}
+// node_modules/framer-motion/dist/es/motion/features/viewport/index.mjs
+var thresholdNames = {
+	some: 0,
+	all: 1
+};
+var InViewFeature = class extends Feature {
+	constructor() {
+		super(...arguments);
+		this.hasEnteredView = false;
+		this.isInView = false;
+	}
+	startObserver() {
+		this.stopObserver?.();
+		const { viewport = {} } = this.node.getProps();
+		const { root, margin: rootMargin, amount = "some", once } = viewport;
+		const options = {
+			root: root ? root.current : void 0,
+			rootMargin,
+			threshold: typeof amount === "number" ? amount : thresholdNames[amount]
+		};
+		const onIntersectionUpdate = (entry) => {
+			const { isIntersecting } = entry;
+			/**
+			* If there's been no change in the viewport state, early return.
+			*/
+			if (this.isInView === isIntersecting) return;
+			this.isInView = isIntersecting;
+			/**
+			* Handle hasEnteredView. If this is only meant to run once, and
+			* element isn't visible, early return. Otherwise set hasEnteredView to true.
+			*/
+			if (once && !isIntersecting && this.hasEnteredView) return;
+			else if (isIntersecting) this.hasEnteredView = true;
+			if (this.node.animationState) this.node.animationState.setActive("whileInView", isIntersecting);
+			/**
+			* Use the latest committed props rather than the ones in scope
+			* when this observer is created
+			*/
+			const { onViewportEnter, onViewportLeave } = this.node.getProps();
+			const callback = isIntersecting ? onViewportEnter : onViewportLeave;
+			callback && callback(entry);
+		};
+		this.stopObserver = observeIntersection(this.node.current, options, onIntersectionUpdate);
+	}
+	mount() {
+		this.startObserver();
+	}
+	update() {
+		if (typeof IntersectionObserver === "undefined") return;
+		const { props, prevProps } = this.node;
+		if ([
+			"amount",
+			"margin",
+			"root"
+		].some(hasViewportOptionChanged(props, prevProps))) this.startObserver();
+	}
+	unmount() {
+		this.stopObserver?.();
+		this.hasEnteredView = false;
+		this.isInView = false;
+	}
+};
+function hasViewportOptionChanged({ viewport = {} }, { viewport: prevViewport = {} } = {}) {
+	return (name) => viewport[name] !== prevViewport[name];
+}
+// node_modules/framer-motion/dist/es/motion/features/gestures.mjs
+var gestureAnimations = {
+	inView: { Feature: InViewFeature },
+	tap: { Feature: PressGesture },
+	focus: { Feature: FocusGesture },
+	hover: { Feature: HoverGesture }
+};
+// node_modules/framer-motion/dist/es/motion/features/layout.mjs
+var layout = { layout: {
+	ProjectionNode: HTMLProjectionNode,
+	MeasureLayout
+} };
+// node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs
+var motion$1 = /*@__PURE__*/ createMotionProxy({
+	...animations,
+	...gestureAnimations,
+	...drag,
+	...layout
+}, createDomVisualElement);
+// node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs
+/**
+* A hook that returns `true` if we should be using reduced motion based on the current device's Reduced Motion setting.
+*
+* This can be used to implement changes to your UI based on Reduced Motion. For instance, replacing motion-sickness inducing
+* `x`/`y` animations with `opacity`, disabling the autoplay of background videos, or turning off parallax motion.
+*
+* It will actively respond to changes and re-render your components with the latest setting.
+*
+* ```jsx
+* export function Sidebar({ isOpen }) {
+*   const shouldReduceMotion = useReducedMotion()
+*   const closedX = shouldReduceMotion ? 0 : "-100%"
+*
+*   return (
+*     <motion.div animate={{
+*       opacity: isOpen ? 1 : 0,
+*       x: isOpen ? 0 : closedX
+*     }} />
+*   )
+* }
+* ```
+*
+* @return boolean
+*
+* @public
+*/
+function useReducedMotion() {
+	/**
+	* Lazy initialisation of prefersReducedMotion
+	*/
+	!hasReducedMotionListener.current && initPrefersReducedMotion();
+	const [shouldReduceMotion] = (0, import_react.useState)(prefersReducedMotion.current);
+	/**
+	* TODO See if people miss automatically updating shouldReduceMotion setting
+	*/
+	return shouldReduceMotion;
+}
+// node_modules/motion/dist/es/react.mjs
+var motion = motion$1;
+// src/components/welcome/BrandLogo.tsx
+var BrandLogo = ({ className = "", size = 168 }) => {
+	const shouldReduceMotion = useReducedMotion();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+		initial: shouldReduceMotion ? false : {
+			opacity: 0,
+			scale: .94
+		},
+		animate: {
+			opacity: 1,
+			scale: 1
+		},
+		transition: {
+			duration: .45,
+			ease: [
+				.16,
+				1,
+				.3,
+				1
+			]
+		},
+		className: `relative flex items-center justify-center ${className}`,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, {
+			size,
+			className: "w-36 sm:w-44 h-auto drop-shadow-[0_0_20px_rgba(244,198,94,0.34)]"
+		})
+	});
+};
+// src/screens/AboutTailorMateScreen.tsx
+var AboutTailorMateScreen = ({ language, onChangeLanguage, onBack, onOpenAboutDeveloper, fromWelcome = false }) => {
+	const rtl = isRtl(language);
+	const BackIcon = rtl ? ArrowRight : ArrowLeft;
+	const implementedFeatures = [
+		{
+			label: t(language, "welcomeFeatureCustomers"),
+			icon: Users
+		},
+		{
+			label: t(language, "welcomeFeatureMeasurements"),
+			icon: Ruler
+		},
+		{
+			label: t(language, "aboutFeatureHistory"),
+			icon: History
+		},
+		{
+			label: t(language, "welcomeFeaturePdf"),
+			icon: FileText
+		},
+		{
+			label: t(language, "welcomeFeatureSms"),
+			icon: MessageSquare
+		},
+		{
+			label: t(language, "aboutFeatureLang"),
+			icon: Globe
+		},
+		{
+			label: t(language, "aboutFeatureBackup"),
+			icon: DatabaseBackup
+		}
+	];
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		dir: rtl ? "rtl" : "ltr",
+		className: "min-h-screen bg-[#061329] text-[#F8F7F3] flex flex-col pt-safe pb-safe",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
+			className: "sticky top-0 z-20 bg-[#061329]/90 backdrop-blur-md border-b border-[#D6A64B]/20",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2 min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onBack,
+						className: "min-h-[44px] min-w-[44px] -ms-2 flex items-center justify-center rounded-xl text-[#F8F7F3] hover:bg-white/10 transition-colors",
+						"aria-label": t(language, "back"),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackIcon, { className: "h-5 w-5" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+						className: "font-display text-base sm:text-lg font-bold text-[#F4C65E] truncate",
+						children: t(language, "aboutTailorMate")
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LanguageSelector, {
+					language,
+					onChangeLanguage,
+					compact: true
+				})]
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
+			className: "flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "rounded-3xl bg-[#0B1424]/95 border border-[#D6A64B]/45 p-6 sm:p-8 text-center shadow-[0_0_32px_rgba(214,166,75,0.12)]",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandLogo, {
+							className: "mb-1",
+							size: 140
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandWordmark, {
+							language,
+							size: "md",
+							showTagline: true,
+							showScissors: true
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "mt-3 text-xs text-[#C7CBD4] tabular-nums",
+							children: [
+								t(language, "versionLabel"),
+								": 1.0.0 · ",
+								t(language, "offlineBadge")
+							]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "rounded-3xl bg-[#101C30]/75 border border-white/10 p-6 sm:p-7 space-y-4 text-sm sm:text-[15px] text-[#F8F7F3]/95 leading-relaxed",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: t(language, "aboutAppDescription1") }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: t(language, "aboutAppDescription2") }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: t(language, "aboutAppDescription3") })
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "rounded-3xl bg-[#0B1424]/90 border border-[#D6A64B]/35 p-6 space-y-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "font-display text-lg font-bold text-[#F4C65E]",
+						children: t(language, "aboutFeaturesHeading")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+						className: "grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm",
+						children: implementedFeatures.map((feat) => {
+							const Icon = feat.icon;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+								className: "flex items-center gap-3 rounded-2xl bg-[#101C30]/70 border border-white/10 px-4 py-3",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-4 w-4 text-[#F4C65E] shrink-0" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[#F8F7F3] font-medium",
+										children: feat.label
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4 w-4 text-emerald-400 ms-auto shrink-0" })
+								]
+							}, feat.label);
+						})
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "rounded-3xl bg-[#101C30]/75 border border-white/10 p-6 space-y-2.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2 text-sm font-bold text-[#F4C65E]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "h-5 w-5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: t(language, "aboutPrivacyHeading") })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs sm:text-sm text-[#C7CBD4] leading-relaxed",
+						children: t(language, "aboutPrivacyText")
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "rounded-3xl bg-[#0B1424]/90 border border-[#D6A64B]/30 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-1",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-xs text-[#C7CBD4]",
+								children: [
+									t(language, "welcomeFooterPrefix"),
+									" ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-bold text-[#F4C65E]",
+										children: t(language, "developerFullName")
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-xs text-[#C7CBD4]",
+								children: t(language, "developerLocationValue")
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-[#8C96A5] pt-1",
+								children: t(language, "aboutCopyright")
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: onOpenAboutDeveloper,
+						className: "min-h-[44px] px-4 rounded-full bg-[#101C30] border border-[#D6A64B]/60 hover:border-[#F4C65E] text-xs font-semibold text-[#F8F7F3] inline-flex items-center justify-center gap-2 shrink-0 transition-colors",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserRound, { className: "h-4 w-4 text-[#F4C65E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "aboutDeveloper") })]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "pt-1 pb-2 flex justify-center",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: onBack,
+						className: "min-h-[48px] px-7 rounded-full bg-[#0B1424]/90 border border-[#D6A64B]/70 hover:border-[#F4C65E] text-sm font-semibold text-[#F8F7F3] inline-flex items-center justify-center gap-2 shadow-[0_0_18px_rgba(214,166,75,0.16)] active:scale-[0.98] transition-all",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackIcon, { className: "h-4 w-4 text-[#F4C65E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: fromWelcome ? t(language, "backToWelcome") : t(language, "back") })]
+					})
+				})
+			]
+		})]
+	});
+};
 // src/components/ConfirmDialog.tsx
 var ConfirmDialog = ({ open, title, message, confirmLabel, cancelLabel, destructive = false, onConfirm, onCancel }) => {
 	if (!open) return null;
@@ -18434,6 +28494,7 @@ async function readAndResizeImageFile(file, maxDim = 256) {
 var AddCustomerScreen = ({ language, onCheckDuplicate, onSave, onOpenExistingCustomer }) => {
 	const [fullName, setFullName] = (0, import_react.useState)("");
 	const [phone, setPhone] = (0, import_react.useState)("");
+	const [address, setAddress] = (0, import_react.useState)("");
 	const [gender, setGender] = (0, import_react.useState)("male");
 	const [notes, setNotes] = (0, import_react.useState)("");
 	const [avatarDataUrl, setAvatarDataUrl] = (0, import_react.useState)(null);
@@ -18456,6 +28517,7 @@ var AddCustomerScreen = ({ language, onCheckDuplicate, onSave, onOpenExistingCus
 			await onSave({
 				fullName: fullName.trim(),
 				phone: phone.trim(),
+				address: address.trim(),
 				gender,
 				notes: notes.trim(),
 				avatarDataUrl
@@ -18532,6 +28594,16 @@ var AddCustomerScreen = ({ language, onCheckDuplicate, onSave, onOpenExistingCus
 					value: phone,
 					onChange: (e) => setPhone(e.target.value),
 					placeholder: "0300-1234567",
+					className: "w-full min-h-[48px] rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-4 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
+				})] }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+					className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+					children: t(language, "customerAddress")
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					type: "text",
+					value: address,
+					onChange: (e) => setAddress(e.target.value),
+					placeholder: language === "ur" ? "شہر یا محلہ (اختیاری)" : "e.g. Mohmand, KPK",
 					className: "w-full min-h-[48px] rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-4 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
 				})] }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
@@ -18859,7 +28931,7 @@ function formatMeasureNumber(value, maxDecimals = 2) {
 */
 function formatDualUnit(valueInInches, primaryUnit) {
 	const inchesText = `${formatMeasureNumber(valueInInches, 2)}"`;
-	const cmText = `${formatMeasureNumber(valueInInches * CM_PER_INCH, 1)} cm`;
+	const cmText = `${formatMeasureNumber(valueInInches * CM_PER_INCH, 2)} cm`;
 	if (primaryUnit === "in") return {
 		primary: inchesText,
 		secondary: cmText,
@@ -18872,7 +28944,7 @@ function formatDualUnit(valueInInches, primaryUnit) {
 	};
 }
 function formatInputFromCanonical(valueInInches, unit) {
-	return formatMeasureNumber(fromCanonicalInches(valueInInches, unit), unit === "in" ? 2 : 1);
+	return formatMeasureNumber(fromCanonicalInches(valueInInches, unit), 2);
 }
 // src/screens/CustomerProfileScreen.tsx
 var CustomerProfileScreen = ({ language, unit, customer, measurements, onEditCustomer, onDeleteCustomer, onNewMeasurement, onPreviewMeasurement, onEditMeasurementVersion, onViewHistory, onGeneratePdf, onSendSms }) => {
@@ -18907,6 +28979,13 @@ var CustomerProfileScreen = ({ language, unit, customer, measurements, onEditCus
 											className: "inline-flex items-center gap-1 tabular-nums",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), customer.phone]
 										}),
+										customer.address && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											"aria-hidden": "true",
+											children: "·"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "inline-flex items-center gap-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), customer.address]
+										})] }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											"aria-hidden": "true",
 											children: "·"
@@ -19081,8 +29160,10 @@ var CustomerProfileScreen = ({ language, unit, customer, measurements, onEditCus
 };
 // src/constants/assets.ts
 var BUNDLED_IMAGES = {
+	brandSymbol: "/brand-symbol.png",
 	setupFabric: "/src/assets/images/tailor_setup_fabric_1795886392652.jpg",
 	heroSuit: "/src/assets/images/tailor_hero_suit_1795886392689.jpg",
+	suit: "/src/assets/images/garment_suit.jpg",
 	shalwarKameez: "/src/assets/images/garment_shalwar_kameez_1795886392748.jpg",
 	shirt: "/src/assets/images/garment_dress_shirt_1795886394317.jpg",
 	trousers: "/src/assets/images/garment_trousers_1795886393263.jpg",
@@ -19090,6 +29171,7 @@ var BUNDLED_IMAGES = {
 };
 function getGarmentImage(key) {
 	switch (key) {
+		case "suit": return BUNDLED_IMAGES.suit;
 		case "shalwar_kameez":
 		case "women_shalwar": return BUNDLED_IMAGES.shalwarKameez;
 		case "shirt":
@@ -19146,13 +29228,32 @@ var DashboardScreen = ({ shop, stats, recentCustomers, onNavigate, onOpenCustome
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `absolute inset-0 ${rtl ? "bg-gradient-to-l from-[#0B1424] via-[#0B1424]/85 to-transparent" : "bg-gradient-to-r from-[#0B1424] via-[#0B1424]/85 to-transparent"}` }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "relative z-10 p-6 sm:p-8 max-w-md",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							className: "font-display text-2xl sm:text-3xl font-bold leading-snug text-white [text-wrap:balance]",
-							children: t(lang, "dashboardHeroTitle")
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "mt-1.5 text-xs sm:text-sm text-[#CBD2DC]",
-							children: shop.address ? `${shop.shopName} · ${shop.address}` : t(lang, "dashboardHeroSub")
-						})]
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mb-2 flex items-center gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, {
+									size: 28,
+									className: "shrink-0"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "font-display text-sm font-bold tracking-wide",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[#F8F7F3]",
+										children: "Tailor"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[#F4C65E]",
+										children: "Mate"
+									})]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								className: "font-display text-2xl sm:text-3xl font-bold leading-snug text-white [text-wrap:balance]",
+								children: t(lang, "dashboardHeroTitle")
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1.5 text-xs sm:text-sm text-[#CBD2DC]",
+								children: shop.address ? `${shop.shopName} · ${shop.address}` : t(lang, "dashboardHeroSub")
+							})
+						]
 					})
 				]
 			}),
@@ -19315,6 +29416,7 @@ var DashboardScreen = ({ shop, stats, recentCustomers, onNavigate, onOpenCustome
 var EditCustomerScreen = ({ language, customer, onSave }) => {
 	const [fullName, setFullName] = (0, import_react.useState)(customer.fullName);
 	const [phone, setPhone] = (0, import_react.useState)(customer.phone);
+	const [address, setAddress] = (0, import_react.useState)(customer.address ?? "");
 	const [gender, setGender] = (0, import_react.useState)(customer.gender);
 	const [notes, setNotes] = (0, import_react.useState)(customer.notes);
 	const [avatarDataUrl, setAvatarDataUrl] = (0, import_react.useState)(customer.avatarDataUrl);
@@ -19342,6 +29444,7 @@ var EditCustomerScreen = ({ language, customer, onSave }) => {
 			await onSave({
 				fullName: fullName.trim(),
 				phone: phone.trim(),
+				address: address.trim(),
 				gender,
 				notes: notes.trim(),
 				avatarDataUrl
@@ -19402,6 +29505,15 @@ var EditCustomerScreen = ({ language, customer, onSave }) => {
 					type: "tel",
 					value: phone,
 					onChange: (e) => setPhone(e.target.value),
+					className: "w-full min-h-[48px] rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-4 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
+				})] }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+					className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+					children: t(language, "customerAddress")
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					type: "text",
+					value: address,
+					onChange: (e) => setAddress(e.target.value),
 					className: "w-full min-h-[48px] rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-4 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
 				})] }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
@@ -19862,6 +29974,231 @@ var GarmentSelectionScreen = ({ language, customers, selectedCustomer, templates
 				})
 			})
 		]
+	});
+};
+// src/screens/HowToUseScreen.tsx
+var STEPS = [
+	{
+		number: 1,
+		titleEn: "Set Up Your Shop",
+		titleUr: "اپنی دکان کا سیٹ اپ کریں",
+		summaryEn: "Enter your tailoring shop name, owner name, phone number, and shop address on the setup screen. Choose your preferred language (English or اردو) and measurement unit (Inches or Centimeters).",
+		summaryUr: "سیٹ اپ اسکرین پر اپنی دکان کا نام، مالک کا نام، فون نمبر اور پتہ درج کریں۔ اپنی پسندیدہ زبان (انگریزی یا اردو) اور پیمائش کی اکائی (انچ یا سینٹی میٹر) منتخب کریں۔",
+		bulletsEn: ["You can also upload an optional shop logo and custom PDF footer note.", "All shop details can be updated anytime from Settings → Shop Information."],
+		bulletsUr: ["آپ دکان کا لوگو اور پی ڈی ایف کے لیے خصوصی نوٹ بھی شامل کر سکتے ہیں۔", "تمام تفصیلات بعد میں ترتیبات → دکان کی معلومات سے تبدیل کی جا سکتی ہیں۔"],
+		icon: Store
+	},
+	{
+		number: 2,
+		titleEn: "Add Customers",
+		titleUr: "گاہک شامل کریں",
+		summaryEn: "Tap Add Customer from the dashboard to store each customer’s full name, mobile phone number, gender, optional notes, and profile photo offline.",
+		summaryUr: "ڈیش بورڈ سے نیا گاہک دبائیں اور ہر گاہک کا پورا نام، موبائل فون نمبر، جنس، نوٹ اور تصویر فون میں محفوظ کریں۔",
+		bulletsEn: ["Search customers instantly by name or phone number from Customer List.", "TailorMate warns you automatically if a duplicate name or phone number already exists."],
+		bulletsUr: ["گاہکوں کی فہرست میں نام یا فون نمبر لکھ کر فوری تلاش کریں۔", "اگر ایک جیسا نام یا نمبر پہلے سے موجود ہو تو ایپ خود خبردار کرتی ہے۔"],
+		icon: UserPlus
+	},
+	{
+		number: 3,
+		titleEn: "Save Measurements",
+		titleUr: "پیمائش محفوظ کریں",
+		summaryEn: "Open a customer profile or tap Measurements, choose Men’s or Women’s garment templates (such as Shalwar Kameez, Shirt, Trousers, or Waistcoat), enter measurements, and save.",
+		summaryUr: "گاہک کی پروفائل کھولیں یا پیمائش دبائیں، مردانہ یا زنانہ لباس (شلوار قمیض، شرٹ، ٹراؤزر، واسکٹ وغیرہ) منتخب کریں، پیمائش درج کریں اور محفوظ کریں۔",
+		bulletsEn: ["Add custom measurement fields or toggle Inches / Centimeters anytime.", "Visual garment guides help verify chest, waist, shoulder, sleeve, and shalwar dimensions."],
+		bulletsUr: ["ضرورت کے مطابق نئے خانے شامل کریں یا انچ/سینٹی میٹر تبدیل کریں۔", "لباس کا خاکہ سینہ، کمر، تیرا، بازو اور شلوار کی پیمائش چیک کرنے میں مدد دیتا ہے۔"],
+		icon: Ruler
+	},
+	{
+		number: 4,
+		titleEn: "View Customer History",
+		titleUr: "گاہک کی تاریخ دیکھیں",
+		summaryEn: "Find any previous measurement inside a customer’s profile. When you edit an existing measurement, TailorMate saves a new version so earlier records stay safely preserved.",
+		summaryUr: "کسی بھی گاہک کی پروفائل میں جا کر اس کی پرانی پیمائشیں دیکھیں۔ پرانی پیمائش میں تبدیلی کرنے پر نیا ورژن محفوظ ہوتا ہے تاکہ پچھلا ریکارڈ محفوظ رہے۔",
+		bulletsEn: ["Tap the History button on any measurement card to compare versions side by side.", "Every record keeps clear creation dates and revision numbers."],
+		bulletsUr: ["کسی بھی پیمائش کارڈ پر سابقہ ریکارڈ دبا کر پرانے ورژن دیکھیں۔", "ہر ریکارڈ کے ساتھ تاریخ اور ورژن نمبر محفوظ رہتا ہے۔"],
+		icon: History
+	},
+	{
+		number: 5,
+		titleEn: "Generate PDF",
+		titleUr: "پیشہ ورانہ PDF بنائیں",
+		summaryEn: "Open any saved measurement preview and tap Save PDF to create a formatted shop report with your shop branding, customer details, and measurements.",
+		summaryUr: "کسی بھی پیمائش کے پیش نظارہ سے پی ڈی ایف محفوظ کریں دبائیں تاکہ دکان کے نام اور تفصیلات کے ساتھ خوبصورت رپورٹ تیار ہو جائے۔",
+		bulletsEn: ["All saved reports remain accessible offline inside the PDF Gallery.", "Export PDFs to Android storage or share them directly with customers."],
+		bulletsUr: ["تمام محفوظ پی ڈی ایف آف لائن پی ڈی ایف گیلری میں موجود رہتے ہیں۔", "آپ پی ڈی ایف کو موبائل اسٹوریج میں ایکسپورٹ یا گاہک کو شیئر کر سکتے ہیں۔"],
+		icon: FileText
+	},
+	{
+		number: 6,
+		titleEn: "SMS Center",
+		titleUr: "SMS سینٹر",
+		summaryEn: "Open SMS Center to write or choose a message template, select one or multiple customers from your database, choose your SIM card, confirm, and dispatch individual SMS directly.",
+		summaryUr: "ایس ایم ایس سینٹر کھولیں، پیغام لکھیں یا ٹیمپلیٹ منتخب کریں، گاہک چنیں، اپنی سم منتخب کریں، تصدیق کریں اور ہر گاہک کو الگ الگ SMS بھیجیں۔",
+		bulletsEn: ["Requires Android Send SMS and Phone State permissions plus an active SIM and mobile network.", "You can also schedule SMS for a future date and time, track status in SMS History, and retry failed sends."],
+		bulletsUr: ["اس کے لیے اینڈرائیڈ میں SMS اور سم کی اجازت، فعال سم اور موبائل نیٹ ورک درکار ہوتا ہے۔", "آپ مستقبل کے وقت کے لیے SMS شیڈول کر سکتے ہیں اور ہسٹری میں ناکام پیغام دوبارہ بھیج سکتے ہیں۔"],
+		icon: MessageSquare
+	},
+	{
+		number: 7,
+		titleEn: "Backup and Restore",
+		titleUr: "بیک اپ اور بحالی",
+		summaryEn: "Because TailorMate stores everything locally on your phone without cloud servers, export a full backup from Settings → Backup Data regularly so you never lose customer records.",
+		summaryUr: "کیونکہ ٹیلر میٹ تمام ڈیٹا آپ کے اپنے موبائل میں محفوظ رکھتا ہے، اس لیے ترتیبات → بیک اپ بنائیں سے باقاعدہ بیک اپ فائل محفوظ کریں۔",
+		bulletsEn: ["Export a complete .json backup or raw .sqlite database file to device storage.", "Use Restore Data anytime on the same or a new phone to load your saved shop records."],
+		bulletsUr: ["مکمل .json بیک اپ یا .sqlite فائل اپنے موبائل میں محفوظ کریں۔", "نئے یا اسی فون پر ڈیٹا بحال کریں کے ذریعے تمام ریکارڈ واپس لایا جا سکتا ہے۔"],
+		icon: DatabaseBackup
+	}
+];
+var HowToUseScreen = ({ language, onChangeLanguage, onBack, showGetStarted = false, onGetStarted }) => {
+	const rtl = isRtl(language);
+	const BackIcon = rtl ? ArrowRight : ArrowLeft;
+	const PrevChevron = rtl ? ChevronRight : ChevronLeft;
+	const NextChevron = rtl ? ChevronLeft : ChevronRight;
+	const [stepIndex, setStepIndex] = (0, import_react.useState)(0);
+	const current = STEPS[stepIndex];
+	const StepIcon = current.icon;
+	const progressPct = Math.round((stepIndex + 1) / STEPS.length * 100);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		dir: rtl ? "rtl" : "ltr",
+		className: "min-h-screen bg-[#061329] text-[#F8F7F3] flex flex-col pt-safe pb-safe",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
+			className: "sticky top-0 z-20 bg-[#061329]/90 backdrop-blur-md border-b border-[#D6A64B]/20",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2 min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onBack,
+						className: "min-h-[44px] min-w-[44px] -ms-2 flex items-center justify-center rounded-xl text-[#F8F7F3] hover:bg-white/10 transition-colors",
+						"aria-label": t(language, "back"),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackIcon, { className: "h-5 w-5" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+						className: "font-display text-base sm:text-lg font-bold text-[#F4C65E] truncate",
+						children: t(language, "howToUse")
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LanguageSelector, {
+					language,
+					onChangeLanguage,
+					compact: true
+				})]
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
+			className: "flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col justify-between gap-6",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between text-xs text-[#C7CBD4] tabular-nums",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "howToUseSubtitle") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "font-bold text-[#F4C65E]",
+								children: [
+									t(language, "stepLabel"),
+									" ",
+									current.number,
+									" ",
+									t(language, "ofLabel"),
+									" ",
+									STEPS.length
+								]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "h-2 w-full rounded-full bg-[#101C30] overflow-hidden border border-white/10",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-full rounded-full bg-gradient-to-r from-[#D6A64B] to-[#F4C65E] transition-all duration-300",
+								style: { width: `${progressPct}%` }
+							})
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-7 gap-1.5 sm:gap-2",
+						children: STEPS.map((step, idx) => {
+							const active = idx === stepIndex;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setStepIndex(idx),
+								"aria-label": `${t(language, "stepLabel")} ${step.number}`,
+								className: `min-h-[44px] rounded-xl font-mono text-xs sm:text-sm font-bold tabular-nums transition-all ${active ? "bg-gradient-to-b from-[#F4C65E] to-[#D6A64B] text-[#061329] shadow-[0_0_16px_rgba(244,198,94,0.35)]" : idx < stepIndex ? "bg-[#101C30] border border-[#D6A64B]/55 text-[#F4C65E]" : "bg-[#0B1424] border border-white/15 text-[#C7CBD4] hover:border-[#D6A64B]/45"}`,
+								children: step.number
+							}, step.number);
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "rounded-3xl bg-[#0B1424]/95 border border-[#D6A64B]/45 p-6 sm:p-8 shadow-[0_0_32px_rgba(214,166,75,0.12)] space-y-5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "h-16 w-16 rounded-2xl bg-gradient-to-br from-[#F4C65E]/20 to-[#D6A64B]/5 border border-[#D6A64B]/60 flex items-center justify-center shrink-0",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StepIcon, { className: "h-8 w-8 text-[#F4C65E]" })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "text-xs font-bold uppercase tracking-wider text-[#D6A64B] tabular-nums",
+										children: [
+											t(language, "stepLabel"),
+											" ",
+											current.number
+										]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+										className: "font-display text-xl sm:text-2xl font-bold text-[#F8F7F3] leading-snug",
+										children: language === "ur" ? current.titleUr : current.titleEn
+									})]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-sm sm:text-base text-[#F8F7F3]/92 leading-relaxed",
+								children: language === "ur" ? current.summaryUr : current.summaryEn
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+								className: "space-y-2.5 pt-2 border-t border-white/10 text-xs sm:text-sm text-[#C7CBD4]",
+								children: (language === "ur" ? current.bulletsUr : current.bulletsEn).map((bullet, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+									className: "flex items-start gap-2.5 leading-relaxed",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mt-1.5 h-1.5 w-1.5 rounded-full bg-[#F4C65E] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: bullet })]
+								}, idx))
+							})
+						]
+					})
+				]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-2 gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						disabled: stepIndex === 0,
+						onClick: () => setStepIndex((i) => Math.max(0, i - 1)),
+						className: "min-h-[48px] rounded-full border border-[#D6A64B]/60 bg-[#0B1424] text-[#F8F7F3] text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-35 hover:border-[#F4C65E] transition-colors",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PrevChevron, { className: "h-4 w-4 text-[#F4C65E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "previousStep") })]
+					}), stepIndex < STEPS.length - 1 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => setStepIndex((i) => Math.min(STEPS.length - 1, i + 1)),
+						className: "min-h-[48px] rounded-full bg-gradient-to-r from-[#F4C65E] to-[#D6A64B] text-[#061329] text-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(244,198,94,0.28)] active:scale-[0.98] transition-all",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "nextStep") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NextChevron, { className: "h-4 w-4" })]
+					}) : showGetStarted && onGetStarted ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: onGetStarted,
+						className: "min-h-[48px] rounded-full bg-gradient-to-r from-[#F4C65E] to-[#D6A64B] text-[#061329] text-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(244,198,94,0.28)] active:scale-[0.98] transition-all",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "getStarted") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NextChevron, { className: "h-4 w-4" })]
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onBack,
+						className: "min-h-[48px] rounded-full bg-gradient-to-r from-[#F4C65E] to-[#D6A64B] text-[#061329] text-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(244,198,94,0.28)]",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "back") })
+					})]
+				}), showGetStarted && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "flex justify-center pt-1",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: onBack,
+						className: "min-h-[44px] px-6 rounded-full border border-[#D6A64B]/45 bg-[#0B1424]/75 hover:border-[#F4C65E] text-xs sm:text-sm font-semibold text-[#F8F7F3] inline-flex items-center justify-center gap-2 transition-colors",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackIcon, { className: "h-4 w-4 text-[#F4C65E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "backToWelcome") })]
+					})
+				})]
+			})]
+		})]
 	});
 };
 // src/screens/LanguageScreen.tsx
@@ -20728,9 +31065,663 @@ var PdfGalleryScreen = ({ language, pdfs, searchQuery, onSearchChange, onPreview
 		]
 	});
 };
-// src/screens/PdfPreviewScreen.tsx
-var PdfPreviewScreen = ({ shop, customer, record, unit, pdfBytes, fileName, isSavedInGallery, statusMessage, onSaveToGallery, onExportPdf, onSharePdf }) => {
+// src/components/LuxuryPdfReportSheet.tsx
+var MAX_PAGE_1_ROWS = 9;
+var MAX_CONT_ROWS = 16;
+function splitRowsIntoPages(items) {
+	const page1Rows = items.slice(0, MAX_PAGE_1_ROWS);
+	const rest = items.slice(MAX_PAGE_1_ROWS);
+	const continuationPages = [];
+	for (let i = 0; i < rest.length; i += MAX_CONT_ROWS) continuationPages.push(rest.slice(i, i + MAX_CONT_ROWS));
+	return {
+		page1Rows,
+		continuationPages
+	};
+}
+var PageFrameOverlay = () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+	/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "pointer-events-none absolute inset-0",
+		style: { background: "radial-gradient(circle at 20% 18%, rgba(24,54,104,0.38) 0%, transparent 48%), radial-gradient(circle at 86% 24%, rgba(214,166,75,0.12) 0%, transparent 42%), radial-gradient(circle at 50% 92%, rgba(20,52,102,0.55) 0%, transparent 46%)" },
+		"aria-hidden": "true"
+	}),
+	/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+		viewBox: "0 0 220 220",
+		className: "pointer-events-none absolute top-0 left-0 w-32 h-32 opacity-90",
+		fill: "none",
+		"aria-hidden": "true",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M0 0 H155 C110 40, 52 96, 0 165 Z",
+				fill: "#0B1F44",
+				fillOpacity: "0.88"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M0 0 H95 C64 32, 34 62, 0 105 Z",
+				fill: "#133267",
+				fillOpacity: "0.72"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M0 112 C42 74, 86 36, 134 0",
+				stroke: "#D6A64B",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M0 132 C48 90, 96 48, 152 0",
+				stroke: "#F4C65E",
+				strokeWidth: "1",
+				strokeOpacity: "0.7"
+			})
+		]
+	}),
+	/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+		viewBox: "0 0 160 160",
+		className: "pointer-events-none absolute top-0 right-0 w-24 h-24",
+		fill: "none",
+		"aria-hidden": "true",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M46 0 L86 0 L160 74 L160 114 Z",
+				fill: "url(#topGoldRibbon)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M98 0 L118 0 L160 42 L160 62 Z",
+				fill: "#F4C65E",
+				fillOpacity: "0.92"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+				id: "topGoldRibbon",
+				x1: "46",
+				y1: "0",
+				x2: "160",
+				y2: "114",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+						offset: "0%",
+						stopColor: "#A6741D"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+						offset: "50%",
+						stopColor: "#F4C65E"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+						offset: "100%",
+						stopColor: "#C48F2D"
+					})
+				]
+			}) })
+		]
+	}),
+	/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+		viewBox: "0 0 794 140",
+		preserveAspectRatio: "none",
+		className: "pointer-events-none absolute bottom-0 inset-x-0 w-full h-24",
+		fill: "none",
+		"aria-hidden": "true",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M0 140 L0 32 C95 72, 195 104, 305 140 Z",
+				fill: "#0D2550",
+				fillOpacity: "0.95"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M794 140 L794 28 C695 72, 595 106, 488 140 Z",
+				fill: "#0D2550",
+				fillOpacity: "0.95"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M0 54 C94 84, 184 112, 262 140",
+				stroke: "#F4C65E",
+				strokeWidth: "5.5",
+				strokeOpacity: "0.92"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M0 78 C78 102, 152 122, 212 140",
+				stroke: "#D6A64B",
+				strokeWidth: "2.2"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: "M794 58 C704 88, 614 114, 534 140",
+				stroke: "#F4C65E",
+				strokeWidth: "4",
+				strokeOpacity: "0.88"
+			})
+		]
+	}),
+	/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pointer-events-none absolute inset-[10px] border-[1.5px] border-[#D6A64B]" }),
+	/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pointer-events-none absolute inset-[14px] border border-[#F4C65E]/55" })
+] });
+var SheetFooter = ({ shop }) => {
+	const rtl = isRtl(shop.language);
+	const shopNameDisplay = shop.shopName.trim() || "TailorMate";
+	const tagline = rtl ? t("ur", "tagline") : "Measure • Manage • Grow";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
+		className: "relative z-10 mt-auto pt-4 pb-3 px-6 text-center space-y-1.5",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center justify-center gap-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 max-w-[110px] h-px bg-gradient-to-r from-transparent to-[#D6A64B]" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "font-display italic text-sm text-[#F8F7F3]",
+						children: rtl ? "TailorMate کے انتخاب کا شکریہ" : "Thank you for choosing TailorMate"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 max-w-[110px] h-px bg-gradient-to-l from-transparent to-[#D6A64B]" })
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center justify-center gap-2.5",
+				"aria-hidden": "true",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+						viewBox: "0 0 90 10",
+						className: "w-16 h-2.5 opacity-85",
+						fill: "none",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M2 6 C26 9, 56 2, 88 6",
+							stroke: "#D6A64B",
+							strokeWidth: "1.3",
+							strokeLinecap: "round"
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+						viewBox: "0 0 42 26",
+						className: "w-8 h-5 shrink-0",
+						fill: "none",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+								cx: "9.5",
+								cy: "7.5",
+								r: "4.2",
+								stroke: "#F4C65E",
+								strokeWidth: "1.9"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+								cx: "9.5",
+								cy: "18.5",
+								r: "4.2",
+								stroke: "#F4C65E",
+								strokeWidth: "1.9"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								d: "M13.5 9 L37 18.5 M13.5 17 L37 7.5",
+								stroke: "#F4C65E",
+								strokeWidth: "2",
+								strokeLinecap: "round"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+								cx: "22.5",
+								cy: "13",
+								r: "1.2",
+								fill: "#061329",
+								stroke: "#F4C65E",
+								strokeWidth: "0.9"
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+						viewBox: "0 0 90 10",
+						className: "w-16 h-2.5 opacity-85",
+						fill: "none",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M2 6 C34 2, 64 9, 88 6",
+							stroke: "#D6A64B",
+							strokeWidth: "1.3",
+							strokeLinecap: "round"
+						})
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+				className: "text-[11px] font-medium tracking-wide text-[#F4C65E] pt-1",
+				children: [
+					shopNameDisplay,
+					" ",
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "mx-1.5 text-[#D6A64B]",
+						children: "|"
+					}),
+					" ",
+					tagline
+				]
+			})
+		]
+	});
+};
+var LuxuryPdfReportSheet = ({ shop, customer, record, unit }) => {
+	const rtl = isRtl(shop.language);
 	const lang = shop.language;
+	const { page1Rows, continuationPages } = splitRowsIntoPages(record.items);
+	const formattedDate = new Date(record.createdAt).toLocaleDateString(rtl ? "en-GB" : "en-US", {
+		day: "2-digit",
+		month: "short",
+		year: "numeric"
+	});
+	const garmentImg = getGarmentImage(record.imageKey);
+	const garmentTitle = rtl ? record.garmentNameUr || record.garmentNameEn : record.garmentNameEn;
+	const shopDisplayName = shop.shopName.trim() || "TailorMate Studio";
+	const shopTagline = shop.pdfTagline.trim() || (rtl ? t("ur", "premiumTailoringService") : "Premium Tailoring Services");
+	const noteParts = [record.notes.trim(), customer.notes.trim()].filter(Boolean);
+	const combinedNotes = Array.from(new Set(noteParts)).join("\n");
+	const renderTableRows = (rows) => rows.map((item, idx) => {
+		const dual = formatDualUnit(item.valueInInches, unit);
+		const label = rtl ? item.labelUr || item.labelEn : item.labelEn;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: `grid grid-cols-[1.35fr_1fr] divide-x divide-[#D6A64B]/45 rtl:divide-x-reverse text-xs sm:text-[13px] ${idx > 0 ? "border-t border-[#D6A64B]/35" : ""}`,
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "px-3 py-2 text-center font-medium text-[#F8F7F3] truncate",
+				children: label
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "px-3 py-2 text-center font-semibold text-[#F8F7F3] tabular-nums",
+				dir: "ltr",
+				children: dual.primary
+			})]
+		}, `${item.key}_${idx}`);
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		dir: rtl ? "rtl" : "ltr",
+		className: `space-y-6 ${rtl ? "font-urdu" : ""}`,
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
+			className: "print-only-sheet relative w-[794px] min-h-[1123px] mx-auto bg-[#061329] text-[#F8F7F3] shadow-[0_24px_60px_rgba(0,0,0,0.65)] overflow-hidden flex flex-col justify-between px-9 py-7",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PageFrameOverlay, {}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "relative z-10 flex-1 flex flex-col",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
+							className: "grid grid-cols-[1fr_auto_1fr] items-center gap-3 pb-3",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex flex-col items-center text-center",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+											src: BUNDLED_IMAGES.brandSymbol,
+											alt: "TailorMate Symbol",
+											className: "h-14 w-auto object-contain drop-shadow-[0_4px_12px_rgba(244,198,94,0.3)]"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "font-display text-2xl sm:text-[28px] font-bold leading-none tracking-tight mt-0.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[#F8F7F3]",
+												children: "Tailor"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[#F4C65E]",
+												children: "Mate"
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "mt-1 text-[10px] font-medium tracking-wider text-[#F4C65E]",
+											children: rtl ? t("ur", "tagline") : "Measure • Manage • Grow"
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-24 w-px bg-gradient-to-b from-transparent via-[#D6A64B] to-transparent" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex flex-col items-center text-center px-1",
+									children: [
+										shop.logoDataUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+											src: shop.logoDataUrl,
+											alt: shopDisplayName,
+											className: "h-11 w-11 rounded-full object-cover border border-[#F4C65E] mb-1.5 shadow-[0_0_12px_rgba(244,198,94,0.28)]"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+											className: "font-display italic text-xl sm:text-[26px] font-bold text-[#F4C65E] leading-tight break-words max-w-full",
+											children: shopDisplayName
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "font-display italic text-xs sm:text-sm text-[#F8F7F3] mt-0.5",
+											children: shopTagline
+										}),
+										(shop.phone || shop.address) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-[10px] text-[#C7CBD4] mt-0.5",
+											children: [shop.phone, shop.address].filter(Boolean).join(" • ")
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "mt-2 flex items-center justify-center gap-2 w-36",
+											"aria-hidden": "true",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 h-px bg-gradient-to-r from-transparent to-[#D6A64B]" }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1.5 w-1.5 rotate-45 bg-[#F4C65E]" }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 h-px bg-gradient-to-l from-transparent to-[#D6A64B]" })
+											]
+										})
+									]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-center gap-3 my-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex-1 flex flex-col gap-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-px bg-gradient-to-r from-transparent to-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-px bg-gradient-to-r from-transparent to-[#D6A64B]/50 ms-4" })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "relative px-9 py-2.5 flex items-center justify-center",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+										viewBox: "0 0 320 56",
+										preserveAspectRatio: "none",
+										className: "pointer-events-none absolute inset-0 w-full h-full drop-shadow-[0_0_12px_rgba(244,198,94,0.22)]",
+										fill: "none",
+										"aria-hidden": "true",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											d: "M22 4 H298 L305 16 L316 28 L305 40 L298 52 H22 L15 40 L4 28 L15 16 Z",
+											fill: "#07152E",
+											stroke: "#F4C65E",
+											strokeWidth: "1.6"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											d: "M25 8 H295 L300 18 L310 28 L300 38 L295 48 H25 L20 38 L10 28 L20 18 Z",
+											stroke: "#D6A64B",
+											strokeOpacity: "0.45",
+											strokeWidth: "0.9"
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+										className: "relative z-10 font-display text-[22px] font-bold text-[#F4C65E] tracking-wide",
+										children: rtl ? t("ur", "measurementReportTitle") : "Measurement Report"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex-1 flex flex-col gap-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-px bg-gradient-to-l from-transparent to-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-px bg-gradient-to-l from-transparent to-[#D6A64B]/50 me-4" })]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+							className: "mt-3 pb-3 grid grid-cols-[1fr_auto_0.78fr] items-center gap-3",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-3.5 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "h-14 w-14 rounded-full border-2 border-[#F4C65E] bg-[#0B1424] flex items-center justify-center overflow-hidden shrink-0 shadow-[0_0_12px_rgba(244,198,94,0.2)]",
+										children: customer.avatarDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+											src: customer.avatarDataUrl,
+											alt: customer.fullName,
+											className: "h-full w-full object-cover"
+										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserRound, { className: "h-7 w-7 text-[#F4C65E]" })
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dl", {
+										className: "grid grid-cols-[auto_auto_1fr] gap-x-2 gap-y-1 text-xs min-w-0",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
+												className: "font-semibold text-[#F4C65E] whitespace-nowrap",
+												children: rtl ? t("ur", "customerName") : "Customer Name"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[#F4C65E]",
+												children: ":"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+												className: "font-semibold text-[#F8F7F3] truncate",
+												children: customer.fullName
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
+												className: "font-semibold text-[#F4C65E] whitespace-nowrap",
+												children: rtl ? t("ur", "phoneNumber") : "Phone Number"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[#F4C65E]",
+												children: ":"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+												className: "text-[#F8F7F3] tabular-nums truncate",
+												dir: "ltr",
+												children: customer.phone || "—"
+											}),
+											customer.address && customer.address.trim().length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
+													className: "font-semibold text-[#F4C65E] whitespace-nowrap",
+													children: rtl ? t("ur", "customerAddress") : "Address"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-[#F4C65E]",
+													children: ":"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+													className: "text-[#F8F7F3] truncate",
+													children: customer.address
+												})
+											] })
+										]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-14 w-px bg-[#D6A64B]/45" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dl", {
+									className: "space-y-2 text-xs min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "h-4 w-4 text-[#F4C65E] shrink-0" }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dt", {
+												className: "font-semibold text-[#F4C65E] whitespace-nowrap",
+												children: [rtl ? t("ur", "dateLabel") : "Date", " :"]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+												className: "text-[#F8F7F3] tabular-nums truncate",
+												children: formattedDate
+											})
+										]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shirt, { className: "h-4 w-4 text-[#F4C65E] shrink-0" }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dt", {
+												className: "font-semibold text-[#F4C65E] whitespace-nowrap",
+												children: [rtl ? t("ur", "garmentTypeLabel") : "Garment Type", " :"]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dd", {
+												className: "font-semibold text-[#F8F7F3] truncate",
+												children: [
+													garmentTitle,
+													" (v",
+													record.version,
+													")"
+												]
+											})
+										]
+									})]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-center mb-4",
+							"aria-hidden": "true",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 h-px bg-gradient-to-r from-transparent to-[#D6A64B]/80" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mx-2 h-2 w-2 rotate-45 bg-[#F4C65E]" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 h-px bg-gradient-to-l from-transparent to-[#D6A64B]/80" })
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+							className: "grid grid-cols-[0.76fr_1.24fr] gap-4 items-stretch",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "rounded-2xl bg-[#0B1424] border border-[#F4C65E]/85 p-2 shadow-[0_0_24px_rgba(244,198,94,0.16)] flex items-center justify-center min-h-[340px]",
+								children: garmentImg ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+									src: garmentImg,
+									alt: garmentTitle,
+									className: "w-full h-full max-h-[410px] object-cover rounded-xl border border-[#D6A64B]/35"
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "w-full h-full rounded-xl border border-[#D6A64B]/35 bg-gradient-to-b from-[#101C30] to-[#061329] p-6 flex flex-col items-center justify-center text-center gap-3",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "h-24 w-24 rounded-full border border-[#F4C65E]/60 flex items-center justify-center",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shirt, { className: "h-12 w-12 text-[#F4C65E]" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-display text-lg font-bold text-[#F4C65E]",
+											children: garmentTitle
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-xs text-[#C7CBD4]",
+											children: rtl ? "حسبِ ضرورت پیمائش" : "Custom Tailoring Pattern"
+										})
+									]
+								})
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl bg-[#0B1424]/95 border border-[#F4C65E]/85 shadow-[0_0_24px_rgba(244,198,94,0.16)] overflow-hidden flex flex-col",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "px-4 py-2.5 border-b border-[#D6A64B]/55 flex items-center gap-2.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ruler, { className: "h-4 w-4 text-[#F4C65E] -rotate-45 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+											className: "font-display text-base font-bold text-[#F8F7F3]",
+											children: rtl ? t("ur", "measurementsDetailsHeading") : "Measurements Details"
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "grid grid-cols-[1.35fr_1fr] divide-x divide-[#D6A64B]/55 rtl:divide-x-reverse border-b border-[#D6A64B]/55 bg-[#07152E]/70",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "py-2 text-center font-display text-sm font-bold text-[#F4C65E]",
+											children: rtl ? t("ur", "measurementCol") : "Measurement"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "py-2 text-center font-display text-sm font-bold text-[#F4C65E]",
+											children: rtl ? t("ur", "sizeCol") : "Size"
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "flex-1 flex flex-col justify-start",
+										children: renderTableRows(page1Rows)
+									})
+								]
+							})]
+						}),
+						continuationPages.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+							className: "mt-5 grid grid-cols-[1.2fr_0.8fr] gap-5 items-end",
+							children: [combinedNotes ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl bg-[#0B1424]/92 border border-[#F4C65E]/80 p-3.5 shadow-[0_0_18px_rgba(244,198,94,0.12)]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2 pb-1.5 mb-2 border-b border-[#D6A64B]/40",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "h-4 w-4 text-[#F4C65E] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+										className: "font-display text-sm font-bold text-[#F4C65E]",
+										children: rtl ? t("ur", "notesHeading") : "Notes"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "font-display italic text-xs text-[#F8F7F3] whitespace-pre-line leading-relaxed",
+									children: combinedNotes
+								})]
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-col items-center text-center pb-1",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "h-14 w-full flex items-end justify-center pb-1",
+										children: shop.signatureDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+											src: shop.signatureDataUrl,
+											alt: t(lang, "authorizedSignature"),
+											className: "max-h-12 w-auto object-contain"
+										}) : null
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-full h-px bg-[#D6A64B]" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "mt-1.5 text-xs font-medium text-[#F4C65E]",
+										children: rtl ? t("ur", "authorizedSignature") : "Authorized Signature"
+									})
+								]
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SheetFooter, { shop })
+			]
+		}), continuationPages.map((chunk, pageIdx) => {
+			const isLastPage = pageIdx === continuationPages.length - 1;
+			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
+				className: "print-only-sheet relative w-[794px] min-h-[1123px] mx-auto bg-[#061329] text-[#F8F7F3] shadow-[0_24px_60px_rgba(0,0,0,0.65)] overflow-hidden flex flex-col justify-between px-9 py-7",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PageFrameOverlay, {}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative z-10 flex-1 flex flex-col",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
+								className: "pb-3 border-b border-[#D6A64B]/45 flex items-center justify-between gap-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "font-display text-sm font-bold text-[#F4C65E]",
+									children: [
+										shopDisplayName,
+										" — ",
+										customer.fullName
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "text-xs text-[#C7CBD4]",
+									children: [
+										garmentTitle,
+										" · ",
+										formattedDate
+									]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-5 rounded-2xl bg-[#0B1424]/95 border border-[#F4C65E]/85 shadow-[0_0_24px_rgba(244,198,94,0.16)] overflow-hidden",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "px-4 py-2.5 border-b border-[#D6A64B]/55 flex items-center gap-2.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ruler, { className: "h-4 w-4 text-[#F4C65E] -rotate-45 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+											className: "font-display text-base font-bold text-[#F8F7F3]",
+											children: rtl ? `${t("ur", "measurementsDetailsHeading")} (جاری)` : "Measurements Details (Continued)"
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "grid grid-cols-[1.35fr_1fr] divide-x divide-[#D6A64B]/55 rtl:divide-x-reverse border-b border-[#D6A64B]/55 bg-[#07152E]/70",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "py-2 text-center font-display text-sm font-bold text-[#F4C65E]",
+											children: rtl ? t("ur", "measurementCol") : "Measurement"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "py-2 text-center font-display text-sm font-bold text-[#F4C65E]",
+											children: rtl ? t("ur", "sizeCol") : "Size"
+										})]
+									}),
+									renderTableRows(chunk)
+								]
+							}),
+							isLastPage && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+								className: "mt-6 grid grid-cols-[1.2fr_0.8fr] gap-5 items-end",
+								children: [combinedNotes ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "rounded-2xl bg-[#0B1424]/92 border border-[#F4C65E]/80 p-3.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2 pb-1.5 mb-2 border-b border-[#D6A64B]/40",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "h-4 w-4 text-[#F4C65E] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+											className: "font-display text-sm font-bold text-[#F4C65E]",
+											children: rtl ? t("ur", "notesHeading") : "Notes"
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "font-display italic text-xs text-[#F8F7F3] whitespace-pre-line leading-relaxed",
+										children: combinedNotes
+									})]
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex flex-col items-center text-center pb-1",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "h-14 w-full flex items-end justify-center pb-1",
+											children: shop.signatureDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+												src: shop.signatureDataUrl,
+												alt: t(lang, "authorizedSignature"),
+												className: "max-h-12 w-auto object-contain"
+											}) : null
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-full h-px bg-[#D6A64B]" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "mt-1.5 text-xs font-medium text-[#F4C65E]",
+											children: rtl ? t("ur", "authorizedSignature") : "Authorized Signature"
+										})
+									]
+								})]
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SheetFooter, { shop })
+				]
+			}, `cont_${pageIdx}`);
+		})]
+	});
+};
+// src/screens/PdfPreviewScreen.tsx
+var A4_WIDTH_PX = 794;
+var PdfPreviewScreen = ({ shop, customer, record, unit, pdfBytes, fileName, isSavedInGallery, statusMessage, onBack, onSaveToGallery, onExportPdf, onSharePdf, onPrintPdf }) => {
+	const lang = shop.language;
+	const rtl = isRtl(lang);
+	const [zoom, setZoom] = (0, import_react.useState)(1);
+	const [viewMode, setViewMode] = (0, import_react.useState)("sheet");
+	const [busyAction, setBusyAction] = (0, import_react.useState)(null);
+	const [stageWidth, setStageWidth] = (0, import_react.useState)(390);
+	const [sheetHeight, setSheetHeight] = (0, import_react.useState)(1123);
+	const stageRef = (0, import_react.useRef)(null);
+	const sheetMeasureRef = (0, import_react.useRef)(null);
 	const blobUrl = (0, import_react.useMemo)(() => {
 		const ab = pdfBytes.buffer.slice(pdfBytes.byteOffset, pdfBytes.byteOffset + pdfBytes.byteLength);
 		const blob = new Blob([ab], { type: "application/pdf" });
@@ -20741,156 +31732,241 @@ var PdfPreviewScreen = ({ shop, customer, record, unit, pdfBytes, fileName, isSa
 			URL.revokeObjectURL(blobUrl);
 		};
 	}, [blobUrl]);
+	(0, import_react.useEffect)(() => {
+		const el = stageRef.current;
+		if (!el || typeof ResizeObserver === "undefined") return;
+		const update = () => {
+			setStageWidth(el.clientWidth || 390);
+		};
+		update();
+		const observer = new ResizeObserver(update);
+		observer.observe(el);
+		return () => observer.disconnect();
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const el = sheetMeasureRef.current;
+		if (!el || typeof ResizeObserver === "undefined") return;
+		const update = () => {
+			const h = el.scrollHeight;
+			if (h > 0) setSheetHeight(h);
+		};
+		update();
+		const observer = new ResizeObserver(update);
+		observer.observe(el);
+		return () => observer.disconnect();
+	}, [
+		record,
+		shop,
+		customer,
+		unit,
+		viewMode
+	]);
 	const sizeKb = Math.max(1, Math.round(pdfBytes.byteLength / 1024));
+	const fitScale = Math.min(1, Math.max(.32, (stageWidth - (stageWidth >= 640 ? 48 : 20)) / A4_WIDTH_PX));
+	const effectiveScale = Number((fitScale * zoom).toFixed(4));
+	const scaledWidth = Math.round(A4_WIDTH_PX * effectiveScale);
+	const scaledHeight = Math.round(sheetHeight * effectiveScale);
+	const handleSavePdf = async () => {
+		setBusyAction("save");
+		try {
+			if (!isSavedInGallery) await onSaveToGallery();
+			await onExportPdf();
+		} finally {
+			setBusyAction(null);
+		}
+	};
+	const handleShare = async () => {
+		setBusyAction("share");
+		try {
+			await onSharePdf();
+		} finally {
+			setBusyAction(null);
+		}
+	};
+	const handlePrint = async () => {
+		setBusyAction("print");
+		try {
+			await onPrintPdf();
+		} finally {
+			setBusyAction(null);
+		}
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "max-w-4xl mx-auto space-y-5",
+		dir: rtl ? "rtl" : "ltr",
+		className: `min-h-screen bg-[#061329] text-[#F8F7F3] flex flex-col ${rtl ? "font-urdu" : ""}`,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-2xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3",
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
+				className: "no-print sticky top-0 z-30 pt-safe bg-[#061329]/95 backdrop-blur-md border-b border-[#D6A64B]/30 shadow-[0_6px_24px_rgba(0,0,0,0.45)]",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-3 min-w-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "h-11 w-11 rounded-xl bg-red-600/10 text-red-600 flex items-center justify-center shrink-0",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "h-5 w-5" })
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-sm font-bold text-[#0B1424] dark:text-white truncate",
-							children: fileName
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-xs text-[#8C96A5] tabular-nums",
-							children: [
-								sizeKb,
-								" KB · ",
-								customer.fullName,
-								" · ",
-								record.garmentNameEn
-							]
-						})]
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap items-center gap-2",
+					className: "max-w-4xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2.5",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => void onSaveToGallery(),
-							disabled: isSavedInGallery,
-							className: `min-h-[44px] px-4 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-colors ${isSavedInGallery ? "bg-emerald-600/15 text-emerald-700 dark:text-emerald-400" : "bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424]"}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isSavedInGallery ? lang === "ur" ? "محفوظ ہوگیا" : "Saved in Gallery" : t(lang, "savePdf") })]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => void onExportPdf(),
-							className: "min-h-[44px] px-4 rounded-xl bg-[#0B1424] text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-90",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(lang, "exportPdf") })]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => void onSharePdf(),
-							className: "min-h-[44px] px-4 rounded-xl border border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:border-[#D6A64B]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share2, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(lang, "sharePdf") })]
-						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
-							onClick: () => window.print(),
-							className: "min-h-[44px] min-w-[44px] rounded-xl border border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-white inline-flex items-center justify-center hover:border-[#D6A64B]",
-							title: t(lang, "printSheet"),
-							"aria-label": t(lang, "printSheet"),
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Printer, { className: "h-4 w-4" })
-						})
-					]
-				})]
-			}),
-			statusMessage && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-4 py-3 text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-300",
-				children: statusMessage
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-1 lg:grid-cols-2 gap-5",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "rounded-2xl bg-white dark:bg-[#101C30] border border-[#0B1424]/10 dark:border-white/10 overflow-hidden shadow-sm",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "px-4 py-2.5 bg-[#0B1424] text-[#D6A64B] text-xs font-bold",
-						children: lang === "ur" ? "مقامی PDF دستاویز" : "Local PDF Document Preview"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("iframe", {
-						src: blobUrl,
-						title: fileName,
-						className: "w-full h-[520px] bg-white"
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "rounded-2xl bg-white text-[#0B1424] border border-[#0B1424]/15 p-6 shadow-sm flex flex-col justify-between",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+							onClick: onBack,
+							"aria-label": t(lang, "back"),
+							className: "h-11 w-11 rounded-full bg-[#0B1424] border-[1.5px] border-[#F4C65E] text-[#F4C65E] shadow-[0_0_16px_rgba(244,198,94,0.22)] hover:bg-[#101C30] active:scale-95 transition flex items-center justify-center shrink-0",
+							children: rtl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "h-5 w-5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-5 w-5" })
+						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-center pb-3 border-b-2 border-[#D6A64B]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								className: "font-display text-xl font-bold uppercase text-[#0B1424]",
-								children: shop.shopName || "SK TAILORS"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-[#4B5565]",
-								children: shop.pdfTagline
+							className: "flex-1 max-w-[270px] h-11 rounded-full bg-[#0B1424] border-[1.5px] border-[#F4C65E] shadow-[0_0_20px_rgba(244,198,94,0.2)] px-4 flex items-center justify-center gap-2.5 min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "h-4 w-4 text-[#F4C65E] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-display text-base sm:text-lg font-semibold text-[#F8F7F3] truncate",
+								children: t(lang, "pdfPreviewTitle")
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "mt-4 text-xs space-y-1",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[#8C96A5]",
-										children: "Customer:"
-									}),
-									" ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
-										className: "text-[#0B1424]",
-										children: customer.fullName
-									})
-								] }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[#8C96A5]",
-										children: "Phone:"
-									}),
-									" ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-mono tabular-nums",
-										children: customer.phone || "—"
-									})
-								] }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[#8C96A5]",
-										children: "Garment:"
-									}),
-									" ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", { children: [
-										record.garmentNameEn,
-										" (v",
-										record.version,
-										")"
-									] })
-								] })
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "mt-4 divide-y divide-[#0B1424]/8",
-							children: record.items.map((item) => {
-								const dual = formatDualUnit(item.valueInInches, unit);
-								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "py-1.5 flex items-center justify-between text-xs",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-semibold text-[#4B5565]",
-										children: item.labelEn
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-mono font-bold text-[#0B1424] tabular-nums",
-										children: dual.combined
-									})]
-								}, item.key);
-							})
+							className: "flex items-center gap-2 shrink-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => void handlePrint(),
+								disabled: busyAction !== null,
+								"aria-label": t(lang, "printPdf"),
+								title: t(lang, "printPdf"),
+								className: "h-11 w-11 rounded-full bg-[#0B1424] border-[1.5px] border-[#F4C65E] text-[#F4C65E] shadow-[0_0_16px_rgba(244,198,94,0.22)] hover:bg-[#101C30] active:scale-95 transition flex items-center justify-center disabled:opacity-60",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Printer, { className: "h-5 w-5" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => void handleShare(),
+								disabled: busyAction !== null,
+								"aria-label": t(lang, "sharePdf"),
+								title: t(lang, "sharePdf"),
+								className: "h-11 w-11 rounded-full bg-[#0B1424] border-[1.5px] border-[#F4C65E] text-[#F4C65E] shadow-[0_0_16px_rgba(244,198,94,0.22)] hover:bg-[#101C30] active:scale-95 transition flex items-center justify-center disabled:opacity-60",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share2, { className: "h-5 w-5" })
+							})]
 						})
-					] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mt-6 pt-3 border-t border-[#D6A64B]/50 text-center font-display italic text-xs text-[#4B5565]",
-						children: ["Thank you for choosing ", shop.shopName || "TailorMate"]
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "max-w-4xl mx-auto px-3.5 pb-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2 min-w-0",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[#C7CBD4] truncate max-w-[180px] sm:max-w-xs",
+								children: fileName
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "text-[#D6A64B] tabular-nums shrink-0",
+								children: [sizeKb, " KB"]
+							}),
+							isSavedInGallery && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 shrink-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-3 w-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: lang === "ur" ? "گیلری میں محفوظ" : "In Gallery" })]
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-1.5",
+						children: [viewMode === "sheet" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "inline-flex items-center rounded-full bg-[#0B1424] border border-[#D6A64B]/45 p-0.5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setZoom((z) => Math.max(.75, Number((z - .15).toFixed(2)))),
+									"aria-label": t(lang, "zoomOut"),
+									className: "h-7 w-7 rounded-full flex items-center justify-center text-[#F4C65E] hover:bg-white/10",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomOut, { className: "h-3.5 w-3.5" })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setZoom(1),
+									title: t(lang, "resetZoom"),
+									className: "px-2 text-[11px] font-semibold tabular-nums text-[#F8F7F3] hover:text-[#F4C65E]",
+									children: [Math.round(zoom * 100), "%"]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setZoom((z) => Math.min(1.9, Number((z + .15).toFixed(2)))),
+									"aria-label": t(lang, "zoomIn"),
+									className: "h-7 w-7 rounded-full flex items-center justify-center text-[#F4C65E] hover:bg-white/10",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomIn, { className: "h-3.5 w-3.5" })
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setViewMode((m) => m === "sheet" ? "raw" : "sheet"),
+							className: "hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[#0B1424] border border-[#D6A64B]/45 text-[11px] font-semibold text-[#F4C65E] hover:border-[#F4C65E]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: viewMode === "sheet" ? lang === "ur" ? "PDF فائل دیکھیں" : "Raw PDF" : lang === "ur" ? "شیٹ پری ویو" : "Report Sheet" })]
+						})]
 					})]
 				})]
+			}),
+			statusMessage && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "no-print max-w-4xl w-full mx-auto px-3.5 pt-3",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "rounded-xl bg-emerald-500/15 border border-emerald-400/40 px-4 py-2.5 text-xs sm:text-sm font-medium text-emerald-200 flex items-center gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4 w-4 text-emerald-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: statusMessage })]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
+				ref: stageRef,
+				className: "print-scroll-reset flex-1 overflow-auto px-2.5 sm:px-6 py-4 flex justify-center items-start",
+				children: viewMode === "raw" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "no-print w-full max-w-4xl rounded-2xl overflow-hidden border border-[#F4C65E]/70 bg-[#0B1424] shadow-[0_20px_50px_rgba(0,0,0,0.6)]",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("iframe", {
+						src: blobUrl,
+						title: fileName,
+						className: "w-full h-[76vh] bg-[#061329]"
+					})
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					dir: "ltr",
+					className: "print-zoom-reset shrink-0",
+					style: {
+						width: `${scaledWidth}px`,
+						height: `${scaledHeight}px`
+					},
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						ref: sheetMeasureRef,
+						className: "print-zoom-reset origin-top-left",
+						style: {
+							width: `${A4_WIDTH_PX}px`,
+							transform: `scale(${effectiveScale})`,
+							transformOrigin: "top left"
+						},
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LuxuryPdfReportSheet, {
+							shop,
+							customer,
+							record,
+							unit
+						})
+					})
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("footer", {
+				className: "no-print sticky bottom-0 z-30 pb-safe bg-[#061329]/95 backdrop-blur-md border-t border-[#D6A64B]/35 shadow-[0_-8px_28px_rgba(0,0,0,0.5)]",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "max-w-4xl mx-auto px-3.5 py-3 grid grid-cols-3 gap-2.5",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => void handleSavePdf(),
+							disabled: busyAction !== null,
+							className: "min-h-[46px] px-3 rounded-xl bg-gradient-to-r from-[#C8932F] via-[#F4C65E] to-[#D6A64B] text-[#061329] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-[0_4px_18px_rgba(244,198,94,0.28)] active:scale-[0.98] transition disabled:opacity-60",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "truncate",
+								children: busyAction === "save" ? lang === "ur" ? "محفوظ ہو رہا ہے..." : "Saving..." : t(lang, "savePdf")
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => void handleShare(),
+							disabled: busyAction !== null,
+							className: "min-h-[46px] px-3 rounded-xl bg-[#0B1424] border border-[#F4C65E]/75 text-[#F8F7F3] hover:bg-[#101C30] font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition disabled:opacity-60",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share2, { className: "h-4 w-4 text-[#F4C65E] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "truncate",
+								children: t(lang, "sharePdf")
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => void handlePrint(),
+							disabled: busyAction !== null,
+							className: "min-h-[46px] px-3 rounded-xl bg-[#0B1424] border border-[#F4C65E]/75 text-[#F8F7F3] hover:bg-[#101C30] font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition disabled:opacity-60",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Printer, { className: "h-4 w-4 text-[#F4C65E] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "truncate",
+								children: t(lang, "printPdf")
+							})]
+						})
+					]
+				})
 			})
 		]
 	});
@@ -21014,6 +32090,21 @@ var SettingsScreen = ({ shop, onNavigate, onToggleTheme }) => {
 			value: shop.defaultUnit === "in" ? t(lang, "inches") : t(lang, "centimeters"),
 			icon: Ruler,
 			screen: "unit_selection"
+		},
+		{
+			label: t(lang, "howToUse"),
+			icon: BookOpen,
+			screen: "how_to_use"
+		},
+		{
+			label: t(lang, "aboutTailorMate"),
+			icon: Info,
+			screen: "about_tailormate"
+		},
+		{
+			label: t(lang, "aboutDeveloper"),
+			icon: UserRound,
+			screen: "about_developer"
 		}
 	];
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -21103,30 +32194,154 @@ var SettingsScreen = ({ shop, onNavigate, onToggleTheme }) => {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "TailorMate Android APK Build Steps" })]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
-						"TailorMate is pre-configured with ",
+						"TailorMate is pre-configured with Capacitor 8 (",
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
 							className: "font-mono",
-							children: "capacitor.config.ts"
+							children: "com.tailormate.studio"
 						}),
-						", local SQLite WebAssembly (",
+						"), offline SQLite (",
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
 							className: "font-mono",
 							children: "sql-wasm.wasm"
 						}),
-						"), and scoped Capacitor Filesystem & Share adapters."
+						"), native SIM SMS & Print support, and GitHub Actions workflow ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+							className: "font-mono",
+							children: ".github/workflows/tailormate-android.yml"
+						}),
+						"."
 					] }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ol", {
 						className: "list-decimal list-inside space-y-1.5 font-mono text-xs bg-[#F8F7F3] dark:bg-[#0B1424] p-3.5 rounded-xl",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "npm run build" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "npx cap add android" }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "npx cap sync android" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "npx cap open android (Build APK in Android Studio)" })
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "Push to main or run GitHub Actions workflow" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "Download tailormate-debug.apk artifact" })
 						]
 					})
 				]
 			})
 		]
+	});
+};
+// src/components/SignaturePadModal.tsx
+var SignaturePadModal = ({ open, language, onSave, onClose }) => {
+	const canvasRef = (0, import_react.useRef)(null);
+	const drawingRef = (0, import_react.useRef)(false);
+	const [hasStrokes, setHasStrokes] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		if (!open) return;
+		setHasStrokes(false);
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.clearRect(0, 0, canvas.width, canvas.height);
+		ctx.lineCap = "round";
+		ctx.lineJoin = "round";
+		ctx.lineWidth = 4.5;
+		ctx.strokeStyle = "#F8F7F3";
+	}, [open]);
+	if (!open) return null;
+	const getPoint = (e) => {
+		const canvas = canvasRef.current;
+		if (!canvas) return {
+			x: 0,
+			y: 0
+		};
+		const rect = canvas.getBoundingClientRect();
+		return {
+			x: (e.clientX - rect.left) / rect.width * canvas.width,
+			y: (e.clientY - rect.top) / rect.height * canvas.height
+		};
+	};
+	const handlePointerDown = (e) => {
+		const canvas = canvasRef.current;
+		const ctx = canvas?.getContext("2d");
+		if (!canvas || !ctx) return;
+		canvas.setPointerCapture(e.pointerId);
+		drawingRef.current = true;
+		const pt = getPoint(e);
+		ctx.beginPath();
+		ctx.moveTo(pt.x, pt.y);
+		setHasStrokes(true);
+	};
+	const handlePointerMove = (e) => {
+		if (!drawingRef.current) return;
+		const ctx = canvasRef.current?.getContext("2d");
+		if (!ctx) return;
+		const pt = getPoint(e);
+		ctx.lineTo(pt.x, pt.y);
+		ctx.stroke();
+	};
+	const handlePointerUp = () => {
+		drawingRef.current = false;
+	};
+	const handleClear = () => {
+		const canvas = canvasRef.current;
+		const ctx = canvas?.getContext("2d");
+		if (!canvas || !ctx) return;
+		ctx.clearRect(0, 0, canvas.width, canvas.height);
+		setHasStrokes(false);
+	};
+	const handleConfirm = () => {
+		const canvas = canvasRef.current;
+		if (!canvas || !hasStrokes) return;
+		onSave(canvas.toDataURL("image/png"));
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "w-full max-w-md rounded-3xl bg-[#0B1424] border border-[#D6A64B]/60 p-5 space-y-4 text-[#F8F7F3] shadow-2xl",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "font-display text-lg font-bold text-[#F4C65E]",
+						children: t(language, "drawSignature")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						className: "min-h-[40px] min-w-[40px] rounded-xl flex items-center justify-center text-[#C7CBD4] hover:bg-white/10",
+						"aria-label": t(language, "cancel"),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "h-5 w-5" })
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-xs text-[#C7CBD4]",
+					children: t(language, "signatureHint")
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "rounded-2xl bg-[#061329] border border-[#D6A64B]/45 overflow-hidden touch-none",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+						ref: canvasRef,
+						width: 640,
+						height: 240,
+						onPointerDown: handlePointerDown,
+						onPointerMove: handlePointerMove,
+						onPointerUp: handlePointerUp,
+						onPointerCancel: handlePointerUp,
+						className: "w-full h-44 cursor-crosshair block"
+					})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: handleClear,
+						className: "min-h-[44px] px-4 rounded-xl border border-white/20 text-xs font-semibold text-[#F8F7F3] inline-flex items-center gap-1.5 hover:border-[#D6A64B]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "clearSignature") })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						disabled: !hasStrokes,
+						onClick: handleConfirm,
+						className: "min-h-[44px] px-5 rounded-xl bg-gradient-to-r from-[#F4C65E] to-[#D6A64B] text-[#061329] text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-45",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "save") })]
+					})]
+				})
+			]
+		})
 	});
 };
 // src/screens/ShopProfileScreen.tsx
@@ -21138,12 +32353,20 @@ var ShopProfileScreen = ({ shop, onSave }) => {
 	const [address, setAddress] = (0, import_react.useState)(shop.address);
 	const [pdfTagline, setPdfTagline] = (0, import_react.useState)(shop.pdfTagline);
 	const [logoDataUrl, setLogoDataUrl] = (0, import_react.useState)(shop.logoDataUrl);
+	const [signatureDataUrl, setSignatureDataUrl] = (0, import_react.useState)(shop.signatureDataUrl ?? null);
+	const [signatureModalOpen, setSignatureModalOpen] = (0, import_react.useState)(false);
 	const [savedNotice, setSavedNotice] = (0, import_react.useState)(false);
 	const handleLogoUpload = async (e) => {
 		const file = e.target.files?.[0];
 		if (!file) return;
 		const resized = await readAndResizeImageFile(file, 256);
 		setLogoDataUrl(resized);
+	};
+	const handleSignatureUpload = async (e) => {
+		const file = e.target.files?.[0];
+		if (!file) return;
+		const resized = await readAndResizeImageFile(file, 480);
+		setSignatureDataUrl(resized);
 	};
 	const handleSubmit = async (e) => {
 		e.preventDefault();
@@ -21153,14 +32376,15 @@ var ShopProfileScreen = ({ shop, onSave }) => {
 			phone: phone.trim(),
 			address: address.trim(),
 			pdfTagline: pdfTagline.trim() || "Premium Tailoring Service",
-			logoDataUrl
+			logoDataUrl,
+			signatureDataUrl
 		});
 		setSavedNotice(true);
 		setTimeout(() => setSavedNotice(false), 2500);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "max-w-xl mx-auto",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 			onSubmit: handleSubmit,
 			className: "rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-5 sm:p-7 shadow-sm space-y-4",
 			children: [
@@ -21245,6 +32469,55 @@ var ShopProfileScreen = ({ shop, onSave }) => {
 					onChange: (e) => setPdfTagline(e.target.value),
 					className: "w-full min-h-[46px] rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
 				})] }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "rounded-2xl bg-[#0B1424] border border-[#D6A64B]/35 p-4 space-y-3 text-[#F8F7F3]",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-xs font-bold text-[#F4C65E]",
+								children: t(lang, "shopSignature")
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-[#C7CBD4] mt-0.5",
+								children: t(lang, "signatureHint")
+							})] }), signatureDataUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setSignatureDataUrl(null),
+								className: "min-h-[36px] px-2.5 rounded-lg border border-red-400/40 text-xs text-red-300 hover:bg-red-500/10 inline-flex items-center gap-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(lang, "removeLogo") })]
+							})]
+						}),
+						signatureDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "rounded-xl bg-[#061329] border border-[#D6A64B]/30 p-3 flex items-center justify-center h-20",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+								src: signatureDataUrl,
+								alt: "Authorized signature",
+								className: "max-h-14 w-auto object-contain"
+							})
+						}) : null,
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-2.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setSignatureModalOpen(true),
+								className: "min-h-[42px] rounded-xl bg-[#101C30] border border-[#D6A64B]/55 hover:border-[#F4C65E] px-3 text-xs font-semibold text-[#F8F7F3] inline-flex items-center justify-center gap-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenTool, { className: "h-3.5 w-3.5 text-[#F4C65E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(lang, "drawSignature") })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+								className: "min-h-[42px] rounded-xl bg-[#101C30] border border-white/15 hover:border-[#D6A64B] px-3 text-xs font-semibold text-[#F8F7F3] inline-flex items-center justify-center gap-1.5 cursor-pointer",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-3.5 w-3.5 text-[#F4C65E]" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(lang, "uploadSignature") }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "file",
+										accept: "image/*",
+										onChange: handleSignatureUpload,
+										className: "hidden"
+									})
+								]
+							})]
+						})
+					]
+				}),
 				savedNotice && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-4 py-2.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300",
 					children: lang === "ur" ? "دکان کی معلومات محفوظ ہوگئیں" : "Shop profile updated locally."
@@ -21255,7 +32528,15 @@ var ShopProfileScreen = ({ shop, onSave }) => {
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(lang, "save") })]
 				})
 			]
-		})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SignaturePadModal, {
+			open: signatureModalOpen,
+			language: lang,
+			onSave: (dataUrl) => {
+				setSignatureDataUrl(dataUrl);
+				setSignatureModalOpen(false);
+			},
+			onClose: () => setSignatureModalOpen(false)
+		})]
 	});
 };
 // src/screens/ShopSetupScreen.tsx
@@ -21268,6 +32549,8 @@ var ShopSetupScreen = ({ shop, onBack, onComplete }) => {
 	const [language, setLanguage] = (0, import_react.useState)(shop.language);
 	const [defaultUnit, setDefaultUnit] = (0, import_react.useState)(shop.defaultUnit);
 	const [logoDataUrl, setLogoDataUrl] = (0, import_react.useState)(shop.logoDataUrl);
+	const [signatureDataUrl, setSignatureDataUrl] = (0, import_react.useState)(shop.signatureDataUrl ?? null);
+	const [signatureModalOpen, setSignatureModalOpen] = (0, import_react.useState)(false);
 	const [error, setError] = (0, import_react.useState)("");
 	const [saving, setSaving] = (0, import_react.useState)(false);
 	const rtl = isRtl(language);
@@ -21281,6 +32564,16 @@ var ShopSetupScreen = ({ shop, onBack, onComplete }) => {
 			setLogoDataUrl(dataUrl);
 		} catch {
 			setError("Unable to process selected logo image.");
+		}
+	};
+	const handleSignatureChange = async (e) => {
+		const file = e.target.files?.[0];
+		if (!file) return;
+		try {
+			const dataUrl = await readAndResizeImageFile(file, 480);
+			setSignatureDataUrl(dataUrl);
+		} catch {
+			setError("Unable to process selected signature image.");
 		}
 	};
 	const handleSubmit = async (e) => {
@@ -21305,6 +32598,7 @@ var ShopSetupScreen = ({ shop, onBack, onComplete }) => {
 				language,
 				defaultUnit,
 				logoDataUrl,
+				signatureDataUrl,
 				setupCompleted: true
 			});
 		} finally {
@@ -21314,189 +32608,247 @@ var ShopSetupScreen = ({ shop, onBack, onComplete }) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		dir: rtl ? "rtl" : "ltr",
 		className: "min-h-screen bg-[#0B1424] flex flex-col",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "relative h-56 sm:h-64 w-full overflow-hidden flex flex-col justify-between p-5",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-					src: BUNDLED_IMAGES.setupFabric,
-					alt: "Tailor shop fabric background",
-					referrerPolicy: "no-referrer",
-					className: "absolute inset-0 w-full h-full object-cover opacity-55"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-b from-[#0B1424]/70 via-[#0B1424]/55 to-[#0B1424]" }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "relative z-10 max-w-2xl mx-auto w-full flex items-center justify-between",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: onBack,
-						className: "min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors",
-						"aria-label": t(language, "back"),
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackIcon, { className: "h-5 w-5" })
-					})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "relative z-10 text-center pb-8",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-						className: "font-display text-2xl sm:text-3xl font-bold text-white",
-						children: t(language, "welcomeTitle")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-1 text-sm text-[#CBD2DC]",
-						children: t(language, "welcomeSubtitle")
-					})]
-				})
-			]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "relative -mt-6 flex-1 bg-[#F8F7F3] dark:bg-[#101C30] rounded-t-3xl px-4 sm:px-8 pt-12 pb-10",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "absolute left-1/2 -top-8 -translate-x-1/2 h-16 w-16 rounded-full bg-[#0B1424] border-4 border-[#F8F7F3] dark:border-[#101C30] shadow-lg flex items-center justify-center overflow-hidden",
-				children: logoDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-					src: logoDataUrl,
-					alt: "Shop logo",
-					className: "h-full w-full object-cover"
-				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "h-7 w-7 text-[#D6A64B]" })
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-				onSubmit: handleSubmit,
-				className: "max-w-xl mx-auto space-y-4",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "relative h-56 sm:h-64 w-full overflow-hidden flex flex-col justify-between p-5",
 				children: [
-					error && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-700 dark:text-red-300",
-						children: error
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						src: BUNDLED_IMAGES.setupFabric,
+						alt: "Tailor shop fabric background",
+						referrerPolicy: "no-referrer",
+						className: "absolute inset-0 w-full h-full object-cover opacity-55"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-						className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
-						children: [t(language, "shopName"), " *"]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-3 rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 min-h-[48px] focus-within:border-[#D6A64B]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Building2, { className: "h-4 w-4 text-[#8C96A5] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-							type: "text",
-							value: shopName,
-							onChange: (e) => setShopName(e.target.value),
-							placeholder: "e.g. SK Tailors",
-							className: "w-full bg-transparent text-sm text-[#0B1424] dark:text-white focus:outline-none",
-							required: true
-						})]
-					})] }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-						className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
-						children: [t(language, "ownerName"), " *"]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-3 rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 min-h-[48px] focus-within:border-[#D6A64B]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, { className: "h-4 w-4 text-[#8C96A5] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-							type: "text",
-							value: ownerName,
-							onChange: (e) => setOwnerName(e.target.value),
-							placeholder: "e.g. Bait Ullah",
-							className: "w-full bg-transparent text-sm text-[#0B1424] dark:text-white focus:outline-none",
-							required: true
-						})]
-					})] }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
-							children: t(language, "phoneNumber")
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-3 rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 min-h-[48px] focus-within:border-[#D6A64B]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, { className: "h-4 w-4 text-[#8C96A5] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								type: "tel",
-								value: phone,
-								onChange: (e) => setPhone(e.target.value),
-								placeholder: "0317-9833937",
-								className: "w-full bg-transparent text-sm text-[#0B1424] dark:text-white focus:outline-none"
-							})]
-						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
-							children: t(language, "address")
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-3 rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 min-h-[48px] focus-within:border-[#D6A64B]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, { className: "h-4 w-4 text-[#8C96A5] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								type: "text",
-								value: address,
-								onChange: (e) => setAddress(e.target.value),
-								placeholder: "Islamia College Peshawar",
-								className: "w-full bg-transparent text-sm text-[#0B1424] dark:text-white focus:outline-none"
-							})]
-						})] })]
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-b from-[#0B1424]/70 via-[#0B1424]/55 to-[#0B1424]" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "relative z-10 max-w-2xl mx-auto w-full flex items-center justify-between",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: onBack,
+							className: "min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors",
+							"aria-label": t(language, "back"),
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackIcon, { className: "h-5 w-5" })
+						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
-							children: t(language, "language")
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/5 dark:bg-white/5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setLanguage("en"),
-								className: `min-h-[40px] rounded-lg text-xs font-semibold transition-colors ${language === "en" ? "bg-[#0B1424] text-[#D6A64B] shadow-sm" : "text-[#4B5565] dark:text-[#CBD2DC]"}`,
-								children: "English"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setLanguage("ur"),
-								className: `min-h-[40px] rounded-lg text-xs font-semibold transition-colors ${language === "ur" ? "bg-[#0B1424] text-[#D6A64B] shadow-sm" : "text-[#4B5565] dark:text-[#CBD2DC]"}`,
-								children: "اردو"
-							})]
-						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
-							children: t(language, "units")
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/5 dark:bg-white/5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setDefaultUnit("in"),
-								className: `min-h-[40px] rounded-lg text-xs font-semibold transition-colors ${defaultUnit === "in" ? "bg-[#0B1424] text-[#D6A64B] shadow-sm" : "text-[#4B5565] dark:text-[#CBD2DC]"}`,
-								children: t(language, "inches")
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setDefaultUnit("cm"),
-								className: `min-h-[40px] rounded-lg text-xs font-semibold transition-colors ${defaultUnit === "cm" ? "bg-[#0B1424] text-[#D6A64B] shadow-sm" : "text-[#4B5565] dark:text-[#CBD2DC]"}`,
-								children: t(language, "centimeters")
-							})]
-						})] })]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-1 sm:grid-cols-2 gap-4 items-end",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
-							children: t(language, "pdfTagline")
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-							type: "text",
-							value: pdfTagline,
-							onChange: (e) => setPdfTagline(e.target.value),
-							placeholder: "Premium Tailoring Service",
-							className: "w-full min-h-[44px] rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
-						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-								className: "flex-1 min-h-[44px] flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#0B1424]/25 dark:border-white/20 bg-white dark:bg-[#0B1424] px-3 text-xs font-semibold text-[#0B1424] dark:text-[#F8F7F3] cursor-pointer hover:border-[#D6A64B]",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4 text-[#D6A64B]" }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "uploadLogo") }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										type: "file",
-										accept: "image/*",
-										onChange: handleLogoChange,
-										className: "hidden"
-									})
-								]
-							}), logoDataUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setLogoDataUrl(null),
-								className: "min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-red-500/30 text-red-600 dark:text-red-400",
-								"aria-label": t(language, "removeLogo"),
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "h-4 w-4" })
-							})]
+						className: "relative z-10 text-center pb-8",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+							className: "font-display text-2xl sm:text-3xl font-bold text-white",
+							children: t(language, "welcomeTitle")
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1 text-sm text-[#CBD2DC]",
+							children: t(language, "welcomeSubtitle")
 						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "submit",
-						disabled: saving,
-						className: "w-full min-h-[50px] mt-4 flex items-center justify-center gap-2 rounded-2xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] font-bold text-base shadow-md transition-colors disabled:opacity-60",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "getStarted") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardIcon, { className: "h-5 w-5" })]
 					})
 				]
-			})]
-		})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "relative -mt-6 flex-1 bg-[#F8F7F3] dark:bg-[#101C30] rounded-t-3xl px-4 sm:px-8 pt-12 pb-10",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "absolute left-1/2 -top-8 -translate-x-1/2 h-16 w-16 rounded-full bg-[#0B1424] border-4 border-[#F8F7F3] dark:border-[#101C30] shadow-lg flex items-center justify-center overflow-hidden",
+					children: logoDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						src: logoDataUrl,
+						alt: "Shop logo",
+						className: "h-full w-full object-cover"
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "h-7 w-7 text-[#D6A64B]" })
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+					onSubmit: handleSubmit,
+					className: "max-w-xl mx-auto space-y-4",
+					children: [
+						error && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-700 dark:text-red-300",
+							children: error
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+							className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+							children: [t(language, "shopName"), " *"]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-3 rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 min-h-[48px] focus-within:border-[#D6A64B]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Building2, { className: "h-4 w-4 text-[#8C96A5] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "text",
+								value: shopName,
+								onChange: (e) => setShopName(e.target.value),
+								placeholder: "e.g. SK Tailors",
+								className: "w-full bg-transparent text-sm text-[#0B1424] dark:text-white focus:outline-none",
+								required: true
+							})]
+						})] }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+							className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+							children: [t(language, "ownerName"), " *"]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-3 rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 min-h-[48px] focus-within:border-[#D6A64B]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, { className: "h-4 w-4 text-[#8C96A5] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "text",
+								value: ownerName,
+								onChange: (e) => setOwnerName(e.target.value),
+								placeholder: "e.g. Bait Ullah",
+								className: "w-full bg-transparent text-sm text-[#0B1424] dark:text-white focus:outline-none",
+								required: true
+							})]
+						})] }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+								children: t(language, "phoneNumber")
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-3 rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 min-h-[48px] focus-within:border-[#D6A64B]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, { className: "h-4 w-4 text-[#8C96A5] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "tel",
+									value: phone,
+									onChange: (e) => setPhone(e.target.value),
+									placeholder: "0317-9833937",
+									className: "w-full bg-transparent text-sm text-[#0B1424] dark:text-white focus:outline-none"
+								})]
+							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+								children: t(language, "address")
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-3 rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 min-h-[48px] focus-within:border-[#D6A64B]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, { className: "h-4 w-4 text-[#8C96A5] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "text",
+									value: address,
+									onChange: (e) => setAddress(e.target.value),
+									placeholder: "Islamia College Peshawar",
+									className: "w-full bg-transparent text-sm text-[#0B1424] dark:text-white focus:outline-none"
+								})]
+							})] })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+								children: t(language, "language")
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/5 dark:bg-white/5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setLanguage("en"),
+									className: `min-h-[40px] rounded-lg text-xs font-semibold transition-colors ${language === "en" ? "bg-[#0B1424] text-[#D6A64B] shadow-sm" : "text-[#4B5565] dark:text-[#CBD2DC]"}`,
+									children: "English"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setLanguage("ur"),
+									className: `min-h-[40px] rounded-lg text-xs font-semibold transition-colors ${language === "ur" ? "bg-[#0B1424] text-[#D6A64B] shadow-sm" : "text-[#4B5565] dark:text-[#CBD2DC]"}`,
+									children: "اردو"
+								})]
+							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+								children: t(language, "units")
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/5 dark:bg-white/5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setDefaultUnit("in"),
+									className: `min-h-[40px] rounded-lg text-xs font-semibold transition-colors ${defaultUnit === "in" ? "bg-[#0B1424] text-[#D6A64B] shadow-sm" : "text-[#4B5565] dark:text-[#CBD2DC]"}`,
+									children: t(language, "inches")
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setDefaultUnit("cm"),
+									className: `min-h-[40px] rounded-lg text-xs font-semibold transition-colors ${defaultUnit === "cm" ? "bg-[#0B1424] text-[#D6A64B] shadow-sm" : "text-[#4B5565] dark:text-[#CBD2DC]"}`,
+									children: t(language, "centimeters")
+								})]
+							})] })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-4 items-end",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+								children: t(language, "pdfTagline")
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "text",
+								value: pdfTagline,
+								onChange: (e) => setPdfTagline(e.target.value),
+								placeholder: "Premium Tailoring Service",
+								className: "w-full min-h-[44px] rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
+							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+									className: "flex-1 min-h-[44px] flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#0B1424]/25 dark:border-white/20 bg-white dark:bg-[#0B1424] px-3 text-xs font-semibold text-[#0B1424] dark:text-[#F8F7F3] cursor-pointer hover:border-[#D6A64B]",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4 text-[#D6A64B]" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "uploadLogo") }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "file",
+											accept: "image/*",
+											onChange: handleLogoChange,
+											className: "hidden"
+										})
+									]
+								}), logoDataUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setLogoDataUrl(null),
+									className: "min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-red-500/30 text-red-600 dark:text-red-400",
+									"aria-label": t(language, "removeLogo"),
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "h-4 w-4" })
+								})]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-2xl bg-[#0B1424] border border-[#D6A64B]/30 p-3.5 space-y-2.5 text-[#F8F7F3]",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-xs font-semibold text-[#F4C65E]",
+										children: t(language, "shopSignature")
+									}), signatureDataUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => setSignatureDataUrl(null),
+										className: "text-[11px] text-red-300 hover:underline",
+										children: t(language, "removeLogo")
+									})]
+								}),
+								signatureDataUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "rounded-xl bg-[#061329] border border-[#D6A64B]/25 p-2 flex justify-center",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+										src: signatureDataUrl,
+										alt: "Authorized signature",
+										className: "max-h-12 w-auto object-contain"
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-2 gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => setSignatureModalOpen(true),
+										className: "min-h-[40px] rounded-xl bg-[#101C30] border border-[#D6A64B]/50 px-3 text-xs font-semibold text-[#F8F7F3] inline-flex items-center justify-center gap-1.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenTool, { className: "h-3.5 w-3.5 text-[#F4C65E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "drawSignature") })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+										className: "min-h-[40px] rounded-xl bg-[#101C30] border border-white/15 px-3 text-xs font-semibold text-[#F8F7F3] inline-flex items-center justify-center gap-1.5 cursor-pointer",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-3.5 w-3.5 text-[#F4C65E]" }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "uploadSignature") }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "file",
+												accept: "image/*",
+												onChange: handleSignatureChange,
+												className: "hidden"
+											})
+										]
+									})]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "submit",
+							disabled: saving,
+							className: "w-full min-h-[50px] mt-4 flex items-center justify-center gap-2 rounded-2xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] font-bold text-base shadow-md transition-colors disabled:opacity-60",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "getStarted") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardIcon, { className: "h-5 w-5" })]
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SignaturePadModal, {
+				open: signatureModalOpen,
+				language,
+				onSave: (dataUrl) => {
+					setSignatureDataUrl(dataUrl);
+					setSignatureModalOpen(false);
+				},
+				onClose: () => setSignatureModalOpen(false)
+			})
+		]
 	});
 };
 // src/screens/SplashScreen.tsx
@@ -21509,62 +32861,59 @@ var SplashScreen = ({ language, onFinish }) => {
 	}, [onFinish]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		onClick: onFinish,
-		className: "relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#0B1424] via-[#101C30] to-[#0B1424] text-[#F8F7F3] flex flex-col items-center justify-between px-6 py-12 cursor-pointer select-none",
+		className: "relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#061329] via-[#0B1424] to-[#061329] text-[#F8F7F3] flex flex-col items-center justify-between px-6 py-12 cursor-pointer select-none pt-safe pb-safe",
 		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				"aria-hidden": "true",
+				className: "pointer-events-none absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] rounded-full opacity-25 blur-3xl",
+				style: { background: "radial-gradient(circle, rgba(244, 198, 94, 0.38) 0%, transparent 70%)" }
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-8" }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "relative z-10 flex flex-col items-center text-center max-w-md",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "mb-5 drop-shadow-[0_10px_28px_rgba(214,166,75,0.28)]",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 108 })
+						className: "mb-3 drop-shadow-[0_12px_28px_rgba(244,198,94,0.3)]",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 136 })
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
-						className: "font-display text-4xl sm:text-5xl font-bold tracking-tight",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-[#D6A64B]",
-							children: "Tailor"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-[#F8F7F3]",
-							children: "Mate"
-						})]
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandWordmark, {
+						language,
+						size: "lg",
+						showTagline: true,
+						showScissors: true
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-2.5 text-sm sm:text-base font-medium tracking-wider text-[#E7C170]",
-						children: t(language, "tagline")
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-8 font-display italic text-lg text-[#F8F7F3]/90",
+						className: "mt-6 font-display italic text-base sm:text-lg text-[#F8F7F3]/90",
 						children: t(language, "heroSlogan")
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "relative z-10 flex flex-col items-center gap-4",
+				className: "relative z-10 flex flex-col items-center gap-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "h-8 w-8 rounded-full border-2 border-[#D6A64B]/25 border-t-[#D6A64B] animate-spin",
+					className: "h-8 w-8 rounded-full border-2 border-[#D6A64B]/25 border-t-[#F4C65E] animate-spin",
 					"aria-label": "Loading TailorMate"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: "text-xs text-[#8C96A5]",
+					className: "text-xs text-[#C7CBD4]",
 					children: t(language, "offlineBadge")
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 				viewBox: "0 0 1440 240",
-				className: "pointer-events-none absolute bottom-0 left-0 w-full h-36 opacity-55",
+				className: "pointer-events-none absolute bottom-0 left-0 w-full h-32 opacity-50",
 				preserveAspectRatio: "none",
 				"aria-hidden": "true",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-					d: "M0,180 C320,80 680,220 1440,90 L1440,240 L0,240 Z",
+					d: "M0,185 C340,105 720,220 1440,95",
 					fill: "none",
 					stroke: "#D6A64B",
-					strokeWidth: "4",
-					strokeOpacity: "0.45"
+					strokeWidth: "3",
+					strokeOpacity: "0.5"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-					d: "M0,210 C420,120 900,235 1440,135",
+					d: "M0,210 C420,130 900,235 1440,135",
 					fill: "none",
-					stroke: "#E7C170",
-					strokeWidth: "2",
+					stroke: "#F4C65E",
+					strokeWidth: "1.5",
 					strokeOpacity: "0.35"
 				})]
 			})
@@ -22935,95 +34284,762 @@ var UnitScreen = ({ language, unit, onSelectUnit }) => {
 		})
 	});
 };
-// src/screens/WelcomeScreen.tsx
-var WelcomeScreen = ({ language, onChangeLanguage, onContinue, onLoadSampleShop }) => {
-	const rtl = isRtl(language);
-	const ForwardIcon = rtl ? ArrowLeft : ArrowRight;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		dir: rtl ? "rtl" : "ltr",
-		className: "min-h-screen bg-[#0B1424] text-[#F8F7F3] flex flex-col lg:flex-row",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "relative lg:w-1/2 min-h-[280px] lg:min-h-screen flex flex-col justify-between p-6 sm:p-10 overflow-hidden",
+// src/components/welcome/FeatureHighlightPanel.tsx
+var FeatureHighlightPanel = ({ language }) => {
+	const shouldReduceMotion = useReducedMotion();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.section, {
+		initial: shouldReduceMotion ? false : {
+			opacity: 0,
+			y: 12
+		},
+		animate: {
+			opacity: 1,
+			y: 0
+		},
+		transition: {
+			duration: .45,
+			delay: .12,
+			ease: [
+				.16,
+				1,
+				.3,
+				1
+			]
+		},
+		"aria-label": "TailorMate key features",
+		className: "w-full rounded-2xl sm:rounded-3xl bg-[#0B1424]/78 backdrop-blur-md border border-[#F4C65E]/85 shadow-[0_0_28px_rgba(244,198,94,0.32),inset_0_1px_0_rgba(255,240,184,0.28)] overflow-hidden",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "grid grid-cols-4 divide-x divide-white/20 rtl:divide-x-reverse",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-					src: BUNDLED_IMAGES.setupFabric,
-					alt: "Luxury tailoring fabric and measuring tape",
-					referrerPolicy: "no-referrer",
-					className: "absolute inset-0 w-full h-full object-cover opacity-55"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-t from-[#0B1424] via-[#0B1424]/65 to-[#0B1424]/50" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "relative z-10 flex items-center justify-between",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 44 }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "font-display text-xl font-bold text-[#D6A64B]",
-							children: "TailorMate"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-xs text-[#CBD2DC]",
-							children: t(language, "tagline")
-						})] })]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => onChangeLanguage(language === "en" ? "ur" : "en"),
-						className: "min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-[#F8F7F3] transition-colors",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "en" ? "اردو" : "English" })]
+					className: "px-1.5 sm:px-3 py-3 sm:py-4 flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+							viewBox: "0 0 36 36",
+							className: "h-6 w-6 sm:h-7 sm:w-7",
+							fill: "none",
+							"aria-hidden": "true",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+									cx: "18",
+									cy: "11.5",
+									r: "4.5",
+									fill: "#F4C65E"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M10.5 27.5 C10.5 22, 13.8 18.5 18 18.5 C22.2 18.5 25.5 22 25.5 27.5 Z",
+									fill: "#F4C65E"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+									cx: "9",
+									cy: "14",
+									r: "3.2",
+									fill: "#D6A64B"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M3.5 27.5 C3.5 23.2 5.8 20.5 9 20.5 C10.4 20.5 11.4 21 12.1 21.7 C10.2 23.2 9.2 25.2 9.2 27.5 Z",
+									fill: "#D6A64B"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+									cx: "27",
+									cy: "14",
+									r: "3.2",
+									fill: "#D6A64B"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M32.5 27.5 C32.5 23.2 30.2 20.5 27 20.5 C25.6 20.5 24.6 21 23.9 21.7 C25.8 23.2 26.8 25.2 26.8 27.5 Z",
+									fill: "#D6A64B"
+								})
+							]
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-[10px] sm:text-xs font-medium text-[#F8F7F3] leading-[1.2]",
+						children: t(language, "welcomeFeatureCustomers")
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "relative z-10 mt-10 lg:mt-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-						className: "font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white max-w-lg [text-wrap:balance]",
-						children: t(language, "welcomeTitle")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-3 text-sm sm:text-base text-[#CBD2DC] max-w-md leading-relaxed",
-						children: t(language, "welcomeDesc")
+					className: "px-1.5 sm:px-3 py-3 sm:py-4 flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+							viewBox: "0 0 36 36",
+							className: "h-6 w-6 sm:h-7 sm:w-7",
+							fill: "none",
+							"aria-hidden": "true",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+									cx: "16",
+									cy: "13.5",
+									rx: "10",
+									ry: "5.5",
+									stroke: "#F4C65E",
+									strokeWidth: "2.2",
+									fill: "#D6A64B",
+									fillOpacity: "0.28"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+									cx: "16",
+									cy: "13.5",
+									rx: "4",
+									ry: "2",
+									fill: "#0B1424",
+									stroke: "#F4C65E",
+									strokeWidth: "1.5"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M6 13.5 V22 C6 25 10.5 27.5 16 27.5 H29 C30.7 27.5 32 26.2 32 24.5 V20.5 C32 19 30.8 18 29.2 18 H24",
+									stroke: "#F4C65E",
+									strokeWidth: "2.3",
+									strokeLinecap: "round"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M11 23 V26 M15 23.5 V27 M19 23.5 V27 M23 23.5 V27 M27 23.5 V27",
+									stroke: "#F4C65E",
+									strokeWidth: "1.35",
+									strokeLinecap: "round"
+								})
+							]
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-[10px] sm:text-xs font-medium text-[#F8F7F3] leading-[1.2]",
+						children: t(language, "welcomeFeatureMeasurements")
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "px-1.5 sm:px-3 py-3 sm:py-4 flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+							viewBox: "0 0 36 36",
+							className: "h-6 w-6 sm:h-7 sm:w-7",
+							fill: "none",
+							"aria-hidden": "true",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M7 12 C7 9.2 9.2 7 12 7 H24 C26.8 7 29 9.2 29 12 V20 C29 22.8 26.8 25 24 25 H15.5 L10.2 29.2 C9.5 29.8 8.5 29.3 8.5 28.4 V24.5 C7.5 23.4 7 21.8 7 20 V12 Z",
+									fill: "#F4C65E"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+									cx: "13.2",
+									cy: "16",
+									r: "1.7",
+									fill: "#0B1424"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+									cx: "18",
+									cy: "16",
+									r: "1.7",
+									fill: "#0B1424"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+									cx: "22.8",
+									cy: "16",
+									r: "1.7",
+									fill: "#0B1424"
+								})
+							]
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-[10px] sm:text-xs font-medium text-[#F8F7F3] leading-[1.2]",
+						children: t(language, "welcomeFeatureSms")
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "px-1.5 sm:px-3 py-3 sm:py-4 flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+							viewBox: "0 0 36 36",
+							className: "h-6 w-6 sm:h-7 sm:w-7",
+							fill: "none",
+							"aria-hidden": "true",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M9.5 6 C8.1 6 7 7.1 7 8.5 V27.5 C7 28.9 8.1 30 9.5 30 H26.5 C27.9 30 29 28.9 29 27.5 V13 L22 6 H9.5 Z",
+									fill: "#F4C65E"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M22 6 V11.5 C22 12.3 22.7 13 23.5 13 H29 L22 6 Z",
+									fill: "#B88329"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M12 15.5 H20 M12 19.5 H24 M12 23.5 H19",
+									stroke: "#0B1424",
+									strokeWidth: "1.9",
+									strokeLinecap: "round"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+									cx: "23.5",
+									cy: "24",
+									r: "1.5",
+									fill: "#0B1424"
+								})
+							]
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-[10px] sm:text-xs font-medium text-[#F8F7F3] leading-[1.2]",
+						children: t(language, "welcomeFeaturePdf")
 					})]
 				})
 			]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "flex-1 bg-[#F8F7F3] dark:bg-[#101C30] text-[#0B1424] dark:text-[#F8F7F3] rounded-t-3xl lg:rounded-none p-6 sm:p-10 flex flex-col justify-center",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "max-w-md mx-auto w-full space-y-6",
+		})
+	});
+};
+// src/components/welcome/TailoringBackground.tsx
+var TailoringBackground = () => {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		dir: "ltr",
+		"aria-hidden": "true",
+		className: "pointer-events-none fixed inset-0 overflow-hidden bg-[#061329]",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "absolute inset-0",
+				style: { background: "radial-gradient(ellipse 75% 55% at 52% 24%, rgba(214, 166, 75, 0.14) 0%, rgba(16, 28, 48, 0.85) 48%, #061329 100%)" }
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "absolute top-0 right-0 w-[56%] sm:w-[46%] h-[76%] opacity-40 overflow-hidden",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						className: "font-display text-2xl font-bold text-[#0B1424] dark:text-[#F8F7F3]",
-						children: t(language, "welcomeSubtitle")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-1.5 text-sm text-[#4B5565] dark:text-[#CBD2DC]",
-						children: t(language, "offlineBadge")
-					})] }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-						className: "space-y-3.5 text-sm",
-						children: [
-							language === "ur" ? "مکمل آف لائن SQLite ڈیٹا بیس — انٹرنیٹ کے بغیر کام کرے" : "100% offline SQLite storage — works reliably without internet",
-							language === "ur" ? "مردانہ اور زنانہ ملبوسات کے لیے علیحدہ پیمائش ٹیمپلیٹس" : "Dedicated templates for Shalwar Kameez, Shirt, Trousers & Waistcoat",
-							language === "ur" ? "محفوظ پیمائش کی تاریخ — پرانا ریکارڈ کبھی ضائع نہ ہو" : "Safe versioned measurement history & instant customer search",
-							language === "ur" ? "پیشہ ورانہ PDF رپورٹ بنائیں، محفوظ کریں اور شیئر کریں" : "Print-ready Navy & Gold PDF reports saved in local PDF Gallery"
-						].map((feature, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-							className: "flex items-start gap-3",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-5 w-5 text-[#D6A64B] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[#1F2937] dark:text-[#E5E7EB] leading-snug",
-								children: feature
-							})]
-						}, idx))
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						src: BUNDLED_IMAGES.setupFabric,
+						alt: "",
+						referrerPolicy: "no-referrer",
+						className: "w-full h-full object-cover object-right blur-[3px] scale-110"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "pt-2 space-y-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: onContinue,
-							className: "w-full min-h-[48px] flex items-center justify-center gap-2 rounded-2xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] font-bold text-base shadow-md transition-colors",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "getStarted") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardIcon, { className: "h-5 w-5" })]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: onLoadSampleShop,
-							className: "w-full min-h-[44px] flex items-center justify-center rounded-2xl border border-[#0B1424]/15 dark:border-white/15 text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3] hover:bg-black/5 dark:hover:bg-white/5 transition-colors",
-							children: language === "ur" ? "نمونہ دکان (SK Tailors) کے ساتھ آزمائیں" : "Explore with Sample Shop (SK Tailors)"
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-l from-[#D6A64B]/22 via-[#061329]/72 to-[#061329]" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-t from-[#061329] via-transparent to-[#061329]/85" })
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "flex absolute -right-4 sm:right-6 top-[22%] w-24 sm:w-32 h-32 sm:h-40 rounded-lg border border-[#D6A64B]/30 bg-[#0B1424]/65 backdrop-blur-[2px] flex-col items-center justify-center p-2 sm:p-3 opacity-35 sm:opacity-55 shadow-[0_0_24px_rgba(214,166,75,0.12)] rotate-[1.5deg]",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "w-full h-full border border-[#D6A64B]/25 rounded flex flex-col items-center justify-center text-center px-1.5 sm:px-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "font-display italic text-[10px] sm:text-xs text-[#F4C65E]/85 leading-snug",
+						children: [
+							"Tailoring",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
+							"with",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
+							"Excellence"
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mt-1.5 w-8 sm:w-10 h-px bg-gradient-to-r from-transparent via-[#D6A64B]/70 to-transparent" })]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "absolute -left-14 sm:-left-6 top-[4%] sm:top-[5%] w-[210px] sm:w-[300px] md:w-[345px] h-[60%] sm:h-[68%] opacity-92",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						src: BUNDLED_IMAGES.heroSuit,
+						alt: "",
+						referrerPolicy: "no-referrer",
+						className: "w-full h-full object-cover object-[66%_6%] -scale-x-100 brightness-100 contrast-110 saturate-125",
+						style: {
+							maskImage: "radial-gradient(ellipse 88% 92% at 44% 46%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.45) 74%, rgba(0,0,0,0) 96%)",
+							WebkitMaskImage: "radial-gradient(ellipse 88% 92% at 44% 46%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.45) 74%, rgba(0,0,0,0) 96%)"
+						}
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+						viewBox: "0 0 64 340",
+						className: "absolute left-[31%] sm:left-[34%] top-[16%] w-6 sm:w-7 h-[64%] drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] opacity-95",
+						fill: "none",
+						xmlns: "http://www.w3.org/2000/svg",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+								id: "mannequinTape",
+								x1: "0",
+								y1: "0",
+								x2: "64",
+								y2: "340",
+								gradientUnits: "userSpaceOnUse",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "0%",
+										stopColor: "#FFF0B8"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "45%",
+										stopColor: "#F4C65E"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "100%",
+										stopColor: "#B88329"
+									})
+								]
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								d: "M14 6 C22 52, 31 112, 31 175 L31 322 L47 322 L47 175 C47 108, 37 48, 28 4 Z",
+								fill: "url(#mannequinTape)",
+								stroke: "#5E3E0B",
+								strokeWidth: "0.9"
+							}),
+							[
+								32,
+								48,
+								64,
+								80,
+								96,
+								112,
+								128,
+								144,
+								160,
+								176,
+								192,
+								208,
+								224,
+								240,
+								256,
+								272,
+								288,
+								304
+							].map((y, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+								x1: i < 5 ? 28 : 31,
+								y1: y,
+								x2: i < 5 ? 37 : 40,
+								y2: y,
+								stroke: "#0B1424",
+								strokeWidth: i % 2 === 0 ? "1.4" : "0.9"
+							}, y)),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+								x: "30",
+								y: "317",
+								width: "18",
+								height: "8",
+								rx: "1.5",
+								fill: "#F4C65E",
+								stroke: "#5E3E0B",
+								strokeWidth: "0.8"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+								cx: "39",
+								cy: "321",
+								r: "1.4",
+								fill: "#0B1424"
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-r from-transparent via-[#061329]/28 to-[#061329]" })
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "absolute inset-x-0 bottom-0 h-[36%] sm:h-[34%] overflow-hidden",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						src: BUNDLED_IMAGES.setupFabric,
+						alt: "",
+						referrerPolicy: "no-referrer",
+						className: "w-full h-full object-cover object-left-bottom opacity-60 brightness-90 saturate-125"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "absolute inset-0",
+						style: { background: "linear-gradient(180deg, #061329 0%, rgba(6, 19, 41, 0.72) 38%, rgba(11, 20, 36, 0.72) 78%, rgba(6, 19, 41, 0.88) 100%)" }
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+						viewBox: "0 0 80 96",
+						className: "hidden sm:block absolute left-3 bottom-14 w-14 h-16 opacity-85 drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)]",
+						fill: "none",
+						xmlns: "http://www.w3.org/2000/svg",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("defs", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+								id: "spoolGoldCap",
+								x1: "8",
+								y1: "8",
+								x2: "72",
+								y2: "24",
+								gradientUnits: "userSpaceOnUse",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "0%",
+										stopColor: "#FFF0B8"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "50%",
+										stopColor: "#F4C65E"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "100%",
+										stopColor: "#B88329"
+									})
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+								id: "spoolThreadBody",
+								x1: "16",
+								y1: "20",
+								x2: "64",
+								y2: "76",
+								gradientUnits: "userSpaceOnUse",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "0%",
+										stopColor: "#1D2E4E"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "50%",
+										stopColor: "#0E1B33"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "100%",
+										stopColor: "#061022"
+									})
+								]
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+								cx: "40",
+								cy: "81",
+								rx: "28",
+								ry: "8",
+								fill: "url(#spoolGoldCap)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+								x: "17",
+								y: "18",
+								width: "46",
+								height: "62",
+								rx: "4",
+								fill: "url(#spoolThreadBody)",
+								stroke: "#294066",
+								strokeWidth: "1"
+							}),
+							[
+								24,
+								29,
+								34,
+								39,
+								44,
+								49,
+								54,
+								59,
+								64,
+								69,
+								74
+							].map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+								x1: "18",
+								y1: y,
+								x2: "62",
+								y2: y,
+								stroke: "#36507A",
+								strokeOpacity: "0.45",
+								strokeWidth: "1"
+							}, y)),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+								cx: "40",
+								cy: "17",
+								rx: "28",
+								ry: "8",
+								fill: "url(#spoolGoldCap)"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+								cx: "40",
+								cy: "16",
+								rx: "21",
+								ry: "4.5",
+								fill: "#0B1424",
+								fillOpacity: "0.4"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+								cx: "40",
+								cy: "16",
+								r: "3",
+								fill: "#061329"
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+						viewBox: "0 0 1440 160",
+						className: "absolute bottom-0 left-0 w-full h-24 opacity-70",
+						preserveAspectRatio: "none",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M0 130 C360 155, 920 115, 1440 55",
+							stroke: "#D6A64B",
+							strokeWidth: "2.5",
+							fill: "none"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M0 142 C410 160, 990 125, 1440 72",
+							stroke: "#F4C65E",
+							strokeWidth: "1.2",
+							strokeOpacity: "0.65",
+							fill: "none"
 						})]
 					})
 				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "absolute left-1/2 top-10 -translate-x-1/2 w-[340px] h-[220px] rounded-full opacity-30 blur-3xl",
+				style: { background: "radial-gradient(circle, rgba(244, 198, 94, 0.35) 0%, transparent 70%)" }
 			})
+		]
+	});
+};
+// src/components/welcome/WelcomeActions.tsx
+var WelcomeActions = ({ language, onGetStarted, onOpenAboutDeveloper, onOpenHowToUse, onOpenAboutTailorMate }) => {
+	const ForwardChevron = isRtl(language) ? ChevronLeft : ChevronRight;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "w-full max-w-md mx-auto space-y-3",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+			type: "button",
+			onClick: onGetStarted,
+			className: "w-full min-h-[52px] sm:min-h-[54px] rounded-full bg-gradient-to-b from-[#FFE699] via-[#F4C65E] to-[#C8932E] hover:from-[#FFF0B8] hover:to-[#D6A64B] text-[#061329] font-bold text-base sm:text-lg flex items-center justify-center gap-2 shadow-[0_0_28px_rgba(244,198,94,0.42),0_10px_24px_rgba(0,0,0,0.45)] border border-[#FFF0B8]/70 active:scale-[0.98] transition-all",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(language, "getStarted") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardChevron, { className: "h-5 w-5 stroke-[2.6]" })]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "grid grid-cols-3 gap-2 sm:gap-2.5 pt-0.5",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: onOpenAboutDeveloper,
+					className: "min-h-[48px] px-2 py-2 rounded-2xl bg-[#061329]/82 hover:bg-[#101C30]/92 backdrop-blur-md border border-[#D6A64B]/75 hover:border-[#F4C65E] text-[#F8F7F3] flex items-center justify-center gap-1.5 shadow-[0_0_14px_rgba(214,166,75,0.16)] active:scale-[0.98] transition-all",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "h-6 w-6 rounded-full bg-[#F4C65E]/15 border border-[#F4C65E]/40 flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserRound, { className: "h-3.5 w-3.5 text-[#F4C65E]" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-[10.5px] sm:text-xs font-semibold leading-tight text-center",
+						children: t(language, "aboutDeveloper")
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: onOpenHowToUse,
+					className: "min-h-[48px] px-2 py-2 rounded-2xl bg-[#061329]/82 hover:bg-[#101C30]/92 backdrop-blur-md border border-[#D6A64B]/75 hover:border-[#F4C65E] text-[#F8F7F3] flex items-center justify-center gap-1.5 shadow-[0_0_14px_rgba(214,166,75,0.16)] active:scale-[0.98] transition-all",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "h-6 w-6 rounded-full bg-[#F4C65E]/15 border border-[#F4C65E]/40 flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "h-3.5 w-3.5 text-[#F4C65E]" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-[10.5px] sm:text-xs font-semibold leading-tight text-center",
+						children: t(language, "howToUse")
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: onOpenAboutTailorMate,
+					className: "min-h-[48px] px-2 py-2 rounded-2xl bg-[#061329]/82 hover:bg-[#101C30]/92 backdrop-blur-md border border-[#D6A64B]/75 hover:border-[#F4C65E] text-[#F8F7F3] flex items-center justify-center gap-1.5 shadow-[0_0_14px_rgba(214,166,75,0.16)] active:scale-[0.98] transition-all",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "h-6 w-6 rounded-full bg-[#F4C65E]/15 border border-[#F4C65E]/40 flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { className: "h-3.5 w-3.5 text-[#F4C65E]" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-[10.5px] sm:text-xs font-semibold leading-tight text-center",
+						children: t(language, "aboutTailorMate")
+					})]
+				})
+			]
+		})]
+	});
+};
+// src/screens/WelcomeScreen.tsx
+var WelcomeScreen = ({ language, onChangeLanguage, onContinue, onOpenAboutDeveloper, onOpenHowToUse, onOpenAboutTailorMate }) => {
+	const rtl = isRtl(language);
+	const shouldReduceMotion = useReducedMotion();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		dir: rtl ? "rtl" : "ltr",
+		className: "relative min-h-screen w-full bg-[#061329] text-[#F8F7F3] flex flex-col justify-between overflow-x-hidden pt-safe pb-safe",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TailoringBackground, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "relative z-10 flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col justify-between",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
+					className: "w-full flex items-center justify-end",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LanguageSelector, {
+						language,
+						onChangeLanguage
+					})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
+					className: "my-auto py-3 sm:py-5 flex flex-col items-center text-center",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandLogo, { className: "mb-0.5" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+							viewBox: "0 0 240 20",
+							className: "w-48 sm:w-56 h-3.5 -mb-0.5 opacity-85",
+							fill: "none",
+							"aria-hidden": "true",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								d: "M14 17 C62 12, 92 2, 128 3 C164 4, 198 11, 226 16",
+								stroke: "#F4C65E",
+								strokeWidth: "1.35",
+								strokeLinecap: "round"
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+							initial: shouldReduceMotion ? false : {
+								opacity: 0,
+								y: 8
+							},
+							animate: {
+								opacity: 1,
+								y: 0
+							},
+							transition: {
+								duration: .45,
+								delay: .05,
+								ease: [
+									.16,
+									1,
+									.3,
+									1
+								]
+							},
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandWordmark, {
+								language,
+								size: "xl",
+								showTagline: true
+							}) })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "my-2.5 flex items-center justify-center w-48 sm:w-56",
+							"aria-hidden": "true",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 h-px bg-gradient-to-r from-transparent to-[#D6A64B]/85" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mx-2 h-2 w-2 rotate-45 bg-[#F4C65E] shadow-[0_0_8px_rgba(244,198,94,0.7)]" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 h-px bg-gradient-to-l from-transparent to-[#D6A64B]/85" })
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "font-display italic text-lg sm:text-xl text-[#F8F7F3] leading-snug max-w-xs sm:max-w-sm drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]",
+							children: [
+								t(language, "welcomeBrandDescLine1"),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
+								t(language, "welcomeBrandDescLine2")
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+							viewBox: "0 0 220 18",
+							className: "w-40 sm:w-48 h-4 mt-1 mb-4 opacity-90",
+							fill: "none",
+							"aria-hidden": "true",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								d: "M10 14 C72 2, 148 2, 210 12 C152 6, 76 7, 10 14 Z",
+								fill: "#F4C65E"
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "w-full mb-4",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FeatureHighlightPanel, { language })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "w-full flex items-center justify-center gap-2.5 sm:gap-3 px-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 max-w-[36px] sm:max-w-[56px] h-px bg-gradient-to-r from-transparent to-[#F4C65E]/85" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#F8F7F3] drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]",
+									children: t(language, "welcomeStatement")
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 max-w-[36px] sm:max-w-[56px] h-px bg-gradient-to-l from-transparent to-[#F4C65E]/85" })
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "my-2.5 flex items-center justify-center gap-3 w-full max-w-xs",
+							"aria-hidden": "true",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+									viewBox: "0 0 90 12",
+									className: "w-20 h-3 opacity-85",
+									fill: "none",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+										d: "M2 8 C26 11, 52 2, 88 7",
+										stroke: "#D6A64B",
+										strokeWidth: "1.3",
+										strokeLinecap: "round"
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+									viewBox: "0 0 48 30",
+									className: "w-9 h-6 shrink-0 drop-shadow-[0_0_8px_rgba(244,198,94,0.4)]",
+									fill: "none",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+											id: "scissorsGold",
+											x1: "4",
+											y1: "4",
+											x2: "44",
+											y2: "26",
+											gradientUnits: "userSpaceOnUse",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+													offset: "0%",
+													stopColor: "#FFF0B8"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+													offset: "50%",
+													stopColor: "#F4C65E"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+													offset: "100%",
+													stopColor: "#B6822A"
+												})
+											]
+										}) }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "11",
+											cy: "8.5",
+											r: "4.8",
+											stroke: "url(#scissorsGold)",
+											strokeWidth: "2.1"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "11",
+											cy: "21.5",
+											r: "4.8",
+											stroke: "url(#scissorsGold)",
+											strokeWidth: "2.1"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											d: "M15.5 10.2 L42 21.5 M15.5 19.8 L42 8.5",
+											stroke: "url(#scissorsGold)",
+											strokeWidth: "2.2",
+											strokeLinecap: "round"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "25.5",
+											cy: "15",
+											r: "1.4",
+											fill: "#061329",
+											stroke: "#F4C65E",
+											strokeWidth: "0.9"
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+									viewBox: "0 0 90 12",
+									className: "w-20 h-3 opacity-85",
+									fill: "none",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+										d: "M2 7 C38 2, 64 11, 88 8",
+										stroke: "#D6A64B",
+										strokeWidth: "1.3",
+										strokeLinecap: "round"
+									})
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "w-full mt-1.5",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WelcomeActions, {
+								language,
+								onGetStarted: onContinue,
+								onOpenAboutDeveloper,
+								onOpenHowToUse,
+								onOpenAboutTailorMate
+							})
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
+					className: "pt-2.5 pb-1 text-center space-y-0.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "font-display italic text-[11px] sm:text-xs text-[#F8F7F3]/85",
+						children: t(language, "welcomeFooterPrefix")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-center gap-2.5 max-w-xs mx-auto",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 h-px bg-gradient-to-r from-transparent to-[#D6A64B]/75" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: onOpenAboutDeveloper,
+								className: "text-xs sm:text-[13px] font-bold tracking-wide text-[#F4C65E] hover:text-[#FFF0B8] transition-colors whitespace-nowrap",
+								children: t(language, "developerFullName")
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 h-px bg-gradient-to-l from-transparent to-[#D6A64B]/75" })
+						]
+					})]
+				})
+			]
 		})]
 	});
 };
@@ -23684,11 +35700,12 @@ var Encoding;
 	Encoding["UTF16"] = "utf16";
 })(Encoding || (Encoding = {}));
 // node_modules/@capacitor/filesystem/dist/esm/index.js
-var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-DfwbeZ4F.js").then((m) => new m.FilesystemWeb()), []) });
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-Ds_s5a_t.js").then((m) => new m.FilesystemWeb()), []) });
 f$1();
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-BRX7Wc-D.js").then((m) => new m.ShareWeb()), []) });
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-Ci7h_jAl.js").then((m) => new m.ShareWeb()), []) });
 // src/services/capacitorBridge.ts
+var TailorPrint = registerPlugin("TailorPrint");
 function uint8ToBase64(bytes) {
 	let binary = "";
 	const chunkSize = 32768;
@@ -23778,6 +35795,22 @@ async function exportTextBackupFile(fileName, content) {
 		bytes: new TextEncoder().encode(content),
 		mimeType: "application/json"
 	})).exportedLocation;
+}
+/**
+* Opens Android PrintManager with exact generated PDF bytes on native devices,
+* or triggers browser A4 print sheet on Web/PWA.
+*/
+async function printPdfBytes(params) {
+	if (Capacitor.isNativePlatform()) {
+		const base64Data = uint8ToBase64(params.bytes);
+		await TailorPrint.printPdf({
+			fileName: params.fileName,
+			base64Data
+		});
+		return "native";
+	}
+	if (typeof window !== "undefined" && typeof window.print === "function") window.print();
+	return "browser";
 }
 // node_modules/@babel/runtime/helpers/esm/typeof.js
 function _typeof(o) {
@@ -43117,7 +55150,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-BZc0oSC4.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-JTYaUMup.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -44284,7 +56317,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-lvTV4u9H.js"), [])).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-Dn8lIf7L.js"), [])).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -47479,6 +59512,15 @@ E.API.PDFObject = function() {
 	}, e;
 }();
 // src/services/pdfGenerator.ts
+var ARABIC_URDU_REGEX = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+function hasArabicScript(text) {
+	return ARABIC_URDU_REGEX.test(text);
+}
+async function ensureFontsReady() {
+	if (typeof document !== "undefined" && "fonts" in document) try {
+		await document.fonts.ready;
+	} catch {}
+}
 async function loadImageAsDataUrl(url) {
 	try {
 		const resp = await fetch(url);
@@ -47494,6 +59536,528 @@ async function loadImageAsDataUrl(url) {
 		return null;
 	}
 }
+async function getImageNaturalSize(dataUrl) {
+	if (typeof Image === "undefined") return null;
+	return new Promise((resolve) => {
+		const img = new Image();
+		img.onload = () => resolve({
+			width: img.naturalWidth || 1,
+			height: img.naturalHeight || 1
+		});
+		img.onerror = () => resolve(null);
+		img.src = dataUrl;
+	});
+}
+function detectImageFormat(dataUrl) {
+	if (dataUrl.startsWith("data:image/png")) return "PNG";
+	return "JPEG";
+}
+/**
+* Renders Urdu/RTL or mixed-script text cleanly with HarfBuzz shaping via high-DPI transparent Canvas2D
+* so jsPDF never outputs disconnected or garbled Arabic/Urdu glyphs.
+*/
+function renderRtlTextToPng(params) {
+	if (typeof document === "undefined") return null;
+	const { text, fontSizePt, color, bold = false, italic = false, maxWidthMm, align = "right" } = params;
+	if (!text) return null;
+	const pxPerMm = 14;
+	const fontSizePx = Math.max(12, fontSizePt * .352778 * pxPerMm);
+	const maxWidthPx = Math.max(60, Math.round(maxWidthMm * pxPerMm));
+	const lineHeightPx = Math.round(fontSizePx * 1.48);
+	const canvas = document.createElement("canvas");
+	const ctx = canvas.getContext("2d");
+	if (!ctx) return null;
+	const fontStyle = `${italic ? "italic " : ""}${bold ? "700 " : "500 "}${fontSizePx}px "Noto Naskh Arabic", "Noto Nastaliq Urdu", "Playfair Display", sans-serif`;
+	ctx.font = fontStyle;
+	const rawParagraphs = text.split(/\r?\n/);
+	const lines = [];
+	for (const para of rawParagraphs) {
+		const words = para.trim().split(/\s+/).filter(Boolean);
+		if (words.length === 0) continue;
+		let current = words[0];
+		for (let i = 1; i < words.length; i++) {
+			const candidate = `${current} ${words[i]}`;
+			if (ctx.measureText(candidate).width <= maxWidthPx - 12) current = candidate;
+			else {
+				lines.push(current);
+				current = words[i];
+			}
+		}
+		lines.push(current);
+	}
+	if (lines.length === 0) return null;
+	const totalHeightPx = Math.max(lineHeightPx + 8, lines.length * lineHeightPx + 8);
+	canvas.width = maxWidthPx;
+	canvas.height = totalHeightPx;
+	ctx.clearRect(0, 0, canvas.width, canvas.height);
+	ctx.font = fontStyle;
+	ctx.fillStyle = color;
+	ctx.textBaseline = "middle";
+	ctx.direction = hasArabicScript(text) ? "rtl" : "ltr";
+	let textX = maxWidthPx - 4;
+	if (align === "left") {
+		ctx.textAlign = "left";
+		textX = 4;
+	} else if (align === "center") {
+		ctx.textAlign = "center";
+		textX = maxWidthPx / 2;
+	} else {
+		ctx.textAlign = "right";
+		textX = maxWidthPx - 4;
+	}
+	for (let i = 0; i < lines.length; i++) {
+		const y = Math.round(lineHeightPx * (i + .52) + 3);
+		ctx.fillText(lines[i], textX, y, maxWidthPx - 8);
+	}
+	return {
+		dataUrl: canvas.toDataURL("image/png"),
+		widthMm: maxWidthPx / pxPerMm,
+		heightMm: totalHeightPx / pxPerMm
+	};
+}
+/**
+* Draws text either as native selectable jsPDF vector text (English/Latin/numbers)
+* or crisp HarfBuzz-shaped RTL transparent image (Urdu/Arabic script).
+*/
+function drawSmartText(doc, params) {
+	const { text, x, y, maxWidthMm, fontSizePt, color, font = "helvetica", style = "normal", align = "left" } = params;
+	if (!text) return;
+	if (hasArabicScript(text)) {
+		const rendered = renderRtlTextToPng({
+			text,
+			fontSizePt,
+			color: `rgb(${color[0]}, ${color[1]}, ${color[2]})`,
+			bold: style.includes("bold"),
+			italic: style.includes("italic"),
+			maxWidthMm,
+			align
+		});
+		if (rendered) {
+			let drawX = x;
+			if (align === "center") drawX = x - rendered.widthMm / 2;
+			else if (align === "right") drawX = x - rendered.widthMm;
+			const drawY = y - rendered.heightMm * .66;
+			doc.addImage(rendered.dataUrl, "PNG", drawX, drawY, rendered.widthMm, rendered.heightMm);
+			return;
+		}
+	}
+	doc.setFont(font, style);
+	doc.setFontSize(fontSizePt);
+	doc.setTextColor(color[0], color[1], color[2]);
+	doc.text(text, x, y, {
+		align,
+		maxWidth: maxWidthMm
+	});
+}
+function drawGoldScissors(doc, cx, cy) {
+	const goldBright = [
+		244,
+		198,
+		94
+	];
+	const goldWarm = [
+		214,
+		166,
+		75
+	];
+	doc.setDrawColor(...goldBright);
+	doc.setLineWidth(.55);
+	doc.circle(cx - 4.4, cy - 1.6, 1.5, "S");
+	doc.circle(cx - 4.4, cy + 1.6, 1.5, "S");
+	doc.line(cx - 3, cy - 1.1, cx + 5.2, cy + 1.7);
+	doc.line(cx - 3, cy + 1.1, cx + 5.2, cy - 1.7);
+	doc.setFillColor(...goldWarm);
+	doc.circle(cx + .5, cy, .45, "F");
+}
+function drawRulerIcon(doc, x, y) {
+	doc.setFillColor(244, 198, 94);
+	doc.setDrawColor(244, 198, 94);
+	doc.setLineWidth(.35);
+	doc.roundedRect(x, y, 6.2, 2.5, .5, .5, "F");
+	doc.setDrawColor(6, 19, 41);
+	doc.setLineWidth(.28);
+	for (let i = 1; i <= 4; i++) {
+		const tickX = x + i * 1.25;
+		doc.line(tickX, y, tickX, y + (i % 2 === 0 ? 1.2 : .8));
+	}
+}
+function drawCalendarIcon(doc, x, y) {
+	doc.setDrawColor(244, 198, 94);
+	doc.setFillColor(244, 198, 94);
+	doc.setLineWidth(.35);
+	doc.roundedRect(x, y, 4.4, 4.2, .6, .6, "S");
+	doc.rect(x, y + .4, 4.4, 1.1, "F");
+	doc.line(x + 1.2, y - .5, x + 1.2, y + .6);
+	doc.line(x + 3.2, y - .5, x + 3.2, y + .6);
+}
+function drawGarmentMiniIcon(doc, x, y) {
+	doc.setFillColor(244, 198, 94);
+	doc.setDrawColor(244, 198, 94);
+	doc.setLineWidth(.3);
+	doc.roundedRect(x + .9, y + .6, 2.6, 3.8, .4, .4, "F");
+	doc.line(x + .2, y + 1.4, x + .9, y + .7);
+	doc.line(x + 3.5, y + .7, x + 4.2, y + 1.4);
+	doc.line(x + .2, y + 1.4, x + .4, y + 3.1);
+	doc.line(x + 4.2, y + 1.4, x + 4, y + 3.1);
+}
+function drawNoteDocIcon(doc, x, y) {
+	doc.setFillColor(244, 198, 94);
+	doc.roundedRect(x, y, 4.2, 5.2, .6, .6, "F");
+	doc.setDrawColor(6, 19, 41);
+	doc.setLineWidth(.35);
+	doc.line(x + .9, y + 1.6, x + 3.2, y + 1.6);
+	doc.line(x + .9, y + 2.6, x + 3.2, y + 2.6);
+	doc.line(x + .9, y + 3.6, x + 2.5, y + 3.6);
+}
+function drawCustomerAvatarFallback(doc, cx, cy, radius) {
+	doc.setFillColor(11, 20, 36);
+	doc.setDrawColor(244, 198, 94);
+	doc.setLineWidth(.6);
+	doc.circle(cx, cy, radius, "FD");
+	doc.setFillColor(244, 198, 94);
+	doc.circle(cx, cy - radius * .22, radius * .28, "F");
+	doc.ellipse(cx, cy + radius * .44, radius * .48, radius * .27, "F");
+}
+function drawVectorSewingMachineFallback(doc, cx, cy, scale) {
+	doc.setFillColor(244, 198, 94);
+	doc.setDrawColor(244, 198, 94);
+	doc.roundedRect(cx - 7.5 * scale, cy + 4.8 * scale, 15 * scale, 1.8 * scale, .6, .6, "F");
+	doc.setLineWidth(.75 * scale);
+	doc.line(cx - 8.5 * scale, cy + 7.5 * scale, cx + 6 * scale, cy + 8.3 * scale);
+	doc.roundedRect(cx + 1.8 * scale, cy - 3.5 * scale, 4.4 * scale, 8.8 * scale, 1, 1, "F");
+	doc.roundedRect(cx - 6.2 * scale, cy - 3.8 * scale, 11.8 * scale, 2.7 * scale, .9, .9, "F");
+	doc.roundedRect(cx - 6.4 * scale, cy - 4.4 * scale, 2.5 * scale, 5.2 * scale, .6, .6, "F");
+	doc.setLineWidth(.55 * scale);
+	doc.line(cx - 5.1 * scale, cy + .8 * scale, cx - 5.1 * scale, cy + 4.4 * scale);
+	doc.setLineWidth(.8 * scale);
+	doc.circle(cx + 7.4 * scale, cy - 1.4 * scale, 2.1 * scale, "S");
+}
+function drawLuxuryPageBackgroundAndBorder(doc) {
+	const pageWidth = doc.internal.pageSize.getWidth();
+	const pageHeight = doc.internal.pageSize.getHeight();
+	doc.setFillColor(6, 19, 41);
+	doc.rect(0, 0, pageWidth, pageHeight, "F");
+	doc.setFillColor(12, 32, 66);
+	doc.triangle(0, 0, 56, 0, 0, 62, "F");
+	doc.triangle(0, pageHeight, 84, pageHeight, 0, pageHeight - 44, "F");
+	doc.triangle(pageWidth, pageHeight, pageWidth - 88, pageHeight, pageWidth, pageHeight - 48, "F");
+	doc.setFillColor(16, 40, 82);
+	doc.triangle(0, 0, 34, 0, 0, 42, "F");
+	doc.triangle(0, pageHeight, 56, pageHeight, 0, pageHeight - 28, "F");
+	doc.triangle(pageWidth, pageHeight, pageWidth - 58, pageHeight, pageWidth, pageHeight - 32, "F");
+	doc.setFillColor(214, 166, 75);
+	doc.triangle(pageWidth - 36, 6, pageWidth - 26, 6, pageWidth - 6, 26, "F");
+	doc.triangle(pageWidth - 26, 6, pageWidth - 6, 26, pageWidth - 6, 36, "F");
+	doc.setFillColor(244, 198, 94);
+	doc.triangle(pageWidth - 31, 6, pageWidth - 28, 6, pageWidth - 6, 28, "F");
+	doc.triangle(pageWidth - 28, 6, pageWidth - 6, 28, pageWidth - 6, 31, "F");
+	doc.setDrawColor(214, 166, 75);
+	doc.setLineWidth(1.5);
+	doc.line(6, pageHeight - 36, 46, pageHeight - 6);
+	doc.setDrawColor(244, 198, 94);
+	doc.setLineWidth(.5);
+	doc.line(6, pageHeight - 32, 41, pageHeight - 6);
+	doc.line(pageWidth - 6, pageHeight - 34, pageWidth - 44, pageHeight - 6);
+	doc.setDrawColor(214, 166, 75);
+	doc.setLineWidth(.7);
+	doc.line(6, 34, 38, 6);
+	doc.setDrawColor(214, 166, 75);
+	doc.setLineWidth(.6);
+	doc.rect(6, 6, pageWidth - 12, pageHeight - 12);
+	doc.setDrawColor(244, 198, 94);
+	doc.setLineWidth(.25);
+	doc.rect(7.6, 7.6, pageWidth - 15.2, pageHeight - 15.2);
+}
+function drawLuxuryFooter(doc, shop) {
+	const pageWidth = doc.internal.pageSize.getWidth();
+	const pageHeight = doc.internal.pageSize.getHeight();
+	const lang = shop.language;
+	const shopDisplayName = shop.shopName.trim() || "TailorMate";
+	const thankYouText = lang === "ur" ? "TailorMate کے انتخاب کا شکریہ" : "Thank you for choosing TailorMate";
+	doc.setDrawColor(214, 166, 75);
+	doc.setLineWidth(.35);
+	doc.line(24, pageHeight - 34, 62, pageHeight - 34);
+	doc.line(pageWidth - 62, pageHeight - 34, pageWidth - 24, pageHeight - 34);
+	drawSmartText(doc, {
+		text: thankYouText,
+		x: pageWidth / 2,
+		y: pageHeight - 33,
+		maxWidthMm: 86,
+		fontSizePt: 11,
+		color: [
+			248,
+			247,
+			243
+		],
+		font: "times",
+		style: "italic",
+		align: "center"
+	});
+	doc.setDrawColor(214, 166, 75);
+	doc.setLineWidth(.35);
+	doc.line(54, pageHeight - 25.5, 95, pageHeight - 25.5);
+	doc.line(pageWidth - 95, pageHeight - 25.5, pageWidth - 54, pageHeight - 25.5);
+	drawGoldScissors(doc, pageWidth / 2, pageHeight - 25.5);
+	drawSmartText(doc, {
+		text: `${shopDisplayName}  |  ${lang === "ur" ? t("ur", "tagline") : "Measure • Manage • Grow"}`,
+		x: pageWidth / 2,
+		y: pageHeight - 13.5,
+		maxWidthMm: 168,
+		fontSizePt: 9.5,
+		color: [
+			244,
+			198,
+			94
+		],
+		font: "helvetica",
+		style: "normal",
+		align: "center"
+	});
+}
+function drawTopBrandingHeader(doc, shop, brandSymbolDataUrl) {
+	const pageWidth = doc.internal.pageSize.getWidth();
+	const rtl = shop.language === "ur";
+	const gold = [
+		244,
+		198,
+		94
+	];
+	const goldWarm = [
+		214,
+		166,
+		75
+	];
+	const white = [
+		248,
+		247,
+		243
+	];
+	const mutedWhite = [
+		199,
+		203,
+		212
+	];
+	const brandCenterX = rtl ? 152 : 56;
+	const shopCenterX = rtl ? 56 : 152;
+	doc.setDrawColor(...goldWarm);
+	doc.setLineWidth(.35);
+	doc.line(105, 13, 105, 45);
+	if (brandSymbolDataUrl) try {
+		doc.addImage(brandSymbolDataUrl, "PNG", brandCenterX - 11.5, 11.5, 23, 15.4);
+	} catch {
+		drawVectorSewingMachineFallback(doc, brandCenterX, 18, 1);
+	}
+	else drawVectorSewingMachineFallback(doc, brandCenterX, 18, 1);
+	doc.setFont("times", "bold");
+	doc.setFontSize(20);
+	const wTailor = doc.getTextWidth("Tailor");
+	const wordStartX = brandCenterX - (wTailor + doc.getTextWidth("Mate")) / 2;
+	doc.setTextColor(...white);
+	doc.text("Tailor", wordStartX, 34.5);
+	doc.setTextColor(...gold);
+	doc.text("Mate", wordStartX + wTailor, 34.5);
+	drawSmartText(doc, {
+		text: rtl ? t("ur", "tagline") : "Measure • Manage • Grow",
+		x: brandCenterX,
+		y: 40.5,
+		maxWidthMm: 78,
+		fontSizePt: 8,
+		color: gold,
+		font: "helvetica",
+		style: "normal",
+		align: "center"
+	});
+	const shopNameDisplay = shop.shopName.trim() || "TailorMate Studio";
+	const shopLogoSize = 11.5;
+	let shopTextY = 23.5;
+	if (shop.logoDataUrl) try {
+		const fmt = detectImageFormat(shop.logoDataUrl);
+		doc.setDrawColor(...gold);
+		doc.setLineWidth(.45);
+		doc.circle(shopCenterX, 16.5, 6.25, "S");
+		doc.addImage(shop.logoDataUrl, fmt, shopCenterX - shopLogoSize / 2, 16.5 - shopLogoSize / 2, shopLogoSize, shopLogoSize);
+		shopTextY = 29;
+	} catch {
+		shopTextY = 23.5;
+	}
+	const nameFontSize = shopNameDisplay.length > 22 ? 14.5 : shopNameDisplay.length > 15 ? 17 : 20;
+	drawSmartText(doc, {
+		text: shopNameDisplay,
+		x: shopCenterX,
+		y: shopTextY,
+		maxWidthMm: 86,
+		fontSizePt: nameFontSize,
+		color: gold,
+		font: "times",
+		style: "bolditalic",
+		align: "center"
+	});
+	drawSmartText(doc, {
+		text: shop.pdfTagline.trim() || (rtl ? t("ur", "premiumTailoringService") : "Premium Tailoring Services"),
+		x: shopCenterX,
+		y: shopTextY + 6.8,
+		maxWidthMm: 86,
+		fontSizePt: 9.5,
+		color: white,
+		font: "times",
+		style: "italic",
+		align: "center"
+	});
+	const contactBits = [shop.phone, shop.address].filter(Boolean).join("  •  ");
+	if (contactBits) drawSmartText(doc, {
+		text: contactBits,
+		x: shopCenterX,
+		y: shopTextY + 11.8,
+		maxWidthMm: 86,
+		fontSizePt: 7.2,
+		color: mutedWhite,
+		font: "helvetica",
+		style: "normal",
+		align: "center"
+	});
+	const flourishY = shop.logoDataUrl ? 43.2 : 39.5;
+	doc.setDrawColor(...goldWarm);
+	doc.setLineWidth(.3);
+	doc.line(shopCenterX - 30, flourishY, shopCenterX - 4, flourishY);
+	doc.line(shopCenterX + 4, flourishY, shopCenterX + 30, flourishY);
+	doc.setFillColor(...gold);
+	doc.triangle(shopCenterX, flourishY - 1.4, shopCenterX + 1.4, flourishY, shopCenterX, flourishY + 1.4, "F");
+	doc.triangle(shopCenterX, flourishY - 1.4, shopCenterX - 1.4, flourishY, shopCenterX, flourishY + 1.4, "F");
+	const titleY = 50;
+	const plaqueX = 56;
+	const plaqueW = 98;
+	const plaqueH = 11.2;
+	doc.setDrawColor(...goldWarm);
+	doc.setLineWidth(.45);
+	doc.line(13, 54.8, 53, 54.8);
+	doc.line(157, 54.8, pageWidth - 13, 54.8);
+	doc.setLineWidth(.25);
+	doc.line(16, 56.5, 53, 56.5);
+	doc.line(157, 56.5, pageWidth - 16, 56.5);
+	doc.setFillColor(8, 22, 48);
+	doc.setDrawColor(...gold);
+	doc.setLineWidth(.55);
+	doc.roundedRect(plaqueX, titleY, plaqueW, plaqueH, 2.5, 2.5, "FD");
+	doc.setFillColor(...gold);
+	doc.circle(plaqueX, 55.6, .9, "F");
+	doc.circle(154, 55.6, .9, "F");
+	drawSmartText(doc, {
+		text: rtl ? t("ur", "measurementReportTitle") : "Measurement Report",
+		x: pageWidth / 2,
+		y: 57.5,
+		maxWidthMm: 88,
+		fontSizePt: 15,
+		color: gold,
+		font: "times",
+		style: "bold",
+		align: "center"
+	});
+}
+function drawMeasurementsTableHeader(doc, x, y, width, rtl, continued = false) {
+	const gold = [
+		244,
+		198,
+		94
+	];
+	const goldWarm = [
+		214,
+		166,
+		75
+	];
+	const white = [
+		248,
+		247,
+		243
+	];
+	const titleText = rtl ? continued ? `${t("ur", "measurementsDetailsHeading")} (جاری)` : t("ur", "measurementsDetailsHeading") : continued ? "Measurements Details (Continued)" : "Measurements Details";
+	if (rtl) {
+		drawRulerIcon(doc, x + width - 11, y + 3.8);
+		drawSmartText(doc, {
+			text: titleText,
+			x: x + width - 14,
+			y: y + 6.7,
+			maxWidthMm: width - 20,
+			fontSizePt: 11.5,
+			color: white,
+			font: "times",
+			style: "bold",
+			align: "right"
+		});
+	} else {
+		drawRulerIcon(doc, x + 5, y + 3.8);
+		drawSmartText(doc, {
+			text: titleText,
+			x: x + 15,
+			y: y + 6.7,
+			maxWidthMm: width - 20,
+			fontSizePt: 11.5,
+			color: white,
+			font: "times",
+			style: "bold",
+			align: "left"
+		});
+	}
+	doc.setDrawColor(...goldWarm);
+	doc.setLineWidth(.3);
+	doc.line(x + 2, y + 9.5, x + width - 2, y + 9.5);
+	const colSplitX = rtl ? x + width * .42 : x + width * .58;
+	const subY = y + 9.5;
+	const subH = 8.2;
+	doc.setDrawColor(...goldWarm);
+	doc.setLineWidth(.35);
+	doc.line(x + 2, subY + subH, x + width - 2, subY + subH);
+	doc.line(colSplitX, subY + .5, colSplitX, subY + subH);
+	const measureHeader = rtl ? t("ur", "measurementCol") : "Measurement";
+	const sizeHeader = rtl ? t("ur", "sizeCol") : "Size";
+	if (rtl) {
+		drawSmartText(doc, {
+			text: measureHeader,
+			x: colSplitX + (x + width - colSplitX) / 2,
+			y: subY + 5.6,
+			maxWidthMm: x + width - colSplitX - 4,
+			fontSizePt: 10,
+			color: gold,
+			font: "times",
+			style: "bold",
+			align: "center"
+		});
+		drawSmartText(doc, {
+			text: sizeHeader,
+			x: x + (colSplitX - x) / 2,
+			y: subY + 5.6,
+			maxWidthMm: colSplitX - x - 4,
+			fontSizePt: 10,
+			color: gold,
+			font: "times",
+			style: "bold",
+			align: "center"
+		});
+	} else {
+		drawSmartText(doc, {
+			text: measureHeader,
+			x: x + (colSplitX - x) / 2,
+			y: subY + 5.6,
+			maxWidthMm: colSplitX - x - 4,
+			fontSizePt: 10,
+			color: gold,
+			font: "times",
+			style: "bold",
+			align: "center"
+		});
+		drawSmartText(doc, {
+			text: sizeHeader,
+			x: colSplitX + (x + width - colSplitX) / 2,
+			y: subY + 5.6,
+			maxWidthMm: x + width - colSplitX - 4,
+			fontSizePt: 10,
+			color: gold,
+			font: "times",
+			style: "bold",
+			align: "center"
+		});
+	}
+	return subY + subH;
+}
 function buildPdfFileName(customer, record) {
 	const safeCustomer = customer.fullName.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "") || "Customer";
 	const safeGarment = record.garmentNameEn.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "") || "Garment";
@@ -47502,6 +60066,8 @@ function buildPdfFileName(customer, record) {
 }
 async function generateMeasurementPdfBytes(params) {
 	const { shop, customer, record, displayUnit } = params;
+	await ensureFontsReady();
+	const rtl = shop.language === "ur";
 	const doc = new E({
 		orientation: "portrait",
 		unit: "mm",
@@ -47509,190 +60075,544 @@ async function generateMeasurementPdfBytes(params) {
 	});
 	const pageWidth = doc.internal.pageSize.getWidth();
 	const pageHeight = doc.internal.pageSize.getHeight();
-	const navy = [
-		11,
-		20,
-		36
-	];
-	const midnight = [
-		16,
-		28,
-		48
-	];
 	const gold = [
+		244,
+		198,
+		94
+	];
+	const goldWarm = [
 		214,
 		166,
 		75
 	];
-	const ivory = [
+	const white = [
 		248,
 		247,
 		243
 	];
-	const muted = [
-		100,
-		110,
-		128
+	const mutedWhite = [
+		199,
+		203,
+		212
 	];
-	doc.setFillColor(255, 255, 255);
-	doc.rect(0, 0, pageWidth, pageHeight, "F");
-	doc.setDrawColor(...navy);
-	doc.setLineWidth(.7);
-	doc.rect(10, 10, pageWidth - 20, pageHeight - 20);
-	doc.setDrawColor(...gold);
-	doc.setLineWidth(.4);
-	doc.rect(12.2, 12.2, pageWidth - 24.4, pageHeight - 24.4);
-	doc.setFillColor(...navy);
-	doc.rect(12.2, 12.2, pageWidth - 24.4, 34, "F");
-	let textStartX = pageWidth / 2;
-	let alignCenter = true;
-	if (shop.logoDataUrl) try {
-		doc.addImage(shop.logoDataUrl, "PNG", 18, 17, 24, 24);
-		textStartX = 48;
-		alignCenter = false;
-	} catch {}
-	doc.setTextColor(...gold);
-	doc.setFont("times", "bold");
-	doc.setFontSize(22);
-	doc.text((shop.shopName || "TAILORMATE STUDIO").toUpperCase(), textStartX, 26, { align: alignCenter ? "center" : "left" });
-	doc.setTextColor(248, 247, 243);
-	doc.setFont("helvetica", "normal");
-	doc.setFontSize(9.5);
-	doc.text(shop.pdfTagline || "Premium Tailoring Service", textStartX, 32.5, { align: alignCenter ? "center" : "left" });
-	const contactBits = [
-		shop.ownerName,
-		shop.phone,
-		shop.address
-	].filter(Boolean).join("  |  ");
-	if (contactBits) {
-		doc.setTextColor(210, 215, 224);
-		doc.setFontSize(8.5);
-		doc.text(contactBits, textStartX, 39, { align: alignCenter ? "center" : "left" });
-	}
-	doc.setDrawColor(...gold);
-	doc.setLineWidth(1.1);
-	doc.line(12.2, 46.2, pageWidth - 12.2, 46.2);
-	const garmentImgUrl = getGarmentImage(record.imageKey);
-	const garmentImgData = garmentImgUrl ? await loadImageAsDataUrl(garmentImgUrl) : null;
-	let contentTopY = 54;
-	const infoBoxX = garmentImgData ? 62 : 18;
-	const infoBoxW = garmentImgData ? pageWidth - 80 : pageWidth - 36;
-	if (garmentImgData) {
-		doc.setFillColor(...ivory);
-		doc.setDrawColor(225, 222, 214);
-		doc.setLineWidth(.3);
-		doc.roundedRect(18, contentTopY, 38, 50, 2, 2, "FD");
-		try {
-			doc.addImage(garmentImgData, "JPEG", 19.5, 55.5, 35, 47);
-		} catch {}
-	}
-	doc.setFillColor(...ivory);
-	doc.setDrawColor(225, 222, 214);
-	doc.setLineWidth(.3);
-	doc.roundedRect(infoBoxX, contentTopY, infoBoxW, 50, 2, 2, "FD");
-	doc.setTextColor(...navy);
-	doc.setFont("helvetica", "bold");
-	doc.setFontSize(12);
-	doc.text("Customer & Order Details", infoBoxX + 6, 63);
-	doc.setDrawColor(...gold);
-	doc.setLineWidth(.5);
-	doc.line(infoBoxX + 6, 66, infoBoxX + 56, 66);
-	const formattedDate = new Date(record.createdAt).toLocaleDateString("en-GB", {
+	const [brandSymbolDataUrl, garmentImgDataUrl] = await Promise.all([loadImageAsDataUrl(BUNDLED_IMAGES.brandSymbol), (() => {
+		const url = getGarmentImage(record.imageKey);
+		return url ? loadImageAsDataUrl(url) : Promise.resolve(null);
+	})()]);
+	drawLuxuryPageBackgroundAndBorder(doc);
+	drawTopBrandingHeader(doc, shop, brandSymbolDataUrl);
+	const formattedDate = new Date(record.createdAt).toLocaleDateString(rtl ? "en-GB" : "en-US", {
 		day: "2-digit",
 		month: "short",
 		year: "numeric"
 	});
-	const detailRows = [
-		["Customer Name", customer.fullName],
-		["Phone Number", customer.phone || "—"],
-		["Garment Type", `${record.garmentNameEn} (v${record.version})`],
-		["Date Recorded", formattedDate],
-		["Primary Unit", displayUnit === "in" ? "Inches (in)" : "Centimeters (cm)"]
-	];
-	let detailY = 73;
-	doc.setFontSize(9.5);
-	for (const [label, val] of detailRows) {
-		doc.setFont("helvetica", "bold");
-		doc.setTextColor(...muted);
-		doc.text(`${label}:`, infoBoxX + 6, detailY);
-		doc.setFont("helvetica", "normal");
-		doc.setTextColor(...navy);
-		doc.text(val, infoBoxX + 40, detailY);
-		detailY += 6.2;
-	}
-	let tableY = 112;
-	doc.setTextColor(...navy);
-	doc.setFont("helvetica", "bold");
-	doc.setFontSize(12);
-	doc.text("Garment Measurements", 18, tableY);
-	tableY += 4;
-	const tableWidth = pageWidth - 36;
-	const col1X = 18;
-	const col2X = 104;
-	const col3X = 150;
-	doc.setFillColor(...midnight);
-	doc.rect(col1X, tableY, tableWidth, 9, "F");
-	doc.setTextColor(...gold);
-	doc.setFont("helvetica", "bold");
-	doc.setFontSize(9.5);
-	doc.text("Measurement Field", 22, tableY + 6);
-	doc.text(displayUnit === "in" ? "Inches (Primary)" : "Centimeters (Primary)", col2X, tableY + 6);
-	doc.text(displayUnit === "in" ? "Metric (cm)" : "Imperial (in)", col3X, tableY + 6);
-	tableY += 9;
-	doc.setFontSize(9.5);
-	const rowHeight = 8;
-	for (let i = 0; i < record.items.length; i++) {
-		if (tableY + rowHeight > pageHeight - 36) {
-			doc.addPage();
-			tableY = 20;
-		}
-		const item = record.items[i];
-		const dual = formatDualUnit(item.valueInInches, displayUnit);
-		if (i % 2 === 0) {
-			doc.setFillColor(...ivory);
-			doc.rect(col1X, tableY, tableWidth, rowHeight, "F");
-		}
-		doc.setDrawColor(232, 229, 222);
-		doc.setLineWidth(.2);
-		doc.line(col1X, tableY + rowHeight, col1X + tableWidth, tableY + rowHeight);
-		doc.setFont("helvetica", "bold");
-		doc.setTextColor(...navy);
-		doc.text(item.labelEn, 22, tableY + 5.5);
-		doc.setFont("courier", "bold");
-		doc.setTextColor(...navy);
-		doc.text(dual.primary, col2X, tableY + 5.5);
-		doc.setFont("courier", "normal");
-		doc.setTextColor(...muted);
-		doc.text(dual.secondary, col3X, tableY + 5.5);
-		tableY += rowHeight;
-	}
-	const combinedNotes = [record.notes, customer.notes].filter(Boolean).join(" • ");
-	if (combinedNotes && tableY + 24 < pageHeight - 28) {
-		tableY += 6;
-		doc.setFillColor(...ivory);
+	const garmentLabel = rtl ? record.garmentNameUr || record.garmentNameEn : record.garmentNameEn;
+	const garmentDisplay = `${garmentLabel} (v${record.version})`;
+	const avatarCx = rtl ? 185 : 23.5;
+	const avatarCy = 76.5;
+	const avatarR = 8.8;
+	if (customer.avatarDataUrl) try {
+		const fmt = detectImageFormat(customer.avatarDataUrl);
 		doc.setDrawColor(...gold);
-		doc.setLineWidth(.3);
-		doc.roundedRect(18, tableY, tableWidth, 18, 1.5, 1.5, "FD");
-		doc.setFont("helvetica", "bold");
-		doc.setFontSize(9);
-		doc.setTextColor(...navy);
-		doc.text("Tailoring Notes:", 22, tableY + 6);
-		doc.setFont("helvetica", "normal");
-		doc.setTextColor(...muted);
-		const wrapped = doc.splitTextToSize(combinedNotes, tableWidth - 10);
-		doc.text(wrapped.slice(0, 2), 22, tableY + 11.5);
+		doc.setLineWidth(.55);
+		doc.circle(avatarCx, avatarCy, 9.200000000000001, "S");
+		doc.addImage(customer.avatarDataUrl, fmt, avatarCx - avatarR, 67.7, avatarR * 2, avatarR * 2);
+	} catch {
+		drawCustomerAvatarFallback(doc, avatarCx, avatarCy, avatarR);
 	}
+	else drawCustomerAvatarFallback(doc, avatarCx, avatarCy, avatarR);
+	const custRows = [{
+		label: rtl ? t("ur", "customerName") : "Customer Name",
+		value: customer.fullName
+	}, {
+		label: rtl ? t("ur", "phoneNumber") : "Phone Number",
+		value: customer.phone || "—"
+	}];
+	if (customer.address && customer.address.trim().length > 0) custRows.push({
+		label: rtl ? t("ur", "customerAddress") : "Address",
+		value: customer.address.trim()
+	});
+	let rowY = custRows.length === 2 ? 71 : 68.5;
+	for (const row of custRows) {
+		if (rtl) {
+			drawSmartText(doc, {
+				text: row.label,
+				x: 171,
+				y: rowY,
+				maxWidthMm: 30,
+				fontSizePt: 9,
+				color: gold,
+				style: "bold",
+				align: "right"
+			});
+			drawSmartText(doc, {
+				text: `: ${row.value}`,
+				x: 140,
+				y: rowY,
+				maxWidthMm: 54,
+				fontSizePt: 9,
+				color: white,
+				align: "right"
+			});
+		} else {
+			drawSmartText(doc, {
+				text: row.label,
+				x: 36,
+				y: rowY,
+				maxWidthMm: 29,
+				fontSizePt: 9,
+				color: gold,
+				style: "bold",
+				align: "left"
+			});
+			doc.setFont("helvetica", "normal");
+			doc.setFontSize(9);
+			doc.setTextColor(...gold);
+			doc.text(":", 66, rowY);
+			drawSmartText(doc, {
+				text: row.value,
+				x: 69,
+				y: rowY,
+				maxWidthMm: 52,
+				fontSizePt: 9,
+				color: white,
+				align: "left"
+			});
+		}
+		rowY += 6.2;
+	}
+	const custSplitX = rtl ? 82 : 124;
+	doc.setDrawColor(...goldWarm);
+	doc.setLineWidth(.3);
+	doc.line(custSplitX, 66.5, custSplitX, 86);
+	if (rtl) {
+		drawCalendarIcon(doc, 73, 68.5);
+		drawSmartText(doc, {
+			text: `${t("ur", "dateLabel")} :`,
+			x: 70,
+			y: 72,
+			maxWidthMm: 22,
+			fontSizePt: 9,
+			color: gold,
+			style: "bold",
+			align: "right"
+		});
+		drawSmartText(doc, {
+			text: formattedDate,
+			x: 47,
+			y: 72,
+			maxWidthMm: 32,
+			fontSizePt: 9,
+			color: white,
+			align: "right"
+		});
+		drawGarmentMiniIcon(doc, 73, 77.5);
+		drawSmartText(doc, {
+			text: `${t("ur", "garmentTypeLabel")} :`,
+			x: 70,
+			y: 81,
+			maxWidthMm: 24,
+			fontSizePt: 9,
+			color: gold,
+			style: "bold",
+			align: "right"
+		});
+		drawSmartText(doc, {
+			text: garmentDisplay,
+			x: 45,
+			y: 81,
+			maxWidthMm: 32,
+			fontSizePt: 8.8,
+			color: white,
+			align: "right"
+		});
+	} else {
+		drawCalendarIcon(doc, 128, 68.5);
+		drawSmartText(doc, {
+			text: "Date",
+			x: 134.5,
+			y: 72,
+			maxWidthMm: 22,
+			fontSizePt: 9,
+			color: gold,
+			style: "bold",
+			align: "left"
+		});
+		doc.setTextColor(...gold);
+		doc.text(":", 157, 72);
+		drawSmartText(doc, {
+			text: formattedDate,
+			x: 160,
+			y: 72,
+			maxWidthMm: 35,
+			fontSizePt: 9,
+			color: white,
+			align: "left"
+		});
+		drawGarmentMiniIcon(doc, 128, 77.5);
+		drawSmartText(doc, {
+			text: "Garment Type",
+			x: 134.5,
+			y: 81,
+			maxWidthMm: 23,
+			fontSizePt: 9,
+			color: gold,
+			style: "bold",
+			align: "left"
+		});
+		doc.setTextColor(...gold);
+		doc.text(":", 157, 81);
+		drawSmartText(doc, {
+			text: garmentDisplay,
+			x: 160,
+			y: 81,
+			maxWidthMm: 36,
+			fontSizePt: 8.8,
+			color: white,
+			align: "left"
+		});
+	}
+	doc.setDrawColor(...goldWarm);
+	doc.setLineWidth(.35);
+	doc.line(13, 91, 102, 91);
+	doc.line(108, 91, pageWidth - 13, 91);
+	doc.setFillColor(...gold);
+	doc.triangle(105, 89.3, 106.7, 91, 105, 92.7, "F");
+	doc.triangle(105, 89.3, 103.3, 91, 105, 92.7, "F");
+	const mainTopY = 96.5;
+	const garmentCardX = rtl ? 128 : 13.5;
+	const garmentCardW = 68.5;
+	const garmentCardH = 112;
+	const tableX = rtl ? 13.5 : 86;
+	const tableW = 110.5;
+	doc.setFillColor(11, 20, 36);
 	doc.setDrawColor(...gold);
-	doc.setLineWidth(.6);
-	doc.line(18, pageHeight - 24, pageWidth - 18, pageHeight - 24);
-	doc.setFont("times", "italic");
-	doc.setFontSize(11);
-	doc.setTextColor(...navy);
-	doc.text(`Thank you for choosing ${shop.shopName || "TailorMate"}`, pageWidth / 2, pageHeight - 17, { align: "center" });
-	doc.setFont("helvetica", "normal");
-	doc.setFontSize(7.5);
-	doc.setTextColor(...muted);
-	doc.text("TailorMate • Measure • Manage • Grow", pageWidth / 2, pageHeight - 12.5, { align: "center" });
+	doc.setLineWidth(.55);
+	doc.roundedRect(garmentCardX, mainTopY, garmentCardW, garmentCardH, 3, 3, "FD");
+	if (garmentImgDataUrl) try {
+		const nat = await getImageNaturalSize(garmentImgDataUrl);
+		const innerPad = 1.6;
+		const boxW = garmentCardW - innerPad * 2;
+		const boxH = garmentCardH - innerPad * 2;
+		let drawW = boxW;
+		let drawH = boxH;
+		if (nat && nat.width > 0 && nat.height > 0) {
+			const boxAspect = boxW / boxH;
+			const imgAspect = nat.width / nat.height;
+			if (imgAspect > boxAspect) {
+				drawH = boxH;
+				drawW = boxH * imgAspect;
+			} else {
+				drawW = boxW;
+				drawH = boxW / imgAspect;
+			}
+			const fitScale = Math.min(boxW / drawW, boxH / drawH);
+			drawW *= fitScale;
+			drawH *= fitScale;
+		}
+		const imgX = garmentCardX + (garmentCardW - drawW) / 2;
+		const imgY = mainTopY + (garmentCardH - drawH) / 2;
+		doc.addImage(garmentImgDataUrl, detectImageFormat(garmentImgDataUrl), imgX, imgY, drawW, drawH);
+		doc.setDrawColor(...goldWarm);
+		doc.setLineWidth(.3);
+		doc.roundedRect(garmentCardX + 1.2, 97.7, 66.1, 109.6, 2.2, 2.2, "S");
+	} catch {
+		drawSmartText(doc, {
+			text: garmentLabel,
+			x: garmentCardX + garmentCardW / 2,
+			y: 152.5,
+			maxWidthMm: 58.5,
+			fontSizePt: 13,
+			color: gold,
+			font: "times",
+			style: "bold",
+			align: "center"
+		});
+	}
+	else {
+		const cx = garmentCardX + garmentCardW / 2;
+		const cy = 144.5;
+		doc.setDrawColor(...goldWarm);
+		doc.setLineWidth(.45);
+		doc.circle(cx, cy, 18, "S");
+		doc.setDrawColor(...gold);
+		doc.line(cx - 10, 132.5, cx - 3, 129.5);
+		doc.line(cx + 10, 132.5, cx + 3, 129.5);
+		doc.roundedRect(cx - 9, 132.5, 18, 25, 2, 2, "S");
+		drawSmartText(doc, {
+			text: garmentLabel,
+			x: cx,
+			y: 176.5,
+			maxWidthMm: 56.5,
+			fontSizePt: 12.5,
+			color: gold,
+			font: "times",
+			style: "bold",
+			align: "center"
+		});
+		drawSmartText(doc, {
+			text: rtl ? "حسبِ ضرورت پیمائش" : "Bespoke Pattern",
+			x: cx,
+			y: 183.5,
+			maxWidthMm: 56.5,
+			fontSizePt: 8.5,
+			color: mutedWhite,
+			align: "center"
+		});
+	}
+	const MAX_PAGE_1_ROWS = 9;
+	const page1Items = record.items.slice(0, MAX_PAGE_1_ROWS);
+	const remainingItems = record.items.slice(MAX_PAGE_1_ROWS);
+	const page1RowH = page1Items.length <= 7 ? 10.6 : 9.2;
+	const page1TableH = Math.max(garmentCardH, 17.7 + page1Items.length * page1RowH + 3);
+	doc.setFillColor(11, 20, 36);
+	doc.setDrawColor(...gold);
+	doc.setLineWidth(.55);
+	doc.roundedRect(tableX, mainTopY, tableW, page1TableH, 3, 3, "FD");
+	let cursorY = drawMeasurementsTableHeader(doc, tableX, mainTopY, tableW, rtl, false);
+	const colSplitX = rtl ? tableX + tableW * .42 : tableX + tableW * .58;
+	for (let i = 0; i < page1Items.length; i++) {
+		const item = page1Items[i];
+		const dual = formatDualUnit(item.valueInInches, displayUnit);
+		const labelText = rtl ? item.labelUr || item.labelEn : item.labelEn;
+		const sizeText = dual.primary;
+		if (i > 0) {
+			doc.setDrawColor(214, 166, 75);
+			doc.setLineWidth(.2);
+			doc.line(tableX + 3, cursorY, tableX + tableW - 3, cursorY);
+		}
+		doc.setDrawColor(214, 166, 75);
+		doc.setLineWidth(.25);
+		doc.line(colSplitX, cursorY, colSplitX, cursorY + page1RowH);
+		const textY = cursorY + page1RowH * .64;
+		if (rtl) {
+			drawSmartText(doc, {
+				text: labelText,
+				x: colSplitX + (tableX + tableW - colSplitX) / 2,
+				y: textY,
+				maxWidthMm: tableX + tableW - colSplitX - 5,
+				fontSizePt: 9.8,
+				color: white,
+				font: "times",
+				style: "normal",
+				align: "center"
+			});
+			doc.setFont("times", "normal");
+			doc.setFontSize(10);
+			doc.setTextColor(...white);
+			doc.text(sizeText, tableX + (colSplitX - tableX) / 2, textY, { align: "center" });
+		} else {
+			drawSmartText(doc, {
+				text: labelText,
+				x: tableX + (colSplitX - tableX) / 2,
+				y: textY,
+				maxWidthMm: colSplitX - tableX - 5,
+				fontSizePt: 9.8,
+				color: white,
+				font: "times",
+				style: "normal",
+				align: "center"
+			});
+			doc.setFont("times", "normal");
+			doc.setFontSize(10);
+			doc.setTextColor(...white);
+			doc.text(sizeText, colSplitX + (tableX + tableW - colSplitX) / 2, textY, { align: "center" });
+		}
+		cursorY += page1RowH;
+	}
+	let lastPageBottomY = mainTopY + page1TableH;
+	if (remainingItems.length > 0) {
+		drawLuxuryFooter(doc, shop);
+		let idx = 0;
+		const contRowH = 9.5;
+		while (idx < remainingItems.length) {
+			doc.addPage();
+			drawLuxuryPageBackgroundAndBorder(doc);
+			drawSmartText(doc, {
+				text: rtl ? `${shop.shopName.trim() || "TailorMate"} — ${t("ur", "measurementReportTitle")} (${customer.fullName})` : `${shop.shopName.trim() || "TailorMate Studio"}  •  Measurement Report — ${customer.fullName}`,
+				x: pageWidth / 2,
+				y: 19,
+				maxWidthMm: pageWidth - 36,
+				fontSizePt: 11.5,
+				color: gold,
+				font: "times",
+				style: "bold",
+				align: "center"
+			});
+			doc.setDrawColor(...goldWarm);
+			doc.setLineWidth(.35);
+			doc.line(14, 24, pageWidth - 14, 24);
+			const contTableX = 14;
+			const contTableW = pageWidth - 28;
+			const contTableY = 30;
+			const maxTableBottom = pageHeight - 86;
+			const rowsPerPage = Math.floor((maxTableBottom - contTableY - 18) / contRowH);
+			const chunk = remainingItems.slice(idx, idx + Math.max(1, rowsPerPage));
+			idx += chunk.length;
+			const contTableH = 18 + chunk.length * contRowH + 3;
+			doc.setFillColor(11, 20, 36);
+			doc.setDrawColor(...gold);
+			doc.setLineWidth(.55);
+			doc.roundedRect(contTableX, contTableY, contTableW, contTableH, 3, 3, "FD");
+			let cy = drawMeasurementsTableHeader(doc, contTableX, contTableY, contTableW, rtl, true);
+			const cSplitX = rtl ? contTableX + contTableW * .4 : contTableX + contTableW * .6;
+			for (let r = 0; r < chunk.length; r++) {
+				const item = chunk[r];
+				const dual = formatDualUnit(item.valueInInches, displayUnit);
+				const labelText = rtl ? item.labelUr || item.labelEn : item.labelEn;
+				if (r > 0) {
+					doc.setDrawColor(214, 166, 75);
+					doc.setLineWidth(.2);
+					doc.line(17, cy, contTableX + contTableW - 3, cy);
+				}
+				doc.setDrawColor(214, 166, 75);
+				doc.setLineWidth(.25);
+				doc.line(cSplitX, cy, cSplitX, cy + contRowH);
+				const ty = cy + contRowH * .64;
+				if (rtl) {
+					drawSmartText(doc, {
+						text: labelText,
+						x: cSplitX + (contTableX + contTableW - cSplitX) / 2,
+						y: ty,
+						maxWidthMm: contTableX + contTableW - cSplitX - 8,
+						fontSizePt: 10,
+						color: white,
+						font: "times",
+						align: "center"
+					});
+					doc.setFont("times", "normal");
+					doc.setFontSize(10);
+					doc.setTextColor(...white);
+					doc.text(dual.primary, contTableX + (cSplitX - contTableX) / 2, ty, { align: "center" });
+				} else {
+					drawSmartText(doc, {
+						text: labelText,
+						x: contTableX + (cSplitX - contTableX) / 2,
+						y: ty,
+						maxWidthMm: cSplitX - contTableX - 8,
+						fontSizePt: 10,
+						color: white,
+						font: "times",
+						align: "center"
+					});
+					doc.setFont("times", "normal");
+					doc.setFontSize(10);
+					doc.setTextColor(...white);
+					doc.text(dual.primary, cSplitX + (contTableX + contTableW - cSplitX) / 2, ty, { align: "center" });
+				}
+				cy += contRowH;
+			}
+			lastPageBottomY = contTableY + contTableH;
+			if (idx < remainingItems.length) drawLuxuryFooter(doc, shop);
+		}
+	}
+	const noteParts = [record.notes.trim(), customer.notes.trim()].filter(Boolean);
+	const combinedNotes = Array.from(new Set(noteParts)).join("\n");
+	let wrappedNoteLines = [];
+	if (combinedNotes) {
+		if (hasArabicScript(combinedNotes)) wrappedNoteLines = combinedNotes.split(/\r?\n/).filter(Boolean);
+		else {
+			doc.setFont("times", "italic");
+			doc.setFontSize(9.2);
+			wrappedNoteLines = doc.splitTextToSize(combinedNotes, 94);
+		}
+	}
+	const estimatedNotesHeight = combinedNotes ? Math.max(27, 13 + wrappedNoteLines.length * 4.7) : 0;
+	let bottomSectionY = Math.max(lastPageBottomY + 7, 215);
+	if (bottomSectionY + Math.max(28, estimatedNotesHeight) > pageHeight - 40) {
+		drawLuxuryFooter(doc, shop);
+		doc.addPage();
+		drawLuxuryPageBackgroundAndBorder(doc);
+		bottomSectionY = 26;
+	}
+	if (combinedNotes) {
+		const notesBoxX = rtl ? 90 : 13.5;
+		const notesBoxW = 106.5;
+		const notesBoxH = Math.min(pageHeight - 42 - bottomSectionY, Math.max(27, estimatedNotesHeight));
+		doc.setFillColor(11, 20, 36);
+		doc.setDrawColor(...gold);
+		doc.setLineWidth(.5);
+		doc.roundedRect(notesBoxX, bottomSectionY, notesBoxW, notesBoxH, 2.5, 2.5, "FD");
+		if (rtl) {
+			drawNoteDocIcon(doc, notesBoxX + notesBoxW - 9, bottomSectionY + 3.2);
+			drawSmartText(doc, {
+				text: t("ur", "notesHeading"),
+				x: notesBoxX + notesBoxW - 12,
+				y: bottomSectionY + 6.9,
+				maxWidthMm: 40,
+				fontSizePt: 10.5,
+				color: gold,
+				font: "times",
+				style: "bold",
+				align: "right"
+			});
+		} else {
+			drawNoteDocIcon(doc, notesBoxX + 4.5, bottomSectionY + 3.2);
+			drawSmartText(doc, {
+				text: "Notes",
+				x: notesBoxX + 11,
+				y: bottomSectionY + 6.9,
+				maxWidthMm: 40,
+				fontSizePt: 10.5,
+				color: gold,
+				font: "times",
+				style: "bold",
+				align: "left"
+			});
+		}
+		doc.setDrawColor(...goldWarm);
+		doc.setLineWidth(.25);
+		doc.line(notesBoxX + 4, bottomSectionY + 9.6, notesBoxX + notesBoxW - 4, bottomSectionY + 9.6);
+		if (hasArabicScript(combinedNotes)) drawSmartText(doc, {
+			text: combinedNotes,
+			x: rtl ? notesBoxX + notesBoxW - 5 : notesBoxX + 5,
+			y: bottomSectionY + 15.5,
+			maxWidthMm: 96.5,
+			fontSizePt: 9,
+			color: white,
+			font: "times",
+			style: "italic",
+			align: rtl ? "right" : "left"
+		});
+		else {
+			doc.setFont("times", "italic");
+			doc.setFontSize(9.2);
+			doc.setTextColor(...white);
+			const maxFitLines = Math.max(2, Math.floor((notesBoxH - 12) / 4.4));
+			doc.text(wrappedNoteLines.slice(0, maxFitLines), notesBoxX + 5, bottomSectionY + 15, { lineHeightFactor: 1.35 });
+		}
+	}
+	const sigX = rtl ? 16 : 129;
+	const sigW = 65;
+	const sigLineY = bottomSectionY + 20;
+	if (shop.signatureDataUrl) try {
+		const nat = await getImageNaturalSize(shop.signatureDataUrl);
+		const maxSigW = 48;
+		const maxSigH = 14;
+		let sW = maxSigW;
+		let sH = maxSigH;
+		if (nat && nat.width > 0 && nat.height > 0) {
+			const scale = Math.min(maxSigW / nat.width, maxSigH / nat.height);
+			sW = nat.width * scale;
+			sH = nat.height * scale;
+		}
+		doc.addImage(shop.signatureDataUrl, detectImageFormat(shop.signatureDataUrl), sigX + (sigW - sW) / 2, sigLineY - sH - 2, sW, sH);
+	} catch {}
+	doc.setDrawColor(...goldWarm);
+	doc.setLineWidth(.45);
+	doc.line(sigX, sigLineY, sigX + sigW, sigLineY);
+	drawSmartText(doc, {
+		text: rtl ? t("ur", "authorizedSignature") : "Authorized Signature",
+		x: sigX + sigW / 2,
+		y: sigLineY + 5.5,
+		maxWidthMm: sigW,
+		fontSizePt: 9.5,
+		color: gold,
+		font: "times",
+		style: "normal",
+		align: "center"
+	});
+	drawLuxuryFooter(doc, shop);
 	const arrayBuffer = doc.output("arraybuffer");
 	return new Uint8Array(arrayBuffer);
 }
@@ -47970,11 +60890,6 @@ function App() {
 		const updated = await saveShopProfile(updates);
 		setShop(updated);
 		await refreshData();
-	};
-	const handleLoadSampleShop = async () => {
-		await seedSampleWorkshopData();
-		await refreshData("", "all", "");
-		navigateTo("dashboard", true);
 	};
 	const handleStartMeasurementForCustomer = (customer) => {
 		setActiveCustomer(customer);
@@ -48317,7 +61232,29 @@ function App() {
 		language: shop.language,
 		onChangeLanguage: (lang) => void handleSaveShopUpdates({ language: lang }),
 		onContinue: () => navigateTo("shop_setup"),
-		onLoadSampleShop: () => void handleLoadSampleShop()
+		onOpenAboutDeveloper: () => navigateTo("about_developer"),
+		onOpenHowToUse: () => navigateTo("how_to_use"),
+		onOpenAboutTailorMate: () => navigateTo("about_tailormate")
+	});
+	if (screen === "about_developer") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AboutDeveloperScreen, {
+		language: shop.language,
+		onChangeLanguage: (lang) => void handleSaveShopUpdates({ language: lang }),
+		onBack: navigateBack,
+		fromWelcome: !shop.setupCompleted
+	});
+	if (screen === "how_to_use") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HowToUseScreen, {
+		language: shop.language,
+		onChangeLanguage: (lang) => void handleSaveShopUpdates({ language: lang }),
+		onBack: navigateBack,
+		showGetStarted: !shop.setupCompleted,
+		onGetStarted: () => navigateTo("shop_setup")
+	});
+	if (screen === "about_tailormate") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AboutTailorMateScreen, {
+		language: shop.language,
+		onChangeLanguage: (lang) => void handleSaveShopUpdates({ language: lang }),
+		onBack: navigateBack,
+		onOpenAboutDeveloper: () => navigateTo("about_developer"),
+		fromWelcome: !shop.setupCompleted
 	});
 	if (screen === "shop_setup") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShopSetupScreen, {
 		shop,
@@ -48327,6 +61264,62 @@ function App() {
 			navigateTo("dashboard", true);
 		}
 	});
+	if (screen === "pdf_preview" && activeCustomer && activeMeasurement && activePdfBytes) {
+		const previewLang = shop.language;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PdfPreviewScreen, {
+			shop,
+			customer: activeCustomer,
+			record: activeMeasurement,
+			unit: shop.defaultUnit,
+			pdfBytes: activePdfBytes,
+			fileName: activePdfFileName,
+			isSavedInGallery: Boolean(activePdfId && pdfs.some((p) => p.id === activePdfId)),
+			statusMessage: pdfStatusMessage,
+			onBack: navigateBack,
+			onSaveToGallery: async () => {
+				const pdfId = `pdf_${activeMeasurement.id}`;
+				await savePdfDocumentRecord({
+					id: pdfId,
+					customerId: activeCustomer.id,
+					customerName: activeCustomer.fullName,
+					customerPhone: activeCustomer.phone,
+					measurementId: activeMeasurement.id,
+					garmentName: activeMeasurement.garmentNameEn,
+					fileName: activePdfFileName,
+					fileSizeBytes: activePdfBytes.byteLength,
+					createdAt: (/* @__PURE__ */ new Date()).toISOString()
+				}, activePdfBytes);
+				setActivePdfId(pdfId);
+				await refreshData();
+				setPdfStatusMessage(previewLang === "ur" ? "PDF گیلری میں محفوظ ہوگیا۔" : "Saved to in-app PDF Gallery.");
+			},
+			onExportPdf: async () => {
+				const res = await exportBinaryFile({
+					fileName: activePdfFileName,
+					bytes: activePdfBytes,
+					mimeType: "application/pdf"
+				});
+				setPdfStatusMessage(previewLang === "ur" ? `PDF محفوظ ہوگیا: ${res.exportedLocation}` : `Saved PDF to ${res.exportedLocation}`);
+			},
+			onSharePdf: async () => {
+				const result = await shareBinaryFile({
+					fileName: activePdfFileName,
+					title: `${activeCustomer.fullName} — ${activeMeasurement.garmentNameEn}`,
+					text: `TailorMate measurement report from ${shop.shopName || "TailorMate"}`,
+					bytes: activePdfBytes,
+					mimeType: "application/pdf"
+				});
+				setPdfStatusMessage(result === "shared" ? previewLang === "ur" ? "شیئر شیٹ کھل گئی۔" : "Opened share dialog." : previewLang === "ur" ? "فائل ڈاؤن لوڈ ہوگئی۔" : "Downloaded PDF for sharing.");
+			},
+			onPrintPdf: async () => {
+				const mode = await printPdfBytes({
+					fileName: activePdfFileName,
+					bytes: activePdfBytes
+				});
+				setPdfStatusMessage(mode === "native" ? previewLang === "ur" ? "پرنٹ ڈائیلاگ کھل گیا۔" : "Opened system print dialog." : null);
+			}
+		});
+	}
 	const lang = shop.language;
 	const screenTitleMap = {
 		splash: "TailorMate",
@@ -48350,7 +61343,10 @@ function App() {
 		backup_restore: t(lang, "backupData"),
 		sms_center: t(lang, "smsCenter"),
 		sms_schedule: t(lang, "scheduleSms"),
-		sms_history: t(lang, "smsHistory")
+		sms_history: t(lang, "smsHistory"),
+		about_developer: t(lang, "aboutDeveloper"),
+		how_to_use: t(lang, "howToUse"),
+		about_tailormate: t(lang, "aboutTailorMate")
 	};
 	const isDashboard = screen === "dashboard";
 	const showBack = !isDashboard && ![
@@ -48519,51 +61515,6 @@ function App() {
 				},
 				onEditAsNewVersion: handleEditMeasurementAsNewVersion,
 				onGeneratePdf: (rec) => void openOrGeneratePdfPreview(activeCustomer, rec, true)
-			}),
-			screen === "pdf_preview" && activeCustomer && activeMeasurement && activePdfBytes && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PdfPreviewScreen, {
-				shop,
-				customer: activeCustomer,
-				record: activeMeasurement,
-				unit: shop.defaultUnit,
-				pdfBytes: activePdfBytes,
-				fileName: activePdfFileName,
-				isSavedInGallery: Boolean(activePdfId && pdfs.some((p) => p.id === activePdfId)),
-				statusMessage: pdfStatusMessage,
-				onSaveToGallery: async () => {
-					const pdfId = `pdf_${activeMeasurement.id}`;
-					await savePdfDocumentRecord({
-						id: pdfId,
-						customerId: activeCustomer.id,
-						customerName: activeCustomer.fullName,
-						customerPhone: activeCustomer.phone,
-						measurementId: activeMeasurement.id,
-						garmentName: activeMeasurement.garmentNameEn,
-						fileName: activePdfFileName,
-						fileSizeBytes: activePdfBytes.byteLength,
-						createdAt: (/* @__PURE__ */ new Date()).toISOString()
-					}, activePdfBytes);
-					setActivePdfId(pdfId);
-					await refreshData();
-					setPdfStatusMessage(lang === "ur" ? "PDF گیلری میں محفوظ ہوگیا۔" : "Saved to in-app PDF Gallery.");
-				},
-				onExportPdf: async () => {
-					const res = await exportBinaryFile({
-						fileName: activePdfFileName,
-						bytes: activePdfBytes,
-						mimeType: "application/pdf"
-					});
-					setPdfStatusMessage(lang === "ur" ? `PDF ایکسپورٹ ہوگیا: ${res.exportedLocation}` : `Exported PDF to ${res.exportedLocation}`);
-				},
-				onSharePdf: async () => {
-					const result = await shareBinaryFile({
-						fileName: activePdfFileName,
-						title: `${activeCustomer.fullName} — ${activeMeasurement.garmentNameEn}`,
-						text: `TailorMate measurement report from ${shop.shopName || "TailorMate"}`,
-						bytes: activePdfBytes,
-						mimeType: "application/pdf"
-					});
-					setPdfStatusMessage(result === "shared" ? lang === "ur" ? "شیئر شیٹ کھل گئی۔" : "Opened share dialog." : lang === "ur" ? "فائل ڈاؤن لوڈ ہوگئی۔" : "Downloaded PDF for sharing.");
-				}
 			}),
 			screen === "pdf_gallery" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PdfGalleryScreen, {
 				language: lang,

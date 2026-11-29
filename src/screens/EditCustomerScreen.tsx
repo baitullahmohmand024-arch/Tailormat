@@ -10,6 +10,7 @@ interface EditCustomerScreenProps {
   onSave: (input: {
     fullName: string;
     phone: string;
+    address: string;
     gender: Gender;
     notes: string;
     avatarDataUrl: string | null;
@@ -23,6 +24,7 @@ export const EditCustomerScreen: React.FC<EditCustomerScreenProps> = ({
 }) => {
   const [fullName, setFullName] = useState(customer.fullName);
   const [phone, setPhone] = useState(customer.phone);
+  const [address, setAddress] = useState(customer.address ?? '');
   const [gender, setGender] = useState<Gender>(customer.gender);
   const [notes, setNotes] = useState(customer.notes);
   const [avatarDataUrl, setAvatarDataUrl] = useState<string | null>(customer.avatarDataUrl);
@@ -52,6 +54,7 @@ export const EditCustomerScreen: React.FC<EditCustomerScreenProps> = ({
       await onSave({
         fullName: fullName.trim(),
         phone: phone.trim(),
+        address: address.trim(),
         gender,
         notes: notes.trim(),
         avatarDataUrl,
@@ -117,6 +120,18 @@ export const EditCustomerScreen: React.FC<EditCustomerScreenProps> = ({
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
+            className="w-full min-h-[48px] rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-4 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5">
+            {t(language, 'customerAddress')}
+          </label>
+          <input
+            type="text"
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
             className="w-full min-h-[48px] rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-4 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
           />
         </div>

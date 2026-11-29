@@ -9,6 +9,7 @@ import {
   UserPlus,
   Users,
 } from 'lucide-react';
+import { BrandMark } from '../components/BrandMark';
 import { BUNDLED_IMAGES } from '../constants/assets';
 import { isRtl, t } from '../i18n/translations';
 import { Customer, DashboardStats, ScreenName, ShopProfile } from '../types/models';
@@ -82,6 +83,13 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           }`}
         />
         <div className="relative z-10 p-6 sm:p-8 max-w-md">
+          <div className="mb-2 flex items-center gap-2">
+            <BrandMark size={28} className="shrink-0" />
+            <span className="font-display text-sm font-bold tracking-wide">
+              <span className="text-[#F8F7F3]">Tailor</span>
+              <span className="text-[#F4C65E]">Mate</span>
+            </span>
+          </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold leading-snug text-white [text-wrap:balance]">
             {t(lang, 'dashboardHeroTitle')}
           </h2>

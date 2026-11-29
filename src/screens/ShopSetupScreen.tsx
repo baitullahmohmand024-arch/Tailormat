@@ -4,12 +4,14 @@ import {
   ArrowRight,
   Building2,
   MapPin,
+  PenTool,
   Phone,
   Store,
   Upload,
   User,
   X,
 } from 'lucide-react';
+import { SignaturePadModal } from '../components/SignaturePadModal';
 import { BUNDLED_IMAGES } from '../constants/assets';
 import { isRtl, t } from '../i18n/translations';
 import { Language, MeasurementUnit, ShopProfile } from '../types/models';
@@ -34,6 +36,8 @@ export const ShopSetupScreen: React.FC<ShopSetupScreenProps> = ({
   const [language, setLanguage] = useState<Language>(shop.language);
   const [defaultUnit, setDefaultUnit] = useState<MeasurementUnit>(shop.defaultUnit);
   const [logoDataUrl, setLogoDataUrl] = useState<string | null>(shop.logoDataUrl);
+  const [signatureDataUrl, setSignatureDataUrl] = useState<string | null>(shop.signatureDataUrl ?? null);
+  const [signatureModalOpen, setSignatureModalOpen] = useState(false);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -49,6 +53,17 @@ export const ShopSetupScreen: React.FC<ShopSetupScreenProps> = ({
       setLogoDataUrl(dataUrl);
     } catch {
       setError('Unable to process selected logo image.');
+    }
+  };
+
+  const handleSignatureChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await readAndResizeImageFile(file, 480);
+      setSignatureDataUrl(dataUrl);
+    } catch {
+      setError('Unable to process selected signature image.');
     }
   };
 
@@ -74,6 +89,7 @@ export const ShopSetupScreen: React.FC<ShopSetupScreenProps> = ({
         language,
         defaultUnit,
         logoDataUrl,
+        signatureDataUrl,
         setupCompleted: true,
       });
     } finally {
@@ -302,6 +318,42 @@ export const ShopSetupScreen: React.FC<ShopSetupScreenProps> = ({
             </div>
           </div>
 
+          {/* Optional Authorized Signature */}
+          <div className="rounded-2xl bg-[#0B1424] border border-[#D6A64B]/30 p-3.5 space-y-2.5 text-[#F8F7F3]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[#F4C65E]">{t(language, 'shopSignature')}</span>
+              {signatureDataUrl && (
+                <button
+                  type="button"
+                  onClick={() => setSignatureDataUrl(null)}
+                  className="text-[11px] text-red-300 hover:underline"
+                >
+                  {t(language, 'removeLogo')}
+                </button>
+              )}
+            </div>
+            {signatureDataUrl && (
+              <div className="rounded-xl bg-[#061329] border border-[#D6A64B]/25 p-2 flex justify-center">
+                <img src={signatureDataUrl} alt="Authorized signature" className="max-h-12 w-auto object-contain" />
+              </div>
+            )}
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setSignatureModalOpen(true)}
+                className="min-h-[40px] rounded-xl bg-[#101C30] border border-[#D6A64B]/50 px-3 text-xs font-semibold text-[#F8F7F3] inline-flex items-center justify-center gap-1.5"
+              >
+                <PenTool className="h-3.5 w-3.5 text-[#F4C65E]" />
+                <span>{t(language, 'drawSignature')}</span>
+              </button>
+              <label className="min-h-[40px] rounded-xl bg-[#101C30] border border-white/15 px-3 text-xs font-semibold text-[#F8F7F3] inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                <Upload className="h-3.5 w-3.5 text-[#F4C65E]" />
+                <span>{t(language, 'uploadSignature')}</span>
+                <input type="file" accept="image/*" onChange={handleSignatureChange} className="hidden" />
+              </label>
+            </div>
+          </div>
+
           <button
             type="submit"
             disabled={saving}
@@ -312,6 +364,16 @@ export const ShopSetupScreen: React.FC<ShopSetupScreenProps> = ({
           </button>
         </form>
       </div>
+
+      <SignaturePadModal
+        open={signatureModalOpen}
+        language={language}
+        onSave={(dataUrl) => {
+          setSignatureDataUrl(dataUrl);
+          setSignatureModalOpen(false);
+        }}
+        onClose={() => setSignatureModalOpen(false)}
+      />
     </div>
   );
 };

@@ -4,6 +4,7 @@ import {
   Eye,
   FileText,
   History,
+  MapPin,
   MessageSquare,
   Phone,
   Plus,
@@ -74,6 +75,15 @@ export const CustomerProfileScreen: React.FC<CustomerProfileScreenProps> = ({
                     <Phone className="h-3.5 w-3.5 text-[#D6A64B]" />
                     {customer.phone}
                   </span>
+                )}
+                {customer.address && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="h-3.5 w-3.5 text-[#D6A64B]" />
+                      {customer.address}
+                    </span>
+                  </>
                 )}
                 <span aria-hidden="true">·</span>
                 <span>{customer.gender === 'male' ? t(language, 'male') : t(language, 'female')}</span>

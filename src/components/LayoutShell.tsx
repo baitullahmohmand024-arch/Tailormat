@@ -115,14 +115,21 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
     >
       {/* Desktop Sidebar Rail */}
       {!hideNav && (
-        <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col bg-[#0B1424] text-[#F8F7F3] border-e border-white/10">
-          <div className="px-5 py-6 flex items-center gap-3 border-b border-white/10">
-            <BrandMark size={40} className="shrink-0" />
+        <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col bg-[#061329] text-[#F8F7F3] border-e border-white/10">
+          <div className="px-5 py-5 flex items-center gap-3 border-b border-white/10">
+            <BrandMark size={44} className="shrink-0" />
             <div className="min-w-0">
-              <div className="font-display text-lg font-bold tracking-tight text-[#D6A64B] truncate">
-                {shop.shopName || 'TailorMate'}
-              </div>
-              <div className="text-xs text-[#8C96A5] truncate">
+              {shop.shopName ? (
+                <div className="font-display text-lg font-bold tracking-tight text-[#F4C65E] truncate">
+                  {shop.shopName}
+                </div>
+              ) : (
+                <div className="font-display text-lg font-bold tracking-tight truncate">
+                  <span className="text-[#F8F7F3]">Tailor</span>
+                  <span className="text-[#F4C65E]">Mate</span>
+                </div>
+              )}
+              <div className="text-xs text-[#C7CBD4] truncate">
                 {shop.ownerName || t(lang, 'tagline')}
               </div>
             </div>

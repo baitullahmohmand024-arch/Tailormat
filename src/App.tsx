@@ -41,6 +41,8 @@ import {
 } from './db/repository';
 import { exportSqliteBytes, loadPdfBlobLocal } from './db/sqliteEngine';
 import { isRtl, t } from './i18n/translations';
+import { AboutDeveloperScreen } from './screens/AboutDeveloperScreen';
+import { AboutTailorMateScreen } from './screens/AboutTailorMateScreen';
 import { AddCustomerScreen } from './screens/AddCustomerScreen';
 import { BackupRestoreScreen } from './screens/BackupRestoreScreen';
 import { CustomerListScreen } from './screens/CustomerListScreen';
@@ -48,6 +50,7 @@ import { CustomerProfileScreen } from './screens/CustomerProfileScreen';
 import { DashboardScreen } from './screens/DashboardScreen';
 import { EditCustomerScreen } from './screens/EditCustomerScreen';
 import { GarmentSelectionScreen } from './screens/GarmentSelectionScreen';
+import { HowToUseScreen } from './screens/HowToUseScreen';
 import { LanguageScreen } from './screens/LanguageScreen';
 import { MeasurementEntryScreen } from './screens/MeasurementEntryScreen';
 import { MeasurementHistoryScreen } from './screens/MeasurementHistoryScreen';
@@ -63,7 +66,12 @@ import { SmsHistoryScreen } from './screens/SmsHistoryScreen';
 import { SmsScheduleScreen } from './screens/SmsScheduleScreen';
 import { UnitScreen } from './screens/UnitScreen';
 import { WelcomeScreen } from './screens/WelcomeScreen';
-import { exportBinaryFile, exportTextBackupFile, shareBinaryFile } from './services/capacitorBridge';
+import {
+  exportBinaryFile,
+  exportTextBackupFile,
+  printPdfBytes,
+  shareBinaryFile,
+} from './services/capacitorBridge';
 import { buildPdfFileName, generateMeasurementPdfBytes } from './services/pdfGenerator';
 import { isAndroidNativeRuntime, TailorSms } from './services/tailorSmsPlugin';
 import {
@@ -782,7 +790,44 @@ export default function App() {
         language={shop.language}
         onChangeLanguage={(lang) => void handleSaveShopUpdates({ language: lang })}
         onContinue={() => navigateTo('shop_setup')}
-        onLoadSampleShop={() => void handleLoadSampleShop()}
+        onOpenAboutDeveloper={() => navigateTo('about_developer')}
+        onOpenHowToUse={() => navigateTo('how_to_use')}
+        onOpenAboutTailorMate={() => navigateTo('about_tailormate')}
+      />
+    );
+  }
+
+  if (screen === 'about_developer') {
+    return (
+      <AboutDeveloperScreen
+        language={shop.language}
+        onChangeLanguage={(lang) => void handleSaveShopUpdates({ language: lang })}
+        onBack={navigateBack}
+        fromWelcome={!shop.setupCompleted}
+      />
+    );
+  }
+
+  if (screen === 'how_to_use') {
+    return (
+      <HowToUseScreen
+        language={shop.language}
+        onChangeLanguage={(lang) => void handleSaveShopUpdates({ language: lang })}
+        onBack={navigateBack}
+        showGetStarted={!shop.setupCompleted}
+        onGetStarted={() => navigateTo('shop_setup')}
+      />
+    );
+  }
+
+  if (screen === 'about_tailormate') {
+    return (
+      <AboutTailorMateScreen
+        language={shop.language}
+        onChangeLanguage={(lang) => void handleSaveShopUpdates({ language: lang })}
+        onBack={navigateBack}
+        onOpenAboutDeveloper={() => navigateTo('about_developer')}
+        fromWelcome={!shop.setupCompleted}
       />
     );
   }
@@ -795,6 +840,88 @@ export default function App() {
         onComplete={async (updates) => {
           await handleSaveShopUpdates(updates);
           navigateTo('dashboard', true);
+        }}
+      />
+    );
+  }
+
+  if (screen === 'pdf_preview' && activeCustomer && activeMeasurement && activePdfBytes) {
+    const previewLang = shop.language;
+    return (
+      <PdfPreviewScreen
+        shop={shop}
+        customer={activeCustomer}
+        record={activeMeasurement}
+        unit={shop.defaultUnit}
+        pdfBytes={activePdfBytes}
+        fileName={activePdfFileName}
+        isSavedInGallery={Boolean(activePdfId && pdfs.some((p) => p.id === activePdfId))}
+        statusMessage={pdfStatusMessage}
+        onBack={navigateBack}
+        onSaveToGallery={async () => {
+          const pdfId = `pdf_${activeMeasurement.id}`;
+          await savePdfDocumentRecord(
+            {
+              id: pdfId,
+              customerId: activeCustomer.id,
+              customerName: activeCustomer.fullName,
+              customerPhone: activeCustomer.phone,
+              measurementId: activeMeasurement.id,
+              garmentName: activeMeasurement.garmentNameEn,
+              fileName: activePdfFileName,
+              fileSizeBytes: activePdfBytes.byteLength,
+              createdAt: new Date().toISOString(),
+            },
+            activePdfBytes
+          );
+          setActivePdfId(pdfId);
+          await refreshData();
+          setPdfStatusMessage(
+            previewLang === 'ur' ? 'PDF گیلری میں محفوظ ہوگیا۔' : 'Saved to in-app PDF Gallery.'
+          );
+        }}
+        onExportPdf={async () => {
+          const res = await exportBinaryFile({
+            fileName: activePdfFileName,
+            bytes: activePdfBytes,
+            mimeType: 'application/pdf',
+          });
+          setPdfStatusMessage(
+            previewLang === 'ur'
+              ? `PDF محفوظ ہوگیا: ${res.exportedLocation}`
+              : `Saved PDF to ${res.exportedLocation}`
+          );
+        }}
+        onSharePdf={async () => {
+          const result = await shareBinaryFile({
+            fileName: activePdfFileName,
+            title: `${activeCustomer.fullName} — ${activeMeasurement.garmentNameEn}`,
+            text: `TailorMate measurement report from ${shop.shopName || 'TailorMate'}`,
+            bytes: activePdfBytes,
+            mimeType: 'application/pdf',
+          });
+          setPdfStatusMessage(
+            result === 'shared'
+              ? previewLang === 'ur'
+                ? 'شیئر شیٹ کھل گئی۔'
+                : 'Opened share dialog.'
+              : previewLang === 'ur'
+                ? 'فائل ڈاؤن لوڈ ہوگئی۔'
+                : 'Downloaded PDF for sharing.'
+          );
+        }}
+        onPrintPdf={async () => {
+          const mode = await printPdfBytes({
+            fileName: activePdfFileName,
+            bytes: activePdfBytes,
+          });
+          setPdfStatusMessage(
+            mode === 'native'
+              ? previewLang === 'ur'
+                ? 'پرنٹ ڈائیلاگ کھل گیا۔'
+                : 'Opened system print dialog.'
+              : null
+          );
         }}
       />
     );
@@ -824,6 +951,9 @@ export default function App() {
     sms_center: t(lang, 'smsCenter'),
     sms_schedule: t(lang, 'scheduleSms'),
     sms_history: t(lang, 'smsHistory'),
+    about_developer: t(lang, 'aboutDeveloper'),
+    how_to_use: t(lang, 'howToUse'),
+    about_tailormate: t(lang, 'aboutTailorMate'),
   };
 
   const isDashboard = screen === 'dashboard';
@@ -1026,71 +1156,6 @@ export default function App() {
           }}
           onEditAsNewVersion={handleEditMeasurementAsNewVersion}
           onGeneratePdf={(rec) => void openOrGeneratePdfPreview(activeCustomer, rec, true)}
-        />
-      )}
-
-      {screen === 'pdf_preview' && activeCustomer && activeMeasurement && activePdfBytes && (
-        <PdfPreviewScreen
-          shop={shop}
-          customer={activeCustomer}
-          record={activeMeasurement}
-          unit={shop.defaultUnit}
-          pdfBytes={activePdfBytes}
-          fileName={activePdfFileName}
-          isSavedInGallery={Boolean(activePdfId && pdfs.some((p) => p.id === activePdfId))}
-          statusMessage={pdfStatusMessage}
-          onSaveToGallery={async () => {
-            const pdfId = `pdf_${activeMeasurement.id}`;
-            await savePdfDocumentRecord(
-              {
-                id: pdfId,
-                customerId: activeCustomer.id,
-                customerName: activeCustomer.fullName,
-                customerPhone: activeCustomer.phone,
-                measurementId: activeMeasurement.id,
-                garmentName: activeMeasurement.garmentNameEn,
-                fileName: activePdfFileName,
-                fileSizeBytes: activePdfBytes.byteLength,
-                createdAt: new Date().toISOString(),
-              },
-              activePdfBytes
-            );
-            setActivePdfId(pdfId);
-            await refreshData();
-            setPdfStatusMessage(
-              lang === 'ur' ? 'PDF گیلری میں محفوظ ہوگیا۔' : 'Saved to in-app PDF Gallery.'
-            );
-          }}
-          onExportPdf={async () => {
-            const res = await exportBinaryFile({
-              fileName: activePdfFileName,
-              bytes: activePdfBytes,
-              mimeType: 'application/pdf',
-            });
-            setPdfStatusMessage(
-              lang === 'ur'
-                ? `PDF ایکسپورٹ ہوگیا: ${res.exportedLocation}`
-                : `Exported PDF to ${res.exportedLocation}`
-            );
-          }}
-          onSharePdf={async () => {
-            const result = await shareBinaryFile({
-              fileName: activePdfFileName,
-              title: `${activeCustomer.fullName} — ${activeMeasurement.garmentNameEn}`,
-              text: `TailorMate measurement report from ${shop.shopName || 'TailorMate'}`,
-              bytes: activePdfBytes,
-              mimeType: 'application/pdf',
-            });
-            setPdfStatusMessage(
-              result === 'shared'
-                ? lang === 'ur'
-                  ? 'شیئر شیٹ کھل گئی۔'
-                  : 'Opened share dialog.'
-                : lang === 'ur'
-                  ? 'فائل ڈاؤن لوڈ ہوگئی۔'
-                  : 'Downloaded PDF for sharing.'
-            );
-          }}
         />
       )}
 

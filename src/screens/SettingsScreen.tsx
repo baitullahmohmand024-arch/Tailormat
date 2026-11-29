@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   DatabaseBackup,
@@ -11,6 +12,7 @@ import {
   Smartphone,
   Store,
   Sun,
+  UserRound,
 } from 'lucide-react';
 import { PWAInstallButton } from '../components/PWAInstallBanner';
 import { isRtl, t } from '../i18n/translations';
@@ -66,6 +68,21 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       value: shop.defaultUnit === 'in' ? t(lang, 'inches') : t(lang, 'centimeters'),
       icon: Ruler,
       screen: 'unit_selection',
+    },
+    {
+      label: t(lang, 'howToUse'),
+      icon: BookOpen,
+      screen: 'how_to_use',
+    },
+    {
+      label: t(lang, 'aboutTailorMate'),
+      icon: Info,
+      screen: 'about_tailormate',
+    },
+    {
+      label: t(lang, 'aboutDeveloper'),
+      icon: UserRound,
+      screen: 'about_developer',
     },
   ];
 
@@ -165,13 +182,13 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             <span>TailorMate Android APK Build Steps</span>
           </div>
           <p>
-            TailorMate is pre-configured with <code className="font-mono">capacitor.config.ts</code>, local SQLite WebAssembly (<code className="font-mono">sql-wasm.wasm</code>), and scoped Capacitor Filesystem &amp; Share adapters.
+            TailorMate is pre-configured with Capacitor 8 (<code className="font-mono">com.tailormate.studio</code>), offline SQLite (<code className="font-mono">sql-wasm.wasm</code>), native SIM SMS &amp; Print support, and GitHub Actions workflow <code className="font-mono">.github/workflows/tailormate-android.yml</code>.
           </p>
           <ol className="list-decimal list-inside space-y-1.5 font-mono text-xs bg-[#F8F7F3] dark:bg-[#0B1424] p-3.5 rounded-xl">
             <li>npm run build</li>
-            <li>npx cap add android</li>
             <li>npx cap sync android</li>
-            <li>npx cap open android (Build APK in Android Studio)</li>
+            <li>Push to main or run GitHub Actions workflow</li>
+            <li>Download tailormate-debug.apk artifact</li>
           </ol>
         </section>
       )}

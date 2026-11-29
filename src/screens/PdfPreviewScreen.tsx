@@ -1,8 +1,19 @@
-import React, { useEffect, useMemo } from 'react';
-import { CheckCircle2, Download, FileText, Printer, Share2 } from 'lucide-react';
-import { t } from '../i18n/translations';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Download,
+  Eye,
+  FileText,
+  Printer,
+  Share2,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react';
+import { LuxuryPdfReportSheet } from '../components/LuxuryPdfReportSheet';
+import { isRtl, t } from '../i18n/translations';
 import { Customer, MeasurementRecord, MeasurementUnit, ShopProfile } from '../types/models';
-import { formatDualUnit } from '../utils/units';
 
 interface PdfPreviewScreenProps {
   shop: ShopProfile;
@@ -13,10 +24,14 @@ interface PdfPreviewScreenProps {
   fileName: string;
   isSavedInGallery: boolean;
   statusMessage: string | null;
+  onBack: () => void;
   onSaveToGallery: () => Promise<void>;
   onExportPdf: () => Promise<void>;
   onSharePdf: () => Promise<void>;
+  onPrintPdf: () => Promise<void>;
 }
+
+const A4_WIDTH_PX = 794;
 
 export const PdfPreviewScreen: React.FC<PdfPreviewScreenProps> = ({
   shop,
@@ -27,14 +42,28 @@ export const PdfPreviewScreen: React.FC<PdfPreviewScreenProps> = ({
   fileName,
   isSavedInGallery,
   statusMessage,
+  onBack,
   onSaveToGallery,
   onExportPdf,
   onSharePdf,
+  onPrintPdf,
 }) => {
   const lang = shop.language;
+  const rtl = isRtl(lang);
+  const [zoom, setZoom] = useState(1);
+  const [viewMode, setViewMode] = useState<'sheet' | 'raw'>('sheet');
+  const [busyAction, setBusyAction] = useState<'save' | 'share' | 'print' | null>(null);
+  const [stageWidth, setStageWidth] = useState(390);
+  const [sheetHeight, setSheetHeight] = useState(1123);
+
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const sheetMeasureRef = useRef<HTMLDivElement | null>(null);
 
   const blobUrl = useMemo(() => {
-    const ab = pdfBytes.buffer.slice(pdfBytes.byteOffset, pdfBytes.byteOffset + pdfBytes.byteLength) as ArrayBuffer;
+    const ab = pdfBytes.buffer.slice(
+      pdfBytes.byteOffset,
+      pdfBytes.byteOffset + pdfBytes.byteLength
+    ) as ArrayBuffer;
     const blob = new Blob([ab], { type: 'application/pdf' });
     return URL.createObjectURL(blob);
   }, [pdfBytes]);
@@ -45,135 +74,281 @@ export const PdfPreviewScreen: React.FC<PdfPreviewScreenProps> = ({
     };
   }, [blobUrl]);
 
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+
+    const update = () => {
+      setStageWidth(el.clientWidth || 390);
+    };
+    update();
+
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = sheetMeasureRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+
+    const update = () => {
+      const h = el.scrollHeight;
+      if (h > 0) setSheetHeight(h);
+    };
+    update();
+
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [record, shop, customer, unit, viewMode]);
+
   const sizeKb = Math.max(1, Math.round(pdfBytes.byteLength / 1024));
+  const horizontalPad = stageWidth >= 640 ? 48 : 20;
+  const fitScale = Math.min(1, Math.max(0.32, (stageWidth - horizontalPad) / A4_WIDTH_PX));
+  const effectiveScale = Number((fitScale * zoom).toFixed(4));
+  const scaledWidth = Math.round(A4_WIDTH_PX * effectiveScale);
+  const scaledHeight = Math.round(sheetHeight * effectiveScale);
+
+  const handleSavePdf = async () => {
+    setBusyAction('save');
+    try {
+      if (!isSavedInGallery) {
+        await onSaveToGallery();
+      }
+      await onExportPdf();
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleShare = async () => {
+    setBusyAction('share');
+    try {
+      await onSharePdf();
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handlePrint = async () => {
+    setBusyAction('print');
+    try {
+      await onPrintPdf();
+    } finally {
+      setBusyAction(null);
+    }
+  };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-5">
-      {/* File Info Strip + Primary Actions */}
-      <div className="rounded-2xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="h-11 w-11 rounded-xl bg-red-600/10 text-red-600 flex items-center justify-center shrink-0">
-            <FileText className="h-5 w-5" />
+    <div
+      dir={rtl ? 'rtl' : 'ltr'}
+      className={`min-h-screen bg-[#061329] text-[#F8F7F3] flex flex-col ${
+        rtl ? 'font-urdu' : ''
+      }`}
+    >
+      {/* Top Luxury Navigation & Action Bar */}
+      <header className="no-print sticky top-0 z-30 pt-safe bg-[#061329]/95 backdrop-blur-md border-b border-[#D6A64B]/30 shadow-[0_6px_24px_rgba(0,0,0,0.45)]">
+        <div className="max-w-4xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+          {/* Circular Gold Back Button */}
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label={t(lang, 'back')}
+            className="h-11 w-11 rounded-full bg-[#0B1424] border-[1.5px] border-[#F4C65E] text-[#F4C65E] shadow-[0_0_16px_rgba(244,198,94,0.22)] hover:bg-[#101C30] active:scale-95 transition flex items-center justify-center shrink-0"
+          >
+            {rtl ? <ArrowRight className="h-5 w-5" /> : <ArrowLeft className="h-5 w-5" />}
+          </button>
+
+          {/* Center Gold-Bordered PDF Preview Pill */}
+          <div className="flex-1 max-w-[270px] h-11 rounded-full bg-[#0B1424] border-[1.5px] border-[#F4C65E] shadow-[0_0_20px_rgba(244,198,94,0.2)] px-4 flex items-center justify-center gap-2.5 min-w-0">
+            <FileText className="h-4 w-4 text-[#F4C65E] shrink-0" />
+            <span className="font-display text-base sm:text-lg font-semibold text-[#F8F7F3] truncate">
+              {t(lang, 'pdfPreviewTitle')}
+            </span>
           </div>
-          <div className="min-w-0">
-            <div className="text-sm font-bold text-[#0B1424] dark:text-white truncate">{fileName}</div>
-            <div className="text-xs text-[#8C96A5] tabular-nums">
-              {sizeKb} KB · {customer.fullName} · {record.garmentNameEn}
-            </div>
+
+          {/* Right Circular Gold Print & Share Buttons */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => void handlePrint()}
+              disabled={busyAction !== null}
+              aria-label={t(lang, 'printPdf')}
+              title={t(lang, 'printPdf')}
+              className="h-11 w-11 rounded-full bg-[#0B1424] border-[1.5px] border-[#F4C65E] text-[#F4C65E] shadow-[0_0_16px_rgba(244,198,94,0.22)] hover:bg-[#101C30] active:scale-95 transition flex items-center justify-center disabled:opacity-60"
+            >
+              <Printer className="h-5 w-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => void handleShare()}
+              disabled={busyAction !== null}
+              aria-label={t(lang, 'sharePdf')}
+              title={t(lang, 'sharePdf')}
+              className="h-11 w-11 rounded-full bg-[#0B1424] border-[1.5px] border-[#F4C65E] text-[#F4C65E] shadow-[0_0_16px_rgba(244,198,94,0.22)] hover:bg-[#101C30] active:scale-95 transition flex items-center justify-center disabled:opacity-60"
+            >
+              <Share2 className="h-5 w-5" />
+            </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => void onSaveToGallery()}
-            disabled={isSavedInGallery}
-            className={`min-h-[44px] px-4 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-colors ${
-              isSavedInGallery
-                ? 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-400'
-                : 'bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424]'
-            }`}
-          >
-            <CheckCircle2 className="h-4 w-4" />
-            <span>{isSavedInGallery ? (lang === 'ur' ? 'محفوظ ہوگیا' : 'Saved in Gallery') : t(lang, 'savePdf')}</span>
-          </button>
+        {/* Compact File Info + Zoom Strip */}
+        <div className="max-w-4xl mx-auto px-3.5 pb-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-[#C7CBD4] truncate max-w-[180px] sm:max-w-xs">{fileName}</span>
+            <span className="text-[#D6A64B] tabular-nums shrink-0">{sizeKb} KB</span>
+            {isSavedInGallery && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 shrink-0">
+                <CheckCircle2 className="h-3 w-3" />
+                <span>{lang === 'ur' ? 'گیلری میں محفوظ' : 'In Gallery'}</span>
+              </span>
+            )}
+          </div>
 
-          <button
-            type="button"
-            onClick={() => void onExportPdf()}
-            className="min-h-[44px] px-4 rounded-xl bg-[#0B1424] text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-90"
-          >
-            <Download className="h-4 w-4 text-[#D6A64B]" />
-            <span>{t(lang, 'exportPdf')}</span>
-          </button>
+          <div className="flex items-center gap-1.5">
+            {viewMode === 'sheet' && (
+              <div className="inline-flex items-center rounded-full bg-[#0B1424] border border-[#D6A64B]/45 p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.max(0.75, Number((z - 0.15).toFixed(2))))}
+                  aria-label={t(lang, 'zoomOut')}
+                  className="h-7 w-7 rounded-full flex items-center justify-center text-[#F4C65E] hover:bg-white/10"
+                >
+                  <ZoomOut className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoom(1)}
+                  title={t(lang, 'resetZoom')}
+                  className="px-2 text-[11px] font-semibold tabular-nums text-[#F8F7F3] hover:text-[#F4C65E]"
+                >
+                  {Math.round(zoom * 100)}%
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.min(1.9, Number((z + 0.15).toFixed(2))))}
+                  aria-label={t(lang, 'zoomIn')}
+                  className="h-7 w-7 rounded-full flex items-center justify-center text-[#F4C65E] hover:bg-white/10"
+                >
+                  <ZoomIn className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
 
-          <button
-            type="button"
-            onClick={() => void onSharePdf()}
-            className="min-h-[44px] px-4 rounded-xl border border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:border-[#D6A64B]"
-          >
-            <Share2 className="h-4 w-4 text-[#D6A64B]" />
-            <span>{t(lang, 'sharePdf')}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="min-h-[44px] min-w-[44px] rounded-xl border border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-white inline-flex items-center justify-center hover:border-[#D6A64B]"
-            title={t(lang, 'printSheet')}
-            aria-label={t(lang, 'printSheet')}
-          >
-            <Printer className="h-4 w-4" />
-          </button>
+            <button
+              type="button"
+              onClick={() => setViewMode((m) => (m === 'sheet' ? 'raw' : 'sheet'))}
+              className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[#0B1424] border border-[#D6A64B]/45 text-[11px] font-semibold text-[#F4C65E] hover:border-[#F4C65E]"
+            >
+              <Eye className="h-3.5 w-3.5" />
+              <span>
+                {viewMode === 'sheet'
+                  ? lang === 'ur'
+                    ? 'PDF فائل دیکھیں'
+                    : 'Raw PDF'
+                  : lang === 'ur'
+                    ? 'شیٹ پری ویو'
+                    : 'Report Sheet'}
+              </span>
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
+      {/* Status Toast */}
       {statusMessage && (
-        <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-4 py-3 text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-300">
-          {statusMessage}
+        <div className="no-print max-w-4xl w-full mx-auto px-3.5 pt-3">
+          <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/40 px-4 py-2.5 text-xs sm:text-sm font-medium text-emerald-200 flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+            <span>{statusMessage}</span>
+          </div>
         </div>
       )}
 
-      {/* Embedded PDF Viewer (Desktop/Modern Browsers) + Print-Ready Visual Sheet (Android WebView fallback) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="rounded-2xl bg-white dark:bg-[#101C30] border border-[#0B1424]/10 dark:border-white/10 overflow-hidden shadow-sm">
-          <div className="px-4 py-2.5 bg-[#0B1424] text-[#D6A64B] text-xs font-bold">
-            {lang === 'ur' ? 'مقامی PDF دستاویز' : 'Local PDF Document Preview'}
+      {/* Scrollable Portrait A4 Preview Stage */}
+      <main
+        ref={stageRef}
+        className="print-scroll-reset flex-1 overflow-auto px-2.5 sm:px-6 py-4 flex justify-center items-start"
+      >
+        {viewMode === 'raw' ? (
+          <div className="no-print w-full max-w-4xl rounded-2xl overflow-hidden border border-[#F4C65E]/70 bg-[#0B1424] shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+            <iframe
+              src={blobUrl}
+              title={fileName}
+              className="w-full h-[76vh] bg-[#061329]"
+            />
           </div>
-          <iframe
-            src={blobUrl}
-            title={fileName}
-            className="w-full h-[520px] bg-white"
-          />
+        ) : (
+          <div
+            dir="ltr"
+            className="print-zoom-reset shrink-0"
+            style={{
+              width: `${scaledWidth}px`,
+              height: `${scaledHeight}px`,
+            }}
+          >
+            <div
+              ref={sheetMeasureRef}
+              className="print-zoom-reset origin-top-left"
+              style={{
+                width: `${A4_WIDTH_PX}px`,
+                transform: `scale(${effectiveScale})`,
+                transformOrigin: 'top left',
+              }}
+            >
+              <LuxuryPdfReportSheet
+                shop={shop}
+                customer={customer}
+                record={record}
+                unit={unit}
+              />
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* Bottom Sticky Luxury Action Bar */}
+      <footer className="no-print sticky bottom-0 z-30 pb-safe bg-[#061329]/95 backdrop-blur-md border-t border-[#D6A64B]/35 shadow-[0_-8px_28px_rgba(0,0,0,0.5)]">
+        <div className="max-w-4xl mx-auto px-3.5 py-3 grid grid-cols-3 gap-2.5">
+          <button
+            type="button"
+            onClick={() => void handleSavePdf()}
+            disabled={busyAction !== null}
+            className="min-h-[46px] px-3 rounded-xl bg-gradient-to-r from-[#C8932F] via-[#F4C65E] to-[#D6A64B] text-[#061329] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-[0_4px_18px_rgba(244,198,94,0.28)] active:scale-[0.98] transition disabled:opacity-60"
+          >
+            <Download className="h-4 w-4 shrink-0" />
+            <span className="truncate">
+              {busyAction === 'save'
+                ? lang === 'ur'
+                  ? 'محفوظ ہو رہا ہے...'
+                  : 'Saving...'
+                : t(lang, 'savePdf')}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void handleShare()}
+            disabled={busyAction !== null}
+            className="min-h-[46px] px-3 rounded-xl bg-[#0B1424] border border-[#F4C65E]/75 text-[#F8F7F3] hover:bg-[#101C30] font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition disabled:opacity-60"
+          >
+            <Share2 className="h-4 w-4 text-[#F4C65E] shrink-0" />
+            <span className="truncate">{t(lang, 'sharePdf')}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void handlePrint()}
+            disabled={busyAction !== null}
+            className="min-h-[46px] px-3 rounded-xl bg-[#0B1424] border border-[#F4C65E]/75 text-[#F8F7F3] hover:bg-[#101C30] font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition disabled:opacity-60"
+          >
+            <Printer className="h-4 w-4 text-[#F4C65E] shrink-0" />
+            <span className="truncate">{t(lang, 'printPdf')}</span>
+          </button>
         </div>
-
-        {/* Crisp HTML Print Preview Card (always legible even if WebView blocks inline PDF plugin) */}
-        <div className="rounded-2xl bg-white text-[#0B1424] border border-[#0B1424]/15 p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <div className="text-center pb-3 border-b-2 border-[#D6A64B]">
-              <h3 className="font-display text-xl font-bold uppercase text-[#0B1424]">
-                {shop.shopName || 'SK TAILORS'}
-              </h3>
-              <p className="text-xs text-[#4B5565]">{shop.pdfTagline}</p>
-            </div>
-
-            <div className="mt-4 text-xs space-y-1">
-              <div>
-                <span className="text-[#8C96A5]">Customer:</span>{' '}
-                <strong className="text-[#0B1424]">{customer.fullName}</strong>
-              </div>
-              <div>
-                <span className="text-[#8C96A5]">Phone:</span>{' '}
-                <span className="font-mono tabular-nums">{customer.phone || '—'}</span>
-              </div>
-              <div>
-                <span className="text-[#8C96A5]">Garment:</span>{' '}
-                <strong>
-                  {record.garmentNameEn} (v{record.version})
-                </strong>
-              </div>
-            </div>
-
-            <div className="mt-4 divide-y divide-[#0B1424]/8">
-              {record.items.map((item) => {
-                const dual = formatDualUnit(item.valueInInches, unit);
-                return (
-                  <div key={item.key} className="py-1.5 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[#4B5565]">{item.labelEn}</span>
-                    <span className="font-mono font-bold text-[#0B1424] tabular-nums">
-                      {dual.combined}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="mt-6 pt-3 border-t border-[#D6A64B]/50 text-center font-display italic text-xs text-[#4B5565]">
-            Thank you for choosing {shop.shopName || 'TailorMate'}
-          </div>
-        </div>
-      </div>
+      </footer>
     </div>
   );
 };

@@ -80,6 +80,32 @@ export async function ensureTemplatesSeeded(): Promise<void> {
       db.run('ROLLBACK;');
       throw err;
     }
+  } else {
+    const suitTpl = DEFAULT_GARMENT_TEMPLATES.find((t) => t.id === 'men_suit');
+    if (suitTpl) {
+      const hasSuit = queryAll<{ cnt: number }>(
+        db,
+        'SELECT COUNT(*) as cnt FROM garment_templates WHERE id = ?',
+        ['men_suit']
+      );
+      if ((hasSuit[0]?.cnt ?? 0) === 0) {
+        db.run(
+          `INSERT OR IGNORE INTO garment_templates (id, category, name_en, name_ur, image_key, fields_json, is_built_in, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            suitTpl.id,
+            suitTpl.category,
+            suitTpl.nameEn,
+            suitTpl.nameUr,
+            suitTpl.imageKey,
+            JSON.stringify(suitTpl.fields),
+            suitTpl.isBuiltIn ? 1 : 0,
+            suitTpl.updatedAt,
+          ]
+        );
+        await persistDatabase();
+      }
+    }
   }
 }
 
@@ -96,6 +122,7 @@ export async function getShopProfile(): Promise<ShopProfile> {
       phone: '',
       address: '',
       logoDataUrl: null,
+      signatureDataUrl: null,
       pdfTagline: 'Premium Tailoring Service',
       language: 'en',
       defaultUnit: 'in',
@@ -112,6 +139,7 @@ export async function getShopProfile(): Promise<ShopProfile> {
     phone: String(row.phone ?? ''),
     address: String(row.address ?? ''),
     logoDataUrl: row.logo_data_url ? String(row.logo_data_url) : null,
+    signatureDataUrl: row.signature_data_url ? String(row.signature_data_url) : null,
     pdfTagline: String(row.pdf_tagline ?? 'Premium Tailoring Service'),
     language: (row.language === 'ur' ? 'ur' : 'en') as Language,
     defaultUnit: (row.default_unit === 'cm' ? 'cm' : 'in') as MeasurementUnit,
@@ -134,7 +162,7 @@ export async function saveShopProfile(patch: Partial<ShopProfile>): Promise<Shop
 
   db.run(
     `UPDATE shop_profile
-     SET shop_name = ?, owner_name = ?, phone = ?, address = ?, logo_data_url = ?,
+     SET shop_name = ?, owner_name = ?, phone = ?, address = ?, logo_data_url = ?, signature_data_url = ?,
          pdf_tagline = ?, language = ?, default_unit = ?, theme = ?, setup_completed = ?, updated_at = ?
      WHERE id = 1`,
     [
@@ -143,6 +171,7 @@ export async function saveShopProfile(patch: Partial<ShopProfile>): Promise<Shop
       updated.phone.trim(),
       updated.address.trim(),
       updated.logoDataUrl,
+      updated.signatureDataUrl ?? null,
       updated.pdfTagline.trim() || 'Premium Tailoring Service',
       updated.language,
       updated.defaultUnit,
@@ -199,6 +228,7 @@ export async function listCustomers(search = '', genderFilter: 'all' | Gender = 
     id: String(r.id),
     fullName: String(r.full_name),
     phone: String(r.phone ?? ''),
+    address: String(r.address ?? ''),
     gender: (r.gender === 'female' ? 'female' : 'male') as Gender,
     notes: String(r.notes ?? ''),
     avatarDataUrl: r.avatar_data_url ? String(r.avatar_data_url) : null,
@@ -225,6 +255,7 @@ export async function getCustomerById(id: string): Promise<Customer | null> {
     id: String(r.id),
     fullName: String(r.full_name),
     phone: String(r.phone ?? ''),
+    address: String(r.address ?? ''),
     gender: (r.gender === 'female' ? 'female' : 'male') as Gender,
     notes: String(r.notes ?? ''),
     avatarDataUrl: r.avatar_data_url ? String(r.avatar_data_url) : null,
@@ -252,6 +283,7 @@ export async function findPotentialDuplicateCustomer(fullName: string, phone: st
         id,
         fullName: String(r.full_name),
         phone: String(r.phone ?? ''),
+        address: String(r.address ?? ''),
         gender: (r.gender === 'female' ? 'female' : 'male') as Gender,
         notes: String(r.notes ?? ''),
         avatarDataUrl: r.avatar_data_url ? String(r.avatar_data_url) : null,
@@ -266,6 +298,7 @@ export async function findPotentialDuplicateCustomer(fullName: string, phone: st
 export async function createCustomer(input: {
   fullName: string;
   phone: string;
+  address?: string;
   gender: Gender;
   notes: string;
   avatarDataUrl: string | null;
@@ -276,6 +309,7 @@ export async function createCustomer(input: {
     id: createId('cust'),
     fullName: input.fullName.trim(),
     phone: input.phone.trim(),
+    address: (input.address ?? '').trim(),
     gender: input.gender,
     notes: input.notes.trim(),
     avatarDataUrl: input.avatarDataUrl,
@@ -285,12 +319,13 @@ export async function createCustomer(input: {
   };
 
   db.run(
-    `INSERT INTO customers (id, full_name, phone, gender, notes, avatar_data_url, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO customers (id, full_name, phone, address, gender, notes, avatar_data_url, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       customer.id,
       customer.fullName,
       customer.phone,
+      customer.address ?? '',
       customer.gender,
       customer.notes,
       customer.avatarDataUrl,
@@ -307,6 +342,7 @@ export async function updateCustomer(
   input: {
     fullName: string;
     phone: string;
+    address?: string;
     gender: Gender;
     notes: string;
     avatarDataUrl: string | null;
@@ -316,11 +352,12 @@ export async function updateCustomer(
   const now = new Date().toISOString();
   db.run(
     `UPDATE customers
-     SET full_name = ?, phone = ?, gender = ?, notes = ?, avatar_data_url = ?, updated_at = ?
+     SET full_name = ?, phone = ?, address = ?, gender = ?, notes = ?, avatar_data_url = ?, updated_at = ?
      WHERE id = ?`,
     [
       input.fullName.trim(),
       input.phone.trim(),
+      (input.address ?? '').trim(),
       input.gender,
       input.notes.trim(),
       input.avatarDataUrl,
@@ -643,7 +680,7 @@ export async function restoreFromBackup(payload: BackupPayload): Promise<void> {
     const sp = payload.shopProfile;
     db.run(
       `UPDATE shop_profile
-       SET shop_name = ?, owner_name = ?, phone = ?, address = ?, logo_data_url = ?,
+       SET shop_name = ?, owner_name = ?, phone = ?, address = ?, logo_data_url = ?, signature_data_url = ?,
            pdf_tagline = ?, language = ?, default_unit = ?, theme = ?, setup_completed = ?, created_at = ?, updated_at = ?
        WHERE id = 1`,
       [
@@ -652,6 +689,7 @@ export async function restoreFromBackup(payload: BackupPayload): Promise<void> {
         sp.phone || '',
         sp.address || '',
         sp.logoDataUrl ?? null,
+        sp.signatureDataUrl ?? null,
         sp.pdfTagline || 'Premium Tailoring Service',
         sp.language === 'ur' ? 'ur' : 'en',
         sp.defaultUnit === 'cm' ? 'cm' : 'in',
@@ -682,9 +720,19 @@ export async function restoreFromBackup(payload: BackupPayload): Promise<void> {
 
     for (const c of payload.customers) {
       db.run(
-        `INSERT INTO customers (id, full_name, phone, gender, notes, avatar_data_url, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-        [c.id, c.fullName, c.phone || '', c.gender || 'male', c.notes || '', c.avatarDataUrl ?? null, c.createdAt, c.updatedAt]
+        `INSERT INTO customers (id, full_name, phone, address, gender, notes, avatar_data_url, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          c.id,
+          c.fullName,
+          c.phone || '',
+          c.address || '',
+          c.gender || 'male',
+          c.notes || '',
+          c.avatarDataUrl ?? null,
+          c.createdAt,
+          c.updatedAt,
+        ]
       );
     }
 

@@ -37,7 +37,7 @@ export function formatDualUnit(valueInInches: number, primaryUnit: MeasurementUn
 } {
   const inchesText = `${formatMeasureNumber(valueInInches, 2)}"`;
   const cmVal = valueInInches * CM_PER_INCH;
-  const cmText = `${formatMeasureNumber(cmVal, 1)} cm`;
+  const cmText = `${formatMeasureNumber(cmVal, 2)} cm`;
 
   if (primaryUnit === 'in') {
     return {
@@ -55,5 +55,5 @@ export function formatDualUnit(valueInInches: number, primaryUnit: MeasurementUn
 
 export function formatInputFromCanonical(valueInInches: number, unit: MeasurementUnit): string {
   const converted = fromCanonicalInches(valueInInches, unit);
-  return formatMeasureNumber(converted, unit === 'in' ? 2 : 1);
+  return formatMeasureNumber(converted, 2);
 }

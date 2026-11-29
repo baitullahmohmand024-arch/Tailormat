@@ -1,6 +1,12 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { Directory, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+
+interface TailorPrintPlugin {
+  printPdf(options: { fileName: string; base64Data: string }): Promise<{ started: boolean }>;
+}
+
+const TailorPrint = registerPlugin<TailorPrintPlugin>('TailorPrint');
 
 function uint8ToBase64(bytes: Uint8Array): string {
   let binary = '';
@@ -117,4 +123,26 @@ export async function exportTextBackupFile(fileName: string, content: string): P
     mimeType: 'application/json',
   });
   return res.exportedLocation;
+}
+
+/**
+ * Opens Android PrintManager with exact generated PDF bytes on native devices,
+ * or triggers browser A4 print sheet on Web/PWA.
+ */
+export async function printPdfBytes(params: {
+  fileName: string;
+  bytes: Uint8Array;
+}): Promise<'native' | 'browser'> {
+  if (Capacitor.isNativePlatform()) {
+    const base64Data = uint8ToBase64(params.bytes);
+    await TailorPrint.printPdf({
+      fileName: params.fileName,
+      base64Data,
+    });
+    return 'native';
+  }
+  if (typeof window !== 'undefined' && typeof window.print === 'function') {
+    window.print();
+  }
+  return 'browser';
 }

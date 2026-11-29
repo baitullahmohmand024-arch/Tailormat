@@ -1,27 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="navyBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1424" />
-      <stop offset="100%" stop-color="#101C30" />
-    </linearGradient>
-    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E7C170" />
-      <stop offset="50%" stop-color="#D6A64B" />
-      <stop offset="100%" stop-color="#B8872E" />
+    <radialGradient id="navyStudio" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#142646" />
+      <stop offset="55%" stop-color="#0B1424" />
+      <stop offset="100%" stop-color="#061329" />
+    </radialGradient>
+    <linearGradient id="goldLux" x1="80" y1="60" x2="430" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF0B8" />
+      <stop offset="35%" stop-color="#F4C65E" />
+      <stop offset="72%" stop-color="#D6A64B" />
+      <stop offset="100%" stop-color="#A9741D" />
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="108" fill="url(#navyBg)" />
-  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-opacity="0.3" />
-  <!-- Hanger Hook -->
-  <path d="M256 108c0-18 14-30 30-30 14 0 24 10 24 22 0 10-8 18-18 22l-36 16v18" fill="none" stroke="url(#goldGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-  <!-- Hanger Shoulders -->
-  <path d="M256 156 L108 236 C96 242 102 256 116 256 L140 256 M256 156 L404 236 C416 242 410 256 396 256 L372 256" fill="none" stroke="url(#goldGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-  <!-- Sewing Machine Silhouette -->
-  <path d="M168 320 H344 V352 H168 Z" fill="url(#goldGrad)" />
-  <path d="M300 320 V236 C300 218 286 206 268 206 H204 C188 206 178 216 178 230 V252 H214 V240 H260 V320 Z" fill="url(#goldGrad)" />
-  <rect x="192" y="252" width="12" height="44" rx="4" fill="url(#goldGrad)" />
-  <circle cx="318" cy="248" r="18" fill="none" stroke="url(#goldGrad)" stroke-width="10" />
-  <!-- Measuring Tape Ribbon -->
-  <path d="M124 368 Q256 410 388 358" fill="none" stroke="url(#goldGrad)" stroke-width="18" stroke-linecap="round" />
-  <path d="M148 370 v8 M178 378 v8 M208 383 v8 M238 386 v8 M268 386 v8 M298 382 v8 M328 375 v8 M358 365 v8" stroke="#0B1424" stroke-width="4" stroke-linecap="round" />
+  <rect width="512" height="512" rx="108" fill="url(#navyStudio)" />
+  <rect x="18" y="18" width="476" height="476" rx="94" fill="none" stroke="url(#goldLux)" stroke-width="10" />
+  <!-- Subtle Tailoring Collar Silhouette -->
+  <path d="M134 405 L154 185 Q208 134 256 134 Q304 134 358 185 L378 405 Z" fill="#0B1424" fill-opacity="0.58" stroke="#D6A64B" stroke-opacity="0.24" stroke-width="3" />
+  <!-- Flowing Golden Thread -->
+  <path d="M132 146 C158 164, 202 156, 244 120 C286 84, 342 78, 354 114 C364 142, 326 150, 348 162 C376 174, 424 122, 438 168 C450 212, 382 264, 348 308" fill="none" stroke="url(#goldLux)" stroke-width="7" stroke-linecap="round" />
+  <!-- Sewing Machine -->
+  <circle cx="132" cy="130" r="10" fill="url(#goldLux)" />
+  <rect x="119" y="140" width="26" height="11" rx="3" fill="url(#goldLux)" />
+  <circle cx="274" cy="138" r="8" fill="url(#goldLux)" />
+  <rect x="268" y="146" width="12" height="14" rx="3" fill="url(#goldLux)" />
+  <path d="M326 322 V190 C326 168 304 156 276 156 C240 156 212 172 172 172 H142 C128 172 118 164 118 156 H112 C106 156 104 162 104 168 V230 C104 236 108 240 116 240 H142 C148 240 152 234 155 226 C162 208 180 200 208 200 C246 200 268 218 268 256 C268 286 254 308 234 322 Z" fill="url(#goldLux)" />
+  <!-- Filigree Cuts -->
+  <path d="M294 302 C291 264 296 226 304 192 M291 274 C278 266 275 256 283 250 M294 242 C281 234 281 220 289 214 M299 216 C310 210 315 200 307 192" fill="none" stroke="#061329" stroke-width="4.5" stroke-linecap="round" />
+  <rect x="120" y="240" width="20" height="32" rx="4" fill="url(#goldLux)" />
+  <path d="M130 272 V304 M120 300 H140" stroke="url(#goldLux)" stroke-width="6" stroke-linecap="round" />
+  <rect x="88" y="309" width="88" height="15" rx="5" fill="url(#goldLux)" />
+  <rect x="326" y="196" width="14" height="60" rx="4" fill="url(#goldLux)" />
+  <ellipse cx="350" cy="226" rx="15" ry="42" fill="#061329" fill-opacity="0.4" stroke="url(#goldLux)" stroke-width="10" />
+  <!-- Sweeping Crescent Base -->
+  <path d="M70 338 C160 324, 260 336, 358 368 C292 374, 232 354, 162 348 C124 345, 92 348, 70 338 Z" fill="url(#goldLux)" />
+  <!-- Coiled Measuring Tape -->
+  <path d="M288 354 C288 308, 430 296, 430 348 C430 386, 398 402, 364 400 C320 396, 288 378, 288 354 Z" fill="url(#goldLux)" stroke="#5E3E0B" stroke-width="3" />
+  <path d="M308 356 C318 340, 398 340, 408 362 C398 380, 328 382, 308 356 Z" fill="#061329" fill-opacity="0.78" />
+  <path d="M312 318 V332 M328 313 V327 M344 310 V326 M360 310 V324 M376 311 V326 M392 314 V328 M408 319 V333" stroke="#061329" stroke-width="3.5" stroke-linecap="round" />
 </svg>

@@ -11,6 +11,7 @@ interface AddCustomerScreenProps {
   onSave: (input: {
     fullName: string;
     phone: string;
+    address: string;
     gender: Gender;
     notes: string;
     avatarDataUrl: string | null;
@@ -26,6 +27,7 @@ export const AddCustomerScreen: React.FC<AddCustomerScreenProps> = ({
 }) => {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
+  const [address, setAddress] = useState('');
   const [gender, setGender] = useState<Gender>('male');
   const [notes, setNotes] = useState('');
   const [avatarDataUrl, setAvatarDataUrl] = useState<string | null>(null);
@@ -50,6 +52,7 @@ export const AddCustomerScreen: React.FC<AddCustomerScreenProps> = ({
       await onSave({
         fullName: fullName.trim(),
         phone: phone.trim(),
+        address: address.trim(),
         gender,
         notes: notes.trim(),
         avatarDataUrl,
@@ -133,6 +136,19 @@ export const AddCustomerScreen: React.FC<AddCustomerScreenProps> = ({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="0300-1234567"
+            className="w-full min-h-[48px] rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-4 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5">
+            {t(language, 'customerAddress')}
+          </label>
+          <input
+            type="text"
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+            placeholder={language === 'ur' ? 'شہر یا محلہ (اختیاری)' : 'e.g. Mohmand, KPK'}
             className="w-full min-h-[48px] rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-4 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
           />
         </div>

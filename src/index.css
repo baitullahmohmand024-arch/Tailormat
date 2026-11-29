@@ -1,5 +1,7 @@
 @import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/600-italic.css";
 @import "@fontsource/playfair-display/700.css";
+@import "@fontsource/playfair-display/700-italic.css";
 @import "@fontsource/plus-jakarta-sans/400.css";
 @import "@fontsource/plus-jakarta-sans/500.css";
 @import "@fontsource/plus-jakarta-sans/600.css";
@@ -14,11 +16,14 @@
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-navy-primary: #061329;
   --color-navy-deep: #0B1424;
   --color-navy-midnight: #101C30;
   --color-gold-warm: #D6A64B;
-  --color-gold-light: #E7C170;
+  --color-gold-bright: #F4C65E;
+  --color-gold-light: #F4C65E;
   --color-ivory-soft: #F8F7F3;
+  --color-text-secondary: #C7CBD4;
   --color-slate-muted: #8C96A5;
 }
 
@@ -49,4 +54,79 @@
 
 .pt-safe {
   padding-top: env(safe-area-inset-top, 0px);
+}
+
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("/fonts/NotoNaskhArabic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("/fonts/NotoNaskhArabic-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("/fonts/NotoNastaliqUrdu-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-urdu {
+  font-family: "Noto Naskh Arabic", "Noto Nastaliq Urdu", system-ui, sans-serif;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #061329 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-scroll-reset {
+    overflow: visible !important;
+    padding: 0 !important;
+    height: auto !important;
+  }
+
+  .print-zoom-reset {
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+
+  .print-only-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-only-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
 }

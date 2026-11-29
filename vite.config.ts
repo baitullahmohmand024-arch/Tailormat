@@ -12,14 +12,14 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'sql-wasm.wasm'],
+        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'sql-wasm.wasm', 'brand-symbol.png', 'developer-photo.png'],
         manifest: {
           id: '/',
           name: 'TailorMate — Measure • Manage • Grow',
           short_name: 'TailorMate',
           description: 'Offline-first tailor management studio for customers, measurements, history, and PDF reports.',
-          theme_color: '#0B1424',
-          background_color: '#0B1424',
+          theme_color: '#061329',
+          background_color: '#061329',
           display: 'standalone',
           start_url: '/',
           scope: '/',
@@ -45,7 +45,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,wasm,jpg}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,ttf,wasm,jpg}'],
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         },
         devOptions: {

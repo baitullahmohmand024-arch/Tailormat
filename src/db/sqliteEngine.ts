@@ -226,6 +226,27 @@ function runMigrations(db: Database): void {
     const nowV2 = new Date().toISOString();
     db.run('INSERT INTO schema_migrations (version, applied_at) VALUES (2, ?);', [nowV2]);
   }
+
+  if (currentVersion < 3) {
+    const shopColsRes = db.exec('PRAGMA table_info(shop_profile);');
+    const shopColNames = new Set(
+      (shopColsRes[0]?.values ?? []).map((row) => String(row[1] ?? ''))
+    );
+    if (!shopColNames.has('signature_data_url')) {
+      db.run('ALTER TABLE shop_profile ADD COLUMN signature_data_url TEXT;');
+    }
+
+    const custColsRes = db.exec('PRAGMA table_info(customers);');
+    const custColNames = new Set(
+      (custColsRes[0]?.values ?? []).map((row) => String(row[1] ?? ''))
+    );
+    if (!custColNames.has('address')) {
+      db.run("ALTER TABLE customers ADD COLUMN address TEXT NOT NULL DEFAULT '';");
+    }
+
+    const nowV3 = new Date().toISOString();
+    db.run('INSERT INTO schema_migrations (version, applied_at) VALUES (3, ?);', [nowV3]);
+  }
 }
 
 export async function getDatabase(): Promise<Database> {

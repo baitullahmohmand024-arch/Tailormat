@@ -26,7 +26,10 @@ export type ScreenName =
   | 'backup_restore'
   | 'sms_center'
   | 'sms_schedule'
-  | 'sms_history';
+  | 'sms_history'
+  | 'about_developer'
+  | 'how_to_use'
+  | 'about_tailormate';
 
 export interface ShopProfile {
   id: number;
@@ -35,6 +38,7 @@ export interface ShopProfile {
   phone: string;
   address: string;
   logoDataUrl: string | null;
+  signatureDataUrl?: string | null;
   pdfTagline: string;
   language: Language;
   defaultUnit: MeasurementUnit;
@@ -48,6 +52,7 @@ export interface Customer {
   id: string;
   fullName: string;
   phone: string;
+  address?: string;
   gender: Gender;
   notes: string;
   avatarDataUrl: string | null;
@@ -84,7 +89,7 @@ export interface GarmentTemplate {
   category: GarmentCategory;
   nameEn: string;
   nameUr: string;
-  imageKey: 'shalwar_kameez' | 'shirt' | 'trousers' | 'waistcoat' | 'women_shalwar' | 'women_shirt' | 'women_trousers' | 'custom';
+  imageKey: 'suit' | 'shalwar_kameez' | 'shirt' | 'trousers' | 'waistcoat' | 'women_shalwar' | 'women_shirt' | 'women_trousers' | 'custom';
   fields: TemplateField[];
   isBuiltIn: boolean;
   updatedAt: string;
