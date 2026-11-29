@@ -2,9 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { Globe, Store } from 'lucide-react';
 import { LayoutShell } from './components/LayoutShell';
 import {
+  cancelScheduledSmsBatchRecord,
   createCustomer,
+  createSmsBatchWithRecipients,
   deleteCustomer,
   deletePdfDocument,
+  deleteSmsTemplate,
   ensureTemplatesSeeded,
   exportFullBackup,
   findPotentialDuplicateCustomer,
@@ -17,13 +20,22 @@ import {
   listCustomers,
   listMeasurementsForCustomer,
   listPdfDocuments,
+  listScheduledSmsBatches,
+  listSmsBatchRecipients,
+  listSmsRecipients,
+  listSmsTemplates,
   listTemplates,
+  markSmsRecipientForRetry,
   restoreFromBackup,
   saveMeasurementVersion,
   savePdfDocumentRecord,
   saveShopProfile,
+  saveSmsTemplate,
   seedSampleWorkshopData,
+  syncNativeSmsUpdatesToDb,
   updateCustomer,
+  updateScheduledSmsBatch,
+  updateSmsRecipientStatus,
   updateTemplateFields,
   validateBackupPayload,
 } from './db/repository';
@@ -46,10 +58,14 @@ import { SettingsScreen } from './screens/SettingsScreen';
 import { ShopProfileScreen } from './screens/ShopProfileScreen';
 import { ShopSetupScreen } from './screens/ShopSetupScreen';
 import { SplashScreen } from './screens/SplashScreen';
+import { SmsCenterScreen } from './screens/SmsCenterScreen';
+import { SmsHistoryScreen } from './screens/SmsHistoryScreen';
+import { SmsScheduleScreen } from './screens/SmsScheduleScreen';
 import { UnitScreen } from './screens/UnitScreen';
 import { WelcomeScreen } from './screens/WelcomeScreen';
 import { exportBinaryFile, exportTextBackupFile, shareBinaryFile } from './services/capacitorBridge';
 import { buildPdfFileName, generateMeasurementPdfBytes } from './services/pdfGenerator';
+import { isAndroidNativeRuntime, TailorSms } from './services/tailorSmsPlugin';
 import {
   BackupPayload,
   Customer,
@@ -63,8 +79,14 @@ import {
   PdfDocumentRecord,
   ScreenName,
   ShopProfile,
+  SimCardInfo,
+  SmsBatchRecord,
+  SmsPermissionsSnapshot,
+  SmsRecipientRecord,
+  SmsTemplate,
   TemplateField,
 } from './types/models';
+import { analyzeSmsMessage, validateCustomerPhone } from './utils/smsUtils';
 
 const INITIAL_SHOP: ShopProfile = {
   id: 1,
@@ -117,6 +139,29 @@ export default function App() {
   const [activePdfId, setActivePdfId] = useState<string | null>(null);
   const [pdfStatusMessage, setPdfStatusMessage] = useState<string | null>(null);
 
+  // SMS Center State
+  const [smsTemplates, setSmsTemplates] = useState<SmsTemplate[]>([]);
+  const [smsRecipients, setSmsRecipients] = useState<SmsRecipientRecord[]>([]);
+  const [scheduledBatches, setScheduledBatches] = useState<
+    Array<SmsBatchRecord & { recipients: SmsRecipientRecord[] }>
+  >([]);
+  const [smsMessage, setSmsMessage] = useState('');
+  const [smsSelectedCustomerIds, setSmsSelectedCustomerIds] = useState<string[]>([]);
+  const [smsSims, setSmsSims] = useState<SimCardInfo[]>([]);
+  const [smsSubscriptionId, setSmsSubscriptionId] = useState<number>(-1);
+  const [smsAirplaneMode, setSmsAirplaneMode] = useState(false);
+  const [smsHasActiveSim, setSmsHasActiveSim] = useState(true);
+  const [smsPermissions, setSmsPermissions] = useState<SmsPermissionsSnapshot>({
+    sms: 'prompt',
+    phoneState: 'prompt',
+    exactAlarm: true,
+    sdkInt: 0,
+  });
+  const [liveRecipientsByBatch, setLiveRecipientsByBatch] = useState<
+    Record<string, SmsRecipientRecord[]>
+  >({});
+  const androidNative = isAndroidNativeRuntime();
+
   const navigateTo = useCallback((next: ScreenName, resetStack = false) => {
     setScreen((prev) => {
       if (resetStack) {
@@ -141,6 +186,45 @@ export default function App() {
     });
   }, []);
 
+  const refreshSmsData = useCallback(async () => {
+    const [tpls, recs, sched] = await Promise.all([
+      listSmsTemplates(),
+      listSmsRecipients('all'),
+      listScheduledSmsBatches(),
+    ]);
+    setSmsTemplates(tpls);
+    setSmsRecipients(recs);
+    setScheduledBatches(sched);
+  }, []);
+
+  const refreshNativeSmsEnvironment = useCallback(async () => {
+    if (!isAndroidNativeRuntime()) return;
+    try {
+      const [perms, simState, nativeSync] = await Promise.all([
+        TailorSms.checkPermissionsStatus(),
+        TailorSms.getSimCards(),
+        TailorSms.syncNativeUpdates(),
+      ]);
+      setSmsPermissions(perms);
+      setSmsSims(simState.sims ?? []);
+      setSmsAirplaneMode(Boolean(simState.airplaneMode));
+      setSmsHasActiveSim(Boolean(simState.hasActiveSim));
+      if (simState.sims && simState.sims.length > 0) {
+        setSmsSubscriptionId((prev) =>
+          simState.sims.some((s) => s.subscriptionId === prev)
+            ? prev
+            : simState.sims[0].subscriptionId
+        );
+      }
+      const changed = await syncNativeSmsUpdatesToDb(nativeSync);
+      if (changed) {
+        await refreshSmsData();
+      }
+    } catch {
+      // Safe fallback if native bridge temporarily unavailable
+    }
+  }, [refreshSmsData]);
+
   const refreshData = useCallback(
     async (cSearch = customerSearch, gFilter = genderFilter, pSearch = pdfSearch) => {
       const [sp, st, custList, tplList, recentList, pdfList] = await Promise.all([
@@ -157,9 +241,10 @@ export default function App() {
       setTemplates(tplList);
       setRecentMeasurements(recentList);
       setPdfs(pdfList);
+      await refreshSmsData();
       return sp;
     },
-    [customerSearch, genderFilter, pdfSearch]
+    [customerSearch, genderFilter, pdfSearch, refreshSmsData]
   );
 
   useEffect(() => {
@@ -167,6 +252,7 @@ export default function App() {
       try {
         await ensureTemplatesSeeded();
         await refreshData('', 'all', '');
+        await refreshNativeSmsEnvironment();
         setReady(true);
       } catch (err) {
         setDbError(err instanceof Error ? err.message : 'Failed to initialize offline SQLite database.');
@@ -174,6 +260,42 @@ export default function App() {
       }
     })();
   }, []);
+
+  // Listen for live native SMS broadcasts and resync background updates on app resume
+  useEffect(() => {
+    if (!ready || dbError || !isAndroidNativeRuntime()) return;
+    let handlePromise = TailorSms.addListener('smsStatusUpdate', (event) => {
+      void (async () => {
+        const tsIso = event.timestamp ? new Date(event.timestamp).toISOString() : new Date().toISOString();
+        await updateSmsRecipientStatus(
+          event.recipientId,
+          event.status,
+          event.errorCode || '',
+          event.errorMessage || '',
+          tsIso
+        );
+        if (event.batchId) {
+          const batchRecs = await listSmsBatchRecipients(event.batchId);
+          setLiveRecipientsByBatch((prev) => ({ ...prev, [event.batchId]: batchRecs }));
+        }
+        await refreshSmsData();
+      })();
+    });
+
+    const onResume = () => {
+      if (document.visibilityState === 'visible') {
+        void refreshNativeSmsEnvironment();
+      }
+    };
+    window.addEventListener('focus', onResume);
+    document.addEventListener('visibilitychange', onResume);
+
+    return () => {
+      window.removeEventListener('focus', onResume);
+      document.removeEventListener('visibilitychange', onResume);
+      void handlePromise.then((h) => h.remove()).catch(() => undefined);
+    };
+  }, [ready, dbError, refreshSmsData, refreshNativeSmsEnvironment]);
 
   // Keep HTML theme class & RTL direction synced
   useEffect(() => {
@@ -441,6 +563,200 @@ export default function App() {
     await refreshData();
   };
 
+  const handleRequestSmsPermissions = async (): Promise<SmsPermissionsSnapshot> => {
+    if (!isAndroidNativeRuntime()) {
+      return smsPermissions;
+    }
+    const nextPerms = await TailorSms.requestSmsPermissions();
+    setSmsPermissions(nextPerms);
+    await refreshNativeSmsEnvironment();
+    return nextPerms;
+  };
+
+  const handleSendImmediateSmsBatch = async (payload: {
+    message: string;
+    subscriptionId: number;
+    simLabel: string;
+    recipients: Array<{ customerId: string; customerName: string; phoneNumber: string }>;
+  }): Promise<{ batchId: string; recipients: SmsRecipientRecord[] }> => {
+    const metrics = analyzeSmsMessage(payload.message);
+    const created = await createSmsBatchWithRecipients({
+      mode: 'immediate',
+      message: payload.message,
+      encoding: metrics.encoding,
+      segments: metrics.segments,
+      subscriptionId: payload.subscriptionId,
+      simLabel: payload.simLabel,
+      scheduledAt: null,
+      exactAlarmUsed: false,
+      recipients: payload.recipients,
+    });
+
+    setLiveRecipientsByBatch((prev) => ({
+      ...prev,
+      [created.batch.id]: created.recipients,
+    }));
+
+    for (const r of created.recipients) {
+      try {
+        const res = await TailorSms.sendSingleSms({
+          batchId: created.batch.id,
+          recipientId: r.id,
+          phoneNumber: r.phoneNumber,
+          message: payload.message,
+          subscriptionId: payload.subscriptionId,
+        });
+        if (!res.accepted) {
+          await updateSmsRecipientStatus(
+            r.id,
+            'failed',
+            res.errorCode || 'DISPATCH_REJECTED',
+            res.errorMessage || 'Unable to send SMS via SIM.'
+          );
+        }
+      } catch (err) {
+        await updateSmsRecipientStatus(
+          r.id,
+          'failed',
+          'NATIVE_CALL_FAILED',
+          err instanceof Error ? err.message : 'Native SMS dispatch failed.'
+        );
+      }
+      const latestRecs = await listSmsBatchRecipients(created.batch.id);
+      setLiveRecipientsByBatch((prev) => ({
+        ...prev,
+        [created.batch.id]: latestRecs,
+      }));
+    }
+
+    await refreshSmsData();
+    const finalRecs = await listSmsBatchRecipients(created.batch.id);
+    return { batchId: created.batch.id, recipients: finalRecs };
+  };
+
+  const handleRetrySmsRecipient = async (recipientId: string) => {
+    const retryPayload = await markSmsRecipientForRetry(recipientId);
+    if (!retryPayload) return;
+    await refreshSmsData();
+    try {
+      const res = await TailorSms.sendSingleSms({
+        batchId: retryPayload.recipient.batchId,
+        recipientId: retryPayload.recipient.id,
+        phoneNumber: retryPayload.recipient.phoneNumber,
+        message: retryPayload.message,
+        subscriptionId: retryPayload.subscriptionId,
+      });
+      if (!res.accepted) {
+        await updateSmsRecipientStatus(
+          retryPayload.recipient.id,
+          'failed',
+          res.errorCode || 'RETRY_REJECTED',
+          res.errorMessage || 'Retry failed on SIM.'
+        );
+      }
+    } catch (err) {
+      await updateSmsRecipientStatus(
+        retryPayload.recipient.id,
+        'failed',
+        'RETRY_ERROR',
+        err instanceof Error ? err.message : 'Retry failed.'
+      );
+    }
+    await refreshSmsData();
+  };
+
+  const handleScheduleSmsBatch = async (payload: {
+    editingBatchId?: string;
+    message: string;
+    subscriptionId: number;
+    simLabel: string;
+    scheduledAtIso: string;
+    scheduledAtEpochMs: number;
+    recipients: Array<{ customerId: string; customerName: string; phoneNumber: string }>;
+  }) => {
+    const metrics = analyzeSmsMessage(payload.message);
+    if (payload.editingBatchId) {
+      const updated = await updateScheduledSmsBatch({
+        batchId: payload.editingBatchId,
+        message: payload.message,
+        encoding: metrics.encoding,
+        segments: metrics.segments,
+        subscriptionId: payload.subscriptionId,
+        simLabel: payload.simLabel,
+        scheduledAt: payload.scheduledAtIso,
+        exactAlarmUsed: smsPermissions.exactAlarm,
+        recipients: payload.recipients,
+      });
+      if (updated) {
+        const res = await TailorSms.scheduleSmsBatch({
+          batchId: updated.batch.id,
+          scheduledAtEpochMs: payload.scheduledAtEpochMs,
+          message: payload.message,
+          subscriptionId: payload.subscriptionId,
+          simLabel: payload.simLabel,
+          recipients: updated.recipients.map((r) => ({
+            recipientId: r.id,
+            customerId: r.customerId,
+            customerName: r.customerName,
+            phoneNumber: r.phoneNumber,
+          })),
+        });
+        if (res.exactAlarmUsed !== updated.batch.exactAlarmUsed) {
+          await updateScheduledSmsBatch({
+            batchId: updated.batch.id,
+            message: payload.message,
+            encoding: metrics.encoding,
+            segments: metrics.segments,
+            subscriptionId: payload.subscriptionId,
+            simLabel: payload.simLabel,
+            scheduledAt: payload.scheduledAtIso,
+            exactAlarmUsed: res.exactAlarmUsed,
+            recipients: payload.recipients,
+          });
+        }
+      }
+    } else {
+      const created = await createSmsBatchWithRecipients({
+        mode: 'scheduled',
+        message: payload.message,
+        encoding: metrics.encoding,
+        segments: metrics.segments,
+        subscriptionId: payload.subscriptionId,
+        simLabel: payload.simLabel,
+        scheduledAt: payload.scheduledAtIso,
+        exactAlarmUsed: smsPermissions.exactAlarm,
+        recipients: payload.recipients,
+      });
+      await TailorSms.scheduleSmsBatch({
+        batchId: created.batch.id,
+        scheduledAtEpochMs: payload.scheduledAtEpochMs,
+        message: payload.message,
+        subscriptionId: payload.subscriptionId,
+        simLabel: payload.simLabel,
+        recipients: created.recipients.map((r) => ({
+          recipientId: r.id,
+          customerId: r.customerId,
+          customerName: r.customerName,
+          phoneNumber: r.phoneNumber,
+        })),
+      });
+    }
+    await refreshSmsData();
+  };
+
+  const handleCancelScheduledBatch = async (batchId: string) => {
+    await TailorSms.cancelScheduledBatch({ batchId }).catch(() => undefined);
+    await cancelScheduledSmsBatchRecord(batchId);
+    await refreshSmsData();
+  };
+
+  const handleOpenSmsForCustomer = (customer: Customer) => {
+    const valid = validateCustomerPhone(customer.phone).valid;
+    setSmsSelectedCustomerIds(valid ? [customer.id] : []);
+    void refreshNativeSmsEnvironment();
+    navigateTo('sms_center');
+  };
+
   if (!ready) {
     return <SplashScreen language={shop.language} onFinish={() => undefined} />;
   }
@@ -505,6 +821,9 @@ export default function App() {
     language_selection: t(lang, 'language'),
     unit_selection: t(lang, 'units'),
     backup_restore: t(lang, 'backupData'),
+    sms_center: t(lang, 'smsCenter'),
+    sms_schedule: t(lang, 'scheduleSms'),
+    sms_history: t(lang, 'smsHistory'),
   };
 
   const isDashboard = screen === 'dashboard';
@@ -521,6 +840,10 @@ export default function App() {
       onNavigate={(next) => {
         if (next === 'garment_selection' && !activeCustomer && customers.length > 0) {
           setActiveCustomer(customers[0]);
+        }
+        if (next === 'sms_center' || next === 'sms_schedule' || next === 'sms_history') {
+          void refreshNativeSmsEnvironment();
+          void refreshSmsData();
         }
         navigateTo(next);
       }}
@@ -560,6 +883,10 @@ export default function App() {
           onNavigate={(next) => {
             if (next === 'garment_selection' && !activeCustomer && customers.length > 0) {
               setActiveCustomer(customers[0]);
+            }
+            if (next === 'sms_center' || next === 'sms_schedule' || next === 'sms_history') {
+              void refreshNativeSmsEnvironment();
+              void refreshSmsData();
             }
             navigateTo(next);
           }}
@@ -614,6 +941,7 @@ export default function App() {
           onEditMeasurementVersion={handleEditMeasurementAsNewVersion}
           onViewHistory={(groupId) => void handleOpenHistory(groupId)}
           onGeneratePdf={(rec) => void openOrGeneratePdfPreview(activeCustomer, rec, true)}
+          onSendSms={() => handleOpenSmsForCustomer(activeCustomer)}
         />
       )}
 
@@ -844,6 +1172,92 @@ export default function App() {
           onRestoreBackup={async (payload: BackupPayload) => {
             await restoreFromBackup(payload);
             await refreshData('', 'all', '');
+          }}
+        />
+      )}
+
+      {screen === 'sms_center' && (
+        <SmsCenterScreen
+          language={lang}
+          message={smsMessage}
+          onChangeMessage={setSmsMessage}
+          customers={customers}
+          selectedCustomerIds={smsSelectedCustomerIds}
+          onChangeSelectedIds={setSmsSelectedCustomerIds}
+          templates={smsTemplates}
+          onSaveTemplate={async (title, body) => {
+            await saveSmsTemplate(title, body);
+            await refreshSmsData();
+          }}
+          onDeleteTemplate={async (id) => {
+            await deleteSmsTemplate(id);
+            await refreshSmsData();
+          }}
+          sims={smsSims}
+          selectedSubscriptionId={smsSubscriptionId}
+          onChangeSubscriptionId={setSmsSubscriptionId}
+          airplaneMode={smsAirplaneMode}
+          hasActiveSim={smsHasActiveSim}
+          isAndroidNative={androidNative}
+          permissions={smsPermissions}
+          onRequestPermissions={handleRequestSmsPermissions}
+          onSendImmediateBatch={handleSendImmediateSmsBatch}
+          liveRecipientsByBatch={liveRecipientsByBatch}
+          historyCount={smsRecipients.length}
+          onNavigate={(next) => {
+            void refreshSmsData();
+            navigateTo(next);
+          }}
+        />
+      )}
+
+      {screen === 'sms_schedule' && (
+        <SmsScheduleScreen
+          language={lang}
+          message={smsMessage}
+          onChangeMessage={setSmsMessage}
+          customers={customers}
+          selectedCustomerIds={smsSelectedCustomerIds}
+          onChangeSelectedIds={setSmsSelectedCustomerIds}
+          templates={smsTemplates}
+          onSaveTemplate={async (title, body) => {
+            await saveSmsTemplate(title, body);
+            await refreshSmsData();
+          }}
+          onDeleteTemplate={async (id) => {
+            await deleteSmsTemplate(id);
+            await refreshSmsData();
+          }}
+          sims={smsSims}
+          selectedSubscriptionId={smsSubscriptionId}
+          onChangeSubscriptionId={setSmsSubscriptionId}
+          airplaneMode={smsAirplaneMode}
+          hasActiveSim={smsHasActiveSim}
+          isAndroidNative={androidNative}
+          permissions={smsPermissions}
+          onRequestPermissions={handleRequestSmsPermissions}
+          onOpenExactAlarmSettings={async () => {
+            await TailorSms.openExactAlarmSettings().catch(() => undefined);
+          }}
+          scheduledBatches={scheduledBatches}
+          onScheduleBatch={handleScheduleSmsBatch}
+          onCancelScheduledBatch={handleCancelScheduledBatch}
+          historyCount={smsRecipients.length}
+          onNavigate={(next) => {
+            void refreshSmsData();
+            navigateTo(next);
+          }}
+        />
+      )}
+
+      {screen === 'sms_history' && (
+        <SmsHistoryScreen
+          language={lang}
+          recipients={smsRecipients}
+          onRetryRecipient={handleRetrySmsRecipient}
+          onNavigate={(next) => {
+            void refreshSmsData();
+            navigateTo(next);
           }}
         />
       )}

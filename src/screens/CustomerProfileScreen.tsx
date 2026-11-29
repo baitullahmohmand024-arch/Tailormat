@@ -4,6 +4,7 @@ import {
   Eye,
   FileText,
   History,
+  MessageSquare,
   Phone,
   Plus,
   Ruler,
@@ -26,6 +27,7 @@ interface CustomerProfileScreenProps {
   onEditMeasurementVersion: (record: MeasurementRecord) => void;
   onViewHistory: (groupId: string) => void;
   onGeneratePdf: (record: MeasurementRecord) => void;
+  onSendSms?: () => void;
 }
 
 export const CustomerProfileScreen: React.FC<CustomerProfileScreenProps> = ({
@@ -40,6 +42,7 @@ export const CustomerProfileScreen: React.FC<CustomerProfileScreenProps> = ({
   onEditMeasurementVersion,
   onViewHistory,
   onGeneratePdf,
+  onSendSms,
 }) => {
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
@@ -107,7 +110,7 @@ export const CustomerProfileScreen: React.FC<CustomerProfileScreenProps> = ({
           </div>
         </div>
 
-        <div className="mt-5 pt-4 border-t border-[#0B1424]/8 dark:border-white/10">
+        <div className="mt-5 pt-4 border-t border-[#0B1424]/8 dark:border-white/10 flex flex-wrap gap-3">
           <button
             type="button"
             onClick={onNewMeasurement}
@@ -116,6 +119,17 @@ export const CustomerProfileScreen: React.FC<CustomerProfileScreenProps> = ({
             <Plus className="h-4 w-4" />
             <span>{t(language, 'takeMeasurement')}</span>
           </button>
+
+          {onSendSms && (
+            <button
+              type="button"
+              onClick={onSendSms}
+              className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-2xl border border-[#D6A64B] text-[#0B1424] dark:text-[#F8F7F3] px-5 font-bold text-sm hover:bg-[#D6A64B]/10 transition-colors"
+            >
+              <MessageSquare className="h-4 w-4 text-[#D6A64B]" />
+              <span>{t(language, 'sendSms')}</span>
+            </button>
+          )}
         </div>
       </section>
 

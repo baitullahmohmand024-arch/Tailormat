@@ -177,6 +177,55 @@ function runMigrations(db: Database): void {
     );
     db.run('INSERT INTO schema_migrations (version, applied_at) VALUES (1, ?);', [now]);
   }
+
+  if (currentVersion < 2) {
+    db.run(`
+      CREATE TABLE IF NOT EXISTS sms_templates (
+        id TEXT PRIMARY KEY,
+        title TEXT NOT NULL,
+        body TEXT NOT NULL,
+        is_built_in INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS sms_batches (
+        id TEXT PRIMARY KEY,
+        mode TEXT NOT NULL DEFAULT 'immediate',
+        message TEXT NOT NULL,
+        encoding TEXT NOT NULL DEFAULT 'gsm7',
+        segments INTEGER NOT NULL DEFAULT 1,
+        subscription_id INTEGER NOT NULL DEFAULT -1,
+        sim_label TEXT NOT NULL DEFAULT 'Default SIM',
+        scheduled_at TEXT,
+        exact_alarm_used INTEGER NOT NULL DEFAULT 0,
+        status TEXT NOT NULL DEFAULT 'sending',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_sms_batches_status ON sms_batches(status, scheduled_at);
+
+      CREATE TABLE IF NOT EXISTS sms_recipients (
+        id TEXT PRIMARY KEY,
+        batch_id TEXT NOT NULL,
+        customer_id TEXT NOT NULL,
+        customer_name TEXT NOT NULL,
+        phone_number TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'pending',
+        error_code TEXT NOT NULL DEFAULT '',
+        error_message TEXT NOT NULL DEFAULT '',
+        attempt_count INTEGER NOT NULL DEFAULT 0,
+        sent_at TEXT,
+        delivered_at TEXT,
+        updated_at TEXT NOT NULL,
+        FOREIGN KEY (batch_id) REFERENCES sms_batches(id) ON DELETE CASCADE
+      );
+      CREATE INDEX IF NOT EXISTS idx_sms_recipients_batch ON sms_recipients(batch_id, updated_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_sms_recipients_status ON sms_recipients(status, updated_at DESC);
+    `);
+    const nowV2 = new Date().toISOString();
+    db.run('INSERT INTO schema_migrations (version, applied_at) VALUES (2, ?);', [nowV2]);
+  }
 }
 
 export async function getDatabase(): Promise<Database> {

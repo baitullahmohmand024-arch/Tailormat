@@ -4,6 +4,7 @@ import {
   ArrowRight,
   FileText,
   Home,
+  MessageSquare,
   Ruler,
   Settings,
   Users,
@@ -41,7 +42,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
   const rtl = isRtl(lang);
 
   const navItems: Array<{
-    key: 'home' | 'customers' | 'measurements' | 'pdfs' | 'settings';
+    key: 'home' | 'customers' | 'measurements' | 'pdfs' | 'sms' | 'settings';
     label: string;
     screen: ScreenName;
     icon: React.ComponentType<{ className?: string }>;
@@ -81,6 +82,13 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
       matchScreens: ['pdf_gallery', 'pdf_preview'],
     },
     {
+      key: 'sms',
+      label: t(lang, 'smsCenter'),
+      screen: 'sms_center',
+      icon: MessageSquare,
+      matchScreens: ['sms_center', 'sms_schedule', 'sms_history'],
+    },
+    {
       key: 'settings',
       label: t(lang, 'navSettings'),
       screen: 'settings',
@@ -94,6 +102,9 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
       ],
     },
   ];
+
+  const desktopNavItems = navItems;
+  const mobileNavItems = navItems.filter((item) => item.key !== 'sms');
 
   const BackIcon = rtl ? ArrowRight : ArrowLeft;
 
@@ -118,7 +129,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
           </div>
 
           <nav className="flex-1 px-3 py-5 space-y-1.5" aria-label="Primary navigation">
-            {navItems.map((item) => {
+            {desktopNavItems.map((item) => {
               const active = item.matchScreens.includes(currentScreen);
               const Icon = item.icon;
               return (
@@ -194,7 +205,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
           className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B1424]/95 backdrop-blur-md border-t border-white/10 pb-safe"
         >
           <div className="grid grid-cols-5 items-center h-16 max-w-lg mx-auto px-1">
-            {navItems.map((item) => {
+            {mobileNavItems.map((item) => {
               const active = item.matchScreens.includes(currentScreen);
               const Icon = item.icon;
               return (

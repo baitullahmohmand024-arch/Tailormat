@@ -3,6 +3,7 @@ import {
   ChevronLeft,
   ChevronRight,
   FileText,
+  MessageSquare,
   Ruler,
   Settings,
   UserPlus,
@@ -115,6 +116,28 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               </button>
             );
           })}
+
+          {/* Highlighted Gold-Bordered SMS Center Card matching reference mockup */}
+          <button
+            type="button"
+            onClick={() => onNavigate('sms_center')}
+            className="col-span-2 group min-h-[84px] rounded-2xl bg-[#0B1424] dark:bg-[#101C30] border-2 border-[#D6A64B] p-4 sm:px-5 flex items-center justify-between gap-4 text-start shadow-md hover:bg-[#101C30] dark:hover:bg-[#15233B] transition-all active:scale-[0.99]"
+          >
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="h-12 w-12 rounded-xl bg-[#D6A64B] text-[#0B1424] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <MessageSquare className="h-6 w-6" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-sm sm:text-base font-bold text-[#F8F7F3] leading-tight">
+                  {t(lang, 'smsCenter')}
+                </div>
+                <div className="mt-0.5 text-xs text-[#CBD2DC] leading-tight truncate">
+                  {t(lang, 'smsCenterSub')}
+                </div>
+              </div>
+            </div>
+            <Chevron className="h-5 w-5 text-[#D6A64B] shrink-0" />
+          </button>
         </section>
 
         {/* Quick Stats + Settings Shortcut */}

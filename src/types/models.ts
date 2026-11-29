@@ -23,7 +23,10 @@ export type ScreenName =
   | 'shop_profile'
   | 'language_selection'
   | 'unit_selection'
-  | 'backup_restore';
+  | 'backup_restore'
+  | 'sms_center'
+  | 'sms_schedule'
+  | 'sms_history';
 
 export interface ShopProfile {
   id: number;
@@ -141,4 +144,93 @@ export interface BackupPayload {
   templates: GarmentTemplate[];
   measurements: MeasurementRecord[];
   pdfDocuments: PdfDocumentRecord[];
+  smsTemplates?: SmsTemplate[];
+  smsBatches?: SmsBatchRecord[];
+  smsRecipients?: SmsRecipientRecord[];
+}
+
+export type SmsEncoding = 'gsm7' | 'unicode';
+
+export interface SmsMetrics {
+  charCount: number;
+  encoding: SmsEncoding;
+  segments: number;
+  perSegmentLimit: number;
+  remainingInSegment: number;
+  currentSegmentMax: number;
+}
+
+export interface SimCardInfo {
+  subscriptionId: number;
+  slotIndex: number;
+  displayName: string;
+  carrierName: string;
+  number: string;
+}
+
+export interface SmsPermissionsSnapshot {
+  sms: 'granted' | 'denied' | 'prompt';
+  phoneState: 'granted' | 'denied' | 'prompt';
+  exactAlarm: boolean;
+  sdkInt: number;
+}
+
+export type SmsRecipientStatus =
+  | 'pending'
+  | 'sending'
+  | 'sent_to_carrier'
+  | 'delivered'
+  | 'failed'
+  | 'cancelled';
+
+export type SmsBatchStatus =
+  | 'sending'
+  | 'completed'
+  | 'partial'
+  | 'failed'
+  | 'scheduled'
+  | 'cancelled'
+  | 'missed';
+
+export interface SmsTemplate {
+  id: string;
+  title: string;
+  body: string;
+  isBuiltIn: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SmsBatchRecord {
+  id: string;
+  mode: 'immediate' | 'scheduled';
+  message: string;
+  encoding: SmsEncoding;
+  segments: number;
+  subscriptionId: number;
+  simLabel: string;
+  scheduledAt: string | null;
+  exactAlarmUsed: boolean;
+  status: SmsBatchStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SmsRecipientRecord {
+  id: string;
+  batchId: string;
+  customerId: string;
+  customerName: string;
+  phoneNumber: string;
+  status: SmsRecipientStatus;
+  errorCode: string;
+  errorMessage: string;
+  attemptCount: number;
+  sentAt: string | null;
+  deliveredAt: string | null;
+  updatedAt: string;
+  batchMessage?: string;
+  batchMode?: 'immediate' | 'scheduled';
+  batchScheduledAt?: string | null;
+  simLabel?: string;
 }
