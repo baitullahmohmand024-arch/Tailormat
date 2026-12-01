@@ -44,11 +44,10 @@ dependencies {
 
 apply from: 'capacitor.build.gradle'
 
-try {
-    def servicesJSON = file('google-services.json')
-    if (servicesJSON.text) {
-        apply plugin: 'com.google.gms.google-services'
-    }
-} catch(Exception e) {
-    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+def servicesJSON = file('google-services.json')
+if (servicesJSON.exists() && servicesJSON.text) {
+    apply plugin: 'com.google.gms.google-services'
+} else {
+    logger.info("google-services.json not found, applying fallback default_web_client_id for TailorMate Google Auth")
+    android.defaultConfig.resValue "string", "default_web_client_id", "70172718184-u7u6c3dc35b6o6p9nup0tfemi7vtb75n.apps.googleusercontent.com"
 }

@@ -28,6 +28,7 @@ import {
   persistDatabase,
   savePdfBlobLocal,
 } from './sqliteEngine';
+import { enqueueSyncChange, getCloudAccountState } from './cloudSyncRepo';
 
 function createId(prefix: string): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -147,23 +148,37 @@ export async function getShopProfile(): Promise<ShopProfile> {
     setupCompleted: Number(row.setup_completed) === 1,
     createdAt: String(row.created_at),
     updatedAt: String(row.updated_at),
+    cloudShopId: String(row.cloud_shop_id ?? 'default_shop'),
+    syncVersion: Number(row.sync_version ?? 1),
+    syncStatus: String(row.sync_status ?? 'local_only') as ShopProfile['syncStatus'],
+    updatedByDevice: String(row.updated_by_device ?? ''),
   };
 }
 
 export async function saveShopProfile(patch: Partial<ShopProfile>): Promise<ShopProfile> {
   const db = await getDatabase();
   const current = await getShopProfile();
+  const acct = await getCloudAccountState();
+  const shouldQueue = Boolean(acct.uid && acct.cloudSyncEnabled && acct.initialBackupAuthorized);
+  const nextSyncStatus = shouldQueue ? 'pending_upload' : 'local_only';
+  const nextSyncVersion = Number(current.syncVersion ?? 1) + 1;
+
   const updated: ShopProfile = {
     ...current,
     ...patch,
     id: 1,
+    cloudShopId: current.cloudShopId || 'default_shop',
+    syncVersion: nextSyncVersion,
+    syncStatus: nextSyncStatus,
+    updatedByDevice: acct.deviceId,
     updatedAt: new Date().toISOString(),
   };
 
   db.run(
     `UPDATE shop_profile
      SET shop_name = ?, owner_name = ?, phone = ?, address = ?, logo_data_url = ?, signature_data_url = ?,
-         pdf_tagline = ?, language = ?, default_unit = ?, theme = ?, setup_completed = ?, updated_at = ?
+         pdf_tagline = ?, language = ?, default_unit = ?, theme = ?, setup_completed = ?,
+         sync_version = ?, sync_status = ?, updated_by_device = ?, updated_at = ?
      WHERE id = 1`,
     [
       updated.shopName.trim(),
@@ -177,17 +192,29 @@ export async function saveShopProfile(patch: Partial<ShopProfile>): Promise<Shop
       updated.defaultUnit,
       updated.theme,
       updated.setupCompleted ? 1 : 0,
+      updated.syncVersion ?? nextSyncVersion,
+      updated.syncStatus ?? nextSyncStatus,
+      updated.updatedByDevice ?? acct.deviceId,
       updated.updatedAt,
     ]
   );
   await persistDatabase();
+  if (shouldQueue && acct.uid) {
+    await enqueueSyncChange('shop', updated.cloudShopId || 'default_shop', 'upsert', acct.uid);
+  }
   return updated;
 }
 
 export async function getDashboardStats(): Promise<DashboardStats> {
   const db = await getDatabase();
-  const cust = queryAll<{ cnt: number }>(db, 'SELECT COUNT(*) as cnt FROM customers');
-  const meas = queryAll<{ cnt: number }>(db, 'SELECT COUNT(*) as cnt FROM measurement_records');
+  const cust = queryAll<{ cnt: number }>(
+    db,
+    'SELECT COUNT(*) as cnt FROM customers WHERE COALESCE(deleted, 0) = 0'
+  );
+  const meas = queryAll<{ cnt: number }>(
+    db,
+    'SELECT COUNT(*) as cnt FROM measurement_records WHERE COALESCE(deleted, 0) = 0'
+  );
   const pdfs = queryAll<{ cnt: number }>(db, 'SELECT COUNT(*) as cnt FROM pdf_documents');
   return {
     totalCustomers: Number(cust[0]?.cnt ?? 0),
@@ -199,7 +226,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
 export async function listCustomers(search = '', genderFilter: 'all' | Gender = 'all'): Promise<Customer[]> {
   const db = await getDatabase();
   const cleanSearch = search.trim();
-  const conditions: string[] = [];
+  const conditions: string[] = ['COALESCE(c.deleted, 0) = 0'];
   const params: unknown[] = [];
 
   if (cleanSearch.length > 0) {
@@ -212,10 +239,10 @@ export async function listCustomers(search = '', genderFilter: 'all' | Gender = 
     params.push(genderFilter);
   }
 
-  const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+  const whereClause = `WHERE ${conditions.join(' AND ')}`;
   const rows = queryAll<Record<string, unknown>>(
     db,
-    `SELECT c.*, COUNT(m.id) as measurement_count
+    `SELECT c.*, COUNT(CASE WHEN COALESCE(m.deleted, 0) = 0 THEN m.id END) as measurement_count
      FROM customers c
      LEFT JOIN measurement_records m ON m.customer_id = c.id
      ${whereClause}
@@ -235,6 +262,11 @@ export async function listCustomers(search = '', genderFilter: 'all' | Gender = 
     createdAt: String(r.created_at),
     updatedAt: String(r.updated_at),
     measurementCount: Number(r.measurement_count ?? 0),
+    syncVersion: Number(r.sync_version ?? 1),
+    syncStatus: String(r.sync_status ?? 'local_only') as Customer['syncStatus'],
+    updatedByDevice: String(r.updated_by_device ?? ''),
+    deleted: Number(r.deleted ?? 0) === 1,
+    deletedAt: r.deleted_at ? String(r.deleted_at) : null,
   }));
 }
 
@@ -242,10 +274,10 @@ export async function getCustomerById(id: string): Promise<Customer | null> {
   const db = await getDatabase();
   const rows = queryAll<Record<string, unknown>>(
     db,
-    `SELECT c.*, COUNT(m.id) as measurement_count
+    `SELECT c.*, COUNT(CASE WHEN COALESCE(m.deleted, 0) = 0 THEN m.id END) as measurement_count
      FROM customers c
      LEFT JOIN measurement_records m ON m.customer_id = c.id
-     WHERE c.id = ?
+     WHERE c.id = ? AND COALESCE(c.deleted, 0) = 0
      GROUP BY c.id`,
     [id]
   );
@@ -262,6 +294,11 @@ export async function getCustomerById(id: string): Promise<Customer | null> {
     createdAt: String(r.created_at),
     updatedAt: String(r.updated_at),
     measurementCount: Number(r.measurement_count ?? 0),
+    syncVersion: Number(r.sync_version ?? 1),
+    syncStatus: String(r.sync_status ?? 'local_only') as Customer['syncStatus'],
+    updatedByDevice: String(r.updated_by_device ?? ''),
+    deleted: Number(r.deleted ?? 0) === 1,
+    deletedAt: r.deleted_at ? String(r.deleted_at) : null,
   };
 }
 
@@ -269,7 +306,10 @@ export async function findPotentialDuplicateCustomer(fullName: string, phone: st
   const db = await getDatabase();
   const cleanName = fullName.trim().toLowerCase();
   const cleanPhone = phone.trim().replace(/\s+/g, '');
-  const rows = queryAll<Record<string, unknown>>(db, 'SELECT * FROM customers');
+  const rows = queryAll<Record<string, unknown>>(
+    db,
+    'SELECT * FROM customers WHERE COALESCE(deleted, 0) = 0'
+  );
 
   for (const r of rows) {
     const id = String(r.id);
@@ -305,6 +345,10 @@ export async function createCustomer(input: {
 }): Promise<Customer> {
   const db = await getDatabase();
   const now = new Date().toISOString();
+  const acct = await getCloudAccountState();
+  const shouldQueue = Boolean(acct.uid && acct.cloudSyncEnabled && acct.initialBackupAuthorized);
+  const syncStatus = shouldQueue ? 'pending_upload' : 'local_only';
+
   const customer: Customer = {
     id: createId('cust'),
     fullName: input.fullName.trim(),
@@ -316,11 +360,17 @@ export async function createCustomer(input: {
     createdAt: now,
     updatedAt: now,
     measurementCount: 0,
+    syncVersion: 1,
+    syncStatus,
+    updatedByDevice: acct.deviceId,
+    deleted: false,
+    deletedAt: null,
   };
 
   db.run(
-    `INSERT INTO customers (id, full_name, phone, address, gender, notes, avatar_data_url, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO customers
+     (id, full_name, phone, address, gender, notes, avatar_data_url, created_at, updated_at, sync_version, sync_status, updated_by_device, deleted, deleted_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, 0, NULL)`,
     [
       customer.id,
       customer.fullName,
@@ -331,9 +381,14 @@ export async function createCustomer(input: {
       customer.avatarDataUrl,
       customer.createdAt,
       customer.updatedAt,
+      syncStatus,
+      acct.deviceId,
     ]
   );
   await persistDatabase();
+  if (shouldQueue && acct.uid) {
+    await enqueueSyncChange('customer', customer.id, 'upsert', acct.uid);
+  }
   return customer;
 }
 
@@ -350,9 +405,14 @@ export async function updateCustomer(
 ): Promise<Customer | null> {
   const db = await getDatabase();
   const now = new Date().toISOString();
+  const acct = await getCloudAccountState();
+  const shouldQueue = Boolean(acct.uid && acct.cloudSyncEnabled && acct.initialBackupAuthorized);
+  const syncStatus = shouldQueue ? 'pending_upload' : 'local_only';
+
   db.run(
     `UPDATE customers
-     SET full_name = ?, phone = ?, address = ?, gender = ?, notes = ?, avatar_data_url = ?, updated_at = ?
+     SET full_name = ?, phone = ?, address = ?, gender = ?, notes = ?, avatar_data_url = ?,
+         sync_version = COALESCE(sync_version, 1) + 1, sync_status = ?, updated_by_device = ?, updated_at = ?
      WHERE id = ?`,
     [
       input.fullName.trim(),
@@ -361,6 +421,8 @@ export async function updateCustomer(
       input.gender,
       input.notes.trim(),
       input.avatarDataUrl,
+      syncStatus,
+      acct.deviceId,
       now,
       id,
     ]
@@ -371,14 +433,55 @@ export async function updateCustomer(
     id,
   ]);
   await persistDatabase();
+  if (shouldQueue && acct.uid) {
+    await enqueueSyncChange('customer', id, 'upsert', acct.uid);
+  }
   return getCustomerById(id);
 }
 
 export async function deleteCustomer(id: string): Promise<void> {
   const db = await getDatabase();
+  const acct = await getCloudAccountState();
+  const shouldQueue = Boolean(acct.uid && acct.cloudSyncEnabled && acct.initialBackupAuthorized);
   const pdfRows = queryAll<{ id: string }>(db, 'SELECT id FROM pdf_documents WHERE customer_id = ?', [id]);
-  db.run('DELETE FROM customers WHERE id = ?', [id]);
-  await persistDatabase();
+
+  if (shouldQueue && acct.uid) {
+    const now = new Date().toISOString();
+    const measRows = queryAll<{ id: string }>(
+      db,
+      'SELECT id FROM measurement_records WHERE customer_id = ? AND COALESCE(deleted, 0) = 0',
+      [id]
+    );
+    db.run('BEGIN TRANSACTION;');
+    try {
+      db.run(
+        `UPDATE customers
+         SET deleted = 1, deleted_at = ?, updated_at = ?, sync_version = COALESCE(sync_version, 1) + 1, sync_status = 'pending_delete', updated_by_device = ?
+         WHERE id = ?`,
+        [now, now, acct.deviceId, id]
+      );
+      db.run(
+        `UPDATE measurement_records
+         SET deleted = 1, deleted_at = ?, updated_at = ?, sync_version = COALESCE(sync_version, 1) + 1, sync_status = 'pending_delete', updated_by_device = ?
+         WHERE customer_id = ? AND COALESCE(deleted, 0) = 0`,
+        [now, now, acct.deviceId, id]
+      );
+      db.run('DELETE FROM pdf_documents WHERE customer_id = ?', [id]);
+      db.run('COMMIT;');
+    } catch (err) {
+      db.run('ROLLBACK;');
+      throw err;
+    }
+    await persistDatabase();
+    await enqueueSyncChange('customer', id, 'delete', acct.uid);
+    for (const m of measRows) {
+      await enqueueSyncChange('measurement', m.id, 'delete', acct.uid);
+    }
+  } else {
+    db.run('DELETE FROM customers WHERE id = ?', [id]);
+    await persistDatabase();
+  }
+
   for (const row of pdfRows) {
     await deletePdfBlobLocal(row.id).catch(() => undefined);
   }
@@ -387,7 +490,10 @@ export async function deleteCustomer(id: string): Promise<void> {
 export async function listTemplates(): Promise<GarmentTemplate[]> {
   await ensureTemplatesSeeded();
   const db = await getDatabase();
-  const rows = queryAll<Record<string, unknown>>(db, 'SELECT * FROM garment_templates');
+  const rows = queryAll<Record<string, unknown>>(
+    db,
+    'SELECT * FROM garment_templates WHERE COALESCE(deleted, 0) = 0'
+  );
   return rows.map((r) => ({
     id: String(r.id),
     category: (r.category === 'women' ? 'women' : 'men') as 'men' | 'women',
@@ -397,18 +503,27 @@ export async function listTemplates(): Promise<GarmentTemplate[]> {
     fields: JSON.parse(String(r.fields_json)) as TemplateField[],
     isBuiltIn: Number(r.is_built_in) === 1,
     updatedAt: String(r.updated_at),
+    syncVersion: Number(r.sync_version ?? 1),
+    syncStatus: String(r.sync_status ?? 'local_only') as GarmentTemplate['syncStatus'],
+    deleted: Number(r.deleted ?? 0) === 1,
   }));
 }
 
 export async function updateTemplateFields(templateId: string, fields: TemplateField[]): Promise<void> {
   const db = await getDatabase();
   const now = new Date().toISOString();
-  db.run('UPDATE garment_templates SET fields_json = ?, updated_at = ? WHERE id = ?', [
-    JSON.stringify(fields),
-    now,
-    templateId,
-  ]);
+  const acct = await getCloudAccountState();
+  const shouldQueue = Boolean(acct.uid && acct.cloudSyncEnabled && acct.initialBackupAuthorized);
+  const syncStatus = shouldQueue ? 'pending_upload' : 'local_only';
+
+  db.run(
+    'UPDATE garment_templates SET fields_json = ?, sync_version = COALESCE(sync_version, 1) + 1, sync_status = ?, updated_at = ? WHERE id = ?',
+    [JSON.stringify(fields), syncStatus, now, templateId]
+  );
   await persistDatabase();
+  if (shouldQueue && acct.uid) {
+    await enqueueSyncChange('preference', templateId, 'upsert', acct.uid);
+  }
 }
 
 function mapMeasurementRow(r: Record<string, unknown>): MeasurementRecord {
@@ -426,6 +541,11 @@ function mapMeasurementRow(r: Record<string, unknown>): MeasurementRecord {
     notes: String(r.notes ?? ''),
     createdAt: String(r.created_at),
     updatedAt: String(r.updated_at),
+    syncVersion: Number(r.sync_version ?? 1),
+    syncStatus: String(r.sync_status ?? 'local_only') as MeasurementRecord['syncStatus'],
+    updatedByDevice: String(r.updated_by_device ?? ''),
+    deleted: Number(r.deleted ?? 0) === 1,
+    deletedAt: r.deleted_at ? String(r.deleted_at) : null,
   };
 }
 
@@ -433,7 +553,7 @@ export async function listMeasurementsForCustomer(customerId: string): Promise<M
   const db = await getDatabase();
   const rows = queryAll<Record<string, unknown>>(
     db,
-    'SELECT * FROM measurement_records WHERE customer_id = ? ORDER BY created_at DESC, version DESC',
+    'SELECT * FROM measurement_records WHERE customer_id = ? AND COALESCE(deleted, 0) = 0 ORDER BY created_at DESC, version DESC',
     [customerId]
   );
   return rows.map(mapMeasurementRow);
@@ -446,6 +566,7 @@ export async function listAllRecentMeasurements(limit = 30): Promise<Array<Measu
     `SELECT m.*, c.full_name as customer_name, c.phone as customer_phone
      FROM measurement_records m
      JOIN customers c ON c.id = m.customer_id
+     WHERE COALESCE(m.deleted, 0) = 0 AND COALESCE(c.deleted, 0) = 0
      ORDER BY m.created_at DESC
      LIMIT ?`,
     [limit]
@@ -459,7 +580,11 @@ export async function listAllRecentMeasurements(limit = 30): Promise<Array<Measu
 
 export async function getMeasurementById(id: string): Promise<MeasurementRecord | null> {
   const db = await getDatabase();
-  const rows = queryAll<Record<string, unknown>>(db, 'SELECT * FROM measurement_records WHERE id = ?', [id]);
+  const rows = queryAll<Record<string, unknown>>(
+    db,
+    'SELECT * FROM measurement_records WHERE id = ? AND COALESCE(deleted, 0) = 0',
+    [id]
+  );
   if (!rows[0]) return null;
   return mapMeasurementRow(rows[0]);
 }
@@ -468,7 +593,7 @@ export async function getMeasurementHistoryByGroup(groupId: string): Promise<Mea
   const db = await getDatabase();
   const rows = queryAll<Record<string, unknown>>(
     db,
-    'SELECT * FROM measurement_records WHERE group_id = ? ORDER BY version DESC, created_at DESC',
+    'SELECT * FROM measurement_records WHERE group_id = ? AND COALESCE(deleted, 0) = 0 ORDER BY version DESC, created_at DESC',
     [groupId]
   );
   return rows.map(mapMeasurementRow);
@@ -492,12 +617,15 @@ export async function saveMeasurementVersion(input: {
   const db = await getDatabase();
   const now = new Date().toISOString();
   const groupId = input.existingGroupId || createId('mgrp');
+  const acct = await getCloudAccountState();
+  const shouldQueue = Boolean(acct.uid && acct.cloudSyncEnabled && acct.initialBackupAuthorized);
+  const syncStatus = shouldQueue ? 'pending_upload' : 'local_only';
 
   let nextVersion = 1;
   if (input.existingGroupId) {
     const vRows = queryAll<{ max_v: number | null }>(
       db,
-      'SELECT MAX(version) as max_v FROM measurement_records WHERE group_id = ?',
+      'SELECT MAX(version) as max_v FROM measurement_records WHERE group_id = ? AND COALESCE(deleted, 0) = 0',
       [groupId]
     );
     nextVersion = Number(vRows[0]?.max_v ?? 0) + 1;
@@ -517,14 +645,19 @@ export async function saveMeasurementVersion(input: {
     notes: input.notes.trim(),
     createdAt: now,
     updatedAt: now,
+    syncVersion: 1,
+    syncStatus,
+    updatedByDevice: acct.deviceId,
+    deleted: false,
+    deletedAt: null,
   };
 
   db.run('BEGIN TRANSACTION;');
   try {
     db.run(
       `INSERT INTO measurement_records
-       (id, group_id, version, customer_id, template_id, garment_name_en, garment_name_ur, image_key, entry_unit, items_json, notes, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       (id, group_id, version, customer_id, template_id, garment_name_en, garment_name_ur, image_key, entry_unit, items_json, notes, created_at, updated_at, sync_version, sync_status, updated_by_device, deleted, deleted_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, 0, NULL)`,
       [
         record.id,
         record.groupId,
@@ -539,9 +672,14 @@ export async function saveMeasurementVersion(input: {
         record.notes,
         record.createdAt,
         record.updatedAt,
+        syncStatus,
+        acct.deviceId,
       ]
     );
-    db.run('UPDATE customers SET updated_at = ? WHERE id = ?', [now, record.customerId]);
+    db.run(
+      'UPDATE customers SET updated_at = ?, sync_version = COALESCE(sync_version, 1) + 1, sync_status = ?, updated_by_device = ? WHERE id = ?',
+      [now, syncStatus, acct.deviceId, record.customerId]
+    );
     db.run('COMMIT;');
   } catch (err) {
     db.run('ROLLBACK;');
@@ -549,13 +687,32 @@ export async function saveMeasurementVersion(input: {
   }
 
   await persistDatabase();
+  if (shouldQueue && acct.uid) {
+    await enqueueSyncChange('customer', record.customerId, 'upsert', acct.uid);
+    await enqueueSyncChange('measurement', record.id, 'upsert', acct.uid);
+  }
   return record;
 }
 
 export async function deleteMeasurementRecord(id: string): Promise<void> {
   const db = await getDatabase();
-  db.run('DELETE FROM measurement_records WHERE id = ?', [id]);
-  await persistDatabase();
+  const acct = await getCloudAccountState();
+  const shouldQueue = Boolean(acct.uid && acct.cloudSyncEnabled && acct.initialBackupAuthorized);
+
+  if (shouldQueue && acct.uid) {
+    const now = new Date().toISOString();
+    db.run(
+      `UPDATE measurement_records
+       SET deleted = 1, deleted_at = ?, updated_at = ?, sync_version = COALESCE(sync_version, 1) + 1, sync_status = 'pending_delete', updated_by_device = ?
+       WHERE id = ?`,
+      [now, now, acct.deviceId, id]
+    );
+    await persistDatabase();
+    await enqueueSyncChange('measurement', id, 'delete', acct.uid);
+  } else {
+    db.run('DELETE FROM measurement_records WHERE id = ?', [id]);
+    await persistDatabase();
+  }
 }
 
 export async function savePdfDocumentRecord(
@@ -629,7 +786,10 @@ export async function exportFullBackup(): Promise<BackupPayload> {
   const customers = await listCustomers();
   const templates = await listTemplates();
   const db = await getDatabase();
-  const measRows = queryAll<Record<string, unknown>>(db, 'SELECT * FROM measurement_records ORDER BY created_at ASC');
+  const measRows = queryAll<Record<string, unknown>>(
+    db,
+    'SELECT * FROM measurement_records WHERE COALESCE(deleted, 0) = 0 ORDER BY created_at ASC'
+  );
   const pdfDocs = await listPdfDocuments();
 
   const smsTemplates = await listSmsTemplates();

@@ -247,6 +247,98 @@ function runMigrations(db: Database): void {
     const nowV3 = new Date().toISOString();
     db.run('INSERT INTO schema_migrations (version, applied_at) VALUES (3, ?);', [nowV3]);
   }
+
+  if (currentVersion < 4) {
+    const ensureColumn = (table: string, colName: string, definition: string) => {
+      const cols = db.exec(`PRAGMA table_info(${table});`);
+      const existingCols = new Set((cols[0]?.values ?? []).map((row) => String(row[1] ?? '')));
+      if (!existingCols.has(colName)) {
+        db.run(`ALTER TABLE ${table} ADD COLUMN ${colName} ${definition};`);
+      }
+    };
+
+    ensureColumn('shop_profile', 'cloud_shop_id', "TEXT NOT NULL DEFAULT 'default_shop'");
+    ensureColumn('shop_profile', 'sync_version', 'INTEGER NOT NULL DEFAULT 1');
+    ensureColumn('shop_profile', 'sync_status', "TEXT NOT NULL DEFAULT 'local_only'");
+    ensureColumn('shop_profile', 'updated_by_device', "TEXT NOT NULL DEFAULT ''");
+
+    ensureColumn('customers', 'sync_version', 'INTEGER NOT NULL DEFAULT 1');
+    ensureColumn('customers', 'sync_status', "TEXT NOT NULL DEFAULT 'local_only'");
+    ensureColumn('customers', 'updated_by_device', "TEXT NOT NULL DEFAULT ''");
+    ensureColumn('customers', 'deleted', 'INTEGER NOT NULL DEFAULT 0');
+    ensureColumn('customers', 'deleted_at', 'TEXT');
+
+    ensureColumn('measurement_records', 'sync_version', 'INTEGER NOT NULL DEFAULT 1');
+    ensureColumn('measurement_records', 'sync_status', "TEXT NOT NULL DEFAULT 'local_only'");
+    ensureColumn('measurement_records', 'updated_by_device', "TEXT NOT NULL DEFAULT ''");
+    ensureColumn('measurement_records', 'deleted', 'INTEGER NOT NULL DEFAULT 0');
+    ensureColumn('measurement_records', 'deleted_at', 'TEXT');
+
+    ensureColumn('garment_templates', 'sync_version', 'INTEGER NOT NULL DEFAULT 1');
+    ensureColumn('garment_templates', 'sync_status', "TEXT NOT NULL DEFAULT 'local_only'");
+    ensureColumn('garment_templates', 'deleted', 'INTEGER NOT NULL DEFAULT 0');
+
+    db.run(`
+      CREATE TABLE IF NOT EXISTS cloud_account_state (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        uid TEXT,
+        email TEXT,
+        display_name TEXT,
+        photo_url TEXT,
+        cloud_sync_enabled INTEGER NOT NULL DEFAULT 0,
+        initial_backup_authorized INTEGER NOT NULL DEFAULT 0,
+        device_id TEXT NOT NULL,
+        device_label TEXT NOT NULL,
+        last_sync_at TEXT,
+        last_backup_at TEXT,
+        last_error TEXT
+      );
+
+      CREATE TABLE IF NOT EXISTS sync_outbox (
+        id TEXT PRIMARY KEY,
+        entity_type TEXT NOT NULL,
+        entity_id TEXT NOT NULL,
+        operation TEXT NOT NULL DEFAULT 'upsert',
+        owner_uid TEXT NOT NULL,
+        attempts INTEGER NOT NULL DEFAULT 0,
+        last_error TEXT NOT NULL DEFAULT '',
+        queued_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_sync_outbox_owner ON sync_outbox(owner_uid, queued_at ASC);
+
+      CREATE TABLE IF NOT EXISTS sync_conflicts (
+        id TEXT PRIMARY KEY,
+        entity_type TEXT NOT NULL,
+        entity_id TEXT NOT NULL,
+        title TEXT NOT NULL,
+        local_json TEXT NOT NULL,
+        cloud_json TEXT NOT NULL,
+        local_updated_at TEXT NOT NULL,
+        cloud_updated_at TEXT NOT NULL,
+        resolved INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_sync_conflicts_resolved ON sync_conflicts(resolved, created_at DESC);
+    `);
+
+    const randomDeviceId =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? `dev_${crypto.randomUUID().slice(0, 12)}`
+        : `dev_${Date.now().toString(36)}`;
+    const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+    const defaultDeviceLabel = /android/i.test(ua) ? 'Android Device' : 'Web Browser';
+
+    db.run(
+      `INSERT OR IGNORE INTO cloud_account_state
+       (id, uid, email, display_name, photo_url, cloud_sync_enabled, initial_backup_authorized, device_id, device_label, last_sync_at, last_backup_at, last_error)
+       VALUES (1, NULL, NULL, NULL, NULL, 0, 0, ?, ?, NULL, NULL, NULL);`,
+      [randomDeviceId, defaultDeviceLabel]
+    );
+
+    const nowV4 = new Date().toISOString();
+    db.run('INSERT INTO schema_migrations (version, applied_at) VALUES (4, ?);', [nowV4]);
+  }
 }
 
 export async function getDatabase(): Promise<Database> {
@@ -287,3 +379,17 @@ export async function exportSqliteBytes(): Promise<Uint8Array> {
   const db = await getDatabase();
   return db.export();
 }
+
+const SAFETY_SNAPSHOT_KEY = 'tailormate_pre_sync_safety_json';
+
+export async function saveSafetySnapshotJson(jsonText: string): Promise<void> {
+  const bytes = new TextEncoder().encode(jsonText);
+  await writeBinaryToIdb(STORE_SQLITE, SAFETY_SNAPSHOT_KEY, bytes);
+}
+
+export async function loadSafetySnapshotJson(): Promise<string | null> {
+  const bytes = await readBinaryFromIdb(STORE_SQLITE, SAFETY_SNAPSHOT_KEY);
+  if (!bytes) return null;
+  return new TextDecoder().decode(bytes);
+}
+

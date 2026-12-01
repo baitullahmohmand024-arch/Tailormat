@@ -53,6 +53,10 @@ jobs:
       - name: Ensure Android SDK licenses are accepted
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
 
+      - name: Print Android Debug SHA-1 & SHA-256 Fingerprints
+        working-directory: android
+        run: ./gradlew signingReport --no-daemon || true
+
       - name: Build Android Debug APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon

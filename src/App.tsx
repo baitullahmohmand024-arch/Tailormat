@@ -1,6 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Globe, Store } from 'lucide-react';
 import { LayoutShell } from './components/LayoutShell';
+import { SyncStatusBadge } from './components/SyncStatusBadge';
+import {
+  getCloudAccountState,
+  listPendingOutbox,
+  listSyncConflicts,
+  saveCloudAccountState,
+} from './db/cloudSyncRepo';
 import {
   cancelScheduledSmsBatchRecord,
   createCustomer,
@@ -43,8 +50,10 @@ import { exportSqliteBytes, loadPdfBlobLocal } from './db/sqliteEngine';
 import { isRtl, t } from './i18n/translations';
 import { AboutDeveloperScreen } from './screens/AboutDeveloperScreen';
 import { AboutTailorMateScreen } from './screens/AboutTailorMateScreen';
+import { AccountSyncScreen } from './screens/AccountSyncScreen';
 import { AddCustomerScreen } from './screens/AddCustomerScreen';
 import { BackupRestoreScreen } from './screens/BackupRestoreScreen';
+import { CloudConnectScreen } from './screens/CloudConnectScreen';
 import { CustomerListScreen } from './screens/CustomerListScreen';
 import { CustomerProfileScreen } from './screens/CustomerProfileScreen';
 import { DashboardScreen } from './screens/DashboardScreen';
@@ -72,10 +81,28 @@ import {
   printPdfBytes,
   shareBinaryFile,
 } from './services/capacitorBridge';
+import {
+  deleteCloudBackupData,
+  executeInitialBackupToCloud,
+  executeRestoreFromCloud,
+  inspectCloudBackup,
+  resolveConflictChoice,
+  runBidirectionalSync,
+} from './services/cloudSyncService';
+import {
+  AuthUserIdentity,
+  signInWithGoogleAccount,
+  signOutGoogleAccount,
+  subscribeToAuthChanges,
+} from './services/firebaseAuthService';
+import { testConnection } from './services/firebaseClient';
 import { buildPdfFileName, generateMeasurementPdfBytes } from './services/pdfGenerator';
 import { isAndroidNativeRuntime, TailorSms } from './services/tailorSmsPlugin';
 import {
   BackupPayload,
+  CloudAccountState,
+  CloudInspectSummary,
+  CloudSyncPhase,
   Customer,
   DashboardStats,
   GarmentTemplate,
@@ -92,6 +119,7 @@ import {
   SmsPermissionsSnapshot,
   SmsRecipientRecord,
   SmsTemplate,
+  SyncConflict,
   TemplateField,
 } from './types/models';
 import { analyzeSmsMessage, validateCustomerPhone } from './utils/smsUtils';
@@ -170,6 +198,33 @@ export default function App() {
   >({});
   const androidNative = isAndroidNativeRuntime();
 
+  // Google Auth & Cloud Sync State
+  const [authUser, setAuthUser] = useState<AuthUserIdentity | null>(null);
+  const [accountState, setAccountState] = useState<CloudAccountState>({
+    uid: null,
+    email: null,
+    displayName: null,
+    photoUrl: null,
+    cloudSyncEnabled: false,
+    initialBackupAuthorized: false,
+    deviceId: 'local_device',
+    deviceLabel: 'TailorMate Device',
+    lastSyncAt: null,
+    lastBackupAt: null,
+    lastError: null,
+  });
+  const [pendingSyncCount, setPendingSyncCount] = useState(0);
+  const [syncConflicts, setSyncConflicts] = useState<SyncConflict[]>([]);
+  const [isOnline, setIsOnline] = useState(
+    typeof navigator === 'undefined' ? true : navigator.onLine
+  );
+  const [isSyncing, setIsSyncing] = useState(false);
+  const [authLoading, setAuthLoading] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [cloudSummary, setCloudSummary] = useState<CloudInspectSummary | null>(null);
+  const [cloudInspecting, setCloudInspecting] = useState(false);
+  const syncInFlightRef = useRef(false);
+
   const navigateTo = useCallback((next: ScreenName, resetStack = false) => {
     setScreen((prev) => {
       if (resetStack) {
@@ -233,6 +288,19 @@ export default function App() {
     }
   }, [refreshSmsData]);
 
+  const refreshCloudMeta = useCallback(async (uidOverride?: string | null) => {
+    const acct = await getCloudAccountState();
+    setAccountState(acct);
+    const activeUid = uidOverride !== undefined ? uidOverride : acct.uid;
+    const [outbox, conflicts] = await Promise.all([
+      activeUid ? listPendingOutbox(activeUid) : Promise.resolve([]),
+      listSyncConflicts(false),
+    ]);
+    setPendingSyncCount(outbox.length);
+    setSyncConflicts(conflicts);
+    return { acct, pending: outbox.length, conflicts };
+  }, []);
+
   const refreshData = useCallback(
     async (cSearch = customerSearch, gFilter = genderFilter, pSearch = pdfSearch) => {
       const [sp, st, custList, tplList, recentList, pdfList] = await Promise.all([
@@ -250,9 +318,10 @@ export default function App() {
       setRecentMeasurements(recentList);
       setPdfs(pdfList);
       await refreshSmsData();
+      await refreshCloudMeta();
       return sp;
     },
-    [customerSearch, genderFilter, pdfSearch, refreshSmsData]
+    [customerSearch, genderFilter, pdfSearch, refreshSmsData, refreshCloudMeta]
   );
 
   useEffect(() => {
@@ -261,6 +330,7 @@ export default function App() {
         await ensureTemplatesSeeded();
         await refreshData('', 'all', '');
         await refreshNativeSmsEnvironment();
+        void testConnection();
         setReady(true);
       } catch (err) {
         setDbError(err instanceof Error ? err.message : 'Failed to initialize offline SQLite database.');
@@ -268,6 +338,78 @@ export default function App() {
       }
     })();
   }, []);
+
+  const triggerAutoSync = useCallback(
+    async (forceUser?: AuthUserIdentity | null) => {
+      const activeUser = forceUser !== undefined ? forceUser : authUser;
+      if (!activeUser || syncInFlightRef.current) return;
+      if (typeof navigator !== 'undefined' && !navigator.onLine) return;
+
+      const acct = await getCloudAccountState();
+      if (
+        !acct.uid ||
+        acct.uid !== activeUser.uid ||
+        !acct.cloudSyncEnabled ||
+        !acct.initialBackupAuthorized
+      ) {
+        return;
+      }
+
+      syncInFlightRef.current = true;
+      setIsSyncing(true);
+      try {
+        await runBidirectionalSync(activeUser);
+        await refreshData();
+      } finally {
+        syncInFlightRef.current = false;
+        setIsSyncing(false);
+      }
+    },
+    [authUser, refreshData]
+  );
+
+  // Subscribe to Firebase Auth changes & network connectivity
+  useEffect(() => {
+    const unsubscribe = subscribeToAuthChanges((fbUser) => {
+      setAuthUser(fbUser);
+      if (fbUser && ready && !dbError) {
+        void (async () => {
+          const acct = await getCloudAccountState();
+          if (acct.uid === fbUser.uid && acct.cloudSyncEnabled && acct.initialBackupAuthorized) {
+            await triggerAutoSync(fbUser);
+          } else {
+            await refreshCloudMeta(fbUser.uid);
+          }
+        })();
+      }
+    });
+
+    const handleOnline = () => {
+      setIsOnline(true);
+      void triggerAutoSync();
+    };
+    const handleOffline = () => {
+      setIsOnline(false);
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void triggerAutoSync();
+      }
+    };
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    window.addEventListener('focus', handleOnline);
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      unsubscribe();
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+      window.removeEventListener('focus', handleOnline);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [ready, dbError, triggerAutoSync, refreshCloudMeta]);
 
   // Listen for live native SMS broadcasts and resync background updates on app resume
   useEffect(() => {
@@ -347,7 +489,133 @@ export default function App() {
     const updated = await saveShopProfile(updates);
     setShop(updated);
     await refreshData();
+    void triggerAutoSync();
   };
+
+  const openCloudConnectForUser = useCallback(
+    async (user: AuthUserIdentity) => {
+      setCloudInspecting(true);
+      navigateTo('cloud_connect_confirm');
+      try {
+        const summary = await inspectCloudBackup(user);
+        setCloudSummary(summary);
+      } finally {
+        setCloudInspecting(false);
+      }
+    },
+    [navigateTo]
+  );
+
+  const handleStartGoogleAuth = useCallback(
+    async (origin: 'welcome' | 'settings' | 'account_sync') => {
+      setAuthError(null);
+      setAuthLoading(true);
+      try {
+        const outcome = await signInWithGoogleAccount();
+        if (outcome.status === 'cancelled') {
+          return;
+        }
+        if (outcome.status === 'error') {
+          setAuthError(outcome.message);
+          return;
+        }
+
+        const user = outcome.user;
+        setAuthUser(user);
+        const existingAcct = await getCloudAccountState();
+
+        if (
+          existingAcct.uid === user.uid &&
+          existingAcct.initialBackupAuthorized
+        ) {
+          const nextAcct = await saveCloudAccountState({
+            uid: user.uid,
+            email: user.email,
+            displayName: user.displayName,
+            photoUrl: user.photoUrl,
+            cloudSyncEnabled: true,
+            lastError: null,
+          });
+          setAccountState(nextAcct);
+          await triggerAutoSync(user);
+          const refreshedShop = await refreshData();
+          if (origin === 'welcome') {
+            navigateTo(refreshedShop.setupCompleted ? 'dashboard' : 'shop_setup', true);
+          }
+          return;
+        }
+
+        const pendingAcct = await saveCloudAccountState({
+          uid: user.uid,
+          email: user.email,
+          displayName: user.displayName,
+          photoUrl: user.photoUrl,
+          cloudSyncEnabled: false,
+          initialBackupAuthorized: false,
+          lastError: null,
+        });
+        setAccountState(pendingAcct);
+        await openCloudConnectForUser(user);
+      } finally {
+        setAuthLoading(false);
+      }
+    },
+    [navigateTo, openCloudConnectForUser, refreshData, triggerAutoSync]
+  );
+
+  const handleSignOutGoogle = useCallback(async () => {
+    await signOutGoogleAccount();
+    await saveCloudAccountState({
+      uid: null,
+      email: null,
+      displayName: null,
+      photoUrl: null,
+      cloudSyncEnabled: false,
+      initialBackupAuthorized: false,
+      lastError: null,
+    });
+    setAuthUser(null);
+    setCloudSummary(null);
+    await refreshCloudMeta(null);
+  }, [refreshCloudMeta]);
+
+  const handleToggleCloudSync = useCallback(
+    async (enabled: boolean) => {
+      if (enabled && authUser && !accountState.initialBackupAuthorized) {
+        await openCloudConnectForUser(authUser);
+        return;
+      }
+      const next = await saveCloudAccountState({
+        cloudSyncEnabled: enabled,
+        lastError: null,
+      });
+      setAccountState(next);
+      if (enabled && authUser) {
+        await triggerAutoSync(authUser);
+      }
+    },
+    [accountState.initialBackupAuthorized, authUser, openCloudConnectForUser, triggerAutoSync]
+  );
+
+  const handleManualSyncNow = useCallback(async () => {
+    if (!authUser) return;
+    if (!accountState.initialBackupAuthorized) {
+      await openCloudConnectForUser(authUser);
+      return;
+    }
+    if (!accountState.cloudSyncEnabled) {
+      await saveCloudAccountState({ cloudSyncEnabled: true });
+    }
+    syncInFlightRef.current = true;
+    setIsSyncing(true);
+    try {
+      await runBidirectionalSync(authUser);
+      await refreshData();
+    } finally {
+      syncInFlightRef.current = false;
+      setIsSyncing(false);
+    }
+  }, [accountState.cloudSyncEnabled, accountState.initialBackupAuthorized, authUser, openCloudConnectForUser, refreshData]);
 
   const handleLoadSampleShop = async () => {
     await seedSampleWorkshopData();
@@ -391,6 +659,7 @@ export default function App() {
     setActiveMeasurement(saved);
     setEditingMeasurement(null);
     await refreshData();
+    void triggerAutoSync();
     navigateTo('measurement_preview');
   };
 
@@ -788,11 +1057,61 @@ export default function App() {
     return (
       <WelcomeScreen
         language={shop.language}
+        googleLoading={authLoading}
+        googleError={authError}
         onChangeLanguage={(lang) => void handleSaveShopUpdates({ language: lang })}
         onContinue={() => navigateTo('shop_setup')}
+        onContinueWithGoogle={() => void handleStartGoogleAuth('welcome')}
+        onSignIn={() => void handleStartGoogleAuth('welcome')}
         onOpenAboutDeveloper={() => navigateTo('about_developer')}
         onOpenHowToUse={() => navigateTo('how_to_use')}
         onOpenAboutTailorMate={() => navigateTo('about_tailormate')}
+      />
+    );
+  }
+
+  if (screen === 'cloud_connect_confirm' && authUser) {
+    return (
+      <CloudConnectScreen
+        language={shop.language}
+        user={authUser}
+        summary={cloudSummary}
+        inspecting={cloudInspecting}
+        onRefreshInspect={async () => {
+          setCloudInspecting(true);
+          try {
+            const summary = await inspectCloudBackup(authUser);
+            setCloudSummary(summary);
+          } finally {
+            setCloudInspecting(false);
+          }
+        }}
+        onBackupLocalToCloud={async () => {
+          await executeInitialBackupToCloud(authUser);
+          const refreshed = await refreshData('', 'all', '');
+          navigateTo(refreshed.setupCompleted ? 'dashboard' : 'shop_setup', true);
+        }}
+        onRestoreCloudData={async () => {
+          const res = await executeRestoreFromCloud(authUser, 'restore');
+          const refreshed = await refreshData('', 'all', '');
+          const hasData =
+            refreshed.setupCompleted ||
+            refreshed.shopName.trim().length > 0 ||
+            res.restoredCustomers > 0;
+          navigateTo(hasData ? 'dashboard' : 'shop_setup', true);
+        }}
+        onMergeBoth={async () => {
+          const res = await executeRestoreFromCloud(authUser, 'merge');
+          const refreshed = await refreshData('', 'all', '');
+          const hasData =
+            refreshed.setupCompleted ||
+            refreshed.shopName.trim().length > 0 ||
+            res.restoredCustomers > 0;
+          navigateTo(hasData ? 'dashboard' : 'shop_setup', true);
+        }}
+        onContinueOffline={() => {
+          navigateTo(shop.setupCompleted ? 'dashboard' : 'shop_setup', true);
+        }}
       />
     );
   }
@@ -927,11 +1246,29 @@ export default function App() {
     );
   }
 
+  const syncPhase: CloudSyncPhase = (() => {
+    if (!authUser || !accountState.uid) return 'offline_only';
+    if (!accountState.initialBackupAuthorized) return 'awaiting_authorization';
+    if (isSyncing) return 'syncing';
+    if (syncConflicts.length > 0) return 'conflict';
+    if (!accountState.cloudSyncEnabled) {
+      return pendingSyncCount > 0 ? 'pending_upload' : 'offline_saved';
+    }
+    if (!isOnline) {
+      return 'offline_saved';
+    }
+    if (accountState.lastError) return 'failed';
+    if (pendingSyncCount > 0) return 'pending_upload';
+    return 'synced';
+  })();
+
   const lang = shop.language;
   const screenTitleMap: Record<ScreenName, string> = {
     splash: 'TailorMate',
     welcome: 'TailorMate',
     shop_setup: t(lang, 'setupShop'),
+    cloud_connect_confirm: t(lang, 'protectDataTitle'),
+    account_sync: t(lang, 'accountCloudSyncTitle'),
     dashboard: shop.shopName || 'TailorMate',
     add_customer: t(lang, 'addCustomer'),
     customer_list: t(lang, 'customerList'),
@@ -977,6 +1314,18 @@ export default function App() {
         }
         navigateTo(next);
       }}
+      syncBadge={
+        authUser || pendingSyncCount > 0 || syncConflicts.length > 0 ? (
+          <SyncStatusBadge
+            language={lang}
+            phase={syncPhase}
+            pendingCount={pendingSyncCount}
+            conflictCount={syncConflicts.length}
+            compact
+            onClick={() => navigateTo('account_sync')}
+          />
+        ) : undefined
+      }
       rightAction={
         isDashboard ? (
           <div className="flex items-center gap-2">
@@ -1032,6 +1381,7 @@ export default function App() {
           onSave={async (input) => {
             const created = await createCustomer(input);
             await refreshData();
+            void triggerAutoSync();
             await handleOpenCustomer(created.id);
           }}
         />
@@ -1061,6 +1411,7 @@ export default function App() {
             await deleteCustomer(activeCustomer.id);
             setActiveCustomer(null);
             await refreshData();
+            void triggerAutoSync();
             navigateTo('customer_list', true);
           }}
           onNewMeasurement={() => handleStartMeasurementForCustomer(activeCustomer)}
@@ -1083,6 +1434,7 @@ export default function App() {
             const updated = await updateCustomer(activeCustomer.id, input);
             if (updated) setActiveCustomer(updated);
             await refreshData();
+            void triggerAutoSync();
             navigateBack();
           }}
         />
@@ -1103,6 +1455,7 @@ export default function App() {
           onUpdateTemplateFields={async (templateId: string, fields: TemplateField[]) => {
             await updateTemplateFields(templateId, fields);
             await refreshData();
+            void triggerAutoSync();
           }}
           onOpenMeasurementPreview={async (rec, cid) => {
             const cust = await getCustomerById(cid);
@@ -1179,10 +1532,58 @@ export default function App() {
       {screen === 'settings' && (
         <SettingsScreen
           shop={shop}
+          authUser={authUser}
+          accountState={accountState}
+          syncPhase={syncPhase}
+          pendingCount={pendingSyncCount}
+          conflictCount={syncConflicts.length}
+          authLoading={authLoading}
           onNavigate={(next) => navigateTo(next)}
           onToggleTheme={() =>
             void handleSaveShopUpdates({ theme: shop.theme === 'dark' ? 'light' : 'dark' })
           }
+          onSignInGoogle={() => handleStartGoogleAuth('settings')}
+          onToggleCloudSync={handleToggleCloudSync}
+          onSyncNow={handleManualSyncNow}
+          onOpenRestoreCloud={async () => {
+            if (authUser) {
+              await openCloudConnectForUser(authUser);
+            }
+          }}
+          onSignOut={handleSignOutGoogle}
+        />
+      )}
+
+      {screen === 'account_sync' && (
+        <AccountSyncScreen
+          language={lang}
+          authUser={authUser}
+          accountState={accountState}
+          syncPhase={syncPhase}
+          pendingCount={pendingSyncCount}
+          conflicts={syncConflicts}
+          authLoading={authLoading}
+          authError={authError}
+          onSignInGoogle={() => handleStartGoogleAuth('account_sync')}
+          onToggleCloudSync={handleToggleCloudSync}
+          onSyncNow={handleManualSyncNow}
+          onOpenCloudConnect={async () => {
+            if (authUser) {
+              await openCloudConnectForUser(authUser);
+            }
+          }}
+          onResolveConflict={async (conflict, choice) => {
+            if (!authUser) return;
+            await resolveConflictChoice(authUser, conflict, choice);
+            await refreshData();
+          }}
+          onSignOut={handleSignOutGoogle}
+          onDeleteCloudBackup={async () => {
+            if (!authUser) return;
+            await deleteCloudBackupData(authUser);
+            await refreshData();
+          }}
+          onOpenLocalBackup={() => navigateTo('backup_restore')}
         />
       )}
 

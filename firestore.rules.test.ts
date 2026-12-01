@@ -1,0 +1,105 @@
+/**
+ * TailorMate Dirty Dozen Security Rules Verification Spec
+ * Maps all 12 adversarial payloads against the Firestore rules invariants.
+ */
+
+export const DIRTY_DOZEN_PAYLOADS = [
+  {
+    name: '1. Cross-tenant read (User B reading User A shop)',
+    actor: { uid: 'uid_b', token: { email_verified: true } },
+    path: '/users/uid_a/shops/default_shop',
+    operation: 'get',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. Cross-tenant list (User B listing User A customers)',
+    actor: { uid: 'uid_b', token: { email_verified: true } },
+    path: '/users/uid_a/shops/default_shop/customers',
+    operation: 'list',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Unauthenticated write',
+    actor: null,
+    path: '/users/uid_a/shops/default_shop',
+    operation: 'create',
+    payload: { id: 'default_shop', ownerUid: 'uid_a', shopName: 'Hacked' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. Unverified email token',
+    actor: { uid: 'uid_a', token: { email_verified: false } },
+    path: '/users/uid_a',
+    operation: 'create',
+    payload: { uid: 'uid_a', email: 'test@example.com', syncEnabled: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. Owner spoofing on create',
+    actor: { uid: 'uid_a', token: { email_verified: true } },
+    path: '/users/uid_a/shops/default_shop/customers/cust_1',
+    operation: 'create',
+    payload: { id: 'cust_1', ownerUid: 'uid_b', shopId: 'default_shop', fullName: 'Victim' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. Shadow field injection',
+    actor: { uid: 'uid_a', token: { email_verified: true } },
+    path: '/users/uid_a',
+    operation: 'create',
+    payload: {
+      uid: 'uid_a',
+      email: 'tailor@example.com',
+      syncEnabled: true,
+      isAdmin: true,
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Oversized / invalid ID poisoning',
+    actor: { uid: 'uid_a', token: { email_verified: true } },
+    path: `/users/uid_a/shops/default_shop/customers/${'bad$id_'.repeat(30)}`,
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. Unbounded or invalid measurement items array',
+    actor: { uid: 'uid_a', token: { email_verified: true } },
+    path: '/users/uid_a/shops/default_shop/measurements/meas_1',
+    operation: 'create',
+    payload: { items: ['not-a-map'] },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Resource exhaustion string > 2000 chars in notes',
+    actor: { uid: 'uid_a', token: { email_verified: true } },
+    path: '/users/uid_a/shops/default_shop/customers/cust_2',
+    operation: 'create',
+    payload: { notes: 'x'.repeat(2500) },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Orphan measurement referencing missing customerId',
+    actor: { uid: 'uid_a', token: { email_verified: true } },
+    path: '/users/uid_a/shops/default_shop/measurements/meas_orphan',
+    operation: 'create',
+    payload: { customerId: 'cust_does_not_exist' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Immutable field mutation on update',
+    actor: { uid: 'uid_a', token: { email_verified: true } },
+    path: '/users/uid_a/shops/default_shop/customers/cust_1',
+    operation: 'update',
+    payload: { ownerUid: 'uid_b', createdAt: '1999-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Forged server timestamp',
+    actor: { uid: 'uid_a', token: { email_verified: true } },
+    path: '/users/uid_a',
+    operation: 'update',
+    payload: { serverUpdatedAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+] as const;

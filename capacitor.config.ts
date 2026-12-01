@@ -1,3 +1,5 @@
+/// <reference types="@capacitor-firebase/authentication" />
+
 const config = {
   appId: 'com.tailormate.studio',
   appName: 'TailorMate',
@@ -8,6 +10,12 @@ const config = {
   },
   server: {
     androidScheme: 'https',
+  },
+  plugins: {
+    FirebaseAuthentication: {
+      skipNativeAuth: false,
+      providers: ['google.com'],
+    },
   },
 };
 

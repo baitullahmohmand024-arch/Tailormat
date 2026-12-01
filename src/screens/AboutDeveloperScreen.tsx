@@ -1,19 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   FolderKanban,
   MapPin,
   Sparkles,
-  Trash2,
-  Upload,
   UserRound,
 } from 'lucide-react';
 import { LanguageSelector } from '../components/welcome/LanguageSelector';
 import { isRtl, t } from '../i18n/translations';
 import { Language } from '../types/models';
-
-const DEV_PHOTO_STORAGE_KEY = 'tailormate_developer_photo_v1';
 
 interface AboutDeveloperScreenProps {
   language: Language;
@@ -31,52 +27,7 @@ export const AboutDeveloperScreen: React.FC<AboutDeveloperScreenProps> = ({
   const rtl = isRtl(language);
   const BackIcon = rtl ? ArrowRight : ArrowLeft;
 
-  const [uploadedPhoto, setUploadedPhoto] = useState<string | null>(() => {
-    try {
-      return localStorage.getItem(DEV_PHOTO_STORAGE_KEY);
-    } catch {
-      return null;
-    }
-  });
   const [bundledPhotoAvailable, setBundledPhotoAvailable] = useState(true);
-  const [photoError, setPhotoError] = useState<string | null>(null);
-
-  useEffect(() => {
-    setBundledPhotoAvailable(true);
-  }, []);
-
-  const handleSelectPhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      setPhotoError(language === 'ur' ? 'براہ کرم صرف تصویر منتخب کریں۔' : 'Please choose a valid image file.');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        try {
-          localStorage.setItem(DEV_PHOTO_STORAGE_KEY, reader.result);
-        } catch {
-          // Still display in session memory if storage quota is tight
-        }
-        setUploadedPhoto(reader.result);
-        setPhotoError(null);
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const handleRemovePhoto = () => {
-    try {
-      localStorage.removeItem(DEV_PHOTO_STORAGE_KEY);
-    } catch {
-      // ignore
-    }
-    setUploadedPhoto(null);
-  };
-
-  const activePhotoSrc = uploadedPhoto || (bundledPhotoAvailable ? '/developer-photo.png' : null);
 
   return (
     <div
@@ -109,14 +60,12 @@ export const AboutDeveloperScreen: React.FC<AboutDeveloperScreenProps> = ({
           {/* Portrait Medallion */}
           <div className="relative mx-auto w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1 bg-gradient-to-br from-[#F4C65E] via-[#D6A64B] to-[#8A5D14] shadow-[0_0_28px_rgba(244,198,94,0.32)]">
             <div className="w-full h-full rounded-full overflow-hidden bg-[#F4F5F7] flex items-center justify-center">
-              {activePhotoSrc ? (
+              {bundledPhotoAvailable ? (
                 <img
-                  src={activePhotoSrc}
+                  src="/developer-photo.png"
                   alt="Bait Ullah Mohammandi"
                   referrerPolicy="no-referrer"
-                  onError={() => {
-                    if (!uploadedPhoto) setBundledPhotoAvailable(false);
-                  }}
+                  onError={() => setBundledPhotoAvailable(false)}
                   className="w-full h-full object-cover object-[50%_26%]"
                 />
               ) : (
@@ -139,31 +88,6 @@ export const AboutDeveloperScreen: React.FC<AboutDeveloperScreenProps> = ({
             <MapPin className="h-3.5 w-3.5 text-[#D6A64B] shrink-0" />
             <span>{t(language, 'developerLocationValue')}</span>
           </p>
-
-          {/* Local Developer Photo Uploader (Preserves exact photo unmodified) */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            <label className="min-h-[40px] px-4 py-1.5 rounded-full bg-[#101C30] border border-[#D6A64B]/55 hover:border-[#F4C65E] text-xs font-semibold text-[#F8F7F3] inline-flex items-center gap-1.5 cursor-pointer transition-colors">
-              <Upload className="h-3.5 w-3.5 text-[#F4C65E]" />
-              <span>
-                {uploadedPhoto ? t(language, 'developerPhotoChange') : t(language, 'developerPhotoUpload')}
-              </span>
-              <input type="file" accept="image/*" onChange={handleSelectPhoto} className="hidden" />
-            </label>
-            {uploadedPhoto && (
-              <button
-                type="button"
-                onClick={handleRemovePhoto}
-                className="min-h-[40px] px-3 py-1.5 rounded-full border border-red-400/35 text-xs font-semibold text-red-300 hover:bg-red-500/10 inline-flex items-center gap-1"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-                <span>{t(language, 'developerPhotoRemove')}</span>
-              </button>
-            )}
-          </div>
-          {uploadedPhoto && (
-            <p className="mt-1.5 text-[11px] text-[#C7CBD4]/80">{t(language, 'developerPhotoNote')}</p>
-          )}
-          {photoError && <p className="mt-1.5 text-xs text-red-400">{photoError}</p>}
         </section>
 
         {/* Introduction Prose */}

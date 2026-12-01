@@ -4,10 +4,29 @@ export type ThemeMode = 'light' | 'dark';
 export type Gender = 'male' | 'female';
 export type GarmentCategory = 'men' | 'women';
 
+export type RecordSyncStatus =
+  | 'local_only'
+  | 'synced'
+  | 'pending_upload'
+  | 'pending_delete'
+  | 'conflict';
+
+export type CloudSyncPhase =
+  | 'offline_only'
+  | 'awaiting_authorization'
+  | 'synced'
+  | 'syncing'
+  | 'offline_saved'
+  | 'pending_upload'
+  | 'failed'
+  | 'conflict';
+
 export type ScreenName =
   | 'splash'
   | 'welcome'
   | 'shop_setup'
+  | 'cloud_connect_confirm'
+  | 'account_sync'
   | 'dashboard'
   | 'add_customer'
   | 'customer_list'
@@ -46,6 +65,10 @@ export interface ShopProfile {
   setupCompleted: boolean;
   createdAt: string;
   updatedAt: string;
+  cloudShopId?: string;
+  syncVersion?: number;
+  syncStatus?: RecordSyncStatus;
+  updatedByDevice?: string;
 }
 
 export interface Customer {
@@ -59,6 +82,11 @@ export interface Customer {
   createdAt: string;
   updatedAt: string;
   measurementCount?: number;
+  syncVersion?: number;
+  syncStatus?: RecordSyncStatus;
+  updatedByDevice?: string;
+  deleted?: boolean;
+  deletedAt?: string | null;
 }
 
 export interface TemplateField {
@@ -93,6 +121,9 @@ export interface GarmentTemplate {
   fields: TemplateField[];
   isBuiltIn: boolean;
   updatedAt: string;
+  syncVersion?: number;
+  syncStatus?: RecordSyncStatus;
+  deleted?: boolean;
 }
 
 export interface MeasurementItem {
@@ -119,6 +150,63 @@ export interface MeasurementRecord {
   notes: string;
   createdAt: string;
   updatedAt: string;
+  syncVersion?: number;
+  syncStatus?: RecordSyncStatus;
+  updatedByDevice?: string;
+  deleted?: boolean;
+  deletedAt?: string | null;
+}
+
+export interface CloudAccountState {
+  uid: string | null;
+  email: string | null;
+  displayName: string | null;
+  photoUrl: string | null;
+  cloudSyncEnabled: boolean;
+  initialBackupAuthorized: boolean;
+  deviceId: string;
+  deviceLabel: string;
+  lastSyncAt: string | null;
+  lastBackupAt: string | null;
+  lastError: string | null;
+}
+
+export interface SyncOutboxItem {
+  id: string;
+  entityType: 'shop' | 'customer' | 'measurement' | 'preference';
+  entityId: string;
+  operation: 'upsert' | 'delete';
+  ownerUid: string;
+  attempts: number;
+  lastError: string;
+  queuedAt: string;
+  updatedAt: string;
+}
+
+export interface SyncConflict {
+  id: string;
+  entityType: 'shop' | 'customer' | 'measurement';
+  entityId: string;
+  title: string;
+  localJson: string;
+  cloudJson: string;
+  localUpdatedAt: string;
+  cloudUpdatedAt: string;
+  resolved: boolean;
+  createdAt: string;
+}
+
+export interface CloudInspectSummary {
+  cloudExists: boolean;
+  cloudShop: ShopProfile | null;
+  cloudCustomers: Customer[];
+  cloudMeasurements: MeasurementRecord[];
+  cloudTemplates: GarmentTemplate[];
+  localShopConfigured: boolean;
+  localCustomerCount: number;
+  localMeasurementCount: number;
+  inspectedOffline: boolean;
+  errorMessage: string | null;
 }
 
 export interface PdfDocumentRecord {

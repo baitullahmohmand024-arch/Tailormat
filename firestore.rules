@@ -1,0 +1,485 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOwner(uid) {
+      return isSignedIn()
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data.keys()) || data[key] == null || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function shopExists(uid, shopId) {
+      return exists(/databases/$(database)/documents/users/$(uid)/shops/$(shopId))
+        || existsAfter(/databases/$(database)/documents/users/$(uid)/shops/$(shopId));
+    }
+
+    function customerExists(uid, shopId, customerId) {
+      return exists(/databases/$(database)/documents/users/$(uid)/shops/$(shopId)/customers/$(customerId))
+        || existsAfter(/databases/$(database)/documents/users/$(uid)/shops/$(shopId)/customers/$(customerId));
+    }
+
+    function isValidUser(data, uid) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'syncEnabled',
+          'createdAt',
+          'updatedAt',
+          'serverUpdatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'photoUrl',
+          'deviceId',
+          'deviceLabel',
+          'syncEnabled',
+          'lastBackupAt',
+          'createdAt',
+          'updatedAt',
+          'serverCreatedAt',
+          'serverUpdatedAt'
+        ])
+        && data.uid == uid
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.syncEnabled is bool
+        && data.createdAt is string && data.createdAt.size() <= 64
+        && data.updatedAt is string && data.updatedAt.size() <= 64
+        && isOptionalString(data, 'displayName', 160)
+        && isOptionalString(data, 'photoUrl', 1024)
+        && isOptionalString(data, 'deviceId', 128)
+        && isOptionalString(data, 'deviceLabel', 128)
+        && isOptionalString(data, 'lastBackupAt', 64)
+        && data.serverUpdatedAt == request.time;
+    }
+
+    function isValidShop(data, uid, shopId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerUid',
+          'shopName',
+          'language',
+          'defaultUnit',
+          'theme',
+          'setupCompleted',
+          'syncVersion',
+          'deleted',
+          'createdAt',
+          'updatedAt',
+          'serverUpdatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerUid',
+          'shopName',
+          'ownerName',
+          'phone',
+          'address',
+          'logoDataUrl',
+          'signatureDataUrl',
+          'pdfTagline',
+          'language',
+          'defaultUnit',
+          'theme',
+          'setupCompleted',
+          'syncVersion',
+          'updatedByDevice',
+          'deleted',
+          'createdAt',
+          'updatedAt',
+          'serverCreatedAt',
+          'serverUpdatedAt'
+        ])
+        && data.id == shopId
+        && isValidId(data.id)
+        && data.ownerUid == uid
+        && data.shopName is string && data.shopName.size() <= 160
+        && data.language in ['en', 'ur']
+        && data.defaultUnit in ['in', 'cm']
+        && data.theme in ['light', 'dark']
+        && data.setupCompleted is bool
+        && data.syncVersion is int && data.syncVersion >= 1
+        && data.deleted is bool
+        && data.createdAt is string && data.createdAt.size() <= 64
+        && data.updatedAt is string && data.updatedAt.size() <= 64
+        && isOptionalString(data, 'ownerName', 160)
+        && isOptionalString(data, 'phone', 40)
+        && isOptionalString(data, 'address', 300)
+        && isOptionalString(data, 'pdfTagline', 200)
+        && isOptionalString(data, 'updatedByDevice', 128)
+        && isOptionalString(data, 'logoDataUrl', 350000)
+        && isOptionalString(data, 'signatureDataUrl', 350000)
+        && data.serverUpdatedAt == request.time;
+    }
+
+    function isValidCustomer(data, uid, shopId, customerId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerUid',
+          'shopId',
+          'fullName',
+          'phone',
+          'gender',
+          'notes',
+          'syncVersion',
+          'deleted',
+          'createdAt',
+          'updatedAt',
+          'serverUpdatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerUid',
+          'shopId',
+          'fullName',
+          'phone',
+          'address',
+          'gender',
+          'notes',
+          'avatarDataUrl',
+          'syncVersion',
+          'updatedByDevice',
+          'deleted',
+          'deletedAt',
+          'createdAt',
+          'updatedAt',
+          'serverCreatedAt',
+          'serverUpdatedAt'
+        ])
+        && data.id == customerId
+        && isValidId(data.id)
+        && data.ownerUid == uid
+        && data.shopId == shopId
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 160
+        && data.phone is string && data.phone.size() <= 40
+        && data.gender in ['male', 'female']
+        && data.notes is string && data.notes.size() <= 2000
+        && data.syncVersion is int && data.syncVersion >= 1
+        && data.deleted is bool
+        && data.createdAt is string && data.createdAt.size() <= 64
+        && data.updatedAt is string && data.updatedAt.size() <= 64
+        && isOptionalString(data, 'address', 300)
+        && isOptionalString(data, 'avatarDataUrl', 350000)
+        && isOptionalString(data, 'updatedByDevice', 128)
+        && isOptionalString(data, 'deletedAt', 64)
+        && data.serverUpdatedAt == request.time;
+    }
+
+    function isValidMeasurement(data, uid, shopId, measurementId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerUid',
+          'shopId',
+          'groupId',
+          'version',
+          'customerId',
+          'templateId',
+          'garmentNameEn',
+          'garmentNameUr',
+          'imageKey',
+          'entryUnit',
+          'items',
+          'notes',
+          'syncVersion',
+          'deleted',
+          'createdAt',
+          'updatedAt',
+          'serverUpdatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerUid',
+          'shopId',
+          'groupId',
+          'version',
+          'customerId',
+          'templateId',
+          'garmentNameEn',
+          'garmentNameUr',
+          'imageKey',
+          'entryUnit',
+          'items',
+          'notes',
+          'syncVersion',
+          'updatedByDevice',
+          'deleted',
+          'deletedAt',
+          'createdAt',
+          'updatedAt',
+          'serverCreatedAt',
+          'serverUpdatedAt'
+        ])
+        && data.id == measurementId
+        && isValidId(data.id)
+        && data.ownerUid == uid
+        && data.shopId == shopId
+        && data.groupId is string && data.groupId.size() >= 1 && data.groupId.size() <= 128
+        && data.version is int && data.version >= 1
+        && data.customerId is string && isValidId(data.customerId)
+        && data.templateId is string && data.templateId.size() >= 1 && data.templateId.size() <= 128
+        && data.garmentNameEn is string && data.garmentNameEn.size() <= 120
+        && data.garmentNameUr is string && data.garmentNameUr.size() <= 120
+        && data.imageKey in [
+          'suit',
+          'shalwar_kameez',
+          'shirt',
+          'trousers',
+          'waistcoat',
+          'women_shalwar',
+          'women_shirt',
+          'women_trousers',
+          'custom'
+        ]
+        && data.entryUnit in ['in', 'cm']
+        && data.items is list && data.items.size() <= 80 && (data.items.size() == 0 || data.items[0] is map)
+        && data.notes is string && data.notes.size() <= 2000
+        && data.syncVersion is int && data.syncVersion >= 1
+        && data.deleted is bool
+        && data.createdAt is string && data.createdAt.size() <= 64
+        && data.updatedAt is string && data.updatedAt.size() <= 64
+        && isOptionalString(data, 'updatedByDevice', 128)
+        && isOptionalString(data, 'deletedAt', 64)
+        && data.serverUpdatedAt == request.time;
+    }
+
+    function isValidPreference(data, uid, shopId, preferenceId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerUid',
+          'shopId',
+          'kind',
+          'payload',
+          'syncVersion',
+          'deleted',
+          'createdAt',
+          'updatedAt',
+          'serverUpdatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerUid',
+          'shopId',
+          'kind',
+          'payload',
+          'syncVersion',
+          'updatedByDevice',
+          'deleted',
+          'createdAt',
+          'updatedAt',
+          'serverCreatedAt',
+          'serverUpdatedAt'
+        ])
+        && data.id == preferenceId
+        && isValidId(data.id)
+        && data.ownerUid == uid
+        && data.shopId == shopId
+        && data.kind in ['garment_template', 'sms_template', 'app_preference']
+        && data.payload is map
+        && data.syncVersion is int && data.syncVersion >= 1
+        && data.deleted is bool
+        && data.createdAt is string && data.createdAt.size() <= 64
+        && data.updatedAt is string && data.updatedAt.size() <= 64
+        && isOptionalString(data, 'updatedByDevice', 128)
+        && data.serverUpdatedAt == request.time;
+    }
+
+    match /users/{uid} {
+      allow get: if isVerifiedOwner(uid) && isValidId(uid);
+      allow list: if false;
+      allow create: if isVerifiedOwner(uid)
+        && isValidId(uid)
+        && isValidUser(incoming(), uid)
+        && incoming().serverCreatedAt == request.time;
+      allow update: if isVerifiedOwner(uid)
+        && isValidId(uid)
+        && isValidUser(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().serverCreatedAt == existing().serverCreatedAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'email',
+          'photoUrl',
+          'deviceId',
+          'deviceLabel',
+          'syncEnabled',
+          'lastBackupAt',
+          'updatedAt',
+          'serverUpdatedAt'
+        ]);
+      allow delete: if isVerifiedOwner(uid) && isValidId(uid);
+
+      match /shops/{shopId} {
+        allow get: if isVerifiedOwner(uid) && isValidId(uid) && isValidId(shopId);
+        allow list: if isVerifiedOwner(uid) && resource.data.ownerUid == request.auth.uid;
+        allow create: if isVerifiedOwner(uid)
+          && isValidId(uid)
+          && isValidId(shopId)
+          && isValidShop(incoming(), uid, shopId)
+          && incoming().serverCreatedAt == request.time;
+        allow update: if isVerifiedOwner(uid)
+          && isValidId(uid)
+          && isValidId(shopId)
+          && isValidShop(incoming(), uid, shopId)
+          && incoming().id == existing().id
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().createdAt == existing().createdAt
+          && incoming().serverCreatedAt == existing().serverCreatedAt
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'shopName',
+            'ownerName',
+            'phone',
+            'address',
+            'logoDataUrl',
+            'signatureDataUrl',
+            'pdfTagline',
+            'language',
+            'defaultUnit',
+            'theme',
+            'setupCompleted',
+            'syncVersion',
+            'updatedByDevice',
+            'deleted',
+            'updatedAt',
+            'serverUpdatedAt'
+          ]);
+        allow delete: if isVerifiedOwner(uid) && isValidId(uid) && isValidId(shopId);
+
+        match /customers/{customerId} {
+          allow get: if isVerifiedOwner(uid) && isValidId(uid) && isValidId(shopId) && isValidId(customerId);
+          allow list: if isVerifiedOwner(uid) && resource.data.ownerUid == request.auth.uid;
+          allow create: if isVerifiedOwner(uid)
+            && isValidId(uid)
+            && isValidId(shopId)
+            && isValidId(customerId)
+            && isValidCustomer(incoming(), uid, shopId, customerId)
+            && incoming().serverCreatedAt == request.time
+            && shopExists(uid, shopId);
+          allow update: if isVerifiedOwner(uid)
+            && isValidId(uid)
+            && isValidId(shopId)
+            && isValidId(customerId)
+            && isValidCustomer(incoming(), uid, shopId, customerId)
+            && incoming().id == existing().id
+            && incoming().ownerUid == existing().ownerUid
+            && incoming().shopId == existing().shopId
+            && incoming().createdAt == existing().createdAt
+            && incoming().serverCreatedAt == existing().serverCreatedAt
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName',
+              'phone',
+              'address',
+              'gender',
+              'notes',
+              'avatarDataUrl',
+              'syncVersion',
+              'updatedByDevice',
+              'deleted',
+              'deletedAt',
+              'updatedAt',
+              'serverUpdatedAt'
+            ]);
+          allow delete: if isVerifiedOwner(uid) && isValidId(uid) && isValidId(shopId) && isValidId(customerId);
+        }
+
+        match /measurements/{measurementId} {
+          allow get: if isVerifiedOwner(uid) && isValidId(uid) && isValidId(shopId) && isValidId(measurementId);
+          allow list: if isVerifiedOwner(uid) && resource.data.ownerUid == request.auth.uid;
+          allow create: if isVerifiedOwner(uid)
+            && isValidId(uid)
+            && isValidId(shopId)
+            && isValidId(measurementId)
+            && isValidMeasurement(incoming(), uid, shopId, measurementId)
+            && incoming().serverCreatedAt == request.time
+            && shopExists(uid, shopId)
+            && customerExists(uid, shopId, incoming().customerId);
+          allow update: if isVerifiedOwner(uid)
+            && isValidId(uid)
+            && isValidId(shopId)
+            && isValidId(measurementId)
+            && isValidMeasurement(incoming(), uid, shopId, measurementId)
+            && incoming().id == existing().id
+            && incoming().ownerUid == existing().ownerUid
+            && incoming().shopId == existing().shopId
+            && incoming().customerId == existing().customerId
+            && incoming().createdAt == existing().createdAt
+            && incoming().serverCreatedAt == existing().serverCreatedAt
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'groupId',
+              'version',
+              'templateId',
+              'garmentNameEn',
+              'garmentNameUr',
+              'imageKey',
+              'entryUnit',
+              'items',
+              'notes',
+              'syncVersion',
+              'updatedByDevice',
+              'deleted',
+              'deletedAt',
+              'updatedAt',
+              'serverUpdatedAt'
+            ]);
+          allow delete: if isVerifiedOwner(uid) && isValidId(uid) && isValidId(shopId) && isValidId(measurementId);
+        }
+
+        match /preferences/{preferenceId} {
+          allow get: if isVerifiedOwner(uid) && isValidId(uid) && isValidId(shopId) && isValidId(preferenceId);
+          allow list: if isVerifiedOwner(uid) && resource.data.ownerUid == request.auth.uid;
+          allow create: if isVerifiedOwner(uid)
+            && isValidId(uid)
+            && isValidId(shopId)
+            && isValidPreference(incoming(), uid, shopId, preferenceId)
+            && incoming().serverCreatedAt == request.time
+            && shopExists(uid, shopId);
+          allow update: if isVerifiedOwner(uid)
+            && isValidId(uid)
+            && isValidId(shopId)
+            && isValidPreference(incoming(), uid, shopId, preferenceId)
+            && incoming().id == existing().id
+            && incoming().ownerUid == existing().ownerUid
+            && incoming().shopId == existing().shopId
+            && incoming().createdAt == existing().createdAt
+            && incoming().serverCreatedAt == existing().serverCreatedAt
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'kind',
+              'payload',
+              'syncVersion',
+              'updatedByDevice',
+              'deleted',
+              'updatedAt',
+              'serverUpdatedAt'
+            ]);
+          allow delete: if isVerifiedOwner(uid) && isValidId(uid) && isValidId(shopId) && isValidId(preferenceId);
+        }
+      }
+    }
+  }
+}

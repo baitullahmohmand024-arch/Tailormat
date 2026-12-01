@@ -11,8 +11,12 @@ import { Language } from '../types/models';
 
 interface WelcomeScreenProps {
   language: Language;
+  googleLoading?: boolean;
+  googleError?: string | null;
   onChangeLanguage: (lang: Language) => void;
   onContinue: () => void;
+  onContinueWithGoogle: () => void;
+  onSignIn: () => void;
   onOpenAboutDeveloper: () => void;
   onOpenHowToUse: () => void;
   onOpenAboutTailorMate: () => void;
@@ -20,8 +24,12 @@ interface WelcomeScreenProps {
 
 export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   language,
+  googleLoading = false,
+  googleError = null,
   onChangeLanguage,
   onContinue,
+  onContinueWithGoogle,
+  onSignIn,
   onOpenAboutDeveloper,
   onOpenHowToUse,
   onOpenAboutTailorMate,
@@ -143,11 +151,15 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             </svg>
           </div>
 
-          {/* 11. Golden Get Started CTA & 12-14. Three Secondary Options (No Login Button) */}
+          {/* 11. Primary Get Started, Continue with Google, Sign In & Secondary Options */}
           <div className="w-full mt-1.5">
             <WelcomeActions
               language={language}
+              googleLoading={googleLoading}
+              googleError={googleError}
               onGetStarted={onContinue}
+              onContinueWithGoogle={onContinueWithGoogle}
+              onSignIn={onSignIn}
               onOpenAboutDeveloper={onOpenAboutDeveloper}
               onOpenHowToUse={onOpenHowToUse}
               onOpenAboutTailorMate={onOpenAboutTailorMate}

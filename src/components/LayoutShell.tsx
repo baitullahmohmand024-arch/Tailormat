@@ -22,6 +22,7 @@ interface LayoutShellProps {
   onBack?: () => void;
   onNavigate: (screen: ScreenName) => void;
   rightAction?: React.ReactNode;
+  syncBadge?: React.ReactNode;
   hideNav?: boolean;
   children: React.ReactNode;
 }
@@ -35,6 +36,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
   onBack,
   onNavigate,
   rightAction,
+  syncBadge,
   hideNav = false,
   children,
 }) => {
@@ -95,6 +97,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
       icon: Settings,
       matchScreens: [
         'settings',
+        'account_sync',
         'shop_profile',
         'language_selection',
         'unit_selection',
@@ -195,7 +198,12 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
               </div>
             </div>
 
-            {rightAction ? <div className="shrink-0 flex items-center gap-2">{rightAction}</div> : null}
+            {(syncBadge || rightAction) ? (
+              <div className="shrink-0 flex items-center gap-2">
+                {syncBadge}
+                {rightAction}
+              </div>
+            ) : null}
           </div>
         </header>
 
