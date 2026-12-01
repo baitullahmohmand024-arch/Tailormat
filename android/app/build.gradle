@@ -16,7 +16,24 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    def customDebugKeystorePath = System.getenv("TAILORMATE_DEBUG_KEYSTORE") ?: (project.findProperty("TAILORMATE_DEBUG_KEYSTORE") as String)
+    def localDebugKeystore = customDebugKeystorePath ? file(customDebugKeystorePath) : file("debug.keystore")
+    if (localDebugKeystore.exists()) {
+        signingConfigs {
+            debug {
+                storeFile localDebugKeystore
+                storePassword System.getenv("TAILORMATE_KEYSTORE_PASSWORD") ?: (project.findProperty("TAILORMATE_KEYSTORE_PASSWORD") as String) ?: "android"
+                keyAlias System.getenv("TAILORMATE_KEY_ALIAS") ?: (project.findProperty("TAILORMATE_KEY_ALIAS") as String) ?: "androiddebugkey"
+                keyPassword System.getenv("TAILORMATE_KEY_PASSWORD") ?: (project.findProperty("TAILORMATE_KEY_PASSWORD") as String) ?: "android"
+            }
+        }
+    }
     buildTypes {
+        debug {
+            if (localDebugKeystore.exists()) {
+                signingConfig signingConfigs.debug
+            }
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
