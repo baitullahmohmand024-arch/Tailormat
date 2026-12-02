@@ -12,10 +12,11 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         if (FirebaseApp.getApps(this).isEmpty()) {
             FirebaseOptions options = new FirebaseOptions.Builder()
-                .setProjectId("zesty-handler-15fd2")
-                .setApplicationId("1:70172718184:web:dcf093a958c322baf037dd")
-                .setApiKey("AIzaSyB57EtUcNMW2ZLr2PdC9cM75TiWJY0_zPY")
-                .setStorageBucket("zesty-handler-15fd2.firebasestorage.app")
+                .setProjectId("tailormat-247fc")
+                .setApplicationId("1:248148447282:android:9a92471f94441d7c85ec2b")
+                .setApiKey("AIzaSyCdIoAwOSSs7Uek46X_-sB-WFklFjka59w")
+                .setGcmSenderId("248148447282")
+                .setStorageBucket("tailormat-247fc.firebasestorage.app")
                 .build();
             FirebaseApp.initializeApp(this, options);
         }

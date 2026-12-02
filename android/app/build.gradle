@@ -57,6 +57,14 @@ dependencies {
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')
+
+    // Import the Firebase BoM
+    implementation platform('com.google.firebase:firebase-bom:35.2.0')
+
+    // Firebase products managed by the BoM
+    implementation 'com.google.firebase:firebase-common'
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-auth'
 }
 
 apply from: 'capacitor.build.gradle'
@@ -65,6 +73,5 @@ def servicesJSON = file('google-services.json')
 if (servicesJSON.exists() && servicesJSON.text) {
     apply plugin: 'com.google.gms.google-services'
 } else {
-    logger.info("google-services.json not found, applying fallback default_web_client_id for TailorMate Google Auth")
-    android.defaultConfig.resValue "string", "default_web_client_id", "70172718184-u7u6c3dc35b6o6p9nup0tfemi7vtb75n.apps.googleusercontent.com"
+    logger.warn("google-services.json not found for tailormat-247fc. Download it from Firebase Console and place it at android/app/google-services.json before testing Google Sign-In.")
 }
