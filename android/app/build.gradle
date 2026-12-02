@@ -73,5 +73,6 @@ def servicesJSON = file('google-services.json')
 if (servicesJSON.exists() && servicesJSON.text) {
     apply plugin: 'com.google.gms.google-services'
 } else {
-    logger.warn("google-services.json not found for tailormat-247fc. Download it from Firebase Console and place it at android/app/google-services.json before testing Google Sign-In.")
+    logger.warn("google-services.json not found for tailormat-247fc; applying tailormat-247fc default_web_client_id fallback.")
+    android.defaultConfig.resValue "string", "default_web_client_id", "248148447282-4sotp4b9abmltf39nfas53p405letg4p.apps.googleusercontent.com"
 }

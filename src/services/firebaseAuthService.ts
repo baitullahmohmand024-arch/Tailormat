@@ -75,7 +75,7 @@ function formatFriendlyAuthError(err: unknown): string {
     return 'Sign-in popup was blocked. Please allow popups or open the app directly.';
   }
   if (lower.includes('10:') || lower.includes('developer_error') || lower.includes('sha-1')) {
-    return 'Android Google Sign-In requires SHA-1 / SHA-256 fingerprint & google-services.json configured in Firebase Console for com.tailormate.studio.';
+    return `Android Google Sign-In config/SHA-1 mismatch (${raw}). Verify the APK signing SHA-1 matches Firebase Console & android/app/google-services.json for com.tailormate.studio.`;
   }
   if (lower.includes('no credential') || lower.includes('nocredential')) {
     return 'No Google account was found on this device. Add a Google account in Android Settings and try again.';
