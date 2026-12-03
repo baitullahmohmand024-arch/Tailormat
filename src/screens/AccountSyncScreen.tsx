@@ -7,11 +7,13 @@ import {
   CloudOff,
   Loader2,
   LogOut,
+  Mail,
   RefreshCw,
   ShieldCheck,
   Smartphone,
   Trash2,
 } from 'lucide-react';
+import { AppPasswordSetupCard } from '../components/auth/AppPasswordSetupCard';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { SyncStatusBadge } from '../components/SyncStatusBadge';
 import { t } from '../i18n/translations';
@@ -33,6 +35,8 @@ interface AccountSyncScreenProps {
   authLoading: boolean;
   authError: string | null;
   onSignInGoogle: () => Promise<void>;
+  onOpenEmailLogin: () => void;
+  onUserUpdated?: (user: AuthUserIdentity) => void;
   onToggleCloudSync: (enabled: boolean) => Promise<void>;
   onSyncNow: () => Promise<void>;
   onOpenCloudConnect: () => Promise<void>;
@@ -64,6 +68,8 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
   authLoading,
   authError,
   onSignInGoogle,
+  onOpenEmailLogin,
+  onUserUpdated,
   onToggleCloudSync,
   onSyncNow,
   onOpenCloudConnect,
@@ -149,24 +155,45 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
               </div>
             )}
 
-            <button
-              type="button"
-              disabled={authLoading}
-              onClick={() => void onSignInGoogle()}
-              className="w-full min-h-[48px] rounded-2xl bg-gradient-to-b from-[#FFE699] via-[#F4C65E] to-[#C8932E] text-[#061329] font-bold text-sm flex items-center justify-center gap-2 shadow-md disabled:opacity-60"
-            >
-              {authLoading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Cloud className="h-4 w-4" />
-              )}
-              <span>
-                {authLoading ? t(language, 'signingInWithGoogle') : t(language, 'continueWithGoogle')}
-              </span>
-            </button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                disabled={authLoading}
+                onClick={() => void onSignInGoogle()}
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-gradient-to-b from-[#FFE699] via-[#F4C65E] to-[#C8932E] text-[#061329] font-bold text-sm flex items-center justify-center gap-2 shadow-md disabled:opacity-60"
+              >
+                {authLoading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Cloud className="h-4 w-4" />
+                )}
+                <span>
+                  {authLoading ? t(language, 'signingInWithGoogle') : t(language, 'loginWithGoogle')}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                disabled={authLoading}
+                onClick={onOpenEmailLogin}
+                className="w-full min-h-[48px] px-4 rounded-2xl bg-[#101C30] hover:bg-[#162746] border border-[#D6A64B]/60 text-[#F8F7F3] font-bold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+              >
+                <Mail className="h-4 w-4 text-[#F4C65E]" />
+                <span>{t(language, 'emailLogin')}</span>
+              </button>
+            </div>
           </div>
         )}
       </section>
+
+      {authUser && (
+        <AppPasswordSetupCard
+          language={language}
+          user={authUser}
+          variant="adaptive"
+          onUserUpdated={onUserUpdated}
+        />
+      )}
 
       {statusFeedback && (
         <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-3.5 text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-300">

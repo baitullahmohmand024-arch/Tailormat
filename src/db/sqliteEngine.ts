@@ -9,9 +9,12 @@ const SQLITE_KEY = 'tailormate_main_db';
 let sqlModule: SqlJsStatic | null = null;
 let dbInstance: Database | null = null;
 let initPromise: Promise<Database> | null = null;
+let idbPromise: Promise<IDBDatabase> | null = null;
 
 function openIndexedDb(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
+  if (idbPromise) return idbPromise;
+
+  idbPromise = new Promise<IDBDatabase>((resolve, reject) => {
     const request = indexedDB.open(IDB_NAME, IDB_VERSION);
     request.onupgradeneeded = () => {
       const db = request.result;
@@ -22,9 +25,24 @@ function openIndexedDb(): Promise<IDBDatabase> {
         db.createObjectStore(STORE_PDF_BLOBS);
       }
     };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error('Failed to open local IndexedDB'));
+    request.onsuccess = () => {
+      const idb = request.result;
+      idb.onclose = () => {
+        idbPromise = null;
+      };
+      idb.onversionchange = () => {
+        idb.close();
+        idbPromise = null;
+      };
+      resolve(idb);
+    };
+    request.onerror = () => {
+      idbPromise = null;
+      reject(request.error ?? new Error('Failed to open local IndexedDB'));
+    };
   });
+
+  return idbPromise;
 }
 
 async function readBinaryFromIdb(storeName: string, key: string): Promise<Uint8Array | null> {
@@ -369,10 +387,28 @@ export async function getDatabase(): Promise<Database> {
   return initPromise;
 }
 
+let persistInFlight: Promise<void> | null = null;
+let persistPending = false;
+
 export async function persistDatabase(): Promise<void> {
   if (!dbInstance) return;
-  const binary = dbInstance.export();
-  await writeBinaryToIdb(STORE_SQLITE, SQLITE_KEY, binary);
+  if (persistInFlight) {
+    persistPending = true;
+    return persistInFlight;
+  }
+
+  persistInFlight = (async () => {
+    do {
+      persistPending = false;
+      if (!dbInstance) break;
+      const binary = dbInstance.export();
+      await writeBinaryToIdb(STORE_SQLITE, SQLITE_KEY, binary);
+    } while (persistPending);
+  })().finally(() => {
+    persistInFlight = null;
+  });
+
+  return persistInFlight;
 }
 
 export async function exportSqliteBytes(): Promise<Uint8Array> {

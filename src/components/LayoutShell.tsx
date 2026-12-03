@@ -217,7 +217,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
       {!hideNav && (
         <nav
           aria-label="Mobile bottom navigation"
-          className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B1424]/95 backdrop-blur-md border-t border-white/10 pb-safe"
+          className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B1424] border-t border-white/12 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.25)]"
         >
           <div className="grid grid-cols-5 items-center h-16 max-w-lg mx-auto px-1">
             {mobileNavItems.map((item) => {

@@ -13,6 +13,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { BrandMark } from '../components/BrandMark';
+import { AppPasswordSetupCard } from '../components/auth/AppPasswordSetupCard';
 import { isRtl, t } from '../i18n/translations';
 import { AuthUserIdentity } from '../services/firebaseAuthService';
 import { CloudInspectSummary, Language } from '../types/models';
@@ -22,6 +23,7 @@ interface CloudConnectScreenProps {
   user: AuthUserIdentity;
   summary: CloudInspectSummary | null;
   inspecting: boolean;
+  onUserUpdated?: (user: AuthUserIdentity) => void;
   onRefreshInspect: () => Promise<void>;
   onBackupLocalToCloud: () => Promise<void>;
   onRestoreCloudData: () => Promise<void>;
@@ -34,6 +36,7 @@ export const CloudConnectScreen: React.FC<CloudConnectScreenProps> = ({
   user,
   summary,
   inspecting,
+  onUserUpdated,
   onRefreshInspect,
   onBackupLocalToCloud,
   onRestoreCloudData,
@@ -114,6 +117,14 @@ export const CloudConnectScreen: React.FC<CloudConnectScreenProps> = ({
             <span>{t(language, 'accountStatusConnected')}</span>
           </span>
         </section>
+
+        {/* Optional App Password Setup for Email Login */}
+        <AppPasswordSetupCard
+          language={language}
+          user={user}
+          variant="dark"
+          onUserUpdated={onUserUpdated}
+        />
 
         {/* Local vs Cloud Comparison Cards */}
         {inspecting ? (

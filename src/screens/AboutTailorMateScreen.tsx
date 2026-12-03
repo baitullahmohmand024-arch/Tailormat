@@ -53,7 +53,7 @@ export const AboutTailorMateScreen: React.FC<AboutTailorMateScreenProps> = ({
       className="min-h-screen bg-[#061329] text-[#F8F7F3] flex flex-col pt-safe pb-safe"
     >
       {/* Top Bar */}
-      <header className="sticky top-0 z-20 bg-[#061329]/90 backdrop-blur-md border-b border-[#D6A64B]/20">
+      <header className="sticky top-0 z-20 bg-[#061329] border-b border-[#D6A64B]/20">
         <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <button

@@ -18,19 +18,20 @@ export const TailoringBackground: React.FC = () => {
       />
 
       {/* Right-Side Warm Golden Atelier Ambience & Shelves */}
-      <div className="absolute top-0 right-0 w-[56%] sm:w-[46%] h-[76%] opacity-40 overflow-hidden">
+      <div className="absolute top-0 right-0 w-[56%] sm:w-[46%] h-[76%] opacity-35 overflow-hidden">
         <img
           src={BUNDLED_IMAGES.setupFabric}
           alt=""
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-right blur-[3px] scale-110"
+          decoding="async"
+          className="w-full h-full object-cover object-right scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-l from-[#D6A64B]/22 via-[#061329]/72 to-[#061329]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#061329] via-transparent to-[#061329]/85" />
+        <div className="absolute inset-0 bg-gradient-to-l from-[#D6A64B]/20 via-[#061329]/78 to-[#061329]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#061329] via-[#061329]/25 to-[#061329]/90" />
       </div>
 
       {/* Subtle Framed Workshop Plaque on Right Studio Wall */}
-      <div className="flex absolute -right-4 sm:right-6 top-[22%] w-24 sm:w-32 h-32 sm:h-40 rounded-lg border border-[#D6A64B]/30 bg-[#0B1424]/65 backdrop-blur-[2px] flex-col items-center justify-center p-2 sm:p-3 opacity-35 sm:opacity-55 shadow-[0_0_24px_rgba(214,166,75,0.12)] rotate-[1.5deg]">
+      <div className="flex absolute -right-4 sm:right-6 top-[22%] w-24 sm:w-32 h-32 sm:h-40 rounded-lg border border-[#D6A64B]/30 bg-[#0B1424]/88 flex-col items-center justify-center p-2 sm:p-3 opacity-35 sm:opacity-55 shadow-lg rotate-[1.5deg]">
         <div className="w-full h-full border border-[#D6A64B]/25 rounded flex flex-col items-center justify-center text-center px-1.5 sm:px-2">
           <span className="font-display italic text-[10px] sm:text-xs text-[#F4C65E]/85 leading-snug">
             Tailoring
@@ -44,23 +45,18 @@ export const TailoringBackground: React.FC = () => {
       </div>
 
       {/* Left-Side Male Tailoring Mannequin in Navy Three-Piece Suit + Vertical Golden Measuring Tape */}
-      <div className="absolute -left-14 sm:-left-6 top-[4%] sm:top-[5%] w-[210px] sm:w-[300px] md:w-[345px] h-[60%] sm:h-[68%] opacity-92">
+      <div className="absolute -left-14 sm:-left-6 top-[4%] sm:top-[5%] w-[210px] sm:w-[300px] md:w-[345px] h-[60%] sm:h-[68%] opacity-90 overflow-hidden">
         <img
           src={BUNDLED_IMAGES.heroSuit}
           alt=""
           referrerPolicy="no-referrer"
+          decoding="async"
           className="w-full h-full object-cover object-[66%_6%] -scale-x-100 brightness-100 contrast-110 saturate-125"
-          style={{
-            maskImage:
-              'radial-gradient(ellipse 88% 92% at 44% 46%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.45) 74%, rgba(0,0,0,0) 96%)',
-            WebkitMaskImage:
-              'radial-gradient(ellipse 88% 92% at 44% 46%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.45) 74%, rgba(0,0,0,0) 96%)',
-          }}
         />
         {/* Vertical Golden Measuring Tape Draped Over Left Lapel */}
         <svg
           viewBox="0 0 64 340"
-          className="absolute left-[31%] sm:left-[34%] top-[16%] w-6 sm:w-7 h-[64%] drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] opacity-95"
+          className="absolute left-[31%] sm:left-[34%] top-[16%] w-6 sm:w-7 h-[64%] opacity-95"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
@@ -94,8 +90,9 @@ export const TailoringBackground: React.FC = () => {
           <circle cx="39" cy="321" r="1.4" fill="#0B1424" />
         </svg>
 
-        {/* Right-edge dark blend scrim so central typography always reads cleanly */}
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#061329]/28 to-[#061329]" />
+        {/* Smooth edge fade scrims replacing costly CSS mask-image */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#061329]/30 to-[#061329]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#061329] via-transparent to-[#061329]/55" />
       </div>
 
       {/* Bottom Rich Navy Tailoring Fabric Folds & Golden Measuring Tape */}
@@ -104,19 +101,20 @@ export const TailoringBackground: React.FC = () => {
           src={BUNDLED_IMAGES.setupFabric}
           alt=""
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-left-bottom opacity-60 brightness-90 saturate-125"
+          decoding="async"
+          className="w-full h-full object-cover object-left-bottom opacity-55 brightness-90 saturate-125"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, #061329 0%, rgba(6, 19, 41, 0.72) 38%, rgba(11, 20, 36, 0.72) 78%, rgba(6, 19, 41, 0.88) 100%)',
+              'linear-gradient(180deg, #061329 0%, rgba(6, 19, 41, 0.76) 38%, rgba(11, 20, 36, 0.76) 78%, rgba(6, 19, 41, 0.92) 100%)',
           }}
         />
         {/* Bottom-Left Luxury Navy Thread Spool with Gold Caps */}
         <svg
           viewBox="0 0 80 96"
-          className="hidden sm:block absolute left-3 bottom-14 w-14 h-16 opacity-85 drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)]"
+          className="hidden sm:block absolute left-3 bottom-14 w-14 h-16 opacity-85"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
@@ -164,11 +162,11 @@ export const TailoringBackground: React.FC = () => {
         </svg>
       </div>
 
-      {/* Top Subtle Center Ambient Glow Behind Brand Mark */}
+      {/* Top Subtle Center Ambient Glow Behind Brand Mark (pure gradient, zero blur filter) */}
       <div
-        className="absolute left-1/2 top-10 -translate-x-1/2 w-[340px] h-[220px] rounded-full opacity-30 blur-3xl"
+        className="absolute left-1/2 top-4 -translate-x-1/2 w-[380px] h-[240px] rounded-full opacity-30"
         style={{
-          background: 'radial-gradient(circle, rgba(244, 198, 94, 0.35) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(244, 198, 94, 0.28) 0%, transparent 68%)',
         }}
       />
     </div>

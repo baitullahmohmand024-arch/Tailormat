@@ -11,6 +11,7 @@ import {
   Info,
   Loader2,
   LogOut,
+  Mail,
   Moon,
   RefreshCw,
   Ruler,
@@ -42,6 +43,7 @@ interface SettingsScreenProps {
   onNavigate: (screen: ScreenName) => void;
   onToggleTheme: () => void;
   onSignInGoogle: () => Promise<void>;
+  onOpenEmailLogin: () => void;
   onToggleCloudSync: (enabled: boolean) => Promise<void>;
   onSyncNow: () => Promise<void>;
   onOpenRestoreCloud: () => Promise<void>;
@@ -59,6 +61,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   onNavigate,
   onToggleTheme,
   onSignInGoogle,
+  onOpenEmailLogin,
   onToggleCloudSync,
   onSyncNow,
   onOpenRestoreCloud,
@@ -285,7 +288,17 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 ) : (
                   <Cloud className="h-4 w-4" />
                 )}
-                <span>{t(lang, 'continueWithGoogle')}</span>
+                <span>{t(lang, 'loginWithGoogle')}</span>
+              </button>
+
+              <button
+                type="button"
+                disabled={authLoading}
+                onClick={onOpenEmailLogin}
+                className="min-h-[44px] px-4 rounded-2xl bg-[#101C30] text-[#F8F7F3] border border-[#D6A64B]/45 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 hover:border-[#F4C65E] transition-colors disabled:opacity-60"
+              >
+                <Mail className="h-4 w-4 text-[#F4C65E]" />
+                <span>{t(lang, 'emailLogin')}</span>
               </button>
 
               <button

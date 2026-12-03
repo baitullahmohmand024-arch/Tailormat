@@ -16,7 +16,7 @@ interface WelcomeScreenProps {
   onChangeLanguage: (lang: Language) => void;
   onContinue: () => void;
   onContinueWithGoogle: () => void;
-  onSignIn: () => void;
+  onOpenEmailLogin: () => void;
   onOpenAboutDeveloper: () => void;
   onOpenHowToUse: () => void;
   onOpenAboutTailorMate: () => void;
@@ -29,7 +29,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   onChangeLanguage,
   onContinue,
   onContinueWithGoogle,
-  onSignIn,
+  onOpenEmailLogin,
   onOpenAboutDeveloper,
   onOpenHowToUse,
   onOpenAboutTailorMate,
@@ -74,9 +74,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
           {/* 5. TailorMate Brand Name (Tailor white + Mate gold) & 6. Tagline */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
             <h1>
               <BrandWordmark language={language} size="xl" showTagline />
@@ -86,12 +86,12 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           {/* Subtle Golden Diamond-Center Divider */}
           <div className="my-2.5 flex items-center justify-center w-48 sm:w-56" aria-hidden="true">
             <span className="flex-1 h-px bg-gradient-to-r from-transparent to-[#D6A64B]/85" />
-            <span className="mx-2 h-2 w-2 rotate-45 bg-[#F4C65E] shadow-[0_0_8px_rgba(244,198,94,0.7)]" />
+            <span className="mx-2 h-2 w-2 rotate-45 bg-[#F4C65E]" />
             <span className="flex-1 h-px bg-gradient-to-l from-transparent to-[#D6A64B]/85" />
           </div>
 
           {/* 7. Your Complete Tailoring Business Assistant */}
-          <p className="font-display italic text-lg sm:text-xl text-[#F8F7F3] leading-snug max-w-xs sm:max-w-sm drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
+          <p className="font-display italic text-lg sm:text-xl text-[#F8F7F3] leading-snug max-w-xs sm:max-w-sm">
             {t(language, 'welcomeBrandDescLine1')}
             <br />
             {t(language, 'welcomeBrandDescLine2')}
@@ -110,7 +110,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             />
           </svg>
 
-          {/* 8. Four-Feature Glass Highlight Panel */}
+          {/* 8. Four-Feature Highlight Panel */}
           <div className="w-full mb-4">
             <FeatureHighlightPanel language={language} />
           </div>
@@ -118,7 +118,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           {/* 9. SMARTER TOOLS. BETTER BUSINESS. */}
           <div className="w-full flex items-center justify-center gap-2.5 sm:gap-3 px-2">
             <span className="flex-1 max-w-[36px] sm:max-w-[56px] h-px bg-gradient-to-r from-transparent to-[#F4C65E]/85" />
-            <p className="text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#F8F7F3] drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+            <p className="text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#F8F7F3]">
               {t(language, 'welcomeStatement')}
             </p>
             <span className="flex-1 max-w-[36px] sm:max-w-[56px] h-px bg-gradient-to-l from-transparent to-[#F4C65E]/85" />
@@ -131,7 +131,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             </svg>
             <svg
               viewBox="0 0 48 30"
-              className="w-9 h-6 shrink-0 drop-shadow-[0_0_8px_rgba(244,198,94,0.4)]"
+              className="w-9 h-6 shrink-0"
               fill="none"
             >
               <defs>
@@ -151,15 +151,15 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             </svg>
           </div>
 
-          {/* 11. Primary Get Started, Continue with Google, Sign In & Secondary Options */}
+          {/* 11. Primary Start, Login with Google, Email Login & Secondary Options */}
           <div className="w-full mt-1.5">
             <WelcomeActions
               language={language}
               googleLoading={googleLoading}
               googleError={googleError}
-              onGetStarted={onContinue}
-              onContinueWithGoogle={onContinueWithGoogle}
-              onSignIn={onSignIn}
+              onStart={onContinue}
+              onLoginWithGoogle={onContinueWithGoogle}
+              onEmailLogin={onOpenEmailLogin}
               onOpenAboutDeveloper={onOpenAboutDeveloper}
               onOpenHowToUse={onOpenHowToUse}
               onOpenAboutTailorMate={onOpenAboutTailorMate}

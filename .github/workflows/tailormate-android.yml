@@ -54,16 +54,24 @@ jobs:
         run: |
           mkdir -p "$HOME/.android"
           if [ -n "$ANDROID_DEBUG_KEYSTORE_BASE64" ]; then
-            echo "$ANDROID_DEBUG_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > android/app/debug.keystore
-            cp android/app/debug.keystore "$HOME/.android/debug.keystore"
-            echo "Restored consistent debug.keystore from ANDROID_DEBUG_KEYSTORE_BASE64 secret."
-            keytool -list -v -keystore android/app/debug.keystore -alias androiddebugkey -storepass android -keypass android | grep -E 'Alias name:|SHA1:|SHA256:' || true
+            CLEAN_B64=$(printf '%s' "$ANDROID_DEBUG_KEYSTORE_BASE64" | sed 's/~[[:space:]]*\$$//' | tr -d '[:space:]')
+            TMP_KS=$(mktemp)
+            if printf '%s' "$CLEAN_B64" | base64 -d > "$TMP_KS" 2>/dev/null && keytool -list -v -keystore "$TMP_KS" -alias androiddebugkey -storepass android -keypass android > /tmp/ks_info.txt 2>&1; then
+              mv "$TMP_KS" android/app/debug.keystore
+              cp android/app/debug.keystore "$HOME/.android/debug.keystore"
+              echo "Restored consistent debug.keystore from ANDROID_DEBUG_KEYSTORE_BASE64 secret."
+              grep -E 'Alias name:|SHA1:|SHA256:' /tmp/ks_info.txt || true
+            else
+              rm -f "$TMP_KS"
+              echo "::error::ANDROID_DEBUG_KEYSTORE_BASE64 is invalid or corrupted (check that you copied only the base64 string from MIIK... without extra text). Falling back to default runner debug.keystore."
+              cat /tmp/ks_info.txt 2>/dev/null || true
+            fi
           else
             echo "::warning::ANDROID_DEBUG_KEYSTORE_BASE64 secret is not set. Gradle will generate an ephemeral runner debug.keystore whose SHA-1/SHA-256 differs from Termux. Add your Termux debug.keystore as ANDROID_DEBUG_KEYSTORE_BASE64 or register this run's SHA-1/SHA-256 in Firebase Console."
           fi
 
           if [ ! -f "android/app/google-services.json" ] && [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
-            echo "$GOOGLE_SERVICES_JSON_BASE64" | tr -d '[:space:]' | base64 -d > android/app/google-services.json
+            printf '%s' "$GOOGLE_SERVICES_JSON_BASE64" | tr -d '[:space:]' | base64 -d > android/app/google-services.json
             echo "Restored android/app/google-services.json from GOOGLE_SERVICES_JSON_BASE64 secret."
           elif [ ! -f "android/app/google-services.json" ]; then
             echo "::warning::android/app/google-services.json is missing. Native Google Sign-In requires google-services.json downloaded from Firebase Console after adding SHA-1 & SHA-256."

@@ -12,11 +12,11 @@ export const FeatureHighlightPanel: React.FC<FeatureHighlightPanelProps> = ({ la
 
   return (
     <motion.section
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
       aria-label="TailorMate key features"
-      className="w-full rounded-2xl sm:rounded-3xl bg-[#0B1424]/78 backdrop-blur-md border border-[#F4C65E]/85 shadow-[0_0_28px_rgba(244,198,94,0.32),inset_0_1px_0_rgba(255,240,184,0.28)] overflow-hidden"
+      className="w-full rounded-2xl sm:rounded-3xl bg-[#0B1424]/92 border border-[#F4C65E]/80 shadow-[0_10px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,240,184,0.22)] overflow-hidden"
     >
       <div className="grid grid-cols-4 divide-x divide-white/20 rtl:divide-x-reverse">
         {/* 1. Customer Management (Solid Golden Users Icon) */}

@@ -22,12 +22,12 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ language, onFinish }
       onClick={onFinish}
       className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#061329] via-[#0B1424] to-[#061329] text-[#F8F7F3] flex flex-col items-center justify-between px-6 py-12 cursor-pointer select-none pt-safe pb-safe"
     >
-      {/* Subtle Studio Radial Lighting */}
+      {/* Subtle Studio Radial Lighting (pure radial gradient, no blur filter) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] rounded-full opacity-25 blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] rounded-full opacity-30"
         style={{
-          background: 'radial-gradient(circle, rgba(244, 198, 94, 0.38) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(244, 198, 94, 0.34) 0%, transparent 68%)',
         }}
       />
 

@@ -18,7 +18,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
       dir="ltr"
       role="group"
       aria-label="Language selector"
-      className={`inline-flex items-center rounded-full bg-[#061329]/80 backdrop-blur-md border border-[#D6A64B]/80 shadow-[0_0_16px_rgba(214,166,75,0.22)] ${
+      className={`inline-flex items-center rounded-full bg-[#061329]/94 border border-[#D6A64B]/80 shadow-md ${
         compact ? 'px-2.5 py-1' : 'px-3 py-1'
       }`}
     >

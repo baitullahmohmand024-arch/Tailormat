@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Globe, Store } from 'lucide-react';
 import { LayoutShell } from './components/LayoutShell';
 import { SyncStatusBadge } from './components/SyncStatusBadge';
+import { EmailAuthModal } from './components/auth/EmailAuthModal';
 import {
   getCloudAccountState,
   listPendingOutbox,
@@ -91,6 +92,8 @@ import {
 } from './services/cloudSyncService';
 import {
   AuthUserIdentity,
+  sendAppPasswordResetEmail,
+  signInWithEmailAndPasswordAccount,
   signInWithGoogleAccount,
   signOutGoogleAccount,
   subscribeToAuthChanges,
@@ -223,7 +226,10 @@ export default function App() {
   const [authError, setAuthError] = useState<string | null>(null);
   const [cloudSummary, setCloudSummary] = useState<CloudInspectSummary | null>(null);
   const [cloudInspecting, setCloudInspecting] = useState(false);
+  const [emailAuthModalOpen, setEmailAuthModalOpen] = useState(false);
+  const [emailAuthOrigin, setEmailAuthOrigin] = useState<'welcome' | 'settings' | 'account_sync'>('welcome');
   const syncInFlightRef = useRef(false);
+  const lastAutoSyncAtRef = useRef(0);
 
   const navigateTo = useCallback((next: ScreenName, resetStack = false) => {
     setScreen((prev) => {
@@ -355,6 +361,7 @@ export default function App() {
         return;
       }
 
+      lastAutoSyncAtRef.current = Date.now();
       syncInFlightRef.current = true;
       setIsSyncing(true);
       try {
@@ -368,17 +375,28 @@ export default function App() {
     [authUser, refreshData]
   );
 
-  // Subscribe to Firebase Auth changes & network connectivity
+  const triggerAutoSyncRef = useRef(triggerAutoSync);
+  const refreshCloudMetaRef = useRef(refreshCloudMeta);
   useEffect(() => {
+    triggerAutoSyncRef.current = triggerAutoSync;
+  }, [triggerAutoSync]);
+  useEffect(() => {
+    refreshCloudMetaRef.current = refreshCloudMeta;
+  }, [refreshCloudMeta]);
+
+  // Subscribe to Firebase Auth changes & network connectivity once database is ready
+  useEffect(() => {
+    if (!ready || dbError) return;
+
     const unsubscribe = subscribeToAuthChanges((fbUser) => {
       setAuthUser(fbUser);
-      if (fbUser && ready && !dbError) {
+      if (fbUser) {
         void (async () => {
           const acct = await getCloudAccountState();
           if (acct.uid === fbUser.uid && acct.cloudSyncEnabled && acct.initialBackupAuthorized) {
-            await triggerAutoSync(fbUser);
+            await triggerAutoSyncRef.current(fbUser);
           } else {
-            await refreshCloudMeta(fbUser.uid);
+            await refreshCloudMetaRef.current(fbUser.uid);
           }
         })();
       }
@@ -386,30 +404,31 @@ export default function App() {
 
     const handleOnline = () => {
       setIsOnline(true);
-      void triggerAutoSync();
+      void triggerAutoSyncRef.current();
     };
     const handleOffline = () => {
       setIsOnline(false);
     };
     const handleVisibility = () => {
       if (document.visibilityState === 'visible') {
-        void triggerAutoSync();
+        const now = Date.now();
+        if (now - lastAutoSyncAtRef.current >= 15000) {
+          void triggerAutoSyncRef.current();
+        }
       }
     };
 
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
-    window.addEventListener('focus', handleOnline);
     document.addEventListener('visibilitychange', handleVisibility);
 
     return () => {
       unsubscribe();
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
-      window.removeEventListener('focus', handleOnline);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, [ready, dbError, triggerAutoSync, refreshCloudMeta]);
+  }, [ready, dbError]);
 
   // Listen for live native SMS broadcasts and resync background updates on app resume
   useEffect(() => {
@@ -506,6 +525,50 @@ export default function App() {
     [navigateTo]
   );
 
+  const completeAuthenticatedSignIn = useCallback(
+    async (
+      user: AuthUserIdentity,
+      origin: 'welcome' | 'settings' | 'account_sync'
+    ) => {
+      setAuthUser(user);
+      const existingAcct = await getCloudAccountState();
+
+      if (
+        existingAcct.uid === user.uid &&
+        existingAcct.initialBackupAuthorized
+      ) {
+        const nextAcct = await saveCloudAccountState({
+          uid: user.uid,
+          email: user.email,
+          displayName: user.displayName,
+          photoUrl: user.photoUrl,
+          cloudSyncEnabled: true,
+          lastError: null,
+        });
+        setAccountState(nextAcct);
+        await triggerAutoSync(user);
+        const refreshedShop = await refreshData();
+        if (origin === 'welcome') {
+          navigateTo(refreshedShop.setupCompleted ? 'dashboard' : 'shop_setup', true);
+        }
+        return;
+      }
+
+      const pendingAcct = await saveCloudAccountState({
+        uid: user.uid,
+        email: user.email,
+        displayName: user.displayName,
+        photoUrl: user.photoUrl,
+        cloudSyncEnabled: false,
+        initialBackupAuthorized: false,
+        lastError: null,
+      });
+      setAccountState(pendingAcct);
+      await openCloudConnectForUser(user);
+    },
+    [navigateTo, openCloudConnectForUser, refreshData, triggerAutoSync]
+  );
+
   const handleStartGoogleAuth = useCallback(
     async (origin: 'welcome' | 'settings' | 'account_sync') => {
       setAuthError(null);
@@ -520,47 +583,54 @@ export default function App() {
           return;
         }
 
-        const user = outcome.user;
-        setAuthUser(user);
-        const existingAcct = await getCloudAccountState();
-
-        if (
-          existingAcct.uid === user.uid &&
-          existingAcct.initialBackupAuthorized
-        ) {
-          const nextAcct = await saveCloudAccountState({
-            uid: user.uid,
-            email: user.email,
-            displayName: user.displayName,
-            photoUrl: user.photoUrl,
-            cloudSyncEnabled: true,
-            lastError: null,
-          });
-          setAccountState(nextAcct);
-          await triggerAutoSync(user);
-          const refreshedShop = await refreshData();
-          if (origin === 'welcome') {
-            navigateTo(refreshedShop.setupCompleted ? 'dashboard' : 'shop_setup', true);
-          }
-          return;
-        }
-
-        const pendingAcct = await saveCloudAccountState({
-          uid: user.uid,
-          email: user.email,
-          displayName: user.displayName,
-          photoUrl: user.photoUrl,
-          cloudSyncEnabled: false,
-          initialBackupAuthorized: false,
-          lastError: null,
-        });
-        setAccountState(pendingAcct);
-        await openCloudConnectForUser(user);
+        await completeAuthenticatedSignIn(outcome.user, origin);
       } finally {
         setAuthLoading(false);
       }
     },
-    [navigateTo, openCloudConnectForUser, refreshData, triggerAutoSync]
+    [completeAuthenticatedSignIn]
+  );
+
+  const openEmailAuthModal = useCallback(
+    (origin: 'welcome' | 'settings' | 'account_sync') => {
+      setAuthError(null);
+      setEmailAuthOrigin(origin);
+      setEmailAuthModalOpen(true);
+    },
+    []
+  );
+
+  const handleSubmitEmailLogin = useCallback(
+    async (email: string, password: string): Promise<{ ok: boolean; error?: string }> => {
+      setAuthError(null);
+      setAuthLoading(true);
+      try {
+        const outcome = await signInWithEmailAndPasswordAccount(email, password);
+        if (outcome.status === 'error') {
+          return { ok: false, error: outcome.message };
+        }
+        if (outcome.status === 'cancelled') {
+          return { ok: false };
+        }
+        setEmailAuthModalOpen(false);
+        await completeAuthenticatedSignIn(outcome.user, emailAuthOrigin);
+        return { ok: true };
+      } finally {
+        setAuthLoading(false);
+      }
+    },
+    [completeAuthenticatedSignIn, emailAuthOrigin]
+  );
+
+  const handleSendPasswordReset = useCallback(
+    async (email: string): Promise<{ ok: boolean; error?: string }> => {
+      const res = await sendAppPasswordResetEmail(email);
+      if (res.status === 'success') {
+        return { ok: true };
+      }
+      return { ok: false, error: res.message };
+    },
+    []
   );
 
   const handleSignOutGoogle = useCallback(async () => {
@@ -1055,18 +1125,32 @@ export default function App() {
 
   if (screen === 'welcome') {
     return (
-      <WelcomeScreen
-        language={shop.language}
-        googleLoading={authLoading}
-        googleError={authError}
-        onChangeLanguage={(lang) => void handleSaveShopUpdates({ language: lang })}
-        onContinue={() => navigateTo('shop_setup')}
-        onContinueWithGoogle={() => void handleStartGoogleAuth('welcome')}
-        onSignIn={() => void handleStartGoogleAuth('welcome')}
-        onOpenAboutDeveloper={() => navigateTo('about_developer')}
-        onOpenHowToUse={() => navigateTo('how_to_use')}
-        onOpenAboutTailorMate={() => navigateTo('about_tailormate')}
-      />
+      <>
+        <WelcomeScreen
+          language={shop.language}
+          googleLoading={authLoading}
+          googleError={authError}
+          onChangeLanguage={(nextLang) => {
+            setShop((prev) => ({ ...prev, language: nextLang }));
+            void saveShopProfile({ language: nextLang }).catch(() => undefined);
+          }}
+          onContinue={() => navigateTo('shop_setup')}
+          onContinueWithGoogle={() => void handleStartGoogleAuth('welcome')}
+          onOpenEmailLogin={() => openEmailAuthModal('welcome')}
+          onOpenAboutDeveloper={() => navigateTo('about_developer')}
+          onOpenHowToUse={() => navigateTo('how_to_use')}
+          onOpenAboutTailorMate={() => navigateTo('about_tailormate')}
+        />
+        <EmailAuthModal
+          open={emailAuthModalOpen}
+          language={shop.language}
+          initialEmail={accountState.email || ''}
+          loading={authLoading}
+          onClose={() => setEmailAuthModalOpen(false)}
+          onSubmitLogin={handleSubmitEmailLogin}
+          onSendResetEmail={handleSendPasswordReset}
+        />
+      </>
     );
   }
 
@@ -1077,6 +1161,7 @@ export default function App() {
         user={authUser}
         summary={cloudSummary}
         inspecting={cloudInspecting}
+        onUserUpdated={setAuthUser}
         onRefreshInspect={async () => {
           setCloudInspecting(true);
           try {
@@ -1543,6 +1628,7 @@ export default function App() {
             void handleSaveShopUpdates({ theme: shop.theme === 'dark' ? 'light' : 'dark' })
           }
           onSignInGoogle={() => handleStartGoogleAuth('settings')}
+          onOpenEmailLogin={() => openEmailAuthModal('settings')}
           onToggleCloudSync={handleToggleCloudSync}
           onSyncNow={handleManualSyncNow}
           onOpenRestoreCloud={async () => {
@@ -1565,6 +1651,8 @@ export default function App() {
           authLoading={authLoading}
           authError={authError}
           onSignInGoogle={() => handleStartGoogleAuth('account_sync')}
+          onOpenEmailLogin={() => openEmailAuthModal('account_sync')}
+          onUserUpdated={setAuthUser}
           onToggleCloudSync={handleToggleCloudSync}
           onSyncNow={handleManualSyncNow}
           onOpenCloudConnect={async () => {
@@ -1727,6 +1815,16 @@ export default function App() {
           }}
         />
       )}
+
+      <EmailAuthModal
+        open={emailAuthModalOpen}
+        language={lang}
+        initialEmail={accountState.email || ''}
+        loading={authLoading}
+        onClose={() => setEmailAuthModalOpen(false)}
+        onSubmitLogin={handleSubmitEmailLogin}
+        onSendResetEmail={handleSendPasswordReset}
+      />
     </LayoutShell>
   );
 }
