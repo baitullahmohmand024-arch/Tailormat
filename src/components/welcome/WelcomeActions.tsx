@@ -1,14 +1,6 @@
 import React from 'react';
-import {
-  AlertCircle,
-  ArrowLeft,
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Loader2,
-  Mail,
-} from 'lucide-react';
-import { isRtl, t } from '../../i18n/translations';
+import { AlertCircle, Loader2, Mail } from 'lucide-react';
+import { t } from '../../i18n/translations';
 import { Language } from '../../types/models';
 
 interface WelcomeActionsProps {
@@ -23,7 +15,7 @@ interface WelcomeActionsProps {
   onOpenAboutTailorMate: () => void;
 }
 
-const GoogleMark: React.FC<{ className?: string }> = ({ className = 'h-4.5 w-4.5' }) => (
+const GoogleMark: React.FC<{ className?: string }> = ({ className = 'h-6 w-6' }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
     <path
       fill="#EA4335"
@@ -44,6 +36,12 @@ const GoogleMark: React.FC<{ className?: string }> = ({ className = 'h-4.5 w-4.5
   </svg>
 );
 
+const PlayTriangleIcon: React.FC<{ className?: string }> = ({ className = 'h-6 w-6' }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+    <path d="M6.5 4.8 C6.5 3.6 7.8 2.9 8.8 3.5 L19.6 10.7 C20.5 11.3 20.5 12.7 19.6 13.3 L8.8 20.5 C7.8 21.1 6.5 20.4 6.5 19.2 V4.8 Z" />
+  </svg>
+);
+
 export const WelcomeActions: React.FC<WelcomeActionsProps> = ({
   language,
   googleLoading = false,
@@ -55,98 +53,94 @@ export const WelcomeActions: React.FC<WelcomeActionsProps> = ({
   onOpenHowToUse,
   onOpenAboutTailorMate,
 }) => {
-  const rtl = isRtl(language);
-  const ForwardChevron = rtl ? ChevronLeft : ChevronRight;
-  const ForwardArrow = rtl ? ArrowLeft : ArrowRight;
-
   return (
-    <div className="w-full space-y-2.5">
+    <div className="w-full max-w-[490px] mx-auto space-y-3">
       {googleError && (
         <div
           role="alert"
-          className="rounded-xl bg-red-950/80 border border-red-400/35 px-3.5 py-2.5 flex items-start gap-2.5 text-xs text-red-100 text-start"
+          className="rounded-2xl bg-red-950/85 border border-red-400/40 px-4 py-3 flex items-start gap-2.5 text-xs text-red-100 text-start"
         >
           <AlertCircle className="h-4 w-4 text-red-300 shrink-0 mt-0.5" />
           <span className="leading-relaxed">{googleError}</span>
         </div>
       )}
 
-      {/* A. Primary — Start Without Account (Offline Local Mode) */}
+      {/* 1. START WITHOUT ACCOUNT — Gold Pill CTA */}
       <button
         type="button"
         onClick={onStart}
         disabled={googleLoading}
-        className="w-full min-h-[58px] px-4 py-3 rounded-xl bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] flex items-center justify-between gap-3 shadow-sm active:scale-[0.985] transition text-start disabled:opacity-60"
+        className="w-full min-h-[60px] sm:min-h-[64px] px-6 py-2.5 rounded-full bg-gradient-to-b from-[#F4D68C] via-[#DFB054] to-[#C28D30] hover:from-[#F8E0A2] hover:via-[#E5BA64] hover:to-[#CC9839] border border-[#FDECC0]/70 text-[#0B1424] shadow-[0_10px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,250,232,0.65)] active:scale-[0.985] transition flex items-center justify-center disabled:opacity-60"
       >
-        <div className="min-w-0">
-          <div className="font-semibold text-[15px] tracking-tight leading-snug">
-            {t(language, 'startApp')}
-          </div>
-          <div className="text-[11.5px] font-medium text-[#0B1424]/75 leading-snug mt-0.5 truncate">
-            {t(language, 'welcomeStartSub')}
+        <div className="w-full max-w-[270px] flex items-center gap-4 text-start">
+          <span className="w-7 flex items-center justify-center shrink-0 text-[#0B1424]">
+            <PlayTriangleIcon className="h-5 w-5 sm:h-6 sm:w-6 rtl:rotate-180" />
+          </span>
+          <div className="min-w-0">
+            <div className="font-bold text-[15.5px] sm:text-[17px] leading-tight tracking-tight text-[#0B1424]">
+              {t(language, 'startApp')}
+            </div>
+            <div className="text-[12px] sm:text-[12.5px] font-medium leading-tight mt-0.5 text-[#0B1424]/80 truncate">
+              {t(language, 'welcomeStartSub')}
+            </div>
           </div>
         </div>
-        <span className="h-8 w-8 rounded-lg bg-[#0B1424]/12 flex items-center justify-center shrink-0">
-          <ForwardArrow className="h-4 w-4 stroke-[2.25]" />
-        </span>
       </button>
 
-      {/* B. Secondary — Continue with Google (Cloud Backup & Sync, Requires Internet) */}
+      {/* 2. CONTINUE WITH GOOGLE — Clean White Pill CTA */}
       <button
         type="button"
         onClick={onLoginWithGoogle}
         disabled={googleLoading}
-        className="w-full min-h-[56px] px-4 py-2.5 rounded-xl bg-[#F8F7F3] hover:bg-white text-[#0B1424] border border-white/20 flex items-center justify-between gap-3 active:scale-[0.985] transition text-start disabled:opacity-70"
+        className="w-full min-h-[58px] sm:min-h-[62px] px-6 py-2.5 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#EBEEF2] hover:from-[#FFFFFF] hover:to-[#F6F7F9] border border-white/85 text-[#0B1424] shadow-[0_8px_24px_rgba(0,0,0,0.38)] active:scale-[0.985] transition flex items-center justify-center disabled:opacity-70"
       >
-        <div className="flex items-center gap-3 min-w-0">
-          <span className="h-8 w-8 rounded-lg bg-white border border-[#0B1424]/10 flex items-center justify-center shrink-0">
+        <div className="w-full max-w-[270px] flex items-center gap-4 text-start">
+          <span className="w-7 flex items-center justify-center shrink-0">
             {googleLoading ? (
-              <Loader2 className="h-4 w-4 text-[#0B1424] animate-spin" />
+              <Loader2 className="h-5 w-5 text-[#0B1424] animate-spin" />
             ) : (
-              <GoogleMark className="h-4.5 w-4.5" />
+              <GoogleMark className="h-6 w-6" />
             )}
           </span>
           <div className="min-w-0">
-            <div className="font-semibold text-[14.5px] text-[#0B1424] leading-snug">
+            <div className="font-bold text-[15.5px] sm:text-[17px] leading-tight tracking-tight text-[#0B1424]">
               {googleLoading ? t(language, 'signingInWithGoogle') : t(language, 'loginWithGoogle')}
             </div>
-            <div className="text-[11.5px] text-[#4B5565] leading-snug mt-0.5 truncate">
+            <div className="text-[12px] sm:text-[12.5px] font-medium leading-tight mt-0.5 text-[#3B4657] truncate">
               {t(language, 'welcomeGoogleSub')}
             </div>
           </div>
         </div>
-        <ForwardChevron className="h-4 w-4 text-[#0B1424]/55 shrink-0" />
       </button>
 
-      {/* C. Tertiary — Sign in with Email (Existing Accounts with Linked App Password) */}
+      {/* 3. SIGN IN WITH EMAIL — Dark Navy Gold-Outlined Pill CTA */}
       <button
         type="button"
         onClick={onEmailLogin}
         disabled={googleLoading}
-        className="w-full min-h-[56px] px-4 py-2.5 rounded-xl bg-[#17263B] hover:bg-[#1D2F49] border border-white/12 hover:border-[#D6A64B]/45 text-[#F8F7F3] flex items-center justify-between gap-3 active:scale-[0.985] transition text-start disabled:opacity-60"
+        className="w-full min-h-[58px] sm:min-h-[62px] px-6 py-2.5 rounded-full bg-[#091323]/92 hover:bg-[#101C30] border-[1.5px] border-[#D6A64B] hover:border-[#E0B55E] text-[#F8F7F3] shadow-[0_8px_22px_rgba(0,0,0,0.36)] active:scale-[0.985] transition flex items-center justify-center disabled:opacity-60"
       >
-        <div className="flex items-center gap-3 min-w-0">
-          <span className="h-8 w-8 rounded-lg bg-[#0B1424]/55 border border-white/10 flex items-center justify-center shrink-0">
-            <Mail className="h-4 w-4 text-[#D6A64B]" />
+        <div className="w-full max-w-[270px] flex items-center gap-4 text-start">
+          <span className="w-7 flex items-center justify-center shrink-0">
+            <Mail className="h-5.5 w-5.5 text-[#E0B55E] stroke-[1.9]" />
           </span>
           <div className="min-w-0">
-            <div className="font-semibold text-[14.5px] text-[#F8F7F3] leading-snug">
+            <div className="font-semibold text-[15.5px] sm:text-[17px] leading-tight tracking-tight text-[#F8F7F3]">
               {t(language, 'emailLogin')}
             </div>
-            <div className="text-[11.5px] text-[#9BA8BA] leading-snug mt-0.5 truncate">
+            <div className="text-[12px] sm:text-[12.5px] leading-tight mt-0.5 text-[#9BA8BA] truncate">
               {t(language, 'welcomeEmailLoginSub')}
             </div>
           </div>
         </div>
-        <ForwardChevron className="h-4 w-4 text-[#9BA8BA] shrink-0" />
       </button>
 
-      {/* Quiet Secondary Links */}
-      <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 text-xs text-[#9BA8BA]">
+      {/* Subtle Secondary Navigation Links preserving existing info screens */}
+      <div className="pt-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[11px] text-[#9BA8BA]/85">
         <button
           type="button"
           onClick={onOpenAboutTailorMate}
-          className="min-h-[36px] px-1.5 hover:text-[#F8F7F3] transition-colors whitespace-nowrap"
+          className="min-h-[30px] px-1.5 hover:text-[#E0B55E] transition-colors whitespace-nowrap"
         >
           {t(language, 'aboutTailorMate')}
         </button>
@@ -156,7 +150,7 @@ export const WelcomeActions: React.FC<WelcomeActionsProps> = ({
         <button
           type="button"
           onClick={onOpenHowToUse}
-          className="min-h-[36px] px-1.5 hover:text-[#F8F7F3] transition-colors whitespace-nowrap"
+          className="min-h-[30px] px-1.5 hover:text-[#E0B55E] transition-colors whitespace-nowrap"
         >
           {t(language, 'howToUse')}
         </button>
@@ -166,7 +160,7 @@ export const WelcomeActions: React.FC<WelcomeActionsProps> = ({
         <button
           type="button"
           onClick={onOpenAboutDeveloper}
-          className="min-h-[36px] px-1.5 hover:text-[#F8F7F3] transition-colors whitespace-nowrap"
+          className="min-h-[30px] px-1.5 hover:text-[#E0B55E] transition-colors whitespace-nowrap"
         >
           {t(language, 'aboutDeveloper')}
         </button>
