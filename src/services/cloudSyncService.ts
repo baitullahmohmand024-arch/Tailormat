@@ -182,7 +182,13 @@ async function upsertShopToCloud(
       pdfTagline: clampStr(shop.pdfTagline || 'Premium Tailoring Service', 200),
       language: shop.language === 'ur' ? 'ur' : 'en',
       defaultUnit: shop.defaultUnit === 'cm' ? 'cm' : 'in',
-      theme: shop.theme === 'dark' ? 'dark' : 'light',
+      theme:
+        shop.theme === 'dark' ||
+        (shop.theme === 'system' &&
+          typeof window !== 'undefined' &&
+          window.matchMedia?.('(prefers-color-scheme: dark)').matches)
+          ? 'dark'
+          : 'light',
       setupCompleted: Boolean(shop.setupCompleted),
       syncVersion: positiveInt(shop.syncVersion, 1),
       updatedByDevice: clampStr(shop.updatedByDevice || deviceId, 128),
@@ -378,7 +384,7 @@ async function fetchRemoteShopData(user: AuthUserIdentity): Promise<{
           pdfTagline: String(d.pdfTagline ?? 'Premium Tailoring Service'),
           language: d.language === 'ur' ? 'ur' : 'en',
           defaultUnit: d.defaultUnit === 'cm' ? 'cm' : 'in',
-          theme: d.theme === 'dark' ? 'dark' : 'light',
+          theme: d.theme === 'dark' || d.theme === 'system' ? d.theme : 'light',
           setupCompleted: Boolean(d.setupCompleted),
           createdAt: String(d.createdAt ?? new Date().toISOString()),
           updatedAt: String(d.updatedAt ?? new Date().toISOString()),

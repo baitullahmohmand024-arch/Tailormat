@@ -1,6 +1,6 @@
 export type Language = 'en' | 'ur';
 export type MeasurementUnit = 'in' | 'cm';
-export type ThemeMode = 'light' | 'dark';
+export type ThemeMode = 'system' | 'light' | 'dark';
 export type Gender = 'male' | 'female';
 export type GarmentCategory = 'men' | 'women';
 
@@ -48,7 +48,9 @@ export type ScreenName =
   | 'sms_history'
   | 'about_developer'
   | 'how_to_use'
-  | 'about_tailormate';
+  | 'about_tailormate'
+  | 'privacy_policy'
+  | 'tech_stack';
 
 export interface ShopProfile {
   id: number;

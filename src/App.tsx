@@ -67,6 +67,7 @@ import { MeasurementHistoryScreen } from './screens/MeasurementHistoryScreen';
 import { MeasurementPreviewScreen } from './screens/MeasurementPreviewScreen';
 import { PdfGalleryScreen } from './screens/PdfGalleryScreen';
 import { PdfPreviewScreen } from './screens/PdfPreviewScreen';
+import { PrivacyPolicyScreen, PrivacyTab } from './screens/PrivacyPolicyScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { ShopProfileScreen } from './screens/ShopProfileScreen';
 import { ShopSetupScreen } from './screens/ShopSetupScreen';
@@ -74,6 +75,7 @@ import { SplashScreen } from './screens/SplashScreen';
 import { SmsCenterScreen } from './screens/SmsCenterScreen';
 import { SmsHistoryScreen } from './screens/SmsHistoryScreen';
 import { SmsScheduleScreen } from './screens/SmsScheduleScreen';
+import { TechStackScreen } from './screens/TechStackScreen';
 import { UnitScreen } from './screens/UnitScreen';
 import { WelcomeScreen } from './screens/WelcomeScreen';
 import {
@@ -98,7 +100,6 @@ import {
   signOutGoogleAccount,
   subscribeToAuthChanges,
 } from './services/firebaseAuthService';
-import { testConnection } from './services/firebaseClient';
 import { buildPdfFileName, generateMeasurementPdfBytes } from './services/pdfGenerator';
 import { isAndroidNativeRuntime, TailorSms } from './services/tailorSmsPlugin';
 import {
@@ -177,6 +178,16 @@ export default function App() {
   const [activePdfFileName, setActivePdfFileName] = useState('');
   const [activePdfId, setActivePdfId] = useState<string | null>(null);
   const [pdfStatusMessage, setPdfStatusMessage] = useState<string | null>(null);
+
+  // Settings Sub-view & Accessibility Preferences
+  const [privacyTab, setPrivacyTab] = useState<PrivacyTab>('policy');
+  const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('tailormate_reduced_motion') === '1';
+    } catch {
+      return false;
+    }
+  });
 
   // SMS Center State
   const [smsTemplates, setSmsTemplates] = useState<SmsTemplate[]>([]);
@@ -337,7 +348,6 @@ export default function App() {
         await ensureTemplatesSeeded();
         await refreshData('', 'all', '');
         await refreshNativeSmsEnvironment();
-        void testConnection();
         setReady(true);
       } catch (err) {
         setDbError(err instanceof Error ? err.message : 'Failed to initialize offline SQLite database.');
@@ -467,12 +477,52 @@ export default function App() {
     };
   }, [ready, dbError, refreshSmsData, refreshNativeSmsEnvironment]);
 
-  // Keep HTML theme class & RTL direction synced
+  // Keep HTML theme class (System / Light / Dark), localStorage cache & RTL direction synced
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', shop.theme === 'dark');
     document.documentElement.dir = isRtl(shop.language) ? 'rtl' : 'ltr';
     document.documentElement.lang = shop.language;
+
+    try {
+      window.localStorage.setItem('tailormate_theme', shop.theme);
+    } catch {
+      // Ignore storage quota / privacy mode errors
+    }
+
+    const mediaQuery =
+      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-color-scheme: dark)')
+        : null;
+
+    const applyTheme = () => {
+      const isDark =
+        shop.theme === 'dark' ||
+        (shop.theme === 'system' && Boolean(mediaQuery?.matches));
+      document.documentElement.classList.toggle('dark', isDark);
+    };
+
+    applyTheme();
+
+    if (shop.theme === 'system' && mediaQuery) {
+      const handleChange = () => applyTheme();
+      if (typeof mediaQuery.addEventListener === 'function') {
+        mediaQuery.addEventListener('change', handleChange);
+        return () => mediaQuery.removeEventListener('change', handleChange);
+      }
+      mediaQuery.addListener(handleChange);
+      return () => mediaQuery.removeListener(handleChange);
+    }
+    return undefined;
   }, [shop.theme, shop.language]);
+
+  // Persist and apply real Reduced Motion preference
+  useEffect(() => {
+    document.documentElement.classList.toggle('tm-reduce-motion', reducedMotion);
+    try {
+      window.localStorage.setItem('tailormate_reduced_motion', reducedMotion ? '1' : '0');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [reducedMotion]);
 
   // Instant SQLite search refresh when customer search or filter changes
   useEffect(() => {
@@ -1490,6 +1540,8 @@ export default function App() {
     about_developer: t(lang, 'aboutDeveloper'),
     how_to_use: t(lang, 'howToUse'),
     about_tailormate: t(lang, 'aboutTailorMate'),
+    privacy_policy: lang === 'ur' ? 'رازداری اور سیکیورٹی' : 'Privacy & Security',
+    tech_stack: lang === 'ur' ? 'ٹیکنالوجی اسٹیک' : 'Built With Technology',
   };
 
   const isDashboard = screen === 'dashboard';
@@ -1513,8 +1565,9 @@ export default function App() {
         }
         navigateTo(next);
       }}
+      hideTopBar={screen === 'settings'}
       syncBadge={
-        authUser || pendingSyncCount > 0 || syncConflicts.length > 0 ? (
+        screen !== 'settings' && (authUser || pendingSyncCount > 0 || syncConflicts.length > 0) ? (
           <SyncStatusBadge
             language={lang}
             phase={syncPhase}
@@ -1735,24 +1788,26 @@ export default function App() {
           accountState={accountState}
           syncPhase={syncPhase}
           pendingCount={pendingSyncCount}
-          conflictCount={syncConflicts.length}
           authLoading={authLoading}
+          reducedMotion={reducedMotion}
           onNavigate={(next) => navigateTo(next)}
-          onToggleTheme={() =>
-            void handleSaveShopUpdates({ theme: shop.theme === 'dark' ? 'light' : 'dark' })
-          }
+          onOpenPrivacy={(tab) => {
+            setPrivacyTab(tab);
+            navigateTo('privacy_policy');
+          }}
+          onSelectTheme={(mode) => void handleSaveShopUpdates({ theme: mode })}
+          onToggleReducedMotion={setReducedMotion}
           onSignInGoogle={() => handleStartGoogleAuth('settings')}
           onOpenEmailLogin={() => openEmailAuthModal('settings')}
-          onToggleCloudSync={handleToggleCloudSync}
-          onSyncNow={handleManualSyncNow}
-          onOpenRestoreCloud={async () => {
-            if (authUser) {
-              await openCloudConnectForUser(authUser);
-            }
-          }}
           onSignOut={handleSignOutGoogle}
         />
       )}
+
+      {screen === 'privacy_policy' && (
+        <PrivacyPolicyScreen key={privacyTab} language={lang} initialTab={privacyTab} />
+      )}
+
+      {screen === 'tech_stack' && <TechStackScreen language={lang} />}
 
       {screen === 'account_sync' && (
         <AccountSyncScreen

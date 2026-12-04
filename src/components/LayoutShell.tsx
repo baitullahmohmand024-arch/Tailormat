@@ -24,6 +24,7 @@ interface LayoutShellProps {
   rightAction?: React.ReactNode;
   syncBadge?: React.ReactNode;
   hideNav?: boolean;
+  hideTopBar?: boolean;
   children: React.ReactNode;
 }
 
@@ -38,6 +39,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
   rightAction,
   syncBadge,
   hideNav = false,
+  hideTopBar = false,
   children,
 }) => {
   const lang: Language = shop.language;
@@ -102,6 +104,11 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
         'language_selection',
         'unit_selection',
         'backup_restore',
+        'privacy_policy',
+        'tech_stack',
+        'about_tailormate',
+        'about_developer',
+        'how_to_use',
       ],
     },
   ];
@@ -183,48 +190,54 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top App Bar */}
-        <header className="sticky top-0 z-30 bg-[#0B1424] text-[#F8F7F3] border-b border-white/10 pt-safe">
-          <div className="max-w-6xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              {showBack && onBack ? (
-                <button
-                  type="button"
-                  onClick={onBack}
-                  className="min-h-[40px] min-w-[40px] -ms-1.5 flex items-center justify-center rounded-lg text-[#F8F7F3] hover:bg-white/8 transition-colors shrink-0"
-                  aria-label={t(lang, 'back')}
-                >
-                  <BackIcon className="h-5 w-5" />
-                </button>
-              ) : (
-                <div className="lg:hidden shrink-0">
-                  <BrandMark size={28} />
-                </div>
-              )}
-
-              <div className="min-w-0">
-                <h1 className="font-display text-base sm:text-lg font-semibold text-[#F8F7F3] truncate leading-tight tracking-tight">
-                  {title}
-                </h1>
-                {subtitle && (
-                  <p className="text-[11px] text-[#9BA8BA] truncate leading-tight">{subtitle}</p>
+        {!hideTopBar && (
+          <header className="sticky top-0 z-30 bg-[#0B1424] text-[#F8F7F3] border-b border-white/10 pt-safe">
+            <div className="max-w-6xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                {showBack && onBack ? (
+                  <button
+                    type="button"
+                    onClick={onBack}
+                    className="min-h-[40px] min-w-[40px] -ms-1.5 flex items-center justify-center rounded-lg text-[#F8F7F3] hover:bg-white/8 transition-colors shrink-0"
+                    aria-label={t(lang, 'back')}
+                  >
+                    <BackIcon className="h-5 w-5" />
+                  </button>
+                ) : (
+                  <div className="lg:hidden shrink-0">
+                    <BrandMark size={28} />
+                  </div>
                 )}
-              </div>
-            </div>
 
-            {syncBadge || rightAction ? (
-              <div className="shrink-0 flex items-center gap-2">
-                {syncBadge}
-                {rightAction}
+                <div className="min-w-0">
+                  <h1 className="font-display text-base sm:text-lg font-semibold text-[#F8F7F3] truncate leading-tight tracking-tight">
+                    {title}
+                  </h1>
+                  {subtitle && (
+                    <p className="text-[11px] text-[#9BA8BA] truncate leading-tight">{subtitle}</p>
+                  )}
+                </div>
               </div>
-            ) : null}
-          </div>
-        </header>
+
+              {syncBadge || rightAction ? (
+                <div className="shrink-0 flex items-center gap-2">
+                  {syncBadge}
+                  {rightAction}
+                </div>
+              ) : null}
+            </div>
+          </header>
+        )}
 
         {/* Scrollable Content */}
         <main
-          className={`flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:px-6 sm:py-6 ${
-            !hideNav ? 'pb-24 lg:pb-10' : 'pb-10'
-          }`}
+          className={
+            hideTopBar
+              ? `flex-1 w-full ${!hideNav ? 'pb-20 lg:pb-8' : 'pb-8'}`
+              : `flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:px-6 sm:py-6 ${
+                  !hideNav ? 'pb-24 lg:pb-10' : 'pb-10'
+                }`
+          }
         >
           <div key={currentScreen} className="tm-screen-enter">
             {children}

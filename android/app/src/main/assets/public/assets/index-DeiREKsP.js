@@ -11765,6 +11765,28 @@ var ArrowRight = createLucideIcon("arrow-right", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Atom = createLucideIcon("atom", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "1",
+		key: "41hilf"
+	}],
+	["path", {
+		d: "M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z",
+		key: "1l2ple"
+	}],
+	["path", {
+		d: "M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z",
+		key: "1wam0m"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Ban = createLucideIcon("ban", [["path", {
 	d: "M4.929 4.929 19.07 19.071",
 	key: "196cmz"
@@ -12028,6 +12050,19 @@ var Clock = createLucideIcon("clock", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var CloudCheck = createLucideIcon("cloud-check", [["path", {
+	d: "m17 15-5.5 5.5L9 18",
+	key: "15q87x"
+}], ["path", {
+	d: "M5 17.743A7 7 0 1 1 15.71 10h1.79a4.5 4.5 0 0 1 1.5 8.742",
+	key: "9ho6ki"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var CloudDownload = createLucideIcon("cloud-download", [
 	["path", {
 		d: "M12 13v8l-4-4",
@@ -12098,6 +12133,26 @@ var Cloud = createLucideIcon("cloud", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var CodeXml = createLucideIcon("code-xml", [
+	["path", {
+		d: "m18 16 4-4-4-4",
+		key: "1inbqp"
+	}],
+	["path", {
+		d: "m6 8-4 4 4 4",
+		key: "15zrgr"
+	}],
+	["path", {
+		d: "m14.5 4-5 16",
+		key: "e7oirm"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var DatabaseBackup = createLucideIcon("database-backup", [
 	["ellipse", {
 		cx: "12",
@@ -12125,6 +12180,29 @@ var DatabaseBackup = createLucideIcon("database-backup", [
 	["path", {
 		d: "M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16",
 		key: "1f4ei9"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Database = createLucideIcon("database", [
+	["ellipse", {
+		cx: "12",
+		cy: "5",
+		rx: "9",
+		ry: "3",
+		key: "msslwz"
+	}],
+	["path", {
+		d: "M3 5V19A9 3 0 0 0 21 19V5",
+		key: "1wlel7"
+	}],
+	["path", {
+		d: "M3 12A9 3 0 0 0 21 12",
+		key: "mv7ke4"
 	}]
 ]);
 /**
@@ -12220,6 +12298,16 @@ var FileText = createLucideIcon("file-text", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Flame = createLucideIcon("flame", [["path", {
+	d: "M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4",
+	key: "1slcih"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var FolderKanban = createLucideIcon("folder-kanban", [
 	["path", {
 		d: "M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z",
@@ -12282,38 +12370,6 @@ var Globe = createLucideIcon("globe", [
 	["path", {
 		d: "M2 12h20",
 		key: "9i4pu4"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var HardDriveUpload = createLucideIcon("hard-drive-upload", [
-	["path", {
-		d: "m16 6-4-4-4 4",
-		key: "13yo43"
-	}],
-	["path", {
-		d: "M12 2v8",
-		key: "1q4o3n"
-	}],
-	["rect", {
-		width: "20",
-		height: "8",
-		x: "2",
-		y: "14",
-		rx: "2",
-		key: "w68u3i"
-	}],
-	["path", {
-		d: "M6 18h.01",
-		key: "uhywen"
-	}],
-	["path", {
-		d: "M10 18h.01",
-		key: "h775k"
 	}]
 ]);
 /**
@@ -12423,6 +12479,24 @@ var LoaderCircle = createLucideIcon("loader-circle", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Lock = createLucideIcon("lock", [["rect", {
+	width: "18",
+	height: "11",
+	x: "3",
+	y: "11",
+	rx: "2",
+	ry: "2",
+	key: "1w4ew1"
+}], ["path", {
+	d: "M7 11V7a5 5 0 0 1 10 0v4",
+	key: "fwvmzm"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var LogOut = createLucideIcon("log-out", [
 	["path", {
 		d: "m16 17 5-5-5-5",
@@ -12505,10 +12579,80 @@ var MessageSquare = createLucideIcon("message-square", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Monitor = createLucideIcon("monitor", [
+	["rect", {
+		width: "20",
+		height: "14",
+		x: "2",
+		y: "3",
+		rx: "2",
+		key: "48i651"
+	}],
+	["line", {
+		x1: "8",
+		x2: "16",
+		y1: "21",
+		y2: "21",
+		key: "1svkeh"
+	}],
+	["line", {
+		x1: "12",
+		x2: "12",
+		y1: "17",
+		y2: "21",
+		key: "vw1qmm"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Moon = createLucideIcon("moon", [["path", {
 	d: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401",
 	key: "kfwtm"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Palette = createLucideIcon("palette", [
+	["path", {
+		d: "M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z",
+		key: "e79jfc"
+	}],
+	["circle", {
+		cx: "13.5",
+		cy: "6.5",
+		r: ".5",
+		fill: "currentColor",
+		key: "1okk4w"
+	}],
+	["circle", {
+		cx: "17.5",
+		cy: "10.5",
+		r: ".5",
+		fill: "currentColor",
+		key: "f64h9f"
+	}],
+	["circle", {
+		cx: "6.5",
+		cy: "12.5",
+		r: ".5",
+		fill: "currentColor",
+		key: "qy21gx"
+	}],
+	["circle", {
+		cx: "8.5",
+		cy: "7.5",
+		r: ".5",
+		fill: "currentColor",
+		key: "fotxhn"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -13118,12 +13262,58 @@ var Users = createLucideIcon("users", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var WifiOff = createLucideIcon("wifi-off", [
+	["path", {
+		d: "M12 20h.01",
+		key: "zekei9"
+	}],
+	["path", {
+		d: "M8.5 16.429a5 5 0 0 1 7 0",
+		key: "1bycff"
+	}],
+	["path", {
+		d: "M5 12.859a10 10 0 0 1 5.17-2.69",
+		key: "1dl1wf"
+	}],
+	["path", {
+		d: "M19 12.859a10 10 0 0 0-2.007-1.523",
+		key: "4k23kn"
+	}],
+	["path", {
+		d: "M2 8.82a15 15 0 0 1 4.177-2.643",
+		key: "1grhjp"
+	}],
+	["path", {
+		d: "M22 8.82a15 15 0 0 0-11.288-3.764",
+		key: "z3jwby"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var X$2 = createLucideIcon("x", [["path", {
 	d: "M18 6 6 18",
 	key: "1bl5f8"
 }], ["path", {
 	d: "m6 6 12 12",
 	key: "d8bk6v"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Zap = createLucideIcon("zap", [["path", {
+	d: "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",
+	key: "1xq2db"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -14178,7 +14368,7 @@ var BrandMark = ({ className = "", size = 64, withFrame = false }) => {
 	});
 };
 // src/components/LayoutShell.tsx
-var LayoutShell = ({ shop, currentScreen, title, subtitle, showBack = false, onBack, onNavigate, rightAction, syncBadge, hideNav = false, children }) => {
+var LayoutShell = ({ shop, currentScreen, title, subtitle, showBack = false, onBack, onNavigate, rightAction, syncBadge, hideNav = false, hideTopBar = false, children }) => {
 	const lang = shop.language;
 	const rtl = isRtl(lang);
 	const navItems = [
@@ -14242,7 +14432,12 @@ var LayoutShell = ({ shop, currentScreen, title, subtitle, showBack = false, onB
 				"shop_profile",
 				"language_selection",
 				"unit_selection",
-				"backup_restore"
+				"backup_restore",
+				"privacy_policy",
+				"tech_stack",
+				"about_tailormate",
+				"about_developer",
+				"how_to_use"
 			]
 		}
 	];
@@ -14320,7 +14515,7 @@ var LayoutShell = ({ shop, currentScreen, title, subtitle, showBack = false, onB
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex-1 flex flex-col min-w-0",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
+				children: [!hideTopBar && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
 					className: "sticky top-0 z-30 bg-[#0B1424] text-[#F8F7F3] border-b border-white/10 pt-safe",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "max-w-6xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-3",
@@ -14351,7 +14546,7 @@ var LayoutShell = ({ shop, currentScreen, title, subtitle, showBack = false, onB
 						}) : null]
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
-					className: `flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:px-6 sm:py-6 ${!hideNav ? "pb-24 lg:pb-10" : "pb-10"}`,
+					className: hideTopBar ? `flex-1 w-full ${!hideNav ? "pb-20 lg:pb-8" : "pb-8"}` : `flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:px-6 sm:py-6 ${!hideNav ? "pb-24 lg:pb-10" : "pb-10"}`,
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "tm-screen-enter",
 						children
@@ -18196,7 +18391,7 @@ async function getLocalSyncSnapshot() {
 			pdfTagline: String(sRow.pdf_tagline ?? "Premium Tailoring Service"),
 			language: sRow.language === "ur" ? "ur" : "en",
 			defaultUnit: sRow.default_unit === "cm" ? "cm" : "in",
-			theme: sRow.theme === "dark" ? "dark" : "light",
+			theme: sRow.theme === "dark" || sRow.theme === "system" ? sRow.theme : "light",
 			setupCompleted: Number(sRow.setup_completed) === 1,
 			createdAt: String(sRow.created_at),
 			updatedAt: String(sRow.updated_at),
@@ -18290,7 +18485,7 @@ async function applyCloudShopToLocal(cloudShop) {
 		cloudShop.pdfTagline || "Premium Tailoring Service",
 		cloudShop.language === "ur" ? "ur" : "en",
 		cloudShop.defaultUnit === "cm" ? "cm" : "in",
-		cloudShop.theme === "dark" ? "dark" : "light",
+		cloudShop.theme === "dark" || cloudShop.theme === "system" ? cloudShop.theme : "light",
 		cloudShop.setupCompleted ? 1 : 0,
 		cloudShop.cloudShopId || "default_shop",
 		cloudShop.syncVersion ?? 1,
@@ -19009,7 +19204,7 @@ async function getShopProfile() {
 		pdfTagline: String(row.pdf_tagline ?? "Premium Tailoring Service"),
 		language: row.language === "ur" ? "ur" : "en",
 		defaultUnit: row.default_unit === "cm" ? "cm" : "in",
-		theme: row.theme === "dark" ? "dark" : "light",
+		theme: row.theme === "dark" || row.theme === "system" ? row.theme : "light",
 		setupCompleted: Number(row.setup_completed) === 1,
 		createdAt: String(row.created_at),
 		updatedAt: String(row.updated_at),
@@ -19543,7 +19738,7 @@ async function restoreFromBackup(payload) {
 			sp.pdfTagline || "Premium Tailoring Service",
 			sp.language === "ur" ? "ur" : "en",
 			sp.defaultUnit === "cm" ? "cm" : "in",
-			sp.theme === "dark" ? "dark" : "light",
+			sp.theme === "dark" || sp.theme === "system" ? sp.theme : "light",
 			sp.setupCompleted ? 1 : 0,
 			sp.createdAt || (/* @__PURE__ */ new Date()).toISOString(),
 			(/* @__PURE__ */ new Date()).toISOString()
@@ -21322,7 +21517,7 @@ var ProviderId;
 	ProviderId["PHONE"] = "phone";
 })(ProviderId || (ProviderId = {}));
 // node_modules/@capacitor-firebase/authentication/dist/esm/index.js
-var FirebaseAuthentication = registerPlugin("FirebaseAuthentication", { web: () => __vitePreload(() => import("./web-DdPIQCUa.js").then((m) => new m.FirebaseAuthenticationWeb()), []) });
+var FirebaseAuthentication = registerPlugin("FirebaseAuthentication", { web: () => __vitePreload(() => import("./web-CKmI5Slo.js").then((m) => new m.FirebaseAuthenticationWeb()), []) });
 // node_modules/@firebase/util/dist/postinstall.mjs
 /**
 * @license
@@ -59054,6 +59249,32 @@ var __PRIVATE_AsyncQueueImpl = class {
 		}
 	}
 };
+/**
+* Initializes a new instance of {@link Firestore} with the provided settings.
+* Can only be called before any other function, including
+* {@link (getFirestore:1)}. If the custom settings are empty, this function is
+* equivalent to calling {@link (getFirestore:1)}.
+*
+* @param app - The {@link @firebase/app#FirebaseApp} with which the {@link Firestore} instance will
+* be associated.
+* @param settings - A settings object to configure the {@link Firestore} instance.
+* @param databaseId - The name of the database.
+* @returns A newly initialized {@link Firestore} instance.
+*/ function initializeFirestore(t, n, r) {
+	r || (r = $e);
+	const i = _getProvider(t, "firestore");
+	if (i.isInitialized(r)) {
+		const t = i.getImmediate({ identifier: r });
+		if (deepEqual(i.getOptions(r), n)) return t;
+		throw new e(ta.FAILED_PRECONDITION, "initializeFirestore() has already been called with different options. To avoid this error, call initializeFirestore() with the same options as when it was originally called, or call getFirestore() to return the already initialized instance.");
+	}
+	if (void 0 !== n.cacheSizeBytes && void 0 !== n.localCache) throw new e(ta.INVALID_ARGUMENT, "cache and cacheSizeBytes cannot be specified at the same time as cacheSizeBytes willbe deprecated. Instead, specify the cache size in the cache object");
+	if (void 0 !== n.cacheSizeBytes && -1 !== n.cacheSizeBytes && n.cacheSizeBytes < bt$1) throw new e(ta.INVALID_ARGUMENT, "cacheSizeBytes must be at least 1048576");
+	return n.host && isCloudWorkstation(n.host) && pingServer(n.host), i.initialize({
+		options: n,
+		instanceIdentifier: r
+	});
+}
 function getFirestore(e, t) {
 	const n = "object" == typeof e ? e : getApp(), r = "string" == typeof e ? e : t || $e, i = _getProvider(n, "firestore").getImmediate({ identifier: r });
 	if (!i._initialized) {
@@ -59747,17 +59968,6 @@ function __PRIVATE_parseDocumentIdValue(e$1, t, n) {
 	const t = ra(e.firestore, da);
 	return __PRIVATE_firestoreClientGetDocumentViaSnapshotListener(oa(t), e._key).then(((n) => __PRIVATE_convertToDocSnapshot(t, e, n)));
 }
-/**
-* Reads the document referred to by this `DocumentReference` from the server.
-* Returns an error if the network is not available.
-*
-* @returns A `Promise` that resolves with a `DocumentSnapshot` containing the
-* document contents.
-*/ function getDocFromServer(e) {
-	e = ra(e, aa);
-	const t = ra(e.firestore, da);
-	return __PRIVATE_firestoreClientGetDocumentViaSnapshotListener(oa(t), e._key, { source: "server" }).then(((n) => __PRIVATE_convertToDocSnapshot(t, e, n)));
-}
 function getDocs(e) {
 	e = ra(e, Query);
 	const t = ra(e.firestore, da), n = oa(t), r = new ua(t);
@@ -59923,7 +60133,13 @@ var firebaseConfig = {
 };
 // src/services/firebaseClient.ts
 var firebaseApp = initializeApp(firebaseConfig);
-var db = getFirestore(firebaseApp);
+var firestoreInstance;
+try {
+	firestoreInstance = initializeFirestore(firebaseApp, { experimentalAutoDetectLongPolling: true });
+} catch {
+	firestoreInstance = getFirestore(firebaseApp);
+}
+var db = firestoreInstance;
 var auth = getAuth(firebaseApp);
 firebaseConfig.projectId;
 firebaseConfig.firestoreDatabaseId;
@@ -59956,19 +60172,6 @@ function handleFirestoreError(error, operationType, path) {
 	};
 	console.error("Firestore Error: ", JSON.stringify(errInfo));
 	throw new Error(JSON.stringify(errInfo));
-}
-async function testConnection() {
-	if (typeof navigator !== "undefined" && !navigator.onLine) return false;
-	try {
-		await getDocFromServer(doc(db, "test", "connection"));
-		return true;
-	} catch (error) {
-		if (error instanceof Error && error.message.includes("the client is offline")) {
-			console.error("Please check your Firebase configuration.");
-			return false;
-		}
-		return true;
-	}
 }
 // src/services/firebaseAuthService.ts
 var googleProvider = new GoogleAuthProvider();
@@ -64519,387 +64722,965 @@ var PdfPreviewScreen = ({ shop, customer, record, unit, pdfBytes, fileName, isSa
 		]
 	});
 };
-// src/components/PWAInstallBanner.tsx
-function usePWAInstall() {
-	const [deferredPrompt, setDeferredPrompt] = (0, import_react.useState)(null);
-	const [isInstalled, setIsInstalled] = (0, import_react.useState)(false);
-	const [isIOS, setIsIOS] = (0, import_react.useState)(false);
-	(0, import_react.useEffect)(() => {
-		const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-		setIsInstalled(standalone);
-		const ua = window.navigator.userAgent.toLowerCase();
-		setIsIOS(/iphone|ipad|ipod/.test(ua));
-		const handleBeforeInstallPrompt = (e) => {
-			e.preventDefault();
-			setDeferredPrompt(e);
-		};
-		const handleAppInstalled = () => {
-			setIsInstalled(true);
-			setDeferredPrompt(null);
-		};
-		window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-		window.addEventListener("appinstalled", handleAppInstalled);
-		return () => {
-			window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-			window.removeEventListener("appinstalled", handleAppInstalled);
-		};
-	}, []);
-	const install = async () => {
-		if (!deferredPrompt) return false;
-		await deferredPrompt.prompt();
-		const { outcome } = await deferredPrompt.userChoice;
-		if (outcome === "accepted") {
-			setIsInstalled(true);
-			setDeferredPrompt(null);
-			return true;
+// src/screens/PrivacyPolicyScreen.tsx
+var PrivacyPolicyScreen = ({ language, initialTab = "policy" }) => {
+	const rtl = isRtl(language);
+	const ur = language === "ur";
+	const [activeTab, setActiveTab] = (0, import_react.useState)(initialTab);
+	const policySections = ur ? [
+		{
+			icon: Database,
+			title: "1. مقامی ڈیٹا اسٹوریج (آف لائن پہلے)",
+			body: "آپ کی دکان کی تفصیلات، گاہکوں کے نام، فون نمبر، پتے، لباس کے سانچے اور تمام پیمائش کے ریکارڈز بنیادی طور پر آپ کے اپنے موبائل میں مقامی SQLite (sql.js) ڈیٹا بیس میں محفوظ ہوتے ہیں، جو IndexedDB کے ذریعے برقرار رہتا ہے۔ اکاؤنٹ کے بغیر بھی تمام بنیادی خصوصیات آف لائن کام کرتی ہیں۔"
+		},
+		{
+			icon: KeyRound,
+			title: "2. گوگل اور ای میل تصدیق (اختیاری)",
+			body: "اگر آپ کلاؤڈ بیک اپ فعال کرنا چاہیں تو Firebase Authentication کے ذریعے گوگل اکاؤنٹ سے سائن ان کر سکتے ہیں۔ گوگل سائن ان کے بعد آپ اختیاری طور پر اسی ای میل کے ساتھ ایپ پاسورڈ منسلک کر سکتے ہیں تاکہ ای میل اور پاسورڈ سے بھی سائن ان ممکن ہو۔ ہم آپ کے اکاؤنٹ کی شناخت کے لیے صرف Firebase UID، نام، ای میل اور پروفائل تصویر (اگر گوگل فراہم کرے) استعمال کرتے ہیں۔"
+		},
+		{
+			icon: Cloud,
+			title: "3. کلاؤڈ بیک اپ اور سنک (Firebase Cloud Firestore)",
+			body: "جب آپ کا اکاؤنٹ منسلک ہو اور کلاؤڈ سنک کی اجازت ہو، تو آپ کی دکان کی پروفائل، گاہکوں کے ریکارڈز اور پیمائش کی تاریخ خودکار طریقے سے پسِ منظر میں آپ کے نجی Firebase Cloud Firestore اکاؤنٹ میں سنک ہوتی ہے۔ ہر ریکارڈ صرف آپ کی تصدیق شدہ Firebase UID کے تحت محفوظ ہوتا ہے۔"
+		},
+		{
+			icon: WifiOff,
+			title: "4. صرف مقامی رہنے والا ڈیٹا",
+			body: "تیار کردہ پی ڈی ایف فائلیں، آپ کی ڈیوائس پر تھیم (سسٹم/لائٹ/ڈارک) اور کم اینیمیشن کی ترجیحات، اور شیڈول/بھیجے گئے سم SMS کا مقامی ریکارڈ آپ کے فون تک محدود رہتا ہے۔"
+		},
+		{
+			icon: LogOut,
+			title: "5. سائن آؤٹ کرنے پر کیا ہوتا ہے؟",
+			body: "سائن آؤٹ کرنے سے صرف کلاؤڈ سنک رکتا ہے۔ آپ کے فون پر موجود مقامی گاہک، پیمائشیں، پی ڈی ایف اور دکان کا ڈیٹا حذف نہیں ہوتا۔"
+		},
+		{
+			icon: ShieldCheck,
+			title: "6. ڈیٹا شیئرنگ اور فروخت",
+			body: "TailorMate آپ کے گاہکوں یا پیمائشوں کا ڈیٹا تیسرے فریق کو فروخت یا اشتہارات کے لیے شیئر نہیں کرتا۔"
 		}
-		return false;
-	};
-	return {
-		isInstallable: Boolean(deferredPrompt),
-		isInstalled,
-		isIOS,
-		install
-	};
-}
-var PWAInstallButton = ({ compact = false }) => {
-	const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
-	const [showIosSheet, setShowIosSheet] = (0, import_react.useState)(false);
-	if (isInstalled) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "inline-flex items-center gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-400",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Installed for Offline Use" })]
-	});
-	if (isInstallable) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-		type: "button",
-		onClick: install,
-		className: `min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#D6A64B] text-[#0B1424] font-semibold hover:bg-[#E7C170] transition-colors whitespace-nowrap ${compact ? "px-3 py-2 text-xs" : "px-4 py-2.5 text-sm"}`,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Install Offline App" })]
-	});
-	if (isIOS) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-		type: "button",
-		onClick: () => setShowIosSheet(true),
-		className: "min-h-[44px] inline-flex items-center gap-2 rounded-xl border border-[#D6A64B]/50 px-3.5 py-2 text-xs font-semibold text-[#0B1424] dark:text-[#F8F7F3] hover:bg-[#D6A64B]/10 transition-colors",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Install on iOS" })]
-	}), showIosSheet && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-sm rounded-2xl bg-[#F8F7F3] dark:bg-[#101C30] p-6 shadow-xl",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					className: "text-base font-bold text-[#0B1424] dark:text-white",
-					children: "Install TailorMate"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-2 text-sm text-[#4B5565] dark:text-[#CBD2DC]",
-					children: "Tap the Share button in Safari, then choose Add to Home Screen for full offline access."
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					type: "button",
-					onClick: () => setShowIosSheet(false),
-					className: "mt-4 w-full min-h-[44px] rounded-xl bg-[#0B1424] text-white dark:bg-[#D6A64B] dark:text-[#0B1424] font-semibold text-sm",
-					children: "Done"
-				})
-			]
-		})
-	})] });
-	return null;
-};
-// src/screens/SettingsScreen.tsx
-var SettingsScreen = ({ shop, authUser, accountState, syncPhase, pendingCount, conflictCount, authLoading, onNavigate, onToggleTheme, onSignInGoogle, onOpenEmailLogin, onToggleCloudSync, onSyncNow, onOpenRestoreCloud, onSignOut }) => {
-	const lang = shop.language;
-	const Chevron = isRtl(lang) ? ChevronLeft : ChevronRight;
-	const [showApkGuide, setShowApkGuide] = (0, import_react.useState)(false);
-	const [confirmSignOut, setConfirmSignOut] = (0, import_react.useState)(false);
-	const menuRows = [
+	] : [
 		{
-			label: t$1(lang, "shopInfo"),
-			value: shop.shopName,
-			icon: Store,
-			screen: "shop_profile"
+			icon: Database,
+			title: "1. Local Customer & Measurement Storage",
+			body: "Your shop profile, customer contacts, notes, custom garment templates, and versioned measurement records are stored directly on your device in an offline SQLite (sql.js) database persisted through IndexedDB. Core studio features work without an internet connection or an account."
 		},
 		{
-			label: t$1(lang, "backupData"),
-			value: "JSON / SQLite",
-			icon: DatabaseBackup,
-			screen: "backup_restore"
+			icon: KeyRound,
+			title: "2. Optional Google & Email Authentication",
+			body: "If you choose to enable cloud backup, TailorMate uses Firebase Authentication with Google Sign-In. After connecting Google, you may optionally link an app password to sign in with that same email address and reset it via email. Only your Firebase UID, display name, email address, and Google profile photo URL are read to identify your account."
 		},
 		{
-			label: t$1(lang, "restoreData"),
-			icon: HardDriveUpload,
-			screen: "backup_restore"
+			icon: Cloud,
+			title: "3. Automatic Cloud Synchronization",
+			body: "When you sign in and cloud sync is active, changes to your shop details, customers, garment templates, and measurements are automatically queued locally and synced in the background to Firebase Cloud Firestore whenever internet is available. Records are scoped strictly to your verified Firebase UID under Firestore security rules."
 		},
 		{
-			label: t$1(lang, "language"),
-			value: lang === "en" ? "English / اردو" : "اردو / English",
-			icon: Globe,
-			screen: "language_selection"
+			icon: WifiOff,
+			title: "4. Local-Only Data & Offline Mode",
+			body: "Generated PDF documents cached on the device, SIM SMS dispatch logs/schedules, app appearance preference (System Default), and Reduced Motion preference remain local to your device. When offline, TailorMate continues saving all changes locally and syncs pending updates automatically once connectivity returns."
 		},
 		{
-			label: t$1(lang, "units"),
-			value: shop.defaultUnit === "in" ? t$1(lang, "inches") : t$1(lang, "centimeters"),
-			icon: Ruler,
-			screen: "unit_selection"
+			icon: LogOut,
+			title: "5. Signing Out & Backups",
+			body: "Signing out only pauses cloud synchronization on this device. Your local customers, measurements, shop information, and PDFs remain safely stored on your phone. Uninstalling the app or clearing browser/app storage removes local-only data unless backed up to your connected cloud account or exported."
 		},
 		{
-			label: t$1(lang, "howToUse"),
-			icon: BookOpen,
-			screen: "how_to_use"
+			icon: ShieldCheck,
+			title: "6. No Data Selling or Advertising",
+			body: "TailorMate does not sell, rent, or share your customer records or measurements with advertisers or data brokers."
+		}
+	];
+	const permissions = [
+		{
+			name: "INTERNET",
+			label: ur ? "انٹرنیٹ رسائی" : "Internet Access",
+			required: ur ? "صرف کلاؤڈ سنک کے لیے" : "Optional · Cloud Sync",
+			desc: ur ? "گوگل/ای میل سائن ان، پاسورڈ ری سیٹ اور Firebase Cloud Firestore بیک اپ کے لیے۔ آف لائن موڈ کے لیے ضروری نہیں۔" : "Used only for optional Google/Email sign-in, password reset emails, and Firebase Cloud Firestore sync. Not required for offline studio mode.",
+			icon: Globe
 		},
 		{
-			label: t$1(lang, "aboutTailorMate"),
-			icon: Info,
-			screen: "about_tailormate"
+			name: "SEND_SMS",
+			label: ur ? "براہِ راست سم SMS بھیجنا" : "Send Direct SIM SMS",
+			required: ur ? "اختیاری · SMS سینٹر" : "Optional · SMS Center",
+			desc: ur ? "جب آپ SMS سینٹر سے گاہک کو آرڈر یا پیمائش کا پیغام بھیجتے ہیں تو آپ کے فون کی سم استعمال کرتا ہے۔" : "Used only when you explicitly send a customer message from the SMS Center using your Android device SIM card.",
+			icon: MessageSquare
 		},
 		{
-			label: t$1(lang, "aboutDeveloper"),
-			icon: UserRound,
-			screen: "about_developer"
+			name: "READ_PHONE_STATE",
+			label: ur ? "فون / سم کی حالت" : "SIM & Phone State",
+			required: ur ? "اختیاری · ڈوئل سم سپورٹ" : "Optional · Dual-SIM",
+			desc: ur ? "ڈوئل سم اینڈرائیڈ فونز پر درست سم منتخب کرنے اور پیغام بھیجنے کی حیثیت چیک کرنے کے لیے۔" : "Allows Android dual-SIM selection and SMS delivery status checks inside the SMS Center.",
+			icon: Smartphone
+		},
+		{
+			name: "SCHEDULE_EXACT_ALARM / RECEIVE_BOOT_COMPLETED / WAKE_LOCK",
+			label: ur ? "شیڈول شدہ SMS الارم" : "Scheduled SMS Alarms",
+			required: ur ? "اختیاری · شیڈول SMS" : "Optional · Scheduled SMS",
+			desc: ur ? "اگر آپ مستقبل کے وقت کے لیے SMS شیڈول کریں، تو مقررہ وقت پر یا فون ری اسٹارٹ ہونے کے بعد شیڈول برقرار رکھنے کے لیے۔" : "Keeps user-scheduled SMS reminders aligned on time and restores pending schedules after a device restart.",
+			icon: Lock
 		}
 	];
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		dir: rtl ? "rtl" : "ltr",
 		className: "max-w-2xl mx-auto space-y-5",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-2xl bg-[#0B1424] border border-white/10 text-[#F8F7F3] p-5 flex items-center justify-between gap-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-3.5 min-w-0",
-					children: [shop.logoDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-						src: shop.logoDataUrl,
-						alt: shop.shopName,
-						className: "h-13 w-13 rounded-full object-cover border border-[#D6A64B]/50 shrink-0"
-					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "h-13 w-13 rounded-full bg-[#17263B] border border-[#D6A64B]/35 text-[#D6A64B] flex items-center justify-center font-display text-lg font-semibold shrink-0",
-						children: (shop.ownerName || shop.shopName || "T").charAt(0).toUpperCase()
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							className: "font-display text-lg font-semibold text-[#F8F7F3] truncate tracking-tight",
-							children: shop.ownerName || "Tailor Owner"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-[#D6A64B] truncate",
-							children: shop.shopName || "TailorMate Studio"
-						})]
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, { compact: true })]
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				role: "tablist",
+				"aria-label": ur ? "رازداری اور سیکیورٹی" : "Privacy and security sections",
+				className: "grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0B1424]/[0.06] dark:bg-[#101C30] border border-[#0B1424]/10 dark:border-white/10",
+				children: [
+					{
+						id: "policy",
+						label: ur ? "پرائیویسی پالیسی" : "Privacy Policy"
+					},
+					{
+						id: "data",
+						label: ur ? "ڈیٹا کی رازداری" : "Data Privacy"
+					},
+					{
+						id: "permissions",
+						label: ur ? "اجازتیں" : "Permissions"
+					}
+				].map((tab) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					role: "tab",
+					"aria-selected": activeTab === tab.id,
+					onClick: () => setActiveTab(tab.id),
+					className: `min-h-[38px] px-2 rounded-lg text-xs font-medium transition-colors truncate ${activeTab === tab.id ? "bg-[#0B1424] text-[#F8F7F3] dark:bg-[#17263B] dark:text-[#E0B55E] border border-transparent dark:border-[#D6A64B]/35" : "text-[#515C6E] dark:text-[#9BA8BA] hover:text-[#0B1424] dark:hover:text-[#F8F7F3] border border-transparent"}`,
+					children: tab.label
+				}, tab.id))
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "tm-card p-5 space-y-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between gap-2",
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+				className: "rounded-2xl bg-[#0B1424] border border-white/12 p-5 text-[#F8F7F3] space-y-2",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "h-9 w-9 rounded-xl bg-[#17263B] border border-[#D6A64B]/30 flex items-center justify-center text-[#E0B55E] shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "h-5 w-5" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						className: "font-display text-lg font-semibold leading-tight",
+						children: activeTab === "policy" ? ur ? "TailorMate پرائیویسی پالیسی" : "TailorMate Privacy Policy" : activeTab === "data" ? ur ? "آپ کا ڈیٹا اور حقوق" : "Your Data & Privacy Controls" : ur ? "اینڈرائیڈ ایپ اجازتیں" : "Android App Permissions"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-[11px] text-[#9BA8BA]",
+						children: ur ? "آخری اپ ڈیٹ: دسمبر 2026" : "Last updated: December 2026"
+					})] })]
+				})
+			}),
+			activeTab === "policy" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-3",
+				children: [policySections.map(({ icon: Icon, title, body }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "tm-card p-4 sm:p-5 space-y-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5B6678] dark:text-[#9BA8BA]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "accountCloudSyncSection") })]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SyncStatusBadge, {
-						language: lang,
-						phase: syncPhase,
-						pendingCount,
-						conflictCount,
-						compact: true,
-						surface: "adaptive",
-						onClick: () => onNavigate("account_sync")
+						className: "flex items-center gap-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-4.5 w-4.5 text-[#D6A64B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
+							children: title
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs sm:text-[13px] leading-relaxed text-[#4B5565] dark:text-[#9BA8BA]",
+						children: body
 					})]
-				}), authUser ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "space-y-3.5",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center justify-between gap-3",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-3 min-w-0",
-								children: [authUser.photoUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-									src: authUser.photoUrl,
-									alt: authUser.displayName,
-									referrerPolicy: "no-referrer",
-									className: "h-10 w-10 rounded-full object-cover border border-[#D6A64B]/40 shrink-0"
-								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "h-10 w-10 rounded-full bg-[#0B1424] dark:bg-[#17263B] text-[#D6A64B] font-semibold flex items-center justify-center shrink-0",
-									children: authUser.displayName.charAt(0).toUpperCase()
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "min-w-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3] truncate",
-										children: authUser.displayName
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "text-xs text-[#647082] dark:text-[#9BA8BA] truncate",
-										children: authUser.email
-									})]
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								role: "switch",
-								"aria-checked": accountState.cloudSyncEnabled,
-								onClick: () => void onToggleCloudSync(!accountState.cloudSyncEnabled),
-								className: `relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${accountState.cloudSyncEnabled ? "bg-[#D6A64B]" : "bg-[#0B1424]/18 dark:bg-white/18"}`,
-								"aria-label": t$1(lang, "cloudSyncToggle"),
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${accountState.cloudSyncEnabled ? lang === "ur" ? "-translate-x-6" : "translate-x-6" : lang === "ur" ? "-translate-x-1" : "translate-x-1"}` })
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-2 gap-3 text-xs tm-card-subtle p-3.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[11px] text-[#647082] dark:text-[#9BA8BA] block",
-								children: t$1(lang, "lastSyncLabel")
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-medium text-[#0B1424] dark:text-[#F8F7F3] tabular-nums",
-								children: accountState.lastSyncAt ? new Date(accountState.lastSyncAt).toLocaleString() : t$1(lang, "neverSynced")
-							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[11px] text-[#647082] dark:text-[#9BA8BA] block",
-								children: t$1(lang, "pendingChangesLabel")
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-semibold text-[#0B1424] dark:text-[#F8F7F3] tabular-nums",
-								children: pendingCount
-							})] })]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-2 sm:grid-cols-4 gap-2",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									disabled: syncPhase === "syncing",
-									onClick: () => void onSyncNow(),
-									className: "tm-btn-primary min-h-[40px] px-3 text-xs",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `h-3.5 w-3.5 ${syncPhase === "syncing" ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "syncNow") })]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => void onOpenRestoreCloud(),
-									className: "tm-btn-secondary min-h-[40px] px-3 text-xs",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudDownload, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "restoreData") })]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => onNavigate("account_sync"),
-									className: "tm-btn-secondary min-h-[40px] px-3 text-xs",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "accountCloudSyncTitle").split("&")[0].trim() })]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => setConfirmSignOut(true),
-									className: "min-h-[40px] px-3 rounded-xl border border-amber-600/30 dark:border-amber-400/30 text-xs font-medium text-amber-800 dark:text-amber-300 inline-flex items-center justify-center gap-1.5 hover:bg-amber-500/10 transition-colors",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "signOutBtn") })]
-								})
-							]
-						})
-					]
-				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "space-y-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs text-[#515C6E] dark:text-[#9BA8BA] leading-relaxed",
-						children: t$1(lang, "notSignedInDesc")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-wrap gap-2",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								disabled: authLoading,
-								onClick: () => void onSignInGoogle(),
-								className: "tm-btn-primary flex-1 min-h-[44px] px-4 text-xs sm:text-sm",
-								children: [authLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "loginWithGoogle") })]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								disabled: authLoading,
-								onClick: onOpenEmailLogin,
-								className: "tm-btn-secondary min-h-[44px] px-4 text-xs sm:text-sm",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "emailLogin") })]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => onNavigate("account_sync"),
-								className: "tm-btn-secondary min-h-[44px] px-4 text-xs",
-								children: t$1(lang, "manageAccountSyncBtn")
-							})
-						]
+				}, title)), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "rounded-xl bg-[#0B1424]/[0.04] dark:bg-[#101C30] border border-[#D6A64B]/25 p-4 flex items-start gap-2.5 text-xs text-[#515C6E] dark:text-[#9BA8BA]",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { className: "h-4 w-4 text-[#D6A64B] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "leading-relaxed",
+						children: ur ? "نوٹ: یہ ایپ کے اندر موجود پرائیویسی پالیسی ہے۔ گوگل پلے اسٹور یا عوامی اشاعت کے لیے ایک عوامی ویب لنک (URL) ترتیب دینا ہوگا۔" : "Note: This is an in-app privacy policy reflecting actual TailorMate behavior. Before public app store distribution, host this policy at a public HTTPS URL."
 					})]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "tm-card divide-y divide-[#0B1424]/8 dark:divide-white/8 overflow-hidden",
-				children: [
-					menuRows.map((row) => {
-						const Icon = row.icon;
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => onNavigate(row.screen),
-							className: "w-full min-h-[54px] px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-3.5 min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-4.5 w-4.5 text-[#515C6E] dark:text-[#D6A64B] shrink-0 stroke-[1.8]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-sm font-medium text-[#0B1424] dark:text-[#F8F7F3] truncate",
-									children: row.label
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-2 shrink-0",
-								children: [row.value && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-xs text-[#647082] dark:text-[#9BA8BA] truncate max-w-[140px]",
-									children: row.value
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4 w-4 text-[#9BA8BA]" })]
-							})]
-						}, row.label);
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: onToggleTheme,
-						className: "w-full min-h-[54px] px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
+			activeTab === "data" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "tm-card p-5 space-y-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
+						children: ur ? "ڈیٹا کہاں محفوظ ہوتا ہے؟" : "Where Your Data Lives"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-3.5",
-							children: [shop.theme === "dark" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, { className: "h-4.5 w-4.5 text-[#D6A64B] stroke-[1.8]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "h-4.5 w-4.5 text-[#515C6E] stroke-[1.8]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-sm font-medium text-[#0B1424] dark:text-[#F8F7F3]",
-								children: t$1(lang, "appearance")
+							className: "tm-card-subtle p-3.5 space-y-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "font-semibold text-[#0B1424] dark:text-[#F8F7F3] flex items-center gap-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Database, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: ur ? "اس ڈیوائس پر (ہمیشہ)" : "On This Device (Always)" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
+								className: "space-y-1 text-[#515C6E] dark:text-[#9BA8BA] list-disc list-inside",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: ur ? "دکان کی تفصیلات اور لوگو" : "Shop profile, logo & signature" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: ur ? "گاہکوں کا ریکارڈ اور نوٹس" : "Customer directory & notes" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: ur ? "پیمائش کے تمام ورژنز" : "Measurement records & history" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: ur ? "پی ڈی ایف رپورٹس اور SMS لاگ" : "Saved PDFs & SMS logs" })
+								]
 							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-xs font-semibold text-[#9F7422] dark:text-[#D6A64B]",
-							children: shop.theme === "dark" ? t$1(lang, "darkMode") : t$1(lang, "lightMode")
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "tm-card-subtle p-3.5 space-y-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "font-semibold text-[#0B1424] dark:text-[#F8F7F3] flex items-center gap-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: ur ? "کلاؤڈ بیک اپ (سائن ان پر)" : "Cloud Backup (When Signed In)" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
+								className: "space-y-1 text-[#515C6E] dark:text-[#9BA8BA] list-disc list-inside",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: ur ? "دکان کی پروفائل" : "Shop profile details" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: ur ? "گاہکوں کی فہرست" : "Customer profiles" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: ur ? "پیمائش کے ریکارڈز" : "Versioned measurements" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: ur ? "صرف آپ کی Firebase UID تک محدود" : "Isolated to your Firebase UID" })
+								]
+							})]
+						})]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "tm-card p-5 space-y-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
+						children: ur ? "خودکار محفوظ کاری اور آپ کا اختیار" : "Automatic Saving & User Control"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs sm:text-[13px] leading-relaxed text-[#4B5565] dark:text-[#9BA8BA]",
+						children: ur ? "ہر تبدیلی فوری طور پر آپ کے فون میں محفوظ ہوتی ہے۔ اگر آپ نے گوگل اکاؤنٹ منسلک کیا ہے تو انٹرنیٹ دستیاب ہونے پر تبدیلیاں خودکار طور پر سنک ہو جاتی ہیں۔ آپ کسی بھی وقت اکاؤنٹ کے بغیر آف لائن استعمال کر سکتے ہیں یا ترتیبات سے سائن آؤٹ کر سکتے ہیں۔" : "Every save writes immediately to your local SQLite database. If you have connected a Google account with cloud sync enabled, updates sync automatically in the background whenever internet is available. You can sign out anytime without losing local records, and you can continue using TailorMate offline without an account."
+					})]
+				})]
+			}),
+			activeTab === "permissions" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "space-y-3",
+				children: permissions.map(({ name, label, required, desc, icon: Icon }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "tm-card p-4 sm:p-5 space-y-1.5",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-start justify-between gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-4.5 w-4.5 text-[#D6A64B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
+									children: label
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-medium text-[#9F7422] dark:text-[#E0B55E] shrink-0",
+								children: required
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs leading-relaxed text-[#4B5565] dark:text-[#9BA8BA]",
+							children: desc
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "font-mono text-[10.5px] text-[#7A8699] dark:text-[#9BA8BA]/75 pt-0.5",
+							children: name
+						})
+					]
+				}, name))
+			})
+		]
+	});
+};
+// src/assets/images/welcome_mannequin_studio_1796377515296.jpg
+var welcome_mannequin_studio_1796377515296_default = "/assets/welcome_mannequin_studio_1796377515296-CmYZ1jrq.jpg";
+// src/screens/SettingsScreen.tsx
+function formatFriendlyBackupTime(iso, lang) {
+	if (!iso) return lang === "ur" ? "ابھی تک بیک اپ نہیں ہوا" : "Not backed up yet";
+	const date = new Date(iso);
+	if (Number.isNaN(date.getTime())) return lang === "ur" ? "ابھی تک بیک اپ نہیں ہوا" : "Not backed up yet";
+	const now = /* @__PURE__ */ new Date();
+	const isSameDay = date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
+	const yesterday = new Date(now);
+	yesterday.setDate(now.getDate() - 1);
+	const isYesterday = date.getFullYear() === yesterday.getFullYear() && date.getMonth() === yesterday.getMonth() && date.getDate() === yesterday.getDate();
+	const timeStr = date.toLocaleTimeString(lang === "ur" ? "ur-PK" : void 0, {
+		hour: "numeric",
+		minute: "2-digit"
+	});
+	if (isSameDay) return lang === "ur" ? `آج، ${timeStr}` : `Today, ${timeStr}`;
+	if (isYesterday) return lang === "ur" ? `کل، ${timeStr}` : `Yesterday, ${timeStr}`;
+	return `${date.toLocaleDateString(lang === "ur" ? "ur-PK" : void 0, {
+		month: "short",
+		day: "numeric"
+	})}, ${timeStr}`;
+}
+var SettingsScreen = ({ shop, authUser, accountState, syncPhase, pendingCount, authLoading, reducedMotion, onNavigate, onOpenPrivacy, onSelectTheme, onToggleReducedMotion, onSignInGoogle, onOpenEmailLogin, onSignOut }) => {
+	const lang = shop.language;
+	const rtl = isRtl(lang);
+	const isUrdu = lang === "ur";
+	const Chevron = rtl ? ChevronLeft : ChevronRight;
+	const [appearanceOpen, setAppearanceOpen] = (0, import_react.useState)(false);
+	const [confirmSignOut, setConfirmSignOut] = (0, import_react.useState)(false);
+	const lastBackupIso = accountState.lastSyncAt || accountState.lastBackupAt;
+	const statusMeta = (() => {
+		switch (syncPhase) {
+			case "synced": return {
+				badgeLabel: isUrdu ? "متصل" : "Connected",
+				badgeClass: "border-emerald-500/75 bg-emerald-500/12 text-emerald-300",
+				badgeIcon: CircleCheck,
+				cloudIcon: CloudCheck,
+				cloudIconClass: "text-[#D6A64B]",
+				description: isUrdu ? "آپ کی تبدیلیاں خودکار محفوظ ہو چکی ہیں" : "Cloud backup up to date"
+			};
+			case "syncing": return {
+				badgeLabel: isUrdu ? "محفوظ ہو رہا ہے" : "Saving...",
+				badgeClass: "border-[#D6A64B]/70 bg-[#D6A64B]/12 text-[#E6BF6F]",
+				badgeIcon: LoaderCircle,
+				badgeSpin: true,
+				cloudIcon: LoaderCircle,
+				cloudIconClass: "text-[#D6A64B] animate-spin",
+				description: isUrdu ? "تبدیلیاں خودکار محفوظ ہو رہی ہیں..." : "Saving changes automatically..."
+			};
+			case "pending_upload": return {
+				badgeLabel: isUrdu ? "متصل" : "Connected",
+				badgeClass: "border-[#D6A64B]/65 bg-[#D6A64B]/12 text-[#E6BF6F]",
+				badgeIcon: Clock,
+				cloudIcon: Cloud,
+				cloudIconClass: "text-[#D6A64B]",
+				description: isUrdu ? "اس ڈیوائس پر محفوظ • کلاؤڈ بیک اپ باقی ہے" : "Saved on this device • Waiting to back up"
+			};
+			case "offline_saved": return {
+				badgeLabel: isUrdu ? "آف لائن" : "Offline",
+				badgeClass: "border-amber-400/60 bg-amber-500/12 text-amber-200",
+				badgeIcon: CloudOff,
+				cloudIcon: CloudOff,
+				cloudIconClass: "text-amber-300",
+				description: isUrdu ? "اس ڈیوائس پر محفوظ • انٹرنیٹ کا انتظار ہے" : "Saved on this device • Waiting for internet"
+			};
+			case "failed":
+			case "conflict": return {
+				badgeLabel: isUrdu ? "توجہ درکار" : "Attention",
+				badgeClass: "border-rose-400/65 bg-rose-500/14 text-rose-200",
+				badgeIcon: TriangleAlert,
+				cloudIcon: TriangleAlert,
+				cloudIconClass: "text-rose-300",
+				description: isUrdu ? "کلاؤڈ بیک اپ کو توجہ درکار ہے" : "Cloud backup needs attention"
+			};
+			default: return {
+				badgeLabel: isUrdu ? "مقامی موڈ" : "Local Only",
+				badgeClass: "border-white/25 bg-white/8 text-[#C5D0DF]",
+				badgeIcon: Smartphone,
+				cloudIcon: Cloud,
+				cloudIconClass: "text-[#9BA8BA]",
+				description: isUrdu ? "تبدیلیاں اس ڈیوائس پر خودکار محفوظ ہوتی ہیں" : "Saved automatically on this device"
+			};
+		}
+	})();
+	const BadgeIcon = statusMeta.badgeIcon;
+	const CloudStatusIcon = statusMeta.cloudIcon;
+	const themeOptions = [
+		{
+			mode: "system",
+			label: isUrdu ? "سسٹم ڈیفالٹ" : "System Default",
+			hint: isUrdu ? "ڈیوائس کے مطابق" : "Matches device",
+			icon: Monitor
+		},
+		{
+			mode: "light",
+			label: isUrdu ? "لائٹ موڈ" : "Light Mode",
+			hint: isUrdu ? "روشن گرم سفید" : "Warm ivory",
+			icon: Sun
+		},
+		{
+			mode: "dark",
+			label: isUrdu ? "ڈارک موڈ" : "Dark Mode",
+			hint: isUrdu ? "گہرا نیوی گولڈ" : "Luxury navy",
+			icon: Moon
+		}
+	];
+	const activeThemeLabel = shop.theme === "system" ? isUrdu ? "سسٹم ڈیفالٹ" : "System Default" : shop.theme === "light" ? isUrdu ? "لائٹ موڈ" : "Light Mode" : isUrdu ? "ڈارک موڈ" : "Dark Mode";
+	const SectionHeading = ({ title }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex items-center gap-2.5 px-1 pt-1",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			"aria-hidden": "true",
+			className: "w-[3.5px] h-[18px] rounded-full bg-gradient-to-b from-[#E5BC6A] to-[#B8862D] shrink-0"
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+			className: "font-display text-[19px] font-medium tracking-tight text-[#0B1424] dark:text-[#F8F7F3] leading-snug",
+			children: title
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "min-h-full bg-[#F8F7F3] dark:bg-[#08101E] transition-colors",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
+				className: "relative overflow-hidden bg-[#0B1424] pt-safe",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"aria-hidden": "true",
+						className: `pointer-events-none absolute inset-y-0 w-[68%] sm:w-[54%] max-w-[440px] ${rtl ? "left-0" : "right-0"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: welcome_mannequin_studio_1796377515296_default,
+							alt: "",
+							className: `h-full w-full object-cover object-[center_18%] opacity-75 ${rtl ? "-scale-x-100" : ""}`
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "absolute inset-0",
+							style: { background: rtl ? "linear-gradient(to left, #0B1424 6%, rgba(11,20,36,0.72) 42%, rgba(11,20,36,0.18) 100%)" : "linear-gradient(to right, #0B1424 6%, rgba(11,20,36,0.72) 42%, rgba(11,20,36,0.18) 100%)" }
 						})]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => setShowApkGuide((v) => !v),
-						className: "w-full min-h-[54px] px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"aria-hidden": "true",
+						className: "pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#08101E] via-[#0B1424]/70 to-transparent dark:from-[#08101E]"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"aria-hidden": "true",
+						className: "pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#F8F7F3] to-transparent dark:hidden"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+						"aria-hidden": "true",
+						viewBox: "0 0 420 120",
+						fill: "none",
+						preserveAspectRatio: "none",
+						className: `pointer-events-none absolute top-0 inset-x-0 w-full h-28 opacity-90 ${rtl ? "-scale-x-100" : ""}`,
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+								id: "tmSettingsGoldLine",
+								x1: "0",
+								y1: "0",
+								x2: "420",
+								y2: "90",
+								gradientUnits: "userSpaceOnUse",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "0%",
+										stopColor: "#D6A64B",
+										stopOpacity: "0.95"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "48%",
+										stopColor: "#E6BF6F",
+										stopOpacity: "0.7"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "100%",
+										stopColor: "#D6A64B",
+										stopOpacity: "0"
+									})
+								]
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								d: "M-16 42 C 58 6, 130 14, 212 64 C 254 90, 294 102, 344 108",
+								stroke: "url(#tmSettingsGoldLine)",
+								strokeWidth: "1.35"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								d: "M-16 28 C 66 22, 138 30, 224 72 C 266 93, 304 106, 360 112",
+								stroke: "url(#tmSettingsGoldLine)",
+								strokeWidth: "0.65",
+								strokeOpacity: "0.55"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								d: "M-16 14 C 78 36, 150 42, 238 80",
+								stroke: "url(#tmSettingsGoldLine)",
+								strokeWidth: "0.45",
+								strokeOpacity: "0.35"
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-9 pb-14",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-3.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { className: "h-4.5 w-4.5 text-[#515C6E] dark:text-[#D6A64B] stroke-[1.8]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-sm font-medium text-[#0B1424] dark:text-[#F8F7F3]",
-								children: t$1(lang, "androidApkGuide")
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-11 w-11 flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Settings, { className: "h-9 w-9 text-[#D6A64B] stroke-[1.75]" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+									className: "font-display text-[31px] sm:text-[35px] font-medium tracking-tight text-[#F8F7F3] leading-none",
+									children: t$1(lang, "navSettings")
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1.5 text-[13px] text-[#B8C4D4] leading-snug",
+									children: isUrdu ? "اپنے ٹیلر میٹ تجربے کو ترتیب دیں" : "Customize your TailorMate experience"
+								})]
 							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4 w-4 text-[#9BA8BA]" })]
+						})
 					})
 				]
 			}),
-			showApkGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "tm-card p-5 space-y-3 text-xs sm:text-sm text-[#515C6E] dark:text-[#9BA8BA]",
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "relative z-20 max-w-2xl mx-auto px-4 sm:px-6 -mt-8 pb-8 space-y-6",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "TailorMate Android APK Build Steps" })]
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+						"aria-label": isUrdu ? "اکاؤنٹ اور خودکار کلاؤڈ بیک اپ" : "Account and automatic cloud backup",
+						className: "rounded-[22px] bg-[#0F1B2E] text-[#F8F7F3] border border-white/14 shadow-[0_14px_34px_rgba(4,10,22,0.45)] p-5",
+						children: authUser ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-3.5 min-w-0",
+									children: [authUser.photoUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+										src: authUser.photoUrl,
+										alt: authUser.displayName,
+										referrerPolicy: "no-referrer",
+										className: "h-[62px] w-[62px] rounded-full object-cover border-[2px] border-[#D6A64B] shrink-0 bg-[#17263B]"
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "h-[62px] w-[62px] rounded-full bg-[#17263B] border-[2px] border-[#D6A64B] text-[#E6BF6F] font-display text-2xl font-medium flex items-center justify-center shrink-0",
+										children: (authUser.displayName || authUser.email || "T").charAt(0).toUpperCase()
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-display text-[21px] font-medium text-[#F8F7F3] truncate leading-tight",
+											children: authUser.displayName || shop.ownerName || "TailorMate Studio"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "mt-1 text-[12.5px] text-[#A8B5C7] truncate",
+											children: authUser.email
+										})]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11.5px] font-medium shrink-0 ${statusMeta.badgeClass}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BadgeIcon, { className: `h-3.5 w-3.5 shrink-0 ${statusMeta.badgeSpin ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: statusMeta.badgeLabel })]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "my-4 h-px bg-white/12" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "w-[54px] flex items-center justify-center shrink-0",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudStatusIcon, { className: `h-10 w-10 stroke-[1.65] ${statusMeta.cloudIconClass}` })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 flex-1 space-y-1",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-[15.5px] font-semibold text-[#F8F7F3] leading-snug",
+											children: isUrdu ? "خودکار کلاؤڈ بیک اپ" : "Automatic Cloud Backup"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-[12.5px] text-[#B8C4D4] leading-snug",
+											children: statusMeta.description
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-wrap items-center gap-x-2 gap-y-0.5 pt-0.5 text-[11.5px] text-[#9BA8BA]",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "inline-flex items-center gap-1.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "h-3.5 w-3.5 text-[#D6A64B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "tabular-nums",
+													children: [isUrdu ? "آخری بیک اپ: " : "Last backup: ", formatFriendlyBackupTime(lastBackupIso, lang)]
+												})]
+											}), pendingCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "text-[#E6BF6F] font-medium tabular-nums",
+												children: [
+													"• ",
+													pendingCount,
+													" ",
+													isUrdu ? "باقی" : "pending"
+												]
+											})]
+										})
+									]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "mt-5",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setConfirmSignOut(true),
+									className: "w-full min-h-[48px] px-5 rounded-full border-[1.5px] border-[#D6A64B] bg-[#0B1424]/75 hover:bg-[#D6A64B]/12 active:bg-[#D6A64B]/18 text-[#E6BF6F] font-semibold text-[15px] inline-flex items-center justify-center gap-2.5 transition-colors",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "h-[18px] w-[18px] stroke-[1.9]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "signOutBtn") })]
+								})
+							})
+						] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-3.5 min-w-0",
+									children: [shop.logoDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+										src: shop.logoDataUrl,
+										alt: shop.shopName,
+										className: "h-[58px] w-[58px] rounded-full object-cover border-[2px] border-[#D6A64B]/70 shrink-0"
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "h-[58px] w-[58px] rounded-full bg-[#17263B] border-[2px] border-[#D6A64B]/55 text-[#E6BF6F] font-display text-2xl font-medium flex items-center justify-center shrink-0",
+										children: (shop.ownerName || shop.shopName || "T").charAt(0).toUpperCase()
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-display text-[20px] font-medium text-[#F8F7F3] truncate leading-tight",
+											children: shop.ownerName || shop.shopName || (isUrdu ? "مقامی اسٹوڈیو" : "Local Mode")
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "mt-1 text-[12.5px] text-[#A8B5C7] truncate",
+											children: isUrdu ? "اس ڈیوائس پر آف لائن کام کر رہا ہے" : "Saved automatically on this device"
+										})]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/20 bg-white/6 text-[#C5D0DF] text-[11.5px] font-medium shrink-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "غیر متصل" : "Not Connected" })]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "my-4 h-px bg-white/12" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[12.5px] text-[#B8C4D4] leading-relaxed",
+								children: isUrdu ? "آپ کے تمام گاہک، پیمائشیں اور دکان کی معلومات بغیر انٹرنیٹ کے خودکار محفوظ ہوتی ہیں۔ اگر آپ نئے فون پر خودکار کلاؤڈ بیک اپ چاہتے ہیں تو نیچے سائن ان کریں۔" : "All customers, measurements, and shop details are saved automatically offline on this device. Sign in optionally to enable automatic cloud backup across devices."
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									disabled: authLoading,
+									onClick: () => void onSignInGoogle(),
+									className: "min-h-[46px] px-4 rounded-full bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] font-semibold text-[13.5px] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60",
+									children: [authLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "گوگل کے ساتھ جاری رکھیں" : "Continue with Google" })]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									disabled: authLoading,
+									onClick: onOpenEmailLogin,
+									className: "min-h-[46px] px-4 rounded-full border border-[#D6A64B]/65 bg-[#0B1424]/70 hover:bg-[#D6A64B]/12 text-[#E6BF6F] font-semibold text-[13.5px] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "ای میل سے سائن ان کریں" : "Sign In with Email" })]
+								})]
+							})
+						] })
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "leading-relaxed",
-						children: [
-							"TailorMate is pre-configured with Capacitor 8 (",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-								className: "font-mono",
-								children: "com.tailormate.studio"
-							}),
-							"), offline SQLite (",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-								className: "font-mono",
-								children: "sql-wasm.wasm"
-							}),
-							"), Firebase Google Auth + Firestore sync, native SIM SMS & Print support, and GitHub Actions workflow ",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-								className: "font-mono",
-								children: ".github/workflows/tailormate-android.yml"
-							}),
-							"."
-						]
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "space-y-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SectionHeading, { title: isUrdu ? "ذاتی ترتیبات" : "Personalization" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-[18px] overflow-hidden border border-[#0B1424]/10 dark:border-white/12 bg-white dark:bg-[#0F1B2E] shadow-[0_2px_10px_rgba(11,20,36,0.04)] dark:shadow-none divide-y divide-[#0B1424]/8 dark:divide-white/8",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									"aria-expanded": appearanceOpen,
+									onClick: () => setAppearanceOpen((prev) => !prev),
+									className: "w-full min-h-[64px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3.5 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Palette, { className: "h-[22px] w-[22px] text-[#C28F33] dark:text-[#D6A64B] shrink-0 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[15px] font-medium text-[#0B1424] dark:text-[#F8F7F3] leading-snug",
+												children: t$1(lang, "appearance")
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[12px] text-[#647082] dark:text-[#9BA8BA] truncate",
+												children: isUrdu ? `سسٹم، لائٹ یا ڈارک • ${activeThemeLabel}` : `System, Light or Dark`
+											})]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2.5 shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-1.5",
+											"aria-hidden": "true",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `h-[22px] w-[22px] rounded-full bg-[#0B1424] border transition-transform ${shop.theme === "dark" ? "border-[#D6A64B] ring-1 ring-[#D6A64B] scale-105" : "border-[#9BA8BA]/60"}` }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `h-[22px] w-[22px] rounded-full bg-[#F5F4EF] border transition-transform ${shop.theme === "light" ? "border-[#D6A64B] ring-1 ring-[#D6A64B] scale-105" : "border-[#0B1424]/20 dark:border-white/30"}` }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `h-[22px] w-[22px] rounded-full bg-gradient-to-br from-[#E8C476] to-[#B9872C] border transition-transform ${shop.theme === "system" ? "border-white ring-1 ring-[#D6A64B] scale-105" : "border-[#D6A64B]/40"}` })
+											]
+										}), appearanceOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "h-4.5 w-4.5 text-[#7A879A] dark:text-[#9BA8BA]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4.5 w-4.5 text-[#7A879A] dark:text-[#9BA8BA]" })]
+									})]
+								}), appearanceOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "px-4 sm:px-5 pb-4 pt-1 bg-[#F8F7F3]/70 dark:bg-[#0B1424]/55 border-t border-[#0B1424]/6 dark:border-white/6",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-[11.5px] text-[#647082] dark:text-[#9BA8BA] mb-3",
+										children: isUrdu ? "پوری ایپ کے لیے تھیم منتخب کریں — فوراً محفوظ ہو جاتی ہے۔" : "Choose how TailorMate looks across every screen. Saved automatically."
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										role: "radiogroup",
+										"aria-label": t$1(lang, "appearance"),
+										className: "grid grid-cols-3 gap-2.5",
+										children: themeOptions.map((opt) => {
+											const selected = shop.theme === opt.mode;
+											const OptIcon = opt.icon;
+											return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												role: "radio",
+												"aria-checked": selected,
+												onClick: () => onSelectTheme(opt.mode),
+												className: `group relative rounded-2xl p-2.5 text-start border transition-colors ${selected ? "border-[#D6A64B] bg-[#D6A64B]/10 dark:bg-[#D6A64B]/12" : "border-[#0B1424]/12 dark:border-white/12 bg-white dark:bg-[#101C30] hover:border-[#D6A64B]/50"}`,
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "relative h-14 w-full rounded-xl overflow-hidden border border-[#0B1424]/12 dark:border-white/12 mb-2.5",
+														children: [
+															opt.mode === "system" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																className: "h-full w-full grid grid-cols-2",
+																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																	className: "bg-[#0B1424] p-1.5 flex flex-col justify-between",
+																	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1.5 w-5 rounded-full bg-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																		className: "space-y-1",
+																		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1 w-full rounded-full bg-white/30" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1 w-3/4 rounded-full bg-white/18" })]
+																	})]
+																}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																	className: "bg-[#F8F7F3] p-1.5 flex flex-col justify-between",
+																	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1.5 w-5 rounded-full bg-[#0B1424]/75" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																		className: "space-y-1",
+																		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1 w-full rounded-full bg-[#0B1424]/25" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1 w-3/4 rounded-full bg-[#0B1424]/14" })]
+																	})]
+																})]
+															}),
+															opt.mode === "light" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																className: "h-full w-full bg-[#F8F7F3] p-1.5 flex flex-col justify-between",
+																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																	className: "flex items-center justify-between",
+																	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1.5 w-8 rounded-full bg-[#0B1424]/80" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-2 w-2 rounded-full bg-[#D6A64B]" })]
+																}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																	className: "rounded-md bg-white border border-[#0B1424]/10 p-1 space-y-1",
+																	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1 w-3/4 rounded-full bg-[#0B1424]/30" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1 w-1/2 rounded-full bg-[#D6A64B]/70" })]
+																})]
+															}),
+															opt.mode === "dark" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																className: "h-full w-full bg-[#0B1424] p-1.5 flex flex-col justify-between",
+																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																	className: "flex items-center justify-between",
+																	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1.5 w-8 rounded-full bg-[#F8F7F3]/85" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-2 w-2 rounded-full bg-[#D6A64B]" })]
+																}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																	className: "rounded-md bg-[#17263B] border border-white/10 p-1 space-y-1",
+																	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1 w-3/4 rounded-full bg-white/30" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1 w-1/2 rounded-full bg-[#D6A64B]/80" })]
+																})]
+															}),
+															selected && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																className: "absolute top-1 end-1 h-4.5 w-4.5 rounded-full bg-[#D6A64B] text-[#0B1424] flex items-center justify-center shadow",
+																children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3 w-3 stroke-[3]" })
+															})
+														]
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "flex items-center gap-1.5",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OptIcon, { className: `h-3.5 w-3.5 shrink-0 ${selected ? "text-[#B48124] dark:text-[#D6A64B]" : "text-[#647082] dark:text-[#9BA8BA]"}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: `text-[12px] font-semibold truncate ${selected ? "text-[#0B1424] dark:text-[#F8F7F3]" : "text-[#313B4B] dark:text-[#CBD5E1]"}`,
+															children: opt.label
+														})]
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+														className: "mt-0.5 text-[10.5px] text-[#647082] dark:text-[#9BA8BA] truncate",
+														children: opt.hint
+													})
+												]
+											}, opt.mode);
+										})
+									})]
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onNavigate("language_selection"),
+									className: "w-full min-h-[58px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3.5 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "h-[22px] w-[22px] text-[#C28F33] dark:text-[#D6A64B] shrink-0 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[15px] font-medium text-[#0B1424] dark:text-[#F8F7F3] truncate",
+											children: t$1(lang, "language")
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2 shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[13px] text-[#515C6E] dark:text-[#C5D0DF]",
+											children: isUrdu ? "اردو / English" : "English / اردو"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4.5 w-4.5 text-[#7A879A] dark:text-[#9BA8BA]" })]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onNavigate("unit_selection"),
+									className: "w-full min-h-[58px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3.5 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ruler, { className: "h-[22px] w-[22px] text-[#C28F33] dark:text-[#D6A64B] shrink-0 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[15px] font-medium text-[#0B1424] dark:text-[#F8F7F3] truncate",
+											children: t$1(lang, "units")
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2 shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[13px] text-[#515C6E] dark:text-[#C5D0DF]",
+											children: shop.defaultUnit === "in" ? isUrdu ? "انچ" : "Inches" : isUrdu ? "سینٹی میٹر" : "Centimeters"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4.5 w-4.5 text-[#7A879A] dark:text-[#9BA8BA]" })]
+									})]
+								})
+							]
+						})]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ol", {
-						className: "list-decimal list-inside space-y-1.5 font-mono text-xs tm-card-subtle p-3.5 text-[#0B1424] dark:text-[#F8F7F3]",
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "space-y-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SectionHeading, { title: isUrdu ? "میرا اسٹوڈیو" : "My Studio" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "rounded-[18px] overflow-hidden border border-[#0B1424]/10 dark:border-white/12 bg-white dark:bg-[#0F1B2E] shadow-[0_2px_10px_rgba(11,20,36,0.04)] dark:shadow-none",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => onNavigate("shop_profile"),
+								className: "w-full min-h-[64px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-3.5 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "h-[22px] w-[22px] text-[#C28F33] dark:text-[#D6A64B] shrink-0 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-[15px] font-medium text-[#0B1424] dark:text-[#F8F7F3] leading-snug",
+											children: t$1(lang, "shopInfo")
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-[12px] text-[#647082] dark:text-[#9BA8BA] truncate",
+											children: shop.shopName ? shop.shopName : isUrdu ? "اپنی دکان کی تفصیلات ترتیب دیں" : "Manage your shop details"
+										})]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4.5 w-4.5 text-[#7A879A] dark:text-[#9BA8BA] shrink-0" })]
+							})
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "space-y-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SectionHeading, { title: isUrdu ? "رازداری اور سیکیورٹی" : "Privacy & Security" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-[18px] overflow-hidden border border-[#0B1424]/10 dark:border-white/12 bg-white dark:bg-[#0F1B2E] shadow-[0_2px_10px_rgba(11,20,36,0.04)] dark:shadow-none divide-y divide-[#0B1424]/8 dark:divide-white/8",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onOpenPrivacy("policy"),
+									className: "w-full min-h-[64px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3.5 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "h-[22px] w-[22px] text-[#C28F33] dark:text-[#D6A64B] shrink-0 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[15px] font-medium text-[#0B1424] dark:text-[#F8F7F3] leading-snug",
+												children: isUrdu ? "رازداری کی پالیسی" : "Privacy Policy"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[12px] text-[#647082] dark:text-[#9BA8BA] truncate",
+												children: isUrdu ? "ہم آپ کے ڈیٹا کی حفاظت کیسے کرتے ہیں" : "How we protect your data"
+											})]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4.5 w-4.5 text-[#7A879A] dark:text-[#9BA8BA] shrink-0" })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onOpenPrivacy("data"),
+									className: "w-full min-h-[64px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3.5 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "h-[22px] w-[22px] text-[#C28F33] dark:text-[#D6A64B] shrink-0 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[15px] font-medium text-[#0B1424] dark:text-[#F8F7F3] leading-snug",
+												children: isUrdu ? "ڈیٹا کی رازداری" : "Data Privacy"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[12px] text-[#647082] dark:text-[#9BA8BA] truncate",
+												children: isUrdu ? "آپ کا ڈیٹا اور حقوق" : "Your data and rights"
+											})]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4.5 w-4.5 text-[#7A879A] dark:text-[#9BA8BA] shrink-0" })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onOpenPrivacy("permissions"),
+									className: "w-full min-h-[64px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3.5 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-[22px] w-[22px] text-[#C28F33] dark:text-[#D6A64B] shrink-0 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[15px] font-medium text-[#0B1424] dark:text-[#F8F7F3] leading-snug",
+												children: isUrdu ? "ایپ کی اجازتیں" : "App Permissions"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[12px] text-[#647082] dark:text-[#9BA8BA] truncate",
+												children: isUrdu ? "اینڈرائیڈ اجازتوں کی تفصیل" : "Manage app permissions"
+											})]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4.5 w-4.5 text-[#7A879A] dark:text-[#9BA8BA] shrink-0" })]
+								})
+							]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "space-y-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SectionHeading, { title: isUrdu ? "تجربہ" : "Experience" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "rounded-[18px] overflow-hidden border border-[#0B1424]/10 dark:border-white/12 bg-white dark:bg-[#0F1B2E] shadow-[0_2px_10px_rgba(11,20,36,0.04)] dark:shadow-none",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-h-[64px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-3.5 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "h-[22px] w-[22px] text-[#C28F33] dark:text-[#D6A64B] shrink-0 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-[15px] font-medium text-[#0B1424] dark:text-[#F8F7F3] leading-snug",
+											children: isUrdu ? "کم اینیمیشن" : "Reduced Motion"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-[12px] text-[#647082] dark:text-[#9BA8BA] truncate",
+											children: isUrdu ? "اسکرینوں پر حرکات اور اینیمیشن کم کریں" : "Minimize animations across screens"
+										})]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									role: "switch",
+									"aria-checked": reducedMotion,
+									"aria-label": isUrdu ? "کم اینیمیشن" : "Reduced Motion",
+									onClick: () => onToggleReducedMotion(!reducedMotion),
+									className: `relative inline-flex h-[28px] w-[50px] shrink-0 items-center rounded-full transition-colors ${reducedMotion ? "bg-[#D6A64B]" : "bg-[#0B1424]/18 dark:bg-white/18"}`,
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `inline-block h-[22px] w-[22px] transform rounded-full bg-white shadow-sm transition-transform ${reducedMotion ? rtl ? "-translate-x-[25px]" : "translate-x-[25px]" : rtl ? "-translate-x-[3px]" : "translate-x-[3px]"}` })
+								})]
+							})
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "space-y-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SectionHeading, { title: t$1(lang, "aboutTailorMate") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-[18px] overflow-hidden border border-[#0B1424]/10 dark:border-white/12 bg-white dark:bg-[#0F1B2E] shadow-[0_2px_10px_rgba(11,20,36,0.04)] dark:shadow-none divide-y divide-[#0B1424]/8 dark:divide-white/8",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onNavigate("tech_stack"),
+									className: "w-full min-h-[64px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3.5 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CodeXml, { className: "h-[22px] w-[22px] text-[#C28F33] dark:text-[#D6A64B] shrink-0 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[15px] font-medium text-[#0B1424] dark:text-[#F8F7F3] leading-snug",
+												children: isUrdu ? "ٹیکنالوجی اسٹیک" : "Built With Technology"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[12px] text-[#647082] dark:text-[#9BA8BA] truncate",
+												children: "React • Capacitor • Firebase • SQLite"
+											})]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4.5 w-4.5 text-[#7A879A] dark:text-[#9BA8BA] shrink-0" })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onNavigate("about_tailormate"),
+									className: "w-full min-h-[64px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3.5 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { className: "h-[22px] w-[22px] text-[#C28F33] dark:text-[#D6A64B] shrink-0 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[15px] font-medium text-[#0B1424] dark:text-[#F8F7F3] leading-snug",
+												children: t$1(lang, "aboutTailorMate")
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[12px] text-[#647082] dark:text-[#9BA8BA] truncate tabular-nums",
+												children: isUrdu ? "ورژن 1.0 • بلڈ 1" : "Version 1.0 • Build 1"
+											})]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4.5 w-4.5 text-[#7A879A] dark:text-[#9BA8BA] shrink-0" })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onNavigate("how_to_use"),
+									className: "w-full min-h-[58px] px-4 sm:px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3.5 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "h-[20px] w-[20px] text-[#C28F33] dark:text-[#D6A64B] shrink-0 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[14.5px] font-medium text-[#0B1424] dark:text-[#F8F7F3] leading-snug",
+												children: t$1(lang, "howToUse")
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[11.5px] text-[#647082] dark:text-[#9BA8BA] truncate",
+												children: isUrdu ? "اسٹوڈیو استعمال کی مختصر رہنمائی" : "Quick studio workflow guide"
+											})]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4.5 w-4.5 text-[#7A879A] dark:text-[#9BA8BA] shrink-0" })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onNavigate("about_developer"),
+									className: "w-full min-h-[58px] px-4 sm:px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3.5 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserRound, { className: "h-[20px] w-[20px] text-[#C28F33] dark:text-[#D6A64B] shrink-0 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[14.5px] font-medium text-[#0B1424] dark:text-[#F8F7F3] leading-snug",
+												children: t$1(lang, "aboutDeveloper")
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[11.5px] text-[#647082] dark:text-[#9BA8BA] truncate",
+												children: "Bait Ullah Mohammadi"
+											})]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4.5 w-4.5 text-[#7A879A] dark:text-[#9BA8BA] shrink-0" })]
+								})
+							]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
+						className: "pt-2 pb-1 flex items-center justify-center gap-3",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "npm run build" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "npx cap sync android" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "Push to main or run GitHub Actions workflow" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "Download tailormate-debug.apk artifact" })
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								className: "h-px flex-1 max-w-[72px] bg-gradient-to-r from-transparent to-[#D6A64B]/70"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "font-display italic text-[13px] tracking-wide text-[#9F7422] dark:text-[#D6A64B] text-center whitespace-nowrap",
+								children: isUrdu ? "ٹیلر میٹ — اسمارٹ۔ سادہ۔ پیشہ ورانہ۔" : "TailorMate — Smart. Simple. Professional."
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								className: "h-px flex-1 max-w-[72px] bg-gradient-to-l from-transparent to-[#D6A64B]/70"
+							})
 						]
 					})
 				]
@@ -66923,6 +67704,148 @@ var SmsScheduleScreen = ({ language, message, onChangeMessage, customers, select
 		]
 	});
 };
+// src/screens/TechStackScreen.tsx
+var VERIFIED_STACK = [
+	{
+		name: "React",
+		version: "19",
+		category: "UI Architecture",
+		roleEn: "Powers TailorMate’s responsive screens, modular studio workflows, and instant state updates.",
+		roleUr: "ایپ کے تمام جدید اسکرینز، ماڈیولر ڈیزائن اور تیز رفتار یوزر انٹرفیس کی بنیاد۔",
+		icon: Atom,
+		accentClass: "text-sky-500 dark:text-sky-400"
+	},
+	{
+		name: "TypeScript",
+		version: "7",
+		category: "Language",
+		roleEn: "Provides strict static typing across customer profiles, measurement versions, and sync logic.",
+		roleUr: "گاہکوں، پیمائش کے ورژنز اور سنک لاجک میں مکمل ٹائپ سیفٹی اور مضبوطی۔",
+		icon: CodeXml,
+		accentClass: "text-blue-600 dark:text-blue-400"
+	},
+	{
+		name: "Vite",
+		version: "8",
+		category: "Build Engine",
+		roleEn: "Bundles production assets, offline fonts, and WebAssembly cleanly for fast app startup.",
+		roleUr: "فوری ایپ لوڈنگ کے لیے آف لائن فونٹس، تصاویر اور پروڈکشن کوڈ کی تیز بنڈلنگ۔",
+		icon: Zap,
+		accentClass: "text-amber-600 dark:text-amber-400"
+	},
+	{
+		name: "Tailwind CSS",
+		version: "4",
+		category: "Design System",
+		roleEn: "Delivers the navy-and-gold theme system, Light/Dark/System modes, and native Urdu RTL layouts.",
+		roleUr: "نیوی اور گولڈ ڈیزائن سسٹم، لائٹ/ڈارک/سسٹم تھیم اور مکمل اردو RTL لے آؤٹ۔",
+		icon: Layers,
+		accentClass: "text-teal-600 dark:text-teal-400"
+	},
+	{
+		name: "Capacitor",
+		version: "8",
+		category: "Android Runtime",
+		roleEn: "Bridges TailorMate to native Android features including filesystem storage, sharing, and SIM SMS.",
+		roleUr: "اینڈرائیڈ ایپ پیکجنگ، فائل اسٹوریج، شیئرنگ اور مقامی سم SMS سروس کا ربط۔",
+		icon: Smartphone,
+		accentClass: "text-indigo-600 dark:text-indigo-400"
+	},
+	{
+		name: "SQLite (sql.js)",
+		version: "1.17",
+		category: "Offline Database",
+		roleEn: "Stores all customers, measurements, and shop records locally on-device with IndexedDB persistence.",
+		roleUr: "تمام گاہکوں اور پیمائشوں کا ڈیٹا مکمل طور پر آف لائن فون میں محفوظ رکھتا ہے۔",
+		icon: Database,
+		accentClass: "text-[#B8872E] dark:text-[#E0B55E]"
+	},
+	{
+		name: "Firebase Auth",
+		version: "12",
+		category: "Authentication",
+		roleEn: "Handles verified Google Sign-In, linked email/app-password sign-in, and password reset flows.",
+		roleUr: "محفوظ گوگل سائن ان، منسلک ای میل پاسورڈ لاگ ان اور پاسورڈ ری سیٹ کی سہولت۔",
+		icon: Flame,
+		accentClass: "text-orange-600 dark:text-orange-400"
+	},
+	{
+		name: "Cloud Firestore",
+		version: "12",
+		category: "Cloud Sync",
+		roleEn: "Provides optional automatic background cloud backup and multi-device record synchronization.",
+		roleUr: "اختیاری خودکار کلاؤڈ بیک اپ اور ملٹی ڈیوائس ڈیٹا سنک کی محفوظ سہولت۔",
+		icon: Cloud,
+		accentClass: "text-emerald-600 dark:text-emerald-400"
+	},
+	{
+		name: "jsPDF",
+		version: "4",
+		category: "Document Export",
+		roleEn: "Generates printable A4 tailoring measurement sheets and customer PDF reports completely offline.",
+		roleUr: "آف لائن پرنٹ ایبل A4 پیمائش شیٹس اور پروفیشنل پی ڈی ایف رپورٹس بناتا ہے۔",
+		icon: FileText,
+		accentClass: "text-rose-600 dark:text-rose-400"
+	}
+];
+var TechStackScreen = ({ language }) => {
+	const rtl = isRtl(language);
+	const ur = language === "ur";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		dir: rtl ? "rtl" : "ltr",
+		className: "max-w-2xl mx-auto space-y-5",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+			className: "rounded-2xl bg-[#0B1424] border border-white/12 p-5 text-[#F8F7F3] space-y-1.5",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E0B55E]",
+					children: ur ? "جدید انجینئرنگ" : "BUILT WITH TECHNOLOGY"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					className: "font-display text-xl font-semibold leading-snug",
+					children: ur ? "TailorMate کی تصدیق شدہ ٹیکنالوجیز" : "Engineered for Offline Precision"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-xs sm:text-sm text-[#9BA8BA] leading-relaxed",
+					children: ur ? "یہ وہ حقیقی ٹیکنالوجیز ہیں جن پر TailorMate کی اینڈرائیڈ اور ویب ایپلیکیشن تعمیر کی گئی ہے۔" : "Every technology listed below is actively used inside this TailorMate application build."
+				})
+			]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
+			children: VERIFIED_STACK.map((item) => {
+				const Icon = item.icon;
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
+					className: "tm-card p-4 space-y-2.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-start justify-between gap-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-3 min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "h-10 w-10 rounded-xl bg-[#0B1424]/[0.05] dark:bg-[#17263B] border border-[#0B1424]/8 dark:border-white/10 flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: `h-5 w-5 ${item.accentClass}` })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3] truncate",
+									children: item.name
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-[11px] text-[#647082] dark:text-[#9BA8BA] truncate",
+									children: item.category
+								})]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "font-mono text-[11px] font-medium text-[#9F7422] dark:text-[#E0B55E] shrink-0",
+							children: ["v", item.version]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs leading-relaxed text-[#4B5565] dark:text-[#9BA8BA]",
+						children: ur ? item.roleUr : item.roleEn
+					})]
+				}, item.name);
+			})
+		})]
+	});
+};
 // src/screens/UnitScreen.tsx
 var UnitScreen = ({ language, unit, onSelectUnit }) => {
 	const options = [{
@@ -66966,8 +67889,6 @@ var UnitScreen = ({ language, unit, onSelectUnit }) => {
 		})
 	});
 };
-// src/assets/images/welcome_mannequin_studio_1796377515296.jpg
-var welcome_mannequin_studio_1796377515296_default = "/assets/welcome_mannequin_studio_1796377515296-CmYZ1jrq.jpg";
 // src/components/welcome/FeatureHighlightPanel.tsx
 var UsersGroupGoldIcon = () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 	viewBox: "0 0 36 30",
@@ -67830,10 +68751,10 @@ var Encoding;
 	Encoding["UTF16"] = "utf16";
 })(Encoding || (Encoding = {}));
 // node_modules/@capacitor/filesystem/dist/esm/index.js
-var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-Bv2kUSjS.js").then((m) => new m.FilesystemWeb()), []) });
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-Cb7NJaD_.js").then((m) => new m.FilesystemWeb()), []) });
 f$1();
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-B5uW8vj8.js").then((m) => new m.ShareWeb()), []) });
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-p8N6mzHN.js").then((m) => new m.ShareWeb()), []) });
 // src/services/capacitorBridge.ts
 var TailorPrint = registerPlugin("TailorPrint");
 function uint8ToBase64(bytes) {
@@ -68050,7 +68971,7 @@ async function upsertShopToCloud(user, shop, deviceId) {
 			pdfTagline: clampStr(shop.pdfTagline || "Premium Tailoring Service", 200),
 			language: shop.language === "ur" ? "ur" : "en",
 			defaultUnit: shop.defaultUnit === "cm" ? "cm" : "in",
-			theme: shop.theme === "dark" ? "dark" : "light",
+			theme: shop.theme === "dark" || shop.theme === "system" && typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light",
 			setupCompleted: Boolean(shop.setupCompleted),
 			syncVersion: positiveInt(shop.syncVersion, 1),
 			updatedByDevice: clampStr(shop.updatedByDevice || deviceId, 128),
@@ -68200,7 +69121,7 @@ async function fetchRemoteShopData(user) {
 			pdfTagline: String(d.pdfTagline ?? "Premium Tailoring Service"),
 			language: d.language === "ur" ? "ur" : "en",
 			defaultUnit: d.defaultUnit === "cm" ? "cm" : "in",
-			theme: d.theme === "dark" ? "dark" : "light",
+			theme: d.theme === "dark" || d.theme === "system" ? d.theme : "light",
 			setupCompleted: Boolean(d.setupCompleted),
 			createdAt: String(d.createdAt ?? (/* @__PURE__ */ new Date()).toISOString()),
 			updatedAt: String(d.updatedAt ?? (/* @__PURE__ */ new Date()).toISOString()),
@@ -88063,7 +88984,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-7GqG5oa5.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-C--aIgwu.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -89230,7 +90151,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-Dbz4sjIb.js"), [])).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-gq7rzP4k.js"), [])).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -93631,6 +94552,14 @@ function App() {
 	const [activePdfFileName, setActivePdfFileName] = (0, import_react.useState)("");
 	const [activePdfId, setActivePdfId] = (0, import_react.useState)(null);
 	const [pdfStatusMessage, setPdfStatusMessage] = (0, import_react.useState)(null);
+	const [privacyTab, setPrivacyTab] = (0, import_react.useState)("policy");
+	const [reducedMotion, setReducedMotion] = (0, import_react.useState)(() => {
+		try {
+			return window.localStorage.getItem("tailormate_reduced_motion") === "1";
+		} catch {
+			return false;
+		}
+	});
 	const [smsTemplates, setSmsTemplates] = (0, import_react.useState)([]);
 	const [smsRecipients, setSmsRecipients] = (0, import_react.useState)([]);
 	const [scheduledBatches, setScheduledBatches] = (0, import_react.useState)([]);
@@ -93764,7 +94693,6 @@ function App() {
 				await ensureTemplatesSeeded();
 				await refreshData("", "all", "");
 				await refreshNativeSmsEnvironment();
-				testConnection();
 				setReady(true);
 			} catch (err) {
 				setDbError(err instanceof Error ? err.message : "Failed to initialize offline SQLite database.");
@@ -93862,10 +94790,33 @@ function App() {
 		refreshNativeSmsEnvironment
 	]);
 	(0, import_react.useEffect)(() => {
-		document.documentElement.classList.toggle("dark", shop.theme === "dark");
 		document.documentElement.dir = isRtl(shop.language) ? "rtl" : "ltr";
 		document.documentElement.lang = shop.language;
+		try {
+			window.localStorage.setItem("tailormate_theme", shop.theme);
+		} catch {}
+		const mediaQuery = typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+		const applyTheme = () => {
+			const isDark = shop.theme === "dark" || shop.theme === "system" && Boolean(mediaQuery?.matches);
+			document.documentElement.classList.toggle("dark", isDark);
+		};
+		applyTheme();
+		if (shop.theme === "system" && mediaQuery) {
+			const handleChange = () => applyTheme();
+			if (typeof mediaQuery.addEventListener === "function") {
+				mediaQuery.addEventListener("change", handleChange);
+				return () => mediaQuery.removeEventListener("change", handleChange);
+			}
+			mediaQuery.addListener(handleChange);
+			return () => mediaQuery.removeListener(handleChange);
+		}
 	}, [shop.theme, shop.language]);
+	(0, import_react.useEffect)(() => {
+		document.documentElement.classList.toggle("tm-reduce-motion", reducedMotion);
+		try {
+			window.localStorage.setItem("tailormate_reduced_motion", reducedMotion ? "1" : "0");
+		} catch {}
+	}, [reducedMotion]);
 	(0, import_react.useEffect)(() => {
 		if (!ready || dbError) return;
 		listCustomers(customerSearch, genderFilter).then(setCustomers);
@@ -94658,7 +95609,9 @@ function App() {
 		sms_history: t$1(lang, "smsHistory"),
 		about_developer: t$1(lang, "aboutDeveloper"),
 		how_to_use: t$1(lang, "howToUse"),
-		about_tailormate: t$1(lang, "aboutTailorMate")
+		about_tailormate: t$1(lang, "aboutTailorMate"),
+		privacy_policy: lang === "ur" ? "رازداری اور سیکیورٹی" : "Privacy & Security",
+		tech_stack: lang === "ur" ? "ٹیکنالوجی اسٹیک" : "Built With Technology"
 	};
 	const isDashboard = screen === "dashboard";
 	const showBack = !isDashboard && ![
@@ -94682,7 +95635,8 @@ function App() {
 			}
 			navigateTo(next);
 		},
-		syncBadge: authUser || pendingSyncCount > 0 || syncConflicts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SyncStatusBadge, {
+		hideTopBar: screen === "settings",
+		syncBadge: screen !== "settings" && (authUser || pendingSyncCount > 0 || syncConflicts.length > 0) ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SyncStatusBadge, {
 			language: lang,
 			phase: syncPhase,
 			pendingCount: pendingSyncCount,
@@ -94860,19 +95814,24 @@ function App() {
 				accountState,
 				syncPhase,
 				pendingCount: pendingSyncCount,
-				conflictCount: syncConflicts.length,
 				authLoading,
+				reducedMotion,
 				onNavigate: (next) => navigateTo(next),
-				onToggleTheme: () => void handleSaveShopUpdates({ theme: shop.theme === "dark" ? "light" : "dark" }),
+				onOpenPrivacy: (tab) => {
+					setPrivacyTab(tab);
+					navigateTo("privacy_policy");
+				},
+				onSelectTheme: (mode) => void handleSaveShopUpdates({ theme: mode }),
+				onToggleReducedMotion: setReducedMotion,
 				onSignInGoogle: () => handleStartGoogleAuth("settings"),
 				onOpenEmailLogin: () => openEmailAuthModal("settings"),
-				onToggleCloudSync: handleToggleCloudSync,
-				onSyncNow: handleManualSyncNow,
-				onOpenRestoreCloud: async () => {
-					if (authUser) await openCloudConnectForUser(authUser);
-				},
 				onSignOut: handleSignOutGoogle
 			}),
+			screen === "privacy_policy" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PrivacyPolicyScreen, {
+				language: lang,
+				initialTab: privacyTab
+			}, privacyTab),
+			screen === "tech_stack" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TechStackScreen, { language: lang }),
 			screen === "account_sync" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccountSyncScreen, {
 				language: lang,
 				authUser,
