@@ -226,6 +226,7 @@ export default function App() {
   const [authError, setAuthError] = useState<string | null>(null);
   const [cloudSummary, setCloudSummary] = useState<CloudInspectSummary | null>(null);
   const [cloudInspecting, setCloudInspecting] = useState(false);
+  const [cloudConnectMode, setCloudConnectMode] = useState<'account_setup' | 'sync_choice'>('account_setup');
   const [emailAuthModalOpen, setEmailAuthModalOpen] = useState(false);
   const [emailAuthOrigin, setEmailAuthOrigin] = useState<'welcome' | 'settings' | 'account_sync'>('welcome');
   const syncInFlightRef = useRef(false);
@@ -512,7 +513,13 @@ export default function App() {
   };
 
   const openCloudConnectForUser = useCallback(
-    async (user: AuthUserIdentity) => {
+    async (user: AuthUserIdentity, mode: 'account_setup' | 'sync_choice' = 'sync_choice') => {
+      setCloudConnectMode(mode);
+      if (mode === 'account_setup') {
+        setCloudInspecting(false);
+        navigateTo('cloud_connect_confirm');
+        return;
+      }
       setCloudInspecting(true);
       navigateTo('cloud_connect_confirm');
       try {
@@ -546,10 +553,16 @@ export default function App() {
           lastError: null,
         });
         setAccountState(nextAcct);
-        await triggerAutoSync(user);
+        try {
+          await triggerAutoSync(user);
+        } catch {
+          // Keep user moving even if offline/transient network error occurs
+        }
         const refreshedShop = await refreshData();
         if (origin === 'welcome') {
-          navigateTo(refreshedShop.setupCompleted ? 'dashboard' : 'shop_setup', true);
+          const readyToEnter =
+            refreshedShop.setupCompleted || refreshedShop.shopName.trim().length > 0;
+          navigateTo(readyToEnter ? 'dashboard' : 'shop_setup', true);
         }
         return;
       }
@@ -564,7 +577,77 @@ export default function App() {
         lastError: null,
       });
       setAccountState(pendingAcct);
-      await openCloudConnectForUser(user);
+
+      const summary = await inspectCloudBackup(user);
+      setCloudSummary(summary);
+
+      const hasLocalData = Boolean(
+        summary.localShopConfigured ||
+          summary.localCustomerCount > 0 ||
+          summary.localMeasurementCount > 0
+      );
+      const hasCloudData = Boolean(summary.cloudExists);
+
+      // Show sync choice only if both this phone and the cloud account hold separate records
+      if (hasLocalData && hasCloudData && !summary.inspectedOffline) {
+        await openCloudConnectForUser(user, 'sync_choice');
+        return;
+      }
+
+      // Otherwise sync or restore silently in the background
+      if (!hasLocalData && hasCloudData) {
+        try {
+          await executeRestoreFromCloud(user, 'restore');
+        } catch {
+          await saveCloudAccountState({
+            uid: user.uid,
+            email: user.email,
+            displayName: user.displayName,
+            photoUrl: user.photoUrl,
+            cloudSyncEnabled: true,
+            initialBackupAuthorized: true,
+            lastError: null,
+          });
+        }
+      } else if (!summary.inspectedOffline && !summary.errorMessage) {
+        try {
+          await executeInitialBackupToCloud(user);
+        } catch {
+          await saveCloudAccountState({
+            uid: user.uid,
+            email: user.email,
+            displayName: user.displayName,
+            photoUrl: user.photoUrl,
+            cloudSyncEnabled: true,
+            initialBackupAuthorized: true,
+            lastError: null,
+          });
+        }
+      } else {
+        await saveCloudAccountState({
+          uid: user.uid,
+          email: user.email,
+          displayName: user.displayName,
+          photoUrl: user.photoUrl,
+          cloudSyncEnabled: true,
+          initialBackupAuthorized: true,
+          lastError: null,
+        });
+      }
+
+      const refreshedShop = await refreshData('', 'all', '');
+
+      // For Google login on Welcome without an app password yet, show clean Welcome & Password Setup
+      if (!user.hasPasswordProvider && origin === 'welcome') {
+        await openCloudConnectForUser(user, 'account_setup');
+        return;
+      }
+
+      if (origin === 'welcome') {
+        const readyToEnter =
+          refreshedShop.setupCompleted || refreshedShop.shopName.trim().length > 0;
+        navigateTo(readyToEnter ? 'dashboard' : 'shop_setup', true);
+      }
     },
     [navigateTo, openCloudConnectForUser, refreshData, triggerAutoSync]
   );
@@ -1157,6 +1240,7 @@ export default function App() {
   if (screen === 'cloud_connect_confirm' && authUser) {
     return (
       <CloudConnectScreen
+        mode={cloudConnectMode}
         language={shop.language}
         user={authUser}
         summary={cloudSummary}
@@ -1174,7 +1258,9 @@ export default function App() {
         onBackupLocalToCloud={async () => {
           await executeInitialBackupToCloud(authUser);
           const refreshed = await refreshData('', 'all', '');
-          navigateTo(refreshed.setupCompleted ? 'dashboard' : 'shop_setup', true);
+          const readyToEnter =
+            refreshed.setupCompleted || refreshed.shopName.trim().length > 0;
+          navigateTo(readyToEnter ? 'dashboard' : 'shop_setup', true);
         }}
         onRestoreCloudData={async () => {
           const res = await executeRestoreFromCloud(authUser, 'restore');
@@ -1194,8 +1280,10 @@ export default function App() {
             res.restoredCustomers > 0;
           navigateTo(hasData ? 'dashboard' : 'shop_setup', true);
         }}
-        onContinueOffline={() => {
-          navigateTo(shop.setupCompleted ? 'dashboard' : 'shop_setup', true);
+        onContinueToStudio={() => {
+          const readyToEnter =
+            shop.setupCompleted || shop.shopName.trim().length > 0;
+          navigateTo(readyToEnter ? 'dashboard' : 'shop_setup', true);
         }}
       />
     );
@@ -1352,7 +1440,10 @@ export default function App() {
     splash: 'TailorMate',
     welcome: 'TailorMate',
     shop_setup: t(lang, 'setupShop'),
-    cloud_connect_confirm: t(lang, 'protectDataTitle'),
+    cloud_connect_confirm:
+      cloudConnectMode === 'account_setup'
+        ? t(lang, 'accountSetupTitle')
+        : t(lang, 'syncChoiceTitle'),
     account_sync: t(lang, 'accountCloudSyncTitle'),
     dashboard: shop.shopName || 'TailorMate',
     add_customer: t(lang, 'addCustomer'),

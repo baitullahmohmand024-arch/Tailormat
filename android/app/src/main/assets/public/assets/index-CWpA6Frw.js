@@ -12340,39 +12340,6 @@ var HardDriveUpload = createLucideIcon("hard-drive-upload", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var HardDrive = createLucideIcon("hard-drive", [
-	["line", {
-		x1: "22",
-		x2: "2",
-		y1: "12",
-		y2: "12",
-		key: "1y58io"
-	}],
-	["path", {
-		d: "M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
-		key: "oot6mr"
-	}],
-	["line", {
-		x1: "6",
-		x2: "6.01",
-		y1: "16",
-		y2: "16",
-		key: "sgf278"
-	}],
-	["line", {
-		x1: "10",
-		x2: "10.01",
-		y1: "16",
-		y2: "16",
-		key: "1l4acy"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var History = createLucideIcon("history", [
 	["path", {
 		d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
@@ -13169,42 +13136,6 @@ var Users = createLucideIcon("users", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var WifiOff = createLucideIcon("wifi-off", [
-	["path", {
-		d: "M12 20h.01",
-		key: "zekei9"
-	}],
-	["path", {
-		d: "M8.5 16.429a5 5 0 0 1 7 0",
-		key: "1bycff"
-	}],
-	["path", {
-		d: "M5 12.859a10 10 0 0 1 5.17-2.69",
-		key: "1dl1wf"
-	}],
-	["path", {
-		d: "M19 12.859a10 10 0 0 0-2.007-1.523",
-		key: "4k23kn"
-	}],
-	["path", {
-		d: "M2 8.82a15 15 0 0 1 4.177-2.643",
-		key: "1grhjp"
-	}],
-	["path", {
-		d: "M22 8.82a15 15 0 0 0-11.288-3.764",
-		key: "z3jwby"
-	}],
-	["path", {
-		d: "m2 2 20 20",
-		key: "1ooewy"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var X$2 = createLucideIcon("x", [["path", {
 	d: "M18 6 6 18",
 	key: "1bl5f8"
@@ -13525,42 +13456,48 @@ var TRANSLATIONS = {
 		resetZoom: "Reset",
 		welcomeGetStartedSub: "Use TailorMate on this device.",
 		startApp: "Start",
-		welcomeStartSub: "Launch TailorMate offline on this device.",
+		welcomeStartSub: "Open TailorMate Studio",
 		continueWithGoogle: "Login with Google",
 		loginWithGoogle: "Login with Google",
-		welcomeGoogleSub: "Back up data & set an app password.",
-		signIn: "Email Login",
-		emailLogin: "Email Login",
-		welcomeSignInSub: "Sign in with registered email & app password.",
-		welcomeEmailLoginSub: "Sign in with registered email & app password.",
-		signingInWithGoogle: "Connecting Google Account...",
-		emailLoginTitle: "Email Login",
-		emailLoginSubtitle: "Enter the email registered with TailorMate and the app password set during Google setup.",
+		welcomeGoogleSub: "Quick Google access",
+		signIn: "Login with Email",
+		emailLogin: "Login with Email",
+		welcomeSignInSub: "Registered email & password",
+		welcomeEmailLoginSub: "Registered email & password",
+		signingInWithGoogle: "Connecting...",
+		emailLoginTitle: "Login with Email",
+		emailLoginSubtitle: "Sign in with your registered TailorMate email and app password.",
 		emailAddressLabel: "Registered Email",
-		emailPlaceholder: "tailor@example.com",
+		emailPlaceholder: "name@example.com",
 		appPasswordLabel: "App Password",
-		appPasswordPlaceholder: "Enter your app password",
-		confirmAppPasswordLabel: "Confirm App Password",
+		appPasswordPlaceholder: "Enter app password",
+		confirmAppPasswordLabel: "Confirm Password",
 		confirmAppPasswordPlaceholder: "Re-enter app password",
 		signingInWithEmail: "Signing in...",
-		resetPasswordLink: "Reset Password",
-		resetPasswordTitle: "Reset App Password",
-		resetPasswordSubtitle: "Enter your registered email and we will send a password reset link.",
+		resetPasswordLink: "Forgot Password?",
+		resetPasswordTitle: "Reset Password",
+		resetPasswordSubtitle: "Enter your registered email and we will send a reset link right away.",
 		sendResetLinkBtn: "Send Reset Link",
-		sendingResetLink: "Sending Reset Link...",
-		resetEmailSentSuccess: "Password reset link sent! Check your Inbox (and Spam), set a new password, then sign in.",
-		backToEmailLogin: "Back to Email Login",
-		setAppPasswordTitle: "Set App Password for Email Login",
-		changeAppPasswordTitle: "App Password for Email Login",
-		setAppPasswordDesc: "Create a password (6+ characters) so you can also sign in anytime with Email Login using",
-		changeAppPasswordDesc: "Email Login is active for",
+		sendingResetLink: "Sending Link...",
+		resetEmailSentSuccess: "Reset link sent! Check your Inbox (or Spam), set your new password, and sign in.",
+		backToEmailLogin: "Back to Login with Email",
+		setAppPasswordTitle: "Create App Password",
+		changeAppPasswordTitle: "Email Login Password",
+		setAppPasswordDesc: "Set a password so you can also sign in anytime with Login with Email using",
+		changeAppPasswordDesc: "Login with Email is ready for",
 		saveAppPasswordBtn: "Save App Password",
-		updateAppPasswordBtn: "Update App Password",
-		savingAppPassword: "Saving Password...",
-		appPasswordSavedMsg: "App password saved! You can now sign in with Email Login on any device.",
+		updateAppPasswordBtn: "Update Password",
+		savingAppPassword: "Saving...",
+		appPasswordSavedMsg: "App password saved! You can now use Login with Email anytime.",
 		appPasswordMismatchError: "Passwords do not match. Please enter the same password twice.",
-		appPasswordMinLenError: "App password must be at least 6 characters long.",
+		appPasswordMinLenError: "Password must be at least 6 characters long.",
 		reverifyGoogleBtn: "Re-verify with Google",
+		accountSetupTitle: "Welcome to Your Studio",
+		accountSetupSubtitle: "Your Google account is connected. Set an optional app password for Login with Email, or jump straight in.",
+		skipForNowBtn: "Skip & Continue to Studio",
+		continueToStudioBtn: "Continue to Studio",
+		syncChoiceTitle: "Choose Your Studio Data",
+		syncChoiceSubtitle: "We found saved records on both this phone and your account. Pick how to continue:",
 		protectDataTitle: "Protect Your Tailoring Business Data",
 		protectDataSubtitle: "Your Google account is connected. Choose how to handle your local and cloud records safely.",
 		deviceStorageLabel: "This Device (Offline SQLite)",
@@ -13863,42 +13800,48 @@ var TRANSLATIONS = {
 		resetZoom: "اصل سائز",
 		welcomeGetStartedSub: "اس ڈیوائس پر ٹیلر میٹ استعمال کریں۔",
 		startApp: "شروع کریں",
-		welcomeStartSub: "اس ڈیوائس پر آف لائن ٹیلر میٹ شروع کریں۔",
+		welcomeStartSub: "ٹیلر میٹ اسٹوڈیو کھولیں",
 		continueWithGoogle: "گوگل سے لاگ ان کریں",
 		loginWithGoogle: "گوگل سے لاگ ان کریں",
-		welcomeGoogleSub: "ڈیٹا بیک اپ کریں اور ایپ پاسورڈ سیٹ کریں۔",
-		signIn: "ای میل لاگ ان",
-		emailLogin: "ای میل لاگ ان",
-		welcomeSignInSub: "رجسٹرڈ ای میل اور ایپ پاسورڈ سے لاگ ان کریں۔",
-		welcomeEmailLoginSub: "رجسٹرڈ ای میل اور ایپ پاسورڈ سے لاگ ان کریں۔",
-		signingInWithGoogle: "گوگل اکاؤنٹ منسلک ہو رہا ہے...",
-		emailLoginTitle: "ای میل لاگ ان",
-		emailLoginSubtitle: "ٹیلر میٹ میں رجسٹرڈ ای میل اور گوگل سیٹ اپ کے وقت بنایا گیا ایپ پاسورڈ درج کریں۔",
+		welcomeGoogleSub: "تیز گوگل رسائی",
+		signIn: "ای میل سے لاگ ان کریں",
+		emailLogin: "ای میل سے لاگ ان کریں",
+		welcomeSignInSub: "رجسٹرڈ ای میل اور پاسورڈ",
+		welcomeEmailLoginSub: "رجسٹرڈ ای میل اور پاسورڈ",
+		signingInWithGoogle: "منسلک ہو رہا ہے...",
+		emailLoginTitle: "ای میل سے لاگ ان کریں",
+		emailLoginSubtitle: "اپنے رجسٹرڈ ٹیلر میٹ ای میل اور ایپ پاسورڈ کے ذریعے لاگ ان کریں۔",
 		emailAddressLabel: "رجسٹرڈ ای میل",
-		emailPlaceholder: "tailor@example.com",
+		emailPlaceholder: "name@example.com",
 		appPasswordLabel: "ایپ پاسورڈ",
-		appPasswordPlaceholder: "اپنا ایپ پاسورڈ درج کریں",
-		confirmAppPasswordLabel: "ایپ پاسورڈ کی تصدیق کریں",
-		confirmAppPasswordPlaceholder: "ایپ پاسورڈ دوبارہ درج کریں",
+		appPasswordPlaceholder: "ایپ پاسورڈ درج کریں",
+		confirmAppPasswordLabel: "پاسورڈ کی تصدیق کریں",
+		confirmAppPasswordPlaceholder: "پاسورڈ دوبارہ درج کریں",
 		signingInWithEmail: "لاگ ان ہو رہا ہے...",
-		resetPasswordLink: "پاسورڈ ری سیٹ کریں",
-		resetPasswordTitle: "ایپ پاسورڈ ری سیٹ کریں",
-		resetPasswordSubtitle: "اپنا رجسٹرڈ ای میل درج کریں، ہم آپ کو پاسورڈ ری سیٹ لنک بھیج دیں گے۔",
+		resetPasswordLink: "پاسورڈ بھول گئے؟",
+		resetPasswordTitle: "پاسورڈ ری سیٹ کریں",
+		resetPasswordSubtitle: "اپنا رجسٹرڈ ای میل درج کریں، ہم آپ کو فوری ری سیٹ لنک بھیج دیں گے۔",
 		sendResetLinkBtn: "ری سیٹ لنک بھیجیں",
 		sendingResetLink: "لنک بھیجا جا رہا ہے...",
-		resetEmailSentSuccess: "پاسورڈ ری سیٹ لنک بھیج دیا گیا! ان باکس (اور اسپیم) چیک کریں اور نیا پاسورڈ بنا کر لاگ ان کریں۔",
+		resetEmailSentSuccess: "ری سیٹ لنک بھیج دیا گیا! اپنا ان باکس (یا اسپیم) چیک کریں اور نیا پاسورڈ بنا کر لاگ ان کریں۔",
 		backToEmailLogin: "ای میل لاگ ان پر واپس جائیں",
-		setAppPasswordTitle: "ای میل لاگ ان کے لیے ایپ پاسورڈ سیٹ کریں",
-		changeAppPasswordTitle: "ای میل لاگ ان کا ایپ پاسورڈ",
-		setAppPasswordDesc: "کم از کم 6 حروف کا پاسورڈ سیٹ کریں تاکہ آپ اس ای میل سے براہِ راست ای میل لاگ ان بھی کر سکیں:",
+		setAppPasswordTitle: "ایپ پاسورڈ بنائیں",
+		changeAppPasswordTitle: "ای میل لاگ ان پاسورڈ",
+		setAppPasswordDesc: "پاسورڈ سیٹ کریں تاکہ آپ اس ای میل سے براہِ راست ای میل لاگ ان بھی کر سکیں:",
 		changeAppPasswordDesc: "ای میل لاگ ان فعال ہے برائے",
-		saveAppPasswordBtn: "ایپ پاسورڈ محفوظ کریں",
-		updateAppPasswordBtn: "ایپ پاسورڈ تبدیل کریں",
-		savingAppPassword: "پاسورڈ محفوظ ہو رہا ہے...",
-		appPasswordSavedMsg: "ایپ پاسورڈ محفوظ ہوگیا! اب آپ کسی بھی ڈیوائس پر ای میل لاگ ان استعمال کر سکتے ہیں۔",
+		saveAppPasswordBtn: "پاسورڈ محفوظ کریں",
+		updateAppPasswordBtn: "پاسورڈ تبدیل کریں",
+		savingAppPassword: "محفوظ ہو رہا ہے...",
+		appPasswordSavedMsg: "ایپ پاسورڈ محفوظ ہوگیا! اب آپ کسی بھی وقت ای میل سے لاگ ان کر سکتے ہیں۔",
 		appPasswordMismatchError: "دونوں پاسورڈ ایک جیسے نہیں ہیں۔ براہ کرم درست پاسورڈ درج کریں۔",
-		appPasswordMinLenError: "ایپ پاسورڈ کم از کم 6 حروف کا ہونا ضروری ہے۔",
+		appPasswordMinLenError: "پاسورڈ کم از کم 6 حروف کا ہونا ضروری ہے۔",
 		reverifyGoogleBtn: "گوگل سے دوبارہ تصدیق کریں",
+		accountSetupTitle: "آپ کے اسٹوڈیو میں خوش آمدید",
+		accountSetupSubtitle: "آپ کا گوگل اکاؤنٹ منسلک ہوگیا ہے۔ ای میل لاگ ان کے لیے ایپ پاسورڈ سیٹ کریں یا براہِ راست آگے بڑھیں۔",
+		skipForNowBtn: "اسکپ کریں اور آگے بڑھیں",
+		continueToStudioBtn: "اسٹوڈیو میں جائیں",
+		syncChoiceTitle: "اپنے اسٹوڈیو کا ڈیٹا منتخب کریں",
+		syncChoiceSubtitle: "اس فون اور آپ کے اکاؤنٹ دونوں پر ریکارڈ موجود ہے۔ جاری رکھنے کا طریقہ منتخب کریں:",
 		protectDataTitle: "اپنے ٹیلرنگ کاروبار کا ڈیٹا محفوظ بنائیں",
 		protectDataSubtitle: "آپ کا گوگل اکاؤنٹ منسلک ہوگیا ہے۔ مقامی اور کلاؤڈ ڈیٹا کے لیے محفوظ طریقہ منتخب کریں۔",
 		deviceStorageLabel: "یہ ڈیوائس (آف لائن SQLite)",
@@ -14486,6 +14429,7 @@ var SyncStatusBadge = ({ language, phase, pendingCount = 0, conflictCount = 0, c
 // src/components/auth/EmailAuthModal.tsx
 var EmailAuthModal = ({ open, language, initialEmail = "", loading = false, onClose, onSubmitLogin, onSendResetEmail }) => {
 	const rtl = isRtl(language);
+	const ForwardArrow = rtl ? ArrowLeft : ArrowRight;
 	const [mode, setMode] = (0, import_react.useState)("login");
 	const [email, setEmail] = (0, import_react.useState)(initialEmail);
 	const [password, setPassword] = (0, import_react.useState)("");
@@ -14506,6 +14450,11 @@ var EmailAuthModal = ({ open, language, initialEmail = "", loading = false, onCl
 	}, [open, initialEmail]);
 	if (!open) return null;
 	const isBusy = loading || submitting;
+	const switchMode = (nextMode) => {
+		setLocalError(null);
+		setResetSent(false);
+		setMode(nextMode);
+	};
 	const handleLoginSubmit = async (e) => {
 		e.preventDefault();
 		setLocalError(null);
@@ -14546,152 +14495,229 @@ var EmailAuthModal = ({ open, language, initialEmail = "", loading = false, onCl
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		dir: rtl ? "rtl" : "ltr",
-		className: "fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4",
+		onClick: (e) => {
+			if (e.target === e.currentTarget && !isBusy) onClose();
+		},
+		className: "fixed inset-0 z-50 bg-[#030916]/85 flex items-end sm:items-center justify-center p-0 sm:p-4",
 		role: "dialog",
 		"aria-modal": "true",
 		"aria-labelledby": "email-auth-modal-title",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#0B1424] text-[#F8F7F3] border border-[#D6A64B]/45 shadow-2xl overflow-hidden pb-safe",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "px-5 pt-5 pb-3.5 border-b border-white/10 flex items-start justify-between gap-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-3 min-w-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "h-10 w-10 rounded-xl bg-[#D6A64B]/15 border border-[#D6A64B]/45 flex items-center justify-center shrink-0",
-						children: mode === "login" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-5 w-5 text-[#F4C65E]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-5 w-5 text-[#F4C65E]" })
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							id: "email-auth-modal-title",
-							className: "font-display text-lg font-bold text-[#F4C65E] leading-tight",
-							children: mode === "login" ? t$1(language, "emailLoginTitle") : t$1(language, "resetPasswordTitle")
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-[#C7CBD4] mt-0.5 leading-snug",
-							children: mode === "login" ? t$1(language, "emailLoginSubtitle") : t$1(language, "resetPasswordSubtitle")
-						})]
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					type: "button",
-					onClick: onClose,
-					disabled: isBusy,
-					"aria-label": t$1(language, "cancel"),
-					className: "min-h-[40px] min-w-[40px] rounded-xl text-[#C7CBD4] hover:text-white hover:bg-white/10 flex items-center justify-center shrink-0 transition-colors",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$2, { className: "h-5 w-5" })
-				})]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "p-5 space-y-4",
-				children: [
-					localError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "rounded-2xl bg-red-500/15 border border-red-400/40 p-3 flex items-start gap-2.5 text-xs text-red-200",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: localError })]
-					}),
-					resetSent && mode === "reset" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "rounded-2xl bg-emerald-500/15 border border-emerald-400/40 p-3.5 flex items-start gap-2.5 text-xs text-emerald-200",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4 w-4 shrink-0 mt-0.5 text-emerald-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "resetEmailSentSuccess") })]
-					}),
-					mode === "login" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-						onSubmit: handleLoginSubmit,
-						className: "space-y-3.5",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								htmlFor: "tailormate-email-login",
-								className: "block text-xs font-semibold text-[#F8F7F3] mb-1.5",
-								children: t$1(language, "emailAddressLabel")
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								id: "tailormate-email-login",
-								type: "email",
-								inputMode: "email",
-								autoComplete: "email",
-								required: true,
-								value: email,
-								onChange: (e) => setEmail(e.target.value),
-								placeholder: t$1(language, "emailPlaceholder"),
-								className: "w-full min-h-[46px] px-3.5 rounded-xl bg-[#101C30] border border-white/15 focus:border-[#F4C65E] focus:outline-none text-sm text-white placeholder:text-[#8C96A5]"
-							})] }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-2 mb-1.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-									htmlFor: "tailormate-password-login",
-									className: "text-xs font-semibold text-[#F8F7F3]",
-									children: t$1(language, "appPasswordLabel")
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => {
-										setLocalError(null);
-										setResetSent(false);
-										setMode("reset");
-									},
-									className: "text-xs font-semibold text-[#F4C65E] hover:text-[#FFE699] underline underline-offset-2 py-1",
-									children: t$1(language, "resetPasswordLink")
+			className: "w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] bg-[#07152D] text-[#F8F7F3] border border-[#F4C65E]/50 shadow-[0_24px_60px_rgba(0,0,0,0.75)] pb-safe",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1 w-full bg-gradient-to-r from-[#B88326] via-[#FFE8A3] to-[#B88326]" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "relative px-5 pt-5 pb-4 border-b border-[#F4C65E]/15",
+					style: { background: "radial-gradient(ellipse at top center, rgba(244, 198, 94, 0.16) 0%, rgba(7, 21, 45, 0) 72%)" },
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: onClose,
+							disabled: isBusy,
+							"aria-label": t$1(language, "cancel"),
+							className: "absolute top-4 end-4 min-h-[40px] min-w-[40px] rounded-xl bg-white/5 hover:bg-white/12 border border-white/10 text-[#C7CBD4] hover:text-white flex items-center justify-center transition-colors",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$2, { className: "h-4.5 w-4.5" })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-col items-center text-center pt-1",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "relative mb-2.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 44 }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "absolute -bottom-1 -end-1 h-5 w-5 rounded-full bg-[#F4C65E] text-[#061329] flex items-center justify-center border-2 border-[#07152D]",
+										children: mode === "login" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-2.5 w-2.5 stroke-[2.6]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-2.5 w-2.5 stroke-[2.6]" })
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+									id: "email-auth-modal-title",
+									className: "font-display text-xl font-bold text-[#F4C65E] tracking-tight leading-tight",
+									children: mode === "login" ? t$1(language, "emailLoginTitle") : t$1(language, "resetPasswordTitle")
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs text-[#C7CBD4] mt-1 max-w-xs leading-relaxed",
+									children: mode === "login" ? t$1(language, "emailLoginSubtitle") : t$1(language, "resetPasswordSubtitle")
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-4 grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#040D1E] border border-[#F4C65E]/20",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: isBusy,
+								onClick: () => switchMode("login"),
+								className: `min-h-[40px] px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] ${mode === "login" ? "bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] text-[#061329] shadow-sm" : "text-[#C7CBD4] hover:text-white"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate",
+									children: t$1(language, "emailLogin")
 								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "relative",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-									id: "tailormate-password-login",
-									type: showPassword ? "text" : "password",
-									autoComplete: "current-password",
-									required: true,
-									value: password,
-									onChange: (e) => setPassword(e.target.value),
-									placeholder: t$1(language, "appPasswordPlaceholder"),
-									className: "w-full min-h-[46px] ps-3.5 pe-11 rounded-xl bg-[#101C30] border border-white/15 focus:border-[#F4C65E] focus:outline-none text-sm text-white placeholder:text-[#8C96A5]"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => setShowPassword((v) => !v),
-									"aria-label": showPassword ? "Hide password" : "Show password",
-									className: "absolute inset-y-0 end-0 px-3 flex items-center justify-center text-[#8C96A5] hover:text-[#F4C65E]",
-									children: showPassword ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "h-4 w-4" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: isBusy,
+								onClick: () => switchMode("reset"),
+								className: `min-h-[40px] px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] ${mode === "reset" ? "bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] text-[#061329] shadow-sm" : "text-[#C7CBD4] hover:text-white"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate",
+									children: t$1(language, "resetPasswordTitle")
 								})]
-							})] }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "pt-1 flex flex-col sm:flex-row gap-2.5",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "p-5 space-y-4",
+					children: [
+						localError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-2xl bg-red-500/15 border border-red-400/45 p-3.5 flex items-start gap-2.5 text-xs text-red-100",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4 shrink-0 mt-0.5 text-red-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "leading-relaxed",
+								children: localError
+							})]
+						}),
+						resetSent && mode === "reset" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-2xl bg-emerald-500/15 border border-emerald-400/45 p-3.5 flex items-start gap-2.5 text-xs text-emerald-100",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4 w-4 shrink-0 mt-0.5 text-emerald-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "leading-relaxed",
+								children: t$1(language, "resetEmailSentSuccess")
+							})]
+						}),
+						mode === "login" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+							onSubmit: handleLoginSubmit,
+							className: "space-y-4",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									htmlFor: "tailormate-email-login",
+									className: "block text-xs font-semibold text-[#FFE8A3] mb-1.5",
+									children: t$1(language, "emailAddressLabel")
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "relative",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "pointer-events-none absolute inset-y-0 start-0 ps-3.5 flex items-center",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4 text-[#F4C65E]" })
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										id: "tailormate-email-login",
+										type: "email",
+										inputMode: "email",
+										autoComplete: "email",
+										required: true,
+										value: email,
+										onChange: (e) => setEmail(e.target.value),
+										placeholder: t$1(language, "emailPlaceholder"),
+										className: "w-full min-h-[50px] ps-10 pe-4 rounded-2xl bg-[#0D1E3A] border border-[#F4C65E]/25 focus:border-[#F4C65E] focus:ring-2 focus:ring-[#F4C65E]/20 focus:outline-none text-sm text-white placeholder:text-[#8C96A5]"
+									})]
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-2 mb-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										htmlFor: "tailormate-password-login",
+										className: "text-xs font-semibold text-[#FFE8A3]",
+										children: t$1(language, "appPasswordLabel")
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => switchMode("reset"),
+										className: "text-xs font-semibold text-[#F4C65E] hover:text-[#FFE8A3] py-0.5",
+										children: t$1(language, "resetPasswordLink")
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "relative",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "pointer-events-none absolute inset-y-0 start-0 ps-3.5 flex items-center",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4 w-4 text-[#F4C65E]" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											id: "tailormate-password-login",
+											type: showPassword ? "text" : "password",
+											autoComplete: "current-password",
+											required: true,
+											value: password,
+											onChange: (e) => setPassword(e.target.value),
+											placeholder: t$1(language, "appPasswordPlaceholder"),
+											className: "w-full min-h-[50px] ps-10 pe-12 rounded-2xl bg-[#0D1E3A] border border-[#F4C65E]/25 focus:border-[#F4C65E] focus:ring-2 focus:ring-[#F4C65E]/20 focus:outline-none text-sm text-white placeholder:text-[#8C96A5]"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setShowPassword((v) => !v),
+											"aria-label": showPassword ? "Hide password" : "Show password",
+											className: "absolute inset-y-0 end-0 px-3.5 flex items-center justify-center text-[#9CA7B8] hover:text-[#F4C65E]",
+											children: showPassword ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, { className: "h-4.5 w-4.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "h-4.5 w-4.5" })
+										})
+									]
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "submit",
 									disabled: isBusy,
-									className: "flex-1 min-h-[48px] px-4 rounded-2xl bg-gradient-to-b from-[#FFE699] via-[#F4C65E] to-[#C8932E] hover:from-[#FFF0B8] hover:to-[#D6A64B] text-[#061329] font-bold text-sm flex items-center justify-center gap-2 shadow-md active:scale-[0.985] transition-transform disabled:opacity-60",
-									children: [isBusy ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isBusy ? t$1(language, "signingInWithEmail") : t$1(language, "emailLogin") })]
+									className: "w-full min-h-[54px] px-4 rounded-2xl bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] hover:from-[#FFF1C2] hover:to-[#E2AE46] text-[#061329] font-bold text-sm sm:text-[15px] flex items-center justify-between gap-3 shadow-[0_12px_28px_rgba(244,198,94,0.25),inset_0_1px_0_rgba(255,255,255,0.65)] border border-[#FFF4CC]/80 active:scale-[0.985] transition-transform disabled:opacity-60",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "h-9 w-9 rounded-xl bg-[#061329] text-[#F4C65E] flex items-center justify-center shrink-0",
+											children: isBusy ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4.5 w-4.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "h-4.5 w-4.5" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "flex-1 text-center",
+											children: isBusy ? t$1(language, "signingInWithEmail") : t$1(language, "emailLogin")
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "h-8 w-8 rounded-full bg-[#061329]/12 flex items-center justify-center shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardArrow, { className: "h-4 w-4 stroke-[2.5]" })
+										})
+									]
 								})
-							})
-						]
-					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-						onSubmit: handleResetSubmit,
-						className: "space-y-3.5",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								htmlFor: "tailormate-email-reset",
-								className: "block text-xs font-semibold text-[#F8F7F3] mb-1.5",
-								children: t$1(language, "emailAddressLabel")
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								id: "tailormate-email-reset",
-								type: "email",
-								inputMode: "email",
-								autoComplete: "email",
-								required: true,
-								value: email,
-								onChange: (e) => setEmail(e.target.value),
-								placeholder: t$1(language, "emailPlaceholder"),
-								className: "w-full min-h-[46px] px-3.5 rounded-xl bg-[#101C30] border border-white/15 focus:border-[#F4C65E] focus:outline-none text-sm text-white placeholder:text-[#8C96A5]"
-							})] }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "submit",
-								disabled: isBusy,
-								className: "w-full min-h-[48px] px-4 rounded-2xl bg-gradient-to-b from-[#FFE699] via-[#F4C65E] to-[#C8932E] hover:from-[#FFF0B8] hover:to-[#D6A64B] text-[#061329] font-bold text-sm flex items-center justify-center gap-2 shadow-md active:scale-[0.985] transition-transform disabled:opacity-60",
-								children: [isBusy ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isBusy ? t$1(language, "sendingResetLink") : t$1(language, "sendResetLinkBtn") })]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => {
-									setLocalError(null);
-									setResetSent(false);
-									setMode("login");
-								},
-								className: "w-full min-h-[44px] px-4 rounded-xl border border-white/15 text-xs font-semibold text-[#C7CBD4] hover:text-white hover:border-[#D6A64B]/60 flex items-center justify-center gap-1.5 transition-colors",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "backToEmailLogin") })]
-							})
-						]
-					})
-				]
-			})]
+							]
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+							onSubmit: handleResetSubmit,
+							className: "space-y-4",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									htmlFor: "tailormate-email-reset",
+									className: "block text-xs font-semibold text-[#FFE8A3] mb-1.5",
+									children: t$1(language, "emailAddressLabel")
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "relative",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "pointer-events-none absolute inset-y-0 start-0 ps-3.5 flex items-center",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4 text-[#F4C65E]" })
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										id: "tailormate-email-reset",
+										type: "email",
+										inputMode: "email",
+										autoComplete: "email",
+										required: true,
+										value: email,
+										onChange: (e) => setEmail(e.target.value),
+										placeholder: t$1(language, "emailPlaceholder"),
+										className: "w-full min-h-[50px] ps-10 pe-4 rounded-2xl bg-[#0D1E3A] border border-[#F4C65E]/25 focus:border-[#F4C65E] focus:ring-2 focus:ring-[#F4C65E]/20 focus:outline-none text-sm text-white placeholder:text-[#8C96A5]"
+									})]
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "submit",
+									disabled: isBusy,
+									className: "w-full min-h-[54px] px-4 rounded-2xl bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] hover:from-[#FFF1C2] hover:to-[#E2AE46] text-[#061329] font-bold text-sm sm:text-[15px] flex items-center justify-between gap-3 shadow-[0_12px_28px_rgba(244,198,94,0.25),inset_0_1px_0_rgba(255,255,255,0.65)] border border-[#FFF4CC]/80 active:scale-[0.985] transition-transform disabled:opacity-60",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "h-9 w-9 rounded-xl bg-[#061329] text-[#F4C65E] flex items-center justify-center shrink-0",
+											children: isBusy ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4.5 w-4.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4.5 w-4.5" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "flex-1 text-center",
+											children: isBusy ? t$1(language, "sendingResetLink") : t$1(language, "sendResetLinkBtn")
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "h-8 w-8 rounded-full bg-[#061329]/12 flex items-center justify-center shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardArrow, { className: "h-4 w-4 stroke-[2.5]" })
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => switchMode("login"),
+									className: "w-full min-h-[46px] px-4 rounded-2xl bg-[#0D1E3A] border border-white/12 hover:border-[#F4C65E]/50 text-xs font-semibold text-[#C7CBD4] hover:text-white flex items-center justify-center gap-1.5 transition-colors active:scale-[0.985]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-3.5 w-3.5 text-[#F4C65E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "backToEmailLogin") })]
+								})
+							]
+						})
+					]
+				})
+			]
 		})
 	});
 };
@@ -30243,7 +30269,7 @@ var ProviderId;
 	ProviderId["PHONE"] = "phone";
 })(ProviderId || (ProviderId = {}));
 // node_modules/@capacitor-firebase/authentication/dist/esm/index.js
-var FirebaseAuthentication = registerPlugin("FirebaseAuthentication", { web: () => __vitePreload(() => import("./web-DdVJFhP7.js").then((m) => new m.FirebaseAuthenticationWeb()), []) });
+var FirebaseAuthentication = registerPlugin("FirebaseAuthentication", { web: () => __vitePreload(() => import("./web-B6wWYCBQ.js").then((m) => new m.FirebaseAuthenticationWeb()), []) });
 // node_modules/@firebase/util/dist/postinstall.mjs
 /**
 * @license
@@ -69109,7 +69135,7 @@ async function signOutGoogleAccount() {
 	await signOut(auth).catch(() => void 0);
 }
 // src/components/auth/AppPasswordSetupCard.tsx
-var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated }) => {
+var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated, onSaved }) => {
 	const [password, setPassword] = (0, import_react.useState)("");
 	const [confirmPassword, setConfirmPassword] = (0, import_react.useState)("");
 	const [showPass, setShowPass] = (0, import_react.useState)(false);
@@ -69119,17 +69145,19 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated })
 	const [errorMsg, setErrorMsg] = (0, import_react.useState)(null);
 	const [successMsg, setSuccessMsg] = (0, import_react.useState)(null);
 	const isAdaptive = variant === "adaptive";
-	const containerClass = isAdaptive ? "rounded-3xl bg-white dark:bg-[#101C30] border border-[#D6A64B]/35 p-5 space-y-3.5 shadow-sm" : "rounded-3xl bg-[#101C30] border border-[#D6A64B]/45 p-4 sm:p-5 space-y-3.5 shadow-lg";
-	const titleClass = isAdaptive ? "font-bold text-sm sm:text-base text-[#0B1424] dark:text-[#F4C65E]" : "font-bold text-sm sm:text-base text-[#F4C65E]";
-	const descClass = isAdaptive ? "text-xs text-[#4B5565] dark:text-[#C7CBD4] leading-relaxed" : "text-xs text-[#C7CBD4] leading-relaxed";
-	const labelClass = isAdaptive ? "block text-xs font-semibold text-[#0B1424] dark:text-[#F8F7F3] mb-1" : "block text-xs font-semibold text-[#F8F7F3] mb-1";
-	const inputClass = isAdaptive ? "w-full min-h-[44px] px-3.5 rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 focus:border-[#D6A64B] focus:outline-none text-sm text-[#0B1424] dark:text-white placeholder:text-[#8C96A5]" : "w-full min-h-[44px] px-3.5 rounded-xl bg-[#0B1424] border border-white/15 focus:border-[#F4C65E] focus:outline-none text-sm text-white placeholder:text-[#8C96A5]";
+	const containerClass = isAdaptive ? "rounded-3xl bg-white dark:bg-[#0C1932] border border-[#D6A64B]/40 p-5 space-y-4 shadow-sm" : "rounded-[24px] bg-[#0B1934] border border-[#F4C65E]/40 p-5 space-y-4 shadow-[0_14px_34px_rgba(0,0,0,0.45)]";
+	const titleClass = isAdaptive ? "font-bold text-sm sm:text-base text-[#0B1424] dark:text-[#F4C65E]" : "font-bold text-base text-[#F4C65E]";
+	const descClass = isAdaptive ? "text-xs text-[#4B5565] dark:text-[#C7CBD4] leading-relaxed mt-0.5" : "text-xs text-[#C7CBD4] leading-relaxed mt-0.5";
+	const labelClass = isAdaptive ? "block text-xs font-semibold text-[#0B1424] dark:text-[#FFE8A3] mb-1.5" : "block text-xs font-semibold text-[#FFE8A3] mb-1.5";
+	const inputClass = isAdaptive ? "w-full min-h-[48px] ps-10 pe-10 rounded-2xl bg-[#F8F7F3] dark:bg-[#071327] border border-[#0B1424]/15 dark:border-[#F4C65E]/25 focus:border-[#D6A64B] focus:outline-none text-sm text-[#0B1424] dark:text-white placeholder:text-[#8C96A5]" : "w-full min-h-[48px] ps-10 pe-10 rounded-2xl bg-[#071327] border border-[#F4C65E]/25 focus:border-[#F4C65E] focus:ring-2 focus:ring-[#F4C65E]/20 focus:outline-none text-sm text-white placeholder:text-[#8C96A5]";
+	const meetsLength = password.length >= 6;
+	const matchesConfirm = confirmPassword.length > 0 && password === confirmPassword;
 	const handleSavePassword = async (e) => {
 		e.preventDefault();
 		setErrorMsg(null);
 		setSuccessMsg(null);
 		setNeedsReauth(false);
-		if (password.length < 6) {
+		if (!meetsLength) {
 			setErrorMsg(t$1(language, "appPasswordMinLenError"));
 			return;
 		}
@@ -69145,6 +69173,7 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated })
 				setPassword("");
 				setConfirmPassword("");
 				setSuccessMsg(t$1(language, "appPasswordSavedMsg"));
+				onSaved?.();
 			} else {
 				setErrorMsg(res.message);
 				if (res.requiresRecentLogin) setNeedsReauth(true);
@@ -69161,13 +69190,14 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated })
 			if (res.status === "success") {
 				onUserUpdated?.(res.user);
 				setNeedsReauth(false);
-				if (password.length >= 6 && password === confirmPassword) {
+				if (meetsLength && password === confirmPassword) {
 					const saveRes = await setOrUpdateAppPasswordForCurrentUser(password);
 					if (saveRes.status === "success") {
 						onUserUpdated?.(saveRes.user);
 						setPassword("");
 						setConfirmPassword("");
 						setSuccessMsg(t$1(language, "appPasswordSavedMsg"));
+						onSaved?.();
 						return;
 					}
 					setErrorMsg(saveRes.message);
@@ -69198,8 +69228,8 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated })
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-start gap-3 min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "h-9 w-9 rounded-xl bg-[#D6A64B]/20 border border-[#D6A64B]/45 flex items-center justify-center shrink-0",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4.5 w-4.5 text-[#D6A64B]" })
+						className: "h-10 w-10 rounded-xl bg-[#F4C65E]/18 border border-[#F4C65E]/45 flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-5 w-5 text-[#F4C65E]" })
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
@@ -69214,12 +69244,12 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated })
 						})]
 					})]
 				}), user.hasPasswordProvider && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-					className: "inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-300 shrink-0",
+					className: "inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-300 shrink-0 pt-0.5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "ur" ? "فعال" : "Active" })]
 				})]
 			}),
 			errorMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-xl bg-red-500/15 border border-red-400/40 p-3 space-y-2 text-xs text-red-700 dark:text-red-200",
+				className: "rounded-2xl bg-red-500/15 border border-red-400/40 p-3 space-y-2 text-xs text-red-700 dark:text-red-200",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-start gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: errorMsg })]
@@ -69227,72 +69257,98 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated })
 					type: "button",
 					disabled: reauthing,
 					onClick: () => void handleReauthGoogle(),
-					className: "min-h-[38px] px-3.5 rounded-lg bg-[#D6A64B] text-[#061329] font-bold text-xs inline-flex items-center gap-1.5",
+					className: "min-h-[38px] px-3.5 rounded-xl bg-[#F4C65E] text-[#061329] font-bold text-xs inline-flex items-center gap-1.5",
 					children: [reauthing && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "reverifyGoogleBtn") })]
 				})]
 			}),
 			successMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-xl bg-emerald-500/15 border border-emerald-400/40 p-3 flex items-start gap-2 text-xs text-emerald-700 dark:text-emerald-200",
+				className: "rounded-2xl bg-emerald-500/15 border border-emerald-400/40 p-3 flex items-start gap-2 text-xs text-emerald-700 dark:text-emerald-200",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4 w-4 shrink-0 mt-0.5 text-emerald-500 dark:text-emerald-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: successMsg })]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 				onSubmit: handleSavePassword,
-				className: "space-y-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-						htmlFor: `app-pass-${variant}`,
-						className: labelClass,
-						children: t$1(language, "appPasswordLabel")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "relative",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-							id: `app-pass-${variant}`,
-							type: showPass ? "text" : "password",
-							autoComplete: "new-password",
-							minLength: 6,
-							required: true,
-							value: password,
-							onChange: (e) => setPassword(e.target.value),
-							placeholder: t$1(language, "appPasswordPlaceholder"),
-							className: `${inputClass} pe-10`
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => setShowPass((v) => !v),
-							"aria-label": showPass ? "Hide password" : "Show password",
-							className: "absolute inset-y-0 end-0 px-3 flex items-center justify-center text-[#8C96A5] hover:text-[#D6A64B]",
-							children: showPass ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "h-4 w-4" })
+				className: "space-y-3.5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							htmlFor: `app-pass-${variant}`,
+							className: labelClass,
+							children: t$1(language, "appPasswordLabel")
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "relative",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "pointer-events-none absolute inset-y-0 start-0 ps-3.5 flex items-center",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4 w-4 text-[#D6A64B]" })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									id: `app-pass-${variant}`,
+									type: showPass ? "text" : "password",
+									autoComplete: "new-password",
+									minLength: 6,
+									required: true,
+									value: password,
+									onChange: (e) => setPassword(e.target.value),
+									placeholder: t$1(language, "appPasswordPlaceholder"),
+									className: inputClass
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setShowPass((v) => !v),
+									"aria-label": showPass ? "Hide password" : "Show password",
+									className: "absolute inset-y-0 end-0 px-3 flex items-center justify-center text-[#8C96A5] hover:text-[#F4C65E]",
+									children: showPass ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "h-4 w-4" })
+								})
+							]
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							htmlFor: `app-pass-confirm-${variant}`,
+							className: labelClass,
+							children: t$1(language, "confirmAppPasswordLabel")
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "relative",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "pointer-events-none absolute inset-y-0 start-0 ps-3.5 flex items-center",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "h-4 w-4 text-[#D6A64B]" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								id: `app-pass-confirm-${variant}`,
+								type: showPass ? "text" : "password",
+								autoComplete: "new-password",
+								minLength: 6,
+								required: true,
+								value: confirmPassword,
+								onChange: (e) => setConfirmPassword(e.target.value),
+								placeholder: t$1(language, "confirmAppPasswordPlaceholder"),
+								className: `${inputClass} pe-3.5`
+							})]
+						})] })]
+					}),
+					(password.length > 0 || confirmPassword.length > 0) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: `inline-flex items-center gap-1 font-medium ${meetsLength ? "text-emerald-600 dark:text-emerald-300" : "text-[#8C96A5]"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "ur" ? "کم از کم 6 حروف" : "At least 6 characters" })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: `inline-flex items-center gap-1 font-medium ${matchesConfirm ? "text-emerald-600 dark:text-emerald-300" : "text-[#8C96A5]"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "ur" ? "دونوں پاسورڈ یکساں ہیں" : "Passwords match" })]
 						})]
-					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-						htmlFor: `app-pass-confirm-${variant}`,
-						className: labelClass,
-						children: t$1(language, "confirmAppPasswordLabel")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-						id: `app-pass-confirm-${variant}`,
-						type: showPass ? "text" : "password",
-						autoComplete: "new-password",
-						minLength: 6,
-						required: true,
-						value: confirmPassword,
-						onChange: (e) => setConfirmPassword(e.target.value),
-						placeholder: t$1(language, "confirmAppPasswordPlaceholder"),
-						className: inputClass
-					})] })]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap items-center gap-2.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "submit",
-						disabled: saving || reauthing,
-						className: "min-h-[44px] px-4 rounded-xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#061329] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-sm active:scale-[0.985] transition-transform disabled:opacity-60",
-						children: [saving ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: saving ? t$1(language, "savingAppPassword") : user.hasPasswordProvider ? t$1(language, "updateAppPasswordBtn") : t$1(language, "saveAppPasswordBtn") })]
-					}), user.hasPasswordProvider && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						disabled: saving || reauthing,
-						onClick: () => void handleSendReset(),
-						className: `min-h-[44px] px-3.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${isAdaptive ? "border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-[#C7CBD4] hover:border-[#D6A64B]" : "border-white/15 text-[#C7CBD4] hover:text-white hover:border-[#D6A64B]"}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "resetPasswordLink") })]
-					})]
-				})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center gap-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "submit",
+							disabled: saving || reauthing,
+							className: "min-h-[46px] px-5 rounded-2xl bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] hover:from-[#FFF1C2] hover:to-[#E2AE46] text-[#061329] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-md active:scale-[0.985] transition-transform disabled:opacity-60",
+							children: [saving ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: saving ? t$1(language, "savingAppPassword") : user.hasPasswordProvider ? t$1(language, "updateAppPasswordBtn") : t$1(language, "saveAppPasswordBtn") })]
+						}), user.hasPasswordProvider && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							disabled: saving || reauthing,
+							onClick: () => void handleSendReset(),
+							className: `min-h-[46px] px-4 rounded-2xl border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors active:scale-[0.985] ${isAdaptive ? "border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-[#C7CBD4] hover:border-[#D6A64B]" : "border-white/15 text-[#C7CBD4] hover:text-white hover:border-[#F4C65E]"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "resetPasswordLink") })]
+						})]
+					})
+				]
 			})
 		]
 	});
@@ -69993,11 +70049,12 @@ var BackupRestoreScreen = ({ language, onExportJsonBackup, onExportSqliteFile, o
 	});
 };
 // src/screens/CloudConnectScreen.tsx
-var CloudConnectScreen = ({ language, user, summary, inspecting, onUserUpdated, onRefreshInspect, onBackupLocalToCloud, onRestoreCloudData, onMergeBoth, onContinueOffline }) => {
+var CloudConnectScreen = ({ mode, language, user, summary, inspecting, onUserUpdated, onRefreshInspect, onBackupLocalToCloud, onRestoreCloudData, onMergeBoth, onContinueToStudio }) => {
 	const rtl = isRtl(language);
+	const ForwardArrow = rtl ? ArrowLeft : ArrowRight;
 	const [busyAction, setBusyAction] = (0, import_react.useState)(null);
 	const [actionError, setActionError] = (0, import_react.useState)(null);
-	const [showReview, setShowReview] = (0, import_react.useState)(false);
+	const [passwordSaved, setPasswordSaved] = (0, import_react.useState)(user.hasPasswordProvider);
 	const hasLocalData = Boolean(summary && (summary.localShopConfigured || summary.localCustomerCount > 0 || summary.localMeasurementCount > 0));
 	const hasCloudData = Boolean(summary?.cloudExists);
 	const runAction = async (kind, fn) => {
@@ -70006,7 +70063,7 @@ var CloudConnectScreen = ({ language, user, summary, inspecting, onUserUpdated, 
 		try {
 			await fn();
 		} catch (err) {
-			setActionError(err instanceof Error ? err.message : "Cloud sync could not be completed. Your local data was not modified.");
+			setActionError(err instanceof Error ? err.message : "Could not sync studio data. Please try again.");
 		} finally {
 			setBusyAction(null);
 		}
@@ -70014,28 +70071,29 @@ var CloudConnectScreen = ({ language, user, summary, inspecting, onUserUpdated, 
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		dir: rtl ? "rtl" : "ltr",
 		className: "min-h-screen bg-[#061329] text-[#F8F7F3] px-4 py-6 sm:py-10 pt-safe pb-safe",
+		style: { backgroundImage: "radial-gradient(ellipse at top center, rgba(244, 198, 94, 0.14) 0%, rgba(6, 19, 41, 0) 55%)" },
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "max-w-2xl mx-auto space-y-5",
+			className: "max-w-lg mx-auto space-y-5",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-					className: "text-center space-y-3",
+					className: "text-center space-y-2.5 pt-1",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "flex justify-center",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 52 })
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 54 })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 							className: "font-display text-2xl sm:text-3xl font-bold text-[#F4C65E] leading-tight",
-							children: t$1(language, "protectDataTitle")
+							children: mode === "account_setup" ? t$1(language, "accountSetupTitle") : t$1(language, "syncChoiceTitle")
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs sm:text-sm text-[#C7CBD4] max-w-lg mx-auto leading-relaxed",
-							children: t$1(language, "protectDataSubtitle")
+							className: "text-xs sm:text-sm text-[#C7CBD4] max-w-md mx-auto leading-relaxed",
+							children: mode === "account_setup" ? t$1(language, "accountSetupSubtitle") : t$1(language, "syncChoiceSubtitle")
 						})
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "rounded-3xl bg-[#101C30] border border-[#D6A64B]/45 p-4 flex items-center justify-between gap-3 shadow-lg",
+					className: "rounded-[22px] bg-[#0B1934] border border-[#F4C65E]/40 p-4 flex items-center justify-between gap-3 shadow-lg",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-3 min-w-0",
 						children: [user.photoUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
@@ -70044,7 +70102,7 @@ var CloudConnectScreen = ({ language, user, summary, inspecting, onUserUpdated, 
 							referrerPolicy: "no-referrer",
 							className: "h-12 w-12 rounded-full object-cover border-2 border-[#F4C65E] shrink-0"
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "h-12 w-12 rounded-full bg-[#D6A64B] text-[#061329] font-bold flex items-center justify-center text-lg shrink-0",
+							className: "h-12 w-12 rounded-full bg-gradient-to-br from-[#FFE8A3] to-[#D49D35] text-[#061329] font-bold flex items-center justify-center text-lg shrink-0",
 							children: user.displayName.charAt(0).toUpperCase()
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "min-w-0",
@@ -70061,230 +70119,167 @@ var CloudConnectScreen = ({ language, user, summary, inspecting, onUserUpdated, 
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "accountStatusConnected") })]
 					})]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppPasswordSetupCard, {
+				mode === "account_setup" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppPasswordSetupCard, {
 					language,
 					user,
 					variant: "dark",
-					onUserUpdated
-				}),
-				inspecting ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "rounded-3xl bg-[#101C30] border border-white/10 p-8 text-center space-y-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-8 w-8 text-[#F4C65E] animate-spin mx-auto" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-sm text-[#C7CBD4]",
-						children: language === "ur" ? "فون اور کلاؤڈ ڈیٹا کا معائنہ کیا جا رہا ہے..." : "Inspecting local device records and cloud backup..."
-					})]
-				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "rounded-3xl bg-[#0B1424] border border-white/12 p-4 space-y-2.5",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F4C65E]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HardDrive, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "deviceStorageLabel") })]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-1.5 text-xs text-[#C7CBD4]",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex justify-between",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "shopStatusLabel") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-semibold text-[#F8F7F3]",
-										children: summary?.localShopConfigured ? t$1(language, "configuredWord") : t$1(language, "emptyWord")
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex justify-between",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "totalCustomers") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-bold text-[#F8F7F3] tabular-nums",
-										children: summary?.localCustomerCount ?? 0
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex justify-between",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "measurements") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-bold text-[#F8F7F3] tabular-nums",
-										children: summary?.localMeasurementCount ?? 0
-									})]
-								})
-							]
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "rounded-3xl bg-[#0B1424] border border-[#D6A64B]/35 p-4 space-y-2.5",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F4C65E]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "cloudStorageLabel") })]
-						}), summary?.inspectedOffline ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 text-xs text-amber-300 py-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WifiOff, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: summary.errorMessage })]
-						}) : hasCloudData ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-1.5 text-xs text-[#C7CBD4]",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex justify-between",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "shopStatusLabel") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-semibold text-[#F4C65E] truncate max-w-[140px]",
-										children: summary?.cloudShop?.shopName || t$1(language, "configuredWord")
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex justify-between",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "totalCustomers") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-bold text-[#F8F7F3] tabular-nums",
-										children: summary?.cloudCustomers.length ?? 0
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex justify-between",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "measurements") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-bold text-[#F8F7F3] tabular-nums",
-										children: summary?.cloudMeasurements.length ?? 0
-									})]
-								})
-							]
-						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-[#8C96A5] py-2",
-							children: t$1(language, "noCloudBackupFound")
-						})]
-					})]
-				}),
-				summary?.errorMessage && !summary.inspectedOffline || actionError ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "rounded-2xl bg-red-500/15 border border-red-400/40 p-3.5 flex items-start gap-2.5 text-xs text-red-200",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex-1 space-y-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: actionError || summary?.errorMessage }), summary?.errorMessage && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => void onRefreshInspect(),
-							className: "text-[#F4C65E] font-semibold underline",
-							children: "Retry Inspection"
-						})]
-					})]
-				}) : null,
-				!inspecting && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "space-y-3",
+					onUserUpdated,
+					onSaved: () => setPasswordSaved(true)
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: onContinueToStudio,
+					className: `w-full min-h-[54px] px-4 rounded-2xl flex items-center justify-between gap-3 font-bold text-sm sm:text-[15px] active:scale-[0.985] transition-transform ${passwordSaved ? "bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] text-[#061329] shadow-[0_12px_28px_rgba(244,198,94,0.28)] border border-[#FFF4CC]/80" : "bg-[#0E203F] hover:bg-[#142A50] text-[#F8F7F3] border border-[#F4C65E]/55"}`,
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							disabled: Boolean(busyAction) || summary?.inspectedOffline,
-							onClick: () => void runAction("backup", onBackupLocalToCloud),
-							className: "w-full p-4 rounded-2xl bg-gradient-to-b from-[#FFE699] via-[#F4C65E] to-[#C8932E] hover:from-[#FFF0B8] hover:to-[#D6A64B] text-[#061329] flex items-start gap-3.5 text-start shadow-lg transition-all disabled:opacity-55",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "h-10 w-10 rounded-xl bg-[#061329]/15 flex items-center justify-center shrink-0",
-								children: busyAction === "backup" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-5 w-5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudUpload, { className: "h-5 w-5" })
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0 flex-1",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "font-bold text-sm sm:text-base",
-									children: hasLocalData ? t$1(language, "backupLocalToCloudBtn") : language === "ur" ? "اس ڈیوائس کے لیے کلاؤڈ سنک فعال کریں" : "Enable Cloud Sync & Initialize Shop"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-[#061329]/85 mt-0.5 leading-relaxed",
-									children: t$1(language, "backupLocalToCloudDesc")
-								})]
-							})]
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: `h-9 w-9 rounded-xl flex items-center justify-center shrink-0 ${passwordSaved ? "bg-[#061329] text-[#F4C65E]" : "bg-[#F4C65E]/15 text-[#F4C65E]"}`,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "h-4.5 w-4.5" })
 						}),
-						hasCloudData && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							disabled: Boolean(busyAction),
-							onClick: () => void runAction("restore", onRestoreCloudData),
-							className: "w-full p-4 rounded-2xl bg-[#101C30] hover:bg-[#15243D] border border-[#D6A64B]/70 text-[#F8F7F3] flex items-start gap-3.5 text-start transition-all disabled:opacity-55",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "h-10 w-10 rounded-xl bg-[#D6A64B]/20 text-[#F4C65E] flex items-center justify-center shrink-0",
-								children: busyAction === "restore" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-5 w-5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudDownload, { className: "h-5 w-5" })
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0 flex-1",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "font-bold text-sm sm:text-base text-[#F4C65E]",
-									children: t$1(language, "restoreCloudBtn")
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-[#C7CBD4] mt-0.5 leading-relaxed",
-									children: t$1(language, "restoreCloudDesc")
-								})]
-							})]
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "flex-1 text-center",
+							children: passwordSaved ? t$1(language, "continueToStudioBtn") : t$1(language, "skipForNowBtn")
 						}),
-						hasCloudData && hasLocalData && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							disabled: Boolean(busyAction),
-							onClick: () => void runAction("merge", onMergeBoth),
-							className: "w-full p-4 rounded-2xl bg-[#101C30] hover:bg-[#15243D] border border-emerald-400/50 text-[#F8F7F3] flex items-start gap-3.5 text-start transition-all disabled:opacity-55",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "h-10 w-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0",
-								children: busyAction === "merge" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-5 w-5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitMerge, { className: "h-5 w-5" })
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0 flex-1",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "font-bold text-sm sm:text-base text-emerald-300",
-									children: t$1(language, "mergeBothBtn")
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-[#C7CBD4] mt-0.5 leading-relaxed",
-									children: t$1(language, "mergeBothDesc")
-								})]
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => setShowReview((v) => !v),
-							className: "w-full min-h-[46px] px-4 rounded-2xl bg-[#0B1424] border border-white/15 hover:border-[#D6A64B]/60 text-[#F8F7F3] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "h-4 w-4 text-[#F4C65E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "reviewDataFirstBtn") })]
-						}),
-						showReview && summary && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-2xl bg-[#0B1424] border border-[#D6A64B]/30 p-4 space-y-3 text-xs",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "font-bold text-[#F4C65E]",
-									children: language === "ur" ? "ڈیٹا کا تفصیلی جائزہ" : "Cloud & Device Data Preview"
-								}),
-								summary.cloudShop && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "space-y-1 text-[#C7CBD4]",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "text-[#8C96A5]",
-												children: "Cloud Shop:"
-											}),
-											" ",
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
-												className: "text-white",
-												children: summary.cloudShop.shopName || "—"
-											}),
-											" (",
-											summary.cloudShop.ownerName || "—",
-											")"
-										] }),
-										summary.cloudCustomers.slice(0, 5).map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "truncate text-[11px] text-[#8C96A5]",
-											children: [
-												"• ",
-												c.fullName,
-												" ",
-												c.phone ? `(${c.phone})` : ""
-											]
-										}, c.id)),
-										summary.cloudCustomers.length > 5 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "text-[11px] text-[#D6A64B]",
-											children: [
-												"+",
-												summary.cloudCustomers.length - 5,
-												" more customers in cloud"
-											]
-										})
-									]
-								}),
-								!summary.cloudShop && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-[#8C96A5]",
-									children: t$1(language, "noCloudBackupFound")
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							disabled: Boolean(busyAction),
-							onClick: onContinueOffline,
-							className: "w-full min-h-[44px] px-4 rounded-2xl text-xs font-semibold text-[#C7CBD4] hover:text-white hover:bg-white/5 transition-colors",
-							children: t$1(language, "continueOfflineBtn")
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: `h-8 w-8 rounded-full flex items-center justify-center shrink-0 ${passwordSaved ? "bg-[#061329]/12" : "bg-white/10"}`,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardArrow, { className: "h-4 w-4 stroke-[2.5]" })
 						})
 					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
-					className: "rounded-2xl bg-[#101C30]/70 border border-white/10 p-3.5 flex items-start gap-2.5 text-[11px] text-[#C7CBD4]",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "h-4 w-4 text-[#F4C65E] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "safetySnapshotNote") })]
-				})
+				})] }),
+				mode === "sync_choice" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+					inspecting ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "rounded-3xl bg-[#0B1934] border border-white/10 p-8 text-center space-y-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-8 w-8 text-[#F4C65E] animate-spin mx-auto" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-sm text-[#C7CBD4]",
+							children: language === "ur" ? "آپ کا اسٹوڈیو ڈیٹا چیک کیا جا رہا ہے..." : "Checking your studio records..."
+						})]
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "grid grid-cols-2 gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-2xl bg-[#0B1934] border border-white/12 p-3.5 space-y-1.5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F4C65E]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "ur" ? "یہ فون" : "This Phone" })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "text-sm font-bold text-white tabular-nums",
+									children: [
+										summary?.localCustomerCount ?? 0,
+										" ",
+										t$1(language, "customersWord")
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "text-[11px] text-[#8C96A5] tabular-nums",
+									children: [
+										summary?.localMeasurementCount ?? 0,
+										" ",
+										t$1(language, "measurements")
+									]
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-2xl bg-[#0B1934] border border-[#F4C65E]/35 p-3.5 space-y-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F4C65E]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "ur" ? "آپ کا اکاؤنٹ" : "Your Account" })]
+							}), hasCloudData ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-sm font-bold text-[#F4C65E] tabular-nums",
+								children: [
+									summary?.cloudCustomers.length ?? 0,
+									" ",
+									t$1(language, "customersWord")
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-[#C7CBD4] truncate",
+								children: summary?.cloudShop?.shopName || t$1(language, "configuredWord")
+							})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-xs text-[#8C96A5]",
+								children: language === "ur" ? "کوئی ریکارڈ نہیں" : "No saved records"
+							})]
+						})]
+					}),
+					summary?.errorMessage && !summary.inspectedOffline || actionError ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-2xl bg-red-500/15 border border-red-400/40 p-3.5 flex items-start gap-2.5 text-xs text-red-200",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex-1 space-y-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: actionError || summary?.errorMessage }), summary?.errorMessage && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => void onRefreshInspect(),
+								className: "text-[#F4C65E] font-semibold underline",
+								children: language === "ur" ? "دوبارہ چیک کریں" : "Retry"
+							})]
+						})]
+					}) : null,
+					!inspecting && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "space-y-3",
+						children: [
+							hasCloudData && hasLocalData && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: Boolean(busyAction),
+								onClick: () => void runAction("merge", onMergeBoth),
+								className: "w-full p-4 rounded-2xl bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] text-[#061329] flex items-center gap-3.5 text-start shadow-lg active:scale-[0.985] transition-transform disabled:opacity-55",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "h-10 w-10 rounded-xl bg-[#061329] text-[#F4C65E] flex items-center justify-center shrink-0",
+									children: busyAction === "merge" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-5 w-5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitMerge, { className: "h-5 w-5" })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 flex-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "font-bold text-sm sm:text-base",
+										children: t$1(language, "mergeBothBtn")
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs text-[#061329]/80 mt-0.5 leading-snug",
+										children: t$1(language, "mergeBothDesc")
+									})]
+								})]
+							}),
+							hasCloudData && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: Boolean(busyAction),
+								onClick: () => void runAction("restore", onRestoreCloudData),
+								className: "w-full p-4 rounded-2xl bg-[#0B1934] hover:bg-[#112448] border border-[#F4C65E]/65 text-[#F8F7F3] flex items-center gap-3.5 text-start active:scale-[0.985] transition-transform disabled:opacity-55",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "h-10 w-10 rounded-xl bg-[#F4C65E]/18 text-[#F4C65E] flex items-center justify-center shrink-0",
+									children: busyAction === "restore" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-5 w-5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudDownload, { className: "h-5 w-5" })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 flex-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "font-bold text-sm sm:text-base text-[#F4C65E]",
+										children: t$1(language, "restoreCloudBtn")
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs text-[#C7CBD4] mt-0.5 leading-snug",
+										children: t$1(language, "restoreCloudDesc")
+									})]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: Boolean(busyAction) || summary?.inspectedOffline,
+								onClick: () => void runAction("backup", onBackupLocalToCloud),
+								className: "w-full p-4 rounded-2xl bg-[#0B1934] hover:bg-[#112448] border border-white/15 hover:border-[#F4C65E]/50 text-[#F8F7F3] flex items-center gap-3.5 text-start active:scale-[0.985] transition-transform disabled:opacity-55",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "h-10 w-10 rounded-xl bg-white/10 text-[#F4C65E] flex items-center justify-center shrink-0",
+									children: busyAction === "backup" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-5 w-5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudUpload, { className: "h-5 w-5" })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 flex-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "font-bold text-sm sm:text-base text-white",
+										children: hasLocalData ? t$1(language, "backupLocalToCloudBtn") : language === "ur" ? "اس ڈیوائس کا اسٹوڈیو منسلک کریں" : "Use This Phone & Connect"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs text-[#C7CBD4] mt-0.5 leading-snug",
+										children: t$1(language, "backupLocalToCloudDesc")
+									})]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								disabled: Boolean(busyAction),
+								onClick: onContinueToStudio,
+								className: "w-full min-h-[46px] px-4 rounded-2xl text-xs font-semibold text-[#C7CBD4] hover:text-white hover:bg-white/5 transition-colors",
+								children: t$1(language, "continueToStudioBtn")
+							})
+						]
+					})
+				] })
 			]
 		})
 	});
@@ -76440,7 +76435,7 @@ var WelcomeActions = ({ language, googleLoading = false, googleError = null, onS
 	const rtl = isRtl(language);
 	const ForwardChevron = rtl ? ChevronLeft : ChevronRight;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "w-full max-w-md mx-auto space-y-2.5",
+		className: "w-full max-w-md mx-auto space-y-3",
 		children: [
 			googleError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "rounded-2xl bg-red-950/90 border border-red-400/50 px-3.5 py-2.5 text-xs text-red-100 text-start",
@@ -76449,67 +76444,70 @@ var WelcomeActions = ({ language, googleLoading = false, googleError = null, onS
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: onStart,
-				className: "w-full min-h-[54px] px-4 py-2.5 rounded-2xl bg-gradient-to-b from-[#FFE699] via-[#F4C65E] to-[#C8932E] hover:from-[#FFF0B8] hover:to-[#D6A64B] text-[#061329] flex items-center justify-between gap-3 shadow-[0_8px_22px_rgba(0,0,0,0.42)] border border-[#FFF0B8]/80 active:scale-[0.985] active:brightness-95 transition-transform duration-100 text-start",
+				className: "group w-full min-h-[56px] px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] hover:from-[#FFF1C2] hover:to-[#E2AE46] text-[#061329] flex items-center justify-between gap-3 shadow-[0_12px_28px_rgba(244,198,94,0.28),inset_0_1px_0_rgba(255,255,255,0.65)] border border-[#FFF4CC]/80 active:scale-[0.985] active:brightness-95 transition-transform duration-100 text-start",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-3 min-w-0",
+					className: "flex items-center gap-3.5 min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "h-9 w-9 rounded-xl bg-[#061329] text-[#F4C65E] flex items-center justify-center shrink-0 shadow-sm",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(rtl ? ArrowLeft : ArrowRight, { className: "h-4.5 w-4.5 stroke-[2.5]" })
+						className: "h-10 w-10 rounded-xl bg-[#061329] text-[#F4C65E] flex items-center justify-center shrink-0 shadow-sm",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(rtl ? ArrowLeft : ArrowRight, { className: "h-5 w-5 stroke-[2.5]" })
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "font-bold text-[15px] sm:text-base tracking-wide leading-tight",
+							className: "font-bold text-base tracking-wide leading-tight",
 							children: t$1(language, "startApp")
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-[11px] font-medium text-[#061329]/85 leading-tight mt-0.5 truncate",
+							className: "text-[11px] font-semibold text-[#061329]/75 leading-tight mt-0.5 truncate",
 							children: t$1(language, "welcomeStartSub")
 						})]
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardChevron, { className: "h-5 w-5 stroke-[2.5] shrink-0" })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "h-8 w-8 rounded-full bg-[#061329]/12 flex items-center justify-center shrink-0",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardChevron, { className: "h-4.5 w-4.5 stroke-[2.6]" })
+				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: onLoginWithGoogle,
 				disabled: googleLoading,
-				className: "w-full min-h-[54px] px-4 py-2.5 rounded-2xl bg-[#0B172C] hover:bg-[#112240] border border-[#F4C65E]/80 hover:border-[#FFE699] text-[#F8F7F3] flex items-center justify-between gap-3 shadow-lg active:scale-[0.985] transition-transform duration-100 text-start disabled:opacity-75",
+				className: "w-full min-h-[54px] px-4 py-2 rounded-2xl bg-[#F8F7F3] hover:bg-white border border-[#F4C65E]/85 text-[#061329] flex items-center justify-between gap-3 shadow-[0_8px_22px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.9)] active:scale-[0.985] transition-transform duration-100 text-start disabled:opacity-75",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-3 min-w-0",
+					className: "flex items-center gap-3.5 min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "h-9 w-9 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-sm",
-						children: googleLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 text-[#061329] animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GoogleMark, { className: "h-4.5 w-4.5" })
+						className: "h-9 w-9 rounded-xl bg-white border border-[#061329]/10 flex items-center justify-center shrink-0 shadow-sm",
+						children: googleLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4.5 w-4.5 text-[#061329] animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GoogleMark, { className: "h-5 w-5" })
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "font-bold text-[14px] sm:text-[15px] text-[#F4C65E] leading-tight",
+							className: "font-bold text-[14.5px] text-[#061329] leading-tight",
 							children: googleLoading ? t$1(language, "signingInWithGoogle") : t$1(language, "loginWithGoogle")
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-[11px] text-[#C7CBD4] leading-tight mt-0.5 truncate",
+							className: "text-[11px] font-medium text-[#4B5565] leading-tight mt-0.5 truncate",
 							children: t$1(language, "welcomeGoogleSub")
 						})]
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardChevron, { className: "h-4 w-4 text-[#F4C65E] shrink-0" })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardChevron, { className: "h-4.5 w-4.5 text-[#061329]/65 shrink-0" })]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: onEmailLogin,
 				disabled: googleLoading,
-				className: "w-full min-h-[52px] px-4 py-2 rounded-2xl bg-[#101E36] hover:bg-[#162746] border border-[#D6A64B]/55 hover:border-[#F4C65E] text-[#F8F7F3] flex items-center justify-between gap-3 shadow-md active:scale-[0.985] transition-transform duration-100 text-start disabled:opacity-70",
+				className: "w-full min-h-[54px] px-4 py-2 rounded-2xl bg-gradient-to-r from-[#132444] to-[#0B172C] hover:from-[#182D54] hover:to-[#0F1F3B] border border-[#F4C65E]/70 hover:border-[#FFE8A3] text-[#F8F7F3] flex items-center justify-between gap-3 shadow-[0_8px_22px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(244,198,94,0.22)] active:scale-[0.985] transition-transform duration-100 text-start disabled:opacity-70",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-3 min-w-0",
+					className: "flex items-center gap-3.5 min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "h-9 w-9 rounded-xl bg-[#D6A64B]/18 border border-[#D6A64B]/50 flex items-center justify-center shrink-0",
+						className: "h-9 w-9 rounded-xl bg-[#F4C65E]/18 border border-[#F4C65E]/55 flex items-center justify-center shrink-0",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4.5 w-4.5 text-[#F4C65E]" })
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "font-bold text-[14px] text-[#F8F7F3] leading-tight",
+							className: "font-bold text-[14.5px] text-[#F4C65E] leading-tight",
 							children: t$1(language, "emailLogin")
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "text-[11px] text-[#C7CBD4] leading-tight mt-0.5 truncate",
 							children: t$1(language, "welcomeEmailLoginSub")
 						})]
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardChevron, { className: "h-4 w-4 text-[#D6A64B] shrink-0" })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardChevron, { className: "h-4.5 w-4.5 text-[#F4C65E] shrink-0" })]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid grid-cols-3 gap-2 sm:gap-2.5 pt-1",
@@ -76517,7 +76515,7 @@ var WelcomeActions = ({ language, googleLoading = false, googleError = null, onS
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: onOpenAboutDeveloper,
-						className: "min-h-[46px] px-2 py-1.5 rounded-2xl bg-[#08152B] hover:bg-[#10203C] border border-[#D6A64B]/60 hover:border-[#F4C65E] text-[#F8F7F3] flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-transform duration-100",
+						className: "min-h-[46px] px-2 py-1.5 rounded-2xl bg-[#08152B] hover:bg-[#10203C] border border-[#D6A64B]/55 hover:border-[#F4C65E] text-[#F8F7F3] flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-transform duration-100",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "h-6 w-6 rounded-full bg-[#F4C65E]/15 border border-[#F4C65E]/40 flex items-center justify-center shrink-0",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserRound, { className: "h-3.5 w-3.5 text-[#F4C65E]" })
@@ -76529,7 +76527,7 @@ var WelcomeActions = ({ language, googleLoading = false, googleError = null, onS
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: onOpenHowToUse,
-						className: "min-h-[46px] px-2 py-1.5 rounded-2xl bg-[#08152B] hover:bg-[#10203C] border border-[#D6A64B]/60 hover:border-[#F4C65E] text-[#F8F7F3] flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-transform duration-100",
+						className: "min-h-[46px] px-2 py-1.5 rounded-2xl bg-[#08152B] hover:bg-[#10203C] border border-[#D6A64B]/55 hover:border-[#F4C65E] text-[#F8F7F3] flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-transform duration-100",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "h-6 w-6 rounded-full bg-[#F4C65E]/15 border border-[#F4C65E]/40 flex items-center justify-center shrink-0",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "h-3.5 w-3.5 text-[#F4C65E]" })
@@ -76541,7 +76539,7 @@ var WelcomeActions = ({ language, googleLoading = false, googleError = null, onS
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: onOpenAboutTailorMate,
-						className: "min-h-[46px] px-2 py-1.5 rounded-2xl bg-[#08152B] hover:bg-[#10203C] border border-[#D6A64B]/60 hover:border-[#F4C65E] text-[#F8F7F3] flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-transform duration-100",
+						className: "min-h-[46px] px-2 py-1.5 rounded-2xl bg-[#08152B] hover:bg-[#10203C] border border-[#D6A64B]/55 hover:border-[#F4C65E] text-[#F8F7F3] flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-transform duration-100",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "h-6 w-6 rounded-full bg-[#F4C65E]/15 border border-[#F4C65E]/40 flex items-center justify-center shrink-0",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { className: "h-3.5 w-3.5 text-[#F4C65E]" })
@@ -76926,10 +76924,10 @@ var Encoding;
 	Encoding["UTF16"] = "utf16";
 })(Encoding || (Encoding = {}));
 // node_modules/@capacitor/filesystem/dist/esm/index.js
-var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-BfM1W0Bh.js").then((m) => new m.FilesystemWeb()), []) });
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-BqR2ojNC.js").then((m) => new m.FilesystemWeb()), []) });
 f$1();
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-DzZOH0v3.js").then((m) => new m.ShareWeb()), []) });
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-Bf9PIpHu.js").then((m) => new m.ShareWeb()), []) });
 // src/services/capacitorBridge.ts
 var TailorPrint = registerPlugin("TailorPrint");
 function uint8ToBase64(bytes) {
@@ -97159,7 +97157,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-C1T-5upQ.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-BZVol9Sz.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -98326,7 +98324,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-L6gjCI8H.js"), [])).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-BplTQVvC.js"), [])).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -102766,6 +102764,7 @@ function App() {
 	const [authError, setAuthError] = (0, import_react.useState)(null);
 	const [cloudSummary, setCloudSummary] = (0, import_react.useState)(null);
 	const [cloudInspecting, setCloudInspecting] = (0, import_react.useState)(false);
+	const [cloudConnectMode, setCloudConnectMode] = (0, import_react.useState)("account_setup");
 	const [emailAuthModalOpen, setEmailAuthModalOpen] = (0, import_react.useState)(false);
 	const [emailAuthOrigin, setEmailAuthOrigin] = (0, import_react.useState)("welcome");
 	const syncInFlightRef = (0, import_react.useRef)(false);
@@ -103000,7 +102999,13 @@ function App() {
 		await refreshData();
 		triggerAutoSync();
 	};
-	const openCloudConnectForUser = (0, import_react.useCallback)(async (user) => {
+	const openCloudConnectForUser = (0, import_react.useCallback)(async (user, mode = "sync_choice") => {
+		setCloudConnectMode(mode);
+		if (mode === "account_setup") {
+			setCloudInspecting(false);
+			navigateTo("cloud_connect_confirm");
+			return;
+		}
 		setCloudInspecting(true);
 		navigateTo("cloud_connect_confirm");
 		try {
@@ -103023,9 +103028,14 @@ function App() {
 				lastError: null
 			});
 			setAccountState(nextAcct);
-			await triggerAutoSync(user);
+			try {
+				await triggerAutoSync(user);
+			} catch {}
 			const refreshedShop = await refreshData();
-			if (origin === "welcome") navigateTo(refreshedShop.setupCompleted ? "dashboard" : "shop_setup", true);
+			if (origin === "welcome") {
+				const readyToEnter = refreshedShop.setupCompleted || refreshedShop.shopName.trim().length > 0;
+				navigateTo(readyToEnter ? "dashboard" : "shop_setup", true);
+			}
 			return;
 		}
 		const pendingAcct = await saveCloudAccountState({
@@ -103038,7 +103048,58 @@ function App() {
 			lastError: null
 		});
 		setAccountState(pendingAcct);
-		await openCloudConnectForUser(user);
+		const summary = await inspectCloudBackup(user);
+		setCloudSummary(summary);
+		const hasLocalData = Boolean(summary.localShopConfigured || summary.localCustomerCount > 0 || summary.localMeasurementCount > 0);
+		const hasCloudData = Boolean(summary.cloudExists);
+		if (hasLocalData && hasCloudData && !summary.inspectedOffline) {
+			await openCloudConnectForUser(user, "sync_choice");
+			return;
+		}
+		if (!hasLocalData && hasCloudData) try {
+			await executeRestoreFromCloud(user, "restore");
+		} catch {
+			await saveCloudAccountState({
+				uid: user.uid,
+				email: user.email,
+				displayName: user.displayName,
+				photoUrl: user.photoUrl,
+				cloudSyncEnabled: true,
+				initialBackupAuthorized: true,
+				lastError: null
+			});
+		}
+		else if (!summary.inspectedOffline && !summary.errorMessage) try {
+			await executeInitialBackupToCloud(user);
+		} catch {
+			await saveCloudAccountState({
+				uid: user.uid,
+				email: user.email,
+				displayName: user.displayName,
+				photoUrl: user.photoUrl,
+				cloudSyncEnabled: true,
+				initialBackupAuthorized: true,
+				lastError: null
+			});
+		}
+		else await saveCloudAccountState({
+			uid: user.uid,
+			email: user.email,
+			displayName: user.displayName,
+			photoUrl: user.photoUrl,
+			cloudSyncEnabled: true,
+			initialBackupAuthorized: true,
+			lastError: null
+		});
+		const refreshedShop = await refreshData("", "all", "");
+		if (!user.hasPasswordProvider && origin === "welcome") {
+			await openCloudConnectForUser(user, "account_setup");
+			return;
+		}
+		if (origin === "welcome") {
+			const readyToEnter = refreshedShop.setupCompleted || refreshedShop.shopName.trim().length > 0;
+			navigateTo(readyToEnter ? "dashboard" : "shop_setup", true);
+		}
 	}, [
 		navigateTo,
 		openCloudConnectForUser,
@@ -103510,6 +103571,7 @@ function App() {
 		onSendResetEmail: handleSendPasswordReset
 	})] });
 	if (screen === "cloud_connect_confirm" && authUser) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudConnectScreen, {
+		mode: cloudConnectMode,
 		language: shop.language,
 		user: authUser,
 		summary: cloudSummary,
@@ -103527,7 +103589,8 @@ function App() {
 		onBackupLocalToCloud: async () => {
 			await executeInitialBackupToCloud(authUser);
 			const refreshed = await refreshData("", "all", "");
-			navigateTo(refreshed.setupCompleted ? "dashboard" : "shop_setup", true);
+			const readyToEnter = refreshed.setupCompleted || refreshed.shopName.trim().length > 0;
+			navigateTo(readyToEnter ? "dashboard" : "shop_setup", true);
 		},
 		onRestoreCloudData: async () => {
 			const res = await executeRestoreFromCloud(authUser, "restore");
@@ -103541,8 +103604,9 @@ function App() {
 			const hasData = refreshed.setupCompleted || refreshed.shopName.trim().length > 0 || res.restoredCustomers > 0;
 			navigateTo(hasData ? "dashboard" : "shop_setup", true);
 		},
-		onContinueOffline: () => {
-			navigateTo(shop.setupCompleted ? "dashboard" : "shop_setup", true);
+		onContinueToStudio: () => {
+			const readyToEnter = shop.setupCompleted || shop.shopName.trim().length > 0;
+			navigateTo(readyToEnter ? "dashboard" : "shop_setup", true);
 		}
 	});
 	if (screen === "about_developer") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AboutDeveloperScreen, {
@@ -103645,7 +103709,7 @@ function App() {
 		splash: "TailorMate",
 		welcome: "TailorMate",
 		shop_setup: t$1(lang, "setupShop"),
-		cloud_connect_confirm: t$1(lang, "protectDataTitle"),
+		cloud_connect_confirm: cloudConnectMode === "account_setup" ? t$1(lang, "accountSetupTitle") : t$1(lang, "syncChoiceTitle"),
 		account_sync: t$1(lang, "accountCloudSyncTitle"),
 		dashboard: shop.shopName || "TailorMate",
 		add_customer: t$1(lang, "addCustomer"),
