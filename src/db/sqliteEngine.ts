@@ -357,6 +357,45 @@ function runMigrations(db: Database): void {
     const nowV4 = new Date().toISOString();
     db.run('INSERT INTO schema_migrations (version, applied_at) VALUES (4, ?);', [nowV4]);
   }
+
+  if (currentVersion < 5) {
+    db.run(`
+      CREATE TABLE IF NOT EXISTS welcome_sms_settings (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        enabled INTEGER NOT NULL DEFAULT 0,
+        default_language TEXT NOT NULL DEFAULT 'en',
+        template_en TEXT NOT NULL,
+        template_ur TEXT NOT NULL,
+        last_sent_at TEXT,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS welcome_sms_log (
+        customer_id TEXT PRIMARY KEY,
+        phone_number TEXT NOT NULL,
+        language TEXT NOT NULL DEFAULT 'en',
+        status TEXT NOT NULL,
+        batch_id TEXT,
+        recipient_id TEXT,
+        error_code TEXT NOT NULL DEFAULT '',
+        error_message TEXT NOT NULL DEFAULT '',
+        consent_given INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_welcome_sms_log_status ON welcome_sms_log(status, updated_at DESC);
+
+      CREATE TABLE IF NOT EXISTS bilingual_template_overrides (
+        template_key TEXT PRIMARY KEY,
+        body_en TEXT NOT NULL,
+        body_ur TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+    `);
+
+    const nowV5 = new Date().toISOString();
+    db.run('INSERT INTO schema_migrations (version, applied_at) VALUES (5, ?);', [nowV5]);
+  }
 }
 
 export async function getDatabase(): Promise<Database> {

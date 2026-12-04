@@ -11802,6 +11802,19 @@ var Ban = createLucideIcon("ban", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Bell = createLucideIcon("bell", [["path", {
+	d: "M10.268 21a2 2 0 0 0 3.464 0",
+	key: "vwvbt9"
+}], ["path", {
+	d: "M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326",
+	key: "11g9vi"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var BookOpen = createLucideIcon("book-open", [["path", {
 	d: "M12 7v14",
 	key: "1akyts"
@@ -11970,6 +11983,16 @@ var ChevronRight = createLucideIcon("chevron-right", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ChevronUp = createLucideIcon("chevron-up", [["path", {
+	d: "m18 15-6-6-6 6",
+	key: "153udz"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var CircleAlert = createLucideIcon("circle-alert", [
 	["circle", {
 		cx: "12",
@@ -12027,6 +12050,31 @@ var CircleX = createLucideIcon("circle-x", [
 	["path", {
 		d: "m9 9 6 6",
 		key: "z0biqf"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ClipboardCheck = createLucideIcon("clipboard-check", [
+	["rect", {
+		width: "8",
+		height: "4",
+		x: "8",
+		y: "2",
+		rx: "1",
+		ry: "1",
+		key: "tgr4d6"
+	}],
+	["path", {
+		d: "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2",
+		key: "116196"
+	}],
+	["path", {
+		d: "m9 14 2 2 4-4",
+		key: "df797q"
 	}]
 ]);
 /**
@@ -12332,6 +12380,34 @@ var FolderKanban = createLucideIcon("folder-kanban", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Gift = createLucideIcon("gift", [
+	["rect", {
+		x: "3",
+		y: "8",
+		width: "18",
+		height: "4",
+		rx: "1",
+		key: "bkv52"
+	}],
+	["path", {
+		d: "M12 8v13",
+		key: "1c76mn"
+	}],
+	["path", {
+		d: "M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7",
+		key: "6wjy6b"
+	}],
+	["path", {
+		d: "M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5",
+		key: "1ihvrl"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var GitMerge = createLucideIcon("git-merge", [
 	["circle", {
 		cx: "18",
@@ -12370,6 +12446,34 @@ var Globe = createLucideIcon("globe", [
 	["path", {
 		d: "M2 12h20",
 		key: "9i4pu4"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Handshake = createLucideIcon("handshake", [
+	["path", {
+		d: "m11 17 2 2a1 1 0 1 0 3-3",
+		key: "efffak"
+	}],
+	["path", {
+		d: "m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4",
+		key: "9pr0kb"
+	}],
+	["path", {
+		d: "m21 3 1 11h-2",
+		key: "1tisrp"
+	}],
+	["path", {
+		d: "M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3",
+		key: "1uvwmv"
+	}],
+	["path", {
+		d: "M3 4h8",
+		key: "1ep09j"
 	}]
 ]);
 /**
@@ -12569,6 +12673,16 @@ var MapPin = createLucideIcon("map-pin", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var MessageCircle = createLucideIcon("message-circle", [["path", {
+	d: "M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719",
+	key: "1sd12s"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var MessageSquare = createLucideIcon("message-square", [["path", {
 	d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
 	key: "18887p"
@@ -12692,6 +12806,19 @@ var PenTool = createLucideIcon("pen-tool", [
 		key: "xmgehs"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Pencil = createLucideIcon("pencil", [["path", {
+	d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+	key: "1a8usu"
+}], ["path", {
+	d: "m15 5 4 4",
+	key: "1mk7zo"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -13012,6 +13139,16 @@ var Sparkles = createLucideIcon("sparkles", [
 		key: "6kqj1y"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Star = createLucideIcon("star", [["path", {
+	d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z",
+	key: "r04s7s"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -18082,6 +18219,43 @@ function runMigrations(db) {
 		const nowV4 = (/* @__PURE__ */ new Date()).toISOString();
 		db.run("INSERT INTO schema_migrations (version, applied_at) VALUES (4, ?);", [nowV4]);
 	}
+	if (currentVersion < 5) {
+		db.run(`
+      CREATE TABLE IF NOT EXISTS welcome_sms_settings (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        enabled INTEGER NOT NULL DEFAULT 0,
+        default_language TEXT NOT NULL DEFAULT 'en',
+        template_en TEXT NOT NULL,
+        template_ur TEXT NOT NULL,
+        last_sent_at TEXT,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS welcome_sms_log (
+        customer_id TEXT PRIMARY KEY,
+        phone_number TEXT NOT NULL,
+        language TEXT NOT NULL DEFAULT 'en',
+        status TEXT NOT NULL,
+        batch_id TEXT,
+        recipient_id TEXT,
+        error_code TEXT NOT NULL DEFAULT '',
+        error_message TEXT NOT NULL DEFAULT '',
+        consent_given INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_welcome_sms_log_status ON welcome_sms_log(status, updated_at DESC);
+
+      CREATE TABLE IF NOT EXISTS bilingual_template_overrides (
+        template_key TEXT PRIMARY KEY,
+        body_en TEXT NOT NULL,
+        body_ur TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+    `);
+		const nowV5 = (/* @__PURE__ */ new Date()).toISOString();
+		db.run("INSERT INTO schema_migrations (version, applied_at) VALUES (5, ?);", [nowV5]);
+	}
 }
 async function getDatabase() {
 	if (dbInstance) return dbInstance;
@@ -20327,6 +20501,503 @@ async function syncNativeSmsUpdatesToDb(syncPayload) {
 	if (changed) await persistDatabase();
 	return changed;
 }
+// src/utils/smsTemplates.ts
+var SMS_VARIABLES = [
+	{
+		token: "[Customer Name]",
+		labelEn: "Customer Name",
+		labelUr: "گاہک کا نام"
+	},
+	{
+		token: "[Shop Name]",
+		labelEn: "Shop Name",
+		labelUr: "دکان کا نام"
+	},
+	{
+		token: "[Owner Name]",
+		labelEn: "Owner Name",
+		labelUr: "مالک کا نام"
+	},
+	{
+		token: "[Shop Phone]",
+		labelEn: "Shop Phone",
+		labelUr: "دکان کا فون"
+	}
+];
+var DEFAULT_WELCOME_TEMPLATE_EN = `Dear [Customer Name],
+
+Thank you for choosing [Shop Name].
+
+We truly appreciate your trust and look forward to serving you with quality, precision and care.
+
+Best regards,
+[Shop Name]
+[Shop Phone]`;
+var DEFAULT_WELCOME_TEMPLATE_UR = `محترم [Customer Name]،
+
+[Shop Name] پر اعتماد کرنے اور ہمیں منتخب کرنے کا تہہ دل سے شکریہ۔
+
+ہم آپ کی قدر کرتے ہیں اور معیاری سلائی، نفاست اور بہترین خدمت کے ساتھ آپ کی توقعات پر پورا اترنے کے لیے پُرعزم ہیں۔
+
+والسلام،
+[Shop Name]
+رابطہ: [Shop Phone]`;
+var BUILT_IN_BILINGUAL_TEMPLATES = [
+	{
+		key: "customer_welcome",
+		icon: "handshake",
+		isNew: true,
+		isEditable: true,
+		titleEn: "Customer Welcome",
+		titleUr: "خوش آمدید پیغام",
+		subtitleEn: "Welcome new customers",
+		subtitleUr: "نئے گاہکوں کو خوش آمدید کہیں",
+		bodyEn: DEFAULT_WELCOME_TEMPLATE_EN,
+		bodyUr: DEFAULT_WELCOME_TEMPLATE_UR
+	},
+	{
+		key: "thank_you",
+		icon: "gift",
+		isEditable: true,
+		titleEn: "Thank You for Choosing Us",
+		titleUr: "انتخاب کا شکریہ",
+		subtitleEn: "Express your gratitude",
+		subtitleUr: "اعتماد اور تشریف آوری کا شکریہ",
+		bodyEn: `Dear [Customer Name],
+
+Thank you for visiting [Shop Name]. It was a pleasure serving you.
+
+If you need any adjustments or future tailoring, please feel free to reach out anytime.
+
+Warm regards,
+[Owner Name]
+[Shop Name]
+Phone: [Shop Phone]`,
+		bodyUr: `محترم [Customer Name]،
+
+[Shop Name] تشریف لانے اور ہماری خدمات حاصل کرنے کا بہت شکریہ۔ آپ کی خدمت کر کے ہمیں دلی خوشی ہوئی۔
+
+آئندہ کسی بھی سلائی یا تبدیلی کے لیے بلا جھجک ہم سے رابطہ فرمائیں۔
+
+نیک تمناؤں کے ساتھ،
+[Owner Name]
+[Shop Name]
+رابطہ: [Shop Phone]`
+	},
+	{
+		key: "measurement_confirmation",
+		icon: "ruler",
+		isEditable: true,
+		titleEn: "Measurement Confirmation",
+		titleUr: "پیمائش کی تصدیق",
+		subtitleEn: "Confirm measurements",
+		subtitleUr: "ریکارڈ شدہ پیمائش کی تصدیق کریں",
+		bodyEn: `Dear [Customer Name],
+
+This is a quick confirmation that your tailoring measurements have been recorded at [Shop Name].
+
+Our team will craft your outfit with care and accuracy. Contact us if you would like any style updates before stitching begins.
+
+Regards,
+[Shop Name]
+Phone: [Shop Phone]`,
+		bodyUr: `محترم [Customer Name]،
+
+آپ کو اطلاع دی جاتی ہے کہ آپ کی پیمائش [Shop Name] میں بحفاظت درج کر لی گئی ہے۔
+
+ہمارا عملہ آپ کا لباس نہایت توجہ اور نفاست سے تیار کرے گا۔ اگر سلائی شروع ہونے سے پہلے کوئی تبدیلی کروانا چاہیں تو براہِ کرم رابطہ کریں۔
+
+شکریہ،
+[Shop Name]
+رابطہ: [Shop Phone]`
+	},
+	{
+		key: "customer_appreciation",
+		icon: "star",
+		isEditable: true,
+		titleEn: "Customer Appreciation",
+		titleUr: "گاہک کی قدر دانی",
+		subtitleEn: "Value your customers",
+		subtitleUr: "معزز گاہکوں کے اعتماد کو سراہیں",
+		bodyEn: `Dear [Customer Name],
+
+Thank you for being a valued customer of [Shop Name]. Your continued trust means a great deal to us.
+
+We remain committed to offering you refined craftsmanship and personal attention every time you visit.
+
+With appreciation,
+[Owner Name]
+[Shop Name]
+[Shop Phone]`,
+		bodyUr: `محترم [Customer Name]،
+
+[Shop Name] کے ساتھ آپ کا مسلسل اعتماد ہمارے لیے باعثِ فخر ہے۔ ہم آپ جیسے معزز گاہک کی دل سے قدر کرتے ہیں۔
+
+ہم آئندہ بھی آپ کو بہترین معیار، عمدہ فٹنگ اور خاص توجہ فراہم کرتے رہیں گے۔
+
+مخلص،
+[Owner Name]
+[Shop Name]
+رابطہ: [Shop Phone]`
+	},
+	{
+		key: "new_measurement_saved",
+		icon: "check",
+		isEditable: true,
+		titleEn: "New Measurement Saved",
+		titleUr: "نئی پیمائش محفوظ",
+		subtitleEn: "Updated sizing saved",
+		subtitleUr: "تازہ ترین ناپ محفوظ ہونے کی اطلاع",
+		bodyEn: `Dear [Customer Name],
+
+Your updated measurement profile has been safely saved at [Shop Name] for faster future orders and consistent fit.
+
+Thank you for trusting us with your wardrobe.
+
+Best regards,
+[Shop Name]
+Phone: [Shop Phone]`,
+		bodyUr: `محترم [Customer Name]،
+
+آپ کی نئی پیمائش [Shop Name] میں محفوظ کر لی گئی ہے تاکہ آئندہ آرڈرز زیادہ سہولت اور درست فٹنگ کے ساتھ تیار کیے جا سکیں۔
+
+آپ کے اعتماد کا بہت شکریہ۔
+
+والسلام،
+[Shop Name]
+رابطہ: [Shop Phone]`
+	},
+	{
+		key: "shop_introduction",
+		icon: "shirt",
+		isEditable: true,
+		titleEn: "Shop Introduction",
+		titleUr: "دکان کا تعارف",
+		subtitleEn: "Introduce your shop",
+		subtitleUr: "اپنے اسٹوڈیو کی خدمات متعارف کروائیں",
+		bodyEn: `Assalam-o-Alaikum [Customer Name],
+
+Welcome to [Shop Name]. We specialize in bespoke tailoring, accurate digital measurement records, and timely delivery.
+
+Led by [Owner Name], we are always happy to assist with your formal and everyday stitching needs.
+
+Call us: [Shop Phone]`,
+		bodyUr: `السلام علیکم [Customer Name]،
+
+[Shop Name] میں خوش آمدید۔ ہم معیاری سلائی، درست ڈیجیٹل پیمائش کے ریکارڈ اور بروقت تیاری کی سہولت فراہم کرتے ہیں۔
+
+[Owner Name] کی نگرانی میں ہم آپ کے روزمرہ اور خاص تقریبات کے ملبوسات کی تیاری کے لیے ہر وقت حاضر ہیں۔
+
+رابطہ: [Shop Phone]`
+	},
+	{
+		key: "custom_message",
+		icon: "message",
+		isEditable: true,
+		titleEn: "Custom Message",
+		titleUr: "حسبِ منشاء پیغام",
+		subtitleEn: "Write your own message",
+		subtitleUr: "اپنا ذاتی پیغام تحریر کریں",
+		bodyEn: `Dear [Customer Name],
+
+`,
+		bodyUr: `محترم [Customer Name]،
+
+`
+	}
+];
+/**
+* Replaces supported personalization variables using ONLY values that actually exist.
+* Removes orphan label lines (e.g. "Phone: [Shop Phone]") when a value is missing,
+* and guarantees ZERO unresolved placeholders remain in the returned message.
+*/
+function renderPersonalizedSms(template, vars) {
+	if (!template) return "";
+	const customerName = (vars.customerName || "").trim();
+	const shopName = (vars.shopName || "").trim();
+	const ownerName = (vars.ownerName || "").trim();
+	const shopPhone = (vars.shopPhone || "").trim();
+	const looksUrdu = vars.languageHint === "ur" || /[\u0600-\u06FF]/.test(template);
+	const lines = template.replace(/\r\n/g, "\n").split("\n");
+	const processedLines = [];
+	for (let rawLine of lines) {
+		const hadShopPhone = /\[Shop Phone\]/i.test(rawLine);
+		const hadOwnerName = /\[Owner Name\]/i.test(rawLine);
+		const hadShopName = /\[Shop Name\]/i.test(rawLine);
+		if (/\[Customer Name\]/i.test(rawLine)) {
+			if (customerName) rawLine = rawLine.replace(/\[Customer Name\]/gi, customerName);
+			else {
+				rawLine = rawLine.replace(/\bDear\s+\[Customer Name\]/gi, "Dear Valued Customer");
+				rawLine = rawLine.replace(/Assalam-o-Alaikum\s+\[Customer Name\]/gi, "Assalam-o-Alaikum");
+				rawLine = rawLine.replace(/محترم\s+\[Customer Name\]/g, "محترم کسٹمر");
+				rawLine = rawLine.replace(/السلام علیکم\s+\[Customer Name\]/g, "السلام علیکم");
+				rawLine = rawLine.replace(/\[Customer Name\]/gi, "");
+			}
+		}
+		if (hadShopPhone) {
+			if (shopPhone) rawLine = rawLine.replace(/\[Shop Phone\]/gi, shopPhone);
+			else {
+				const stripped = rawLine.replace(/^(phone|tel|call us|contact|mobile|فون|رابطہ|موبائل)\s*[:：-]?\s*\[Shop Phone\]\s*[.۔!]*$/i, "").replace(/\[Shop Phone\]/gi, "").trim();
+				if (!stripped) continue;
+				rawLine = stripped;
+			}
+		}
+		if (hadOwnerName) {
+			if (ownerName) rawLine = rawLine.replace(/\[Owner Name\]/gi, ownerName);
+			else {
+				if (!rawLine.replace(/^(owner|by|مالک)\s*[:：-]?\s*/i, "").replace(/\[Owner Name\]/gi, "").trim()) continue;
+				rawLine = rawLine.replace(/Led by\s+\[Owner Name\],?\s*/gi, "").replace(/\[Owner Name\]\s*کی نگرانی میں\s*/g, "").replace(/\[Owner Name\]/gi, "");
+			}
+		}
+		if (hadShopName) {
+			if (shopName) rawLine = rawLine.replace(/\[Shop Name\]/gi, shopName);
+			else {
+				if (!rawLine.replace(/\[Shop Name\]/gi, "").trim()) continue;
+				rawLine = rawLine.replace(/\[Shop Name\]/gi, looksUrdu ? "ہمارے اسٹوڈیو" : "our tailoring studio");
+			}
+		}
+		const cleaned = rawLine.replace(/ {2,}/g, " ").replace(/ +([,.;:!?،۔])/g, "$1").trimEnd();
+		processedLines.push(cleaned);
+	}
+	return processedLines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+function hasPersonalizationVariables(text) {
+	return /\[(Customer Name|Shop Name|Owner Name|Shop Phone)\]/i.test(text);
+}
+function formatFriendlySmsTimestamp(iso, lang) {
+	if (!iso) return lang === "ur" ? "ابھی نہیں بھیجا گیا" : "Not sent yet";
+	const date = new Date(iso);
+	if (Number.isNaN(date.getTime())) return lang === "ur" ? "ابھی نہیں بھیجا گیا" : "Not sent yet";
+	const now = /* @__PURE__ */ new Date();
+	const sameDay = date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
+	const yesterday = new Date(now);
+	yesterday.setDate(now.getDate() - 1);
+	const isYesterday = date.getFullYear() === yesterday.getFullYear() && date.getMonth() === yesterday.getMonth() && date.getDate() === yesterday.getDate();
+	const timeStr = date.toLocaleTimeString(lang === "ur" ? "ur-PK" : void 0, {
+		hour: "numeric",
+		minute: "2-digit"
+	});
+	if (sameDay) return lang === "ur" ? `آج، ${timeStr}` : `Today, ${timeStr}`;
+	if (isYesterday) return lang === "ur" ? `کل، ${timeStr}` : `Yesterday, ${timeStr}`;
+	return `${date.toLocaleDateString(lang === "ur" ? "ur-PK" : void 0, {
+		month: "short",
+		day: "numeric"
+	})}, ${timeStr}`;
+}
+// src/db/welcomeSmsRepo.ts
+var inFlightCustomerIds = /* @__PURE__ */ new Set();
+function queryRows(db, sql, params = []) {
+	const stmt = db.prepare(sql);
+	try {
+		if (params.length > 0) stmt.bind(params);
+		const rows = [];
+		while (stmt.step()) rows.push(stmt.getAsObject());
+		return rows;
+	} finally {
+		stmt.free();
+	}
+}
+function defaultWelcomeSettings() {
+	return {
+		enabled: false,
+		defaultLanguage: "en",
+		templateEn: DEFAULT_WELCOME_TEMPLATE_EN,
+		templateUr: DEFAULT_WELCOME_TEMPLATE_UR,
+		lastSentAt: null,
+		updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+	};
+}
+function mapLogRow(row) {
+	return {
+		customerId: String(row.customer_id ?? ""),
+		phoneNumber: String(row.phone_number ?? ""),
+		language: row.language === "ur" ? "ur" : "en",
+		status: String(row.status ?? "failed"),
+		batchId: row.batch_id ? String(row.batch_id) : null,
+		recipientId: row.recipient_id ? String(row.recipient_id) : null,
+		errorCode: String(row.error_code ?? ""),
+		errorMessage: String(row.error_message ?? ""),
+		consentGiven: Number(row.consent_given ?? 0) === 1,
+		createdAt: String(row.created_at ?? ""),
+		updatedAt: String(row.updated_at ?? "")
+	};
+}
+async function getWelcomeSmsSettings() {
+	const db = await getDatabase();
+	const rows = queryRows(db, "SELECT * FROM welcome_sms_settings WHERE id = 1 LIMIT 1");
+	if (rows.length === 0) {
+		const defaults = defaultWelcomeSettings();
+		db.run(`INSERT OR IGNORE INTO welcome_sms_settings
+       (id, enabled, default_language, template_en, template_ur, last_sent_at, updated_at)
+       VALUES (1, 0, ?, ?, ?, NULL, ?)`, [
+			defaults.defaultLanguage,
+			defaults.templateEn,
+			defaults.templateUr,
+			defaults.updatedAt
+		]);
+		await persistDatabase();
+		return defaults;
+	}
+	const r = rows[0];
+	return {
+		enabled: Number(r.enabled ?? 0) === 1,
+		defaultLanguage: r.default_language === "ur" ? "ur" : "en",
+		templateEn: String(r.template_en || "Dear [Customer Name],\n\nThank you for choosing [Shop Name].\n\nWe truly appreciate your trust and look forward to serving you with quality, precision and care.\n\nBest regards,\n[Shop Name]\n[Shop Phone]"),
+		templateUr: String(r.template_ur || "محترم [Customer Name]،\n\n[Shop Name] پر اعتماد کرنے اور ہمیں منتخب کرنے کا تہہ دل سے شکریہ۔\n\nہم آپ کی قدر کرتے ہیں اور معیاری سلائی، نفاست اور بہترین خدمت کے ساتھ آپ کی توقعات پر پورا اترنے کے لیے پُرعزم ہیں۔\n\nوالسلام،\n[Shop Name]\nرابطہ: [Shop Phone]"),
+		lastSentAt: r.last_sent_at ? String(r.last_sent_at) : null,
+		updatedAt: String(r.updated_at || (/* @__PURE__ */ new Date()).toISOString())
+	};
+}
+async function saveWelcomeSmsSettings(updates) {
+	const current = await getWelcomeSmsSettings();
+	const next = {
+		enabled: updates.enabled !== void 0 ? Boolean(updates.enabled) : current.enabled,
+		defaultLanguage: updates.defaultLanguage === "ur" || updates.defaultLanguage === "en" ? updates.defaultLanguage : current.defaultLanguage,
+		templateEn: updates.templateEn !== void 0 ? updates.templateEn : current.templateEn,
+		templateUr: updates.templateUr !== void 0 ? updates.templateUr : current.templateUr,
+		lastSentAt: updates.lastSentAt !== void 0 ? updates.lastSentAt : current.lastSentAt,
+		updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+	};
+	(await getDatabase()).run(`INSERT INTO welcome_sms_settings
+     (id, enabled, default_language, template_en, template_ur, last_sent_at, updated_at)
+     VALUES (1, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(id) DO UPDATE SET
+       enabled = excluded.enabled,
+       default_language = excluded.default_language,
+       template_en = excluded.template_en,
+       template_ur = excluded.template_ur,
+       last_sent_at = excluded.last_sent_at,
+       updated_at = excluded.updated_at`, [
+		next.enabled ? 1 : 0,
+		next.defaultLanguage,
+		next.templateEn,
+		next.templateUr,
+		next.lastSentAt,
+		next.updatedAt
+	]);
+	await persistDatabase();
+	return next;
+}
+/**
+* Atomic idempotency claim for automatic welcome SMS.
+* Guarantees that duplicate save events, DB retries, edits, or restores
+* NEVER trigger duplicate automatic welcome messages for the same customer.
+*/
+async function claimWelcomeSmsDispatch(input) {
+	if (!input.customerId) return {
+		claimed: false,
+		existing: null
+	};
+	if (inFlightCustomerIds.has(input.customerId)) return {
+		claimed: false,
+		existing: null
+	};
+	inFlightCustomerIds.add(input.customerId);
+	try {
+		const db = await getDatabase();
+		const existingRows = queryRows(db, "SELECT * FROM welcome_sms_log WHERE customer_id = ? LIMIT 1", [input.customerId]);
+		if (existingRows.length > 0) return {
+			claimed: false,
+			existing: mapLogRow(existingRows[0])
+		};
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		db.run(`INSERT OR IGNORE INTO welcome_sms_log
+       (customer_id, phone_number, language, status, batch_id, recipient_id, error_code, error_message, consent_given, created_at, updated_at)
+       VALUES (?, ?, ?, 'sending', NULL, NULL, '', '', ?, ?, ?)`, [
+			input.customerId,
+			input.phoneNumber,
+			input.language,
+			input.consentGiven ? 1 : 0,
+			now,
+			now
+		]);
+		if (!(db.getRowsModified() === 1)) {
+			const retryRows = queryRows(db, "SELECT * FROM welcome_sms_log WHERE customer_id = ? LIMIT 1", [input.customerId]);
+			return {
+				claimed: false,
+				existing: retryRows[0] ? mapLogRow(retryRows[0]) : null
+			};
+		}
+		await persistDatabase();
+		return {
+			claimed: true,
+			existing: null
+		};
+	} finally {
+		inFlightCustomerIds.delete(input.customerId);
+	}
+}
+async function updateWelcomeSmsLogStatus(input) {
+	const db = await getDatabase();
+	const now = (/* @__PURE__ */ new Date()).toISOString();
+	db.run(`UPDATE welcome_sms_log
+     SET status = ?,
+         batch_id = COALESCE(?, batch_id),
+         recipient_id = COALESCE(?, recipient_id),
+         error_code = ?,
+         error_message = ?,
+         updated_at = ?
+     WHERE customer_id = ?`, [
+		input.status,
+		input.batchId ?? null,
+		input.recipientId ?? null,
+		input.errorCode ?? "",
+		input.errorMessage ?? "",
+		now,
+		input.customerId
+	]);
+	if (input.status === "sent_to_carrier" || input.status === "delivered") db.run(`UPDATE welcome_sms_settings SET last_sent_at = ?, updated_at = ? WHERE id = 1`, [now, now]);
+	await persistDatabase();
+}
+async function syncWelcomeSmsStatusByRecipientId(recipientId, status, errorCode = "", errorMessage = "") {
+	if (!recipientId) return false;
+	const rows = queryRows(await getDatabase(), "SELECT customer_id FROM welcome_sms_log WHERE recipient_id = ? LIMIT 1", [recipientId]);
+	if (rows.length === 0) return false;
+	await updateWelcomeSmsLogStatus({
+		customerId: String(rows[0].customer_id),
+		status,
+		errorCode,
+		errorMessage
+	});
+	return true;
+}
+async function listBilingualSmsTemplates() {
+	const rows = queryRows(await getDatabase(), "SELECT template_key, body_en, body_ur FROM bilingual_template_overrides");
+	const overrideMap = /* @__PURE__ */ new Map();
+	for (const r of rows) overrideMap.set(String(r.template_key), {
+		bodyEn: String(r.body_en ?? ""),
+		bodyUr: String(r.body_ur ?? "")
+	});
+	return BUILT_IN_BILINGUAL_TEMPLATES.map((tpl) => {
+		const ov = overrideMap.get(tpl.key);
+		if (!ov) return tpl;
+		return {
+			...tpl,
+			bodyEn: ov.bodyEn,
+			bodyUr: ov.bodyUr
+		};
+	});
+}
+async function saveBilingualTemplateOverride(templateKey, bodyEn, bodyUr) {
+	const db = await getDatabase();
+	const now = (/* @__PURE__ */ new Date()).toISOString();
+	db.run(`INSERT INTO bilingual_template_overrides (template_key, body_en, body_ur, updated_at)
+     VALUES (?, ?, ?, ?)
+     ON CONFLICT(template_key) DO UPDATE SET
+       body_en = excluded.body_en,
+       body_ur = excluded.body_ur,
+       updated_at = excluded.updated_at`, [
+		templateKey,
+		bodyEn,
+		bodyUr,
+		now
+	]);
+	await persistDatabase();
+}
+async function resetBilingualTemplateOverride(templateKey) {
+	(await getDatabase()).run("DELETE FROM bilingual_template_overrides WHERE template_key = ?", [templateKey]);
+	await persistDatabase();
+}
 // src/components/welcome/LanguageSelector.tsx
 var LanguageSelector = ({ language, onChangeLanguage, compact = false }) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -21517,7 +22188,7 @@ var ProviderId;
 	ProviderId["PHONE"] = "phone";
 })(ProviderId || (ProviderId = {}));
 // node_modules/@capacitor-firebase/authentication/dist/esm/index.js
-var FirebaseAuthentication = registerPlugin("FirebaseAuthentication", { web: () => __vitePreload(() => import("./web-CKmI5Slo.js").then((m) => new m.FirebaseAuthenticationWeb()), []) });
+var FirebaseAuthentication = registerPlugin("FirebaseAuthentication", { web: () => __vitePreload(() => import("./web-BDTZib67.js").then((m) => new m.FirebaseAuthenticationWeb()), []) });
 // node_modules/@firebase/util/dist/postinstall.mjs
 /**
 * @license
@@ -61012,17 +61683,109 @@ async function readAndResizeImageFile(file, maxDim = 256) {
 		reader.readAsDataURL(file);
 	});
 }
+// src/utils/smsUtils.ts
+var GSM7_BASIC = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞ\x1BÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà";
+var GSM7_EXTENDED = "^{}\\[~]|€";
+function analyzeSmsMessage(text) {
+	if (!text) return {
+		charCount: 0,
+		encoding: "gsm7",
+		segments: 0,
+		perSegmentLimit: 160,
+		remainingInSegment: 160,
+		currentSegmentMax: 160
+	};
+	let isUnicode = false;
+	let gsmSeptets = 0;
+	for (const ch of text) if (GSM7_BASIC.includes(ch)) gsmSeptets += 1;
+	else if (GSM7_EXTENDED.includes(ch)) gsmSeptets += 2;
+	else {
+		isUnicode = true;
+		break;
+	}
+	if (isUnicode) {
+		const len = text.length;
+		if (len <= 70) return {
+			charCount: len,
+			encoding: "unicode",
+			segments: 1,
+			perSegmentLimit: 70,
+			remainingInSegment: 70 - len,
+			currentSegmentMax: 70
+		};
+		const segments = Math.ceil(len / 67);
+		const currentSegmentMax = segments * 67;
+		return {
+			charCount: len,
+			encoding: "unicode",
+			segments,
+			perSegmentLimit: 67,
+			remainingInSegment: currentSegmentMax - len,
+			currentSegmentMax
+		};
+	}
+	if (gsmSeptets <= 160) return {
+		charCount: gsmSeptets,
+		encoding: "gsm7",
+		segments: 1,
+		perSegmentLimit: 160,
+		remainingInSegment: 160 - gsmSeptets,
+		currentSegmentMax: 160
+	};
+	const segments = Math.ceil(gsmSeptets / 153);
+	const currentSegmentMax = segments * 153;
+	return {
+		charCount: gsmSeptets,
+		encoding: "gsm7",
+		segments,
+		perSegmentLimit: 153,
+		remainingInSegment: currentSegmentMax - gsmSeptets,
+		currentSegmentMax
+	};
+}
+function sanitizePhoneForSms(raw) {
+	if (!raw) return "";
+	const trimmed = raw.trim();
+	let out = "";
+	for (const ch of trimmed) if (ch >= "0" && ch <= "9") out += ch;
+	else if (ch === "+" && out.length === 0) out += ch;
+	return out;
+}
+function validateCustomerPhone(raw) {
+	const trimmed = (raw || "").trim();
+	if (!trimmed) return {
+		valid: false,
+		sanitized: "",
+		reason: "missing"
+	};
+	const sanitized = sanitizePhoneForSms(trimmed);
+	const digits = sanitized.startsWith("+") ? sanitized.slice(1) : sanitized;
+	if (digits.length < 7 || digits.length > 15) return {
+		valid: false,
+		sanitized,
+		reason: "invalid"
+	};
+	return {
+		valid: true,
+		sanitized,
+		reason: "ok"
+	};
+}
 // src/screens/AddCustomerScreen.tsx
-var AddCustomerScreen = ({ language, onCheckDuplicate, onSave, onOpenExistingCustomer }) => {
+var AddCustomerScreen = ({ language, welcomeSmsEnabled = false, welcomeSmsLanguage = "en", onCheckDuplicate, onSave, onOpenExistingCustomer }) => {
 	const [fullName, setFullName] = (0, import_react.useState)("");
 	const [phone, setPhone] = (0, import_react.useState)("");
 	const [address, setAddress] = (0, import_react.useState)("");
 	const [gender, setGender] = (0, import_react.useState)("male");
 	const [notes, setNotes] = (0, import_react.useState)("");
 	const [avatarDataUrl, setAvatarDataUrl] = (0, import_react.useState)(null);
+	const [smsConsent, setSmsConsent] = (0, import_react.useState)(false);
 	const [error, setError] = (0, import_react.useState)("");
 	const [saving, setSaving] = (0, import_react.useState)(false);
 	const [duplicateCustomer, setDuplicateCustomer] = (0, import_react.useState)(null);
+	const submitLockRef = (0, import_react.useRef)(false);
+	const isUrdu = language === "ur";
+	const phoneCheck = validateCustomerPhone(phone);
 	const handlePhotoSelect = async (e) => {
 		const file = e.target.files?.[0];
 		if (!file) return;
@@ -61034,6 +61797,8 @@ var AddCustomerScreen = ({ language, onCheckDuplicate, onSave, onOpenExistingCus
 		}
 	};
 	const commitSave = async () => {
+		if (submitLockRef.current) return;
+		submitLockRef.current = true;
 		setSaving(true);
 		try {
 			await onSave({
@@ -61042,16 +61807,19 @@ var AddCustomerScreen = ({ language, onCheckDuplicate, onSave, onOpenExistingCus
 				address: address.trim(),
 				gender,
 				notes: notes.trim(),
-				avatarDataUrl
+				avatarDataUrl,
+				smsConsent: Boolean(welcomeSmsEnabled && smsConsent && phoneCheck.valid)
 			});
 		} finally {
 			setSaving(false);
+			submitLockRef.current = false;
 		}
 	};
 	const handleSubmit = async (e) => {
 		e.preventDefault();
+		if (submitLockRef.current) return;
 		if (!fullName.trim()) {
-			setError(language === "ur" ? "براہ کرم گاہک کا نام درج کریں" : "Customer name is required.");
+			setError(isUrdu ? "براہ کرم گاہک کا نام درج کریں" : "Customer name is required.");
 			return;
 		}
 		setError("");
@@ -61125,7 +61893,7 @@ var AddCustomerScreen = ({ language, onCheckDuplicate, onSave, onOpenExistingCus
 					type: "text",
 					value: address,
 					onChange: (e) => setAddress(e.target.value),
-					placeholder: language === "ur" ? "شہر یا محلہ (اختیاری)" : "e.g. Mohmand, KPK",
+					placeholder: isUrdu ? "شہر یا محلہ (اختیاری)" : "e.g. Mohmand, KPK",
 					className: "w-full min-h-[48px] rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-4 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
 				})] }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
@@ -61152,9 +61920,32 @@ var AddCustomerScreen = ({ language, onCheckDuplicate, onSave, onOpenExistingCus
 					rows: 3,
 					value: notes,
 					onChange: (e) => setNotes(e.target.value),
-					placeholder: language === "ur" ? "خاص ہدایات یا فٹنگ نوٹ..." : "e.g. Special size, collar preference...",
+					placeholder: isUrdu ? "خاص ہدایات یا فٹنگ نوٹ..." : "e.g. Special size, collar preference...",
 					className: "w-full rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 p-3.5 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
 				})] }),
+				welcomeSmsEnabled && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "rounded-2xl bg-[#0B1424]/[0.03] dark:bg-[#0B1424] border border-[#D6A64B]/40 p-3.5 space-y-2",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 text-xs font-semibold text-[#9F7422] dark:text-[#D6A64B]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? `خودکار خوش آمدید ایس ایم ایس (${welcomeSmsLanguage === "ur" ? "اردو" : "English"})` : `Automatic Welcome SMS (${welcomeSmsLanguage === "ur" ? "اردو" : "English"})` })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+							className: `flex items-start gap-3 text-xs leading-relaxed ${phoneCheck.valid ? "cursor-pointer text-[#0B1424] dark:text-[#F8F7F3]" : "opacity-60 cursor-not-allowed text-[#647082] dark:text-[#9BA8BA]"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "checkbox",
+								checked: smsConsent && phoneCheck.valid,
+								disabled: !phoneCheck.valid,
+								onChange: (e) => setSmsConsent(e.target.checked),
+								className: "mt-0.5 h-4.5 w-4.5 rounded border-[#D6A64B] accent-[#D6A64B] shrink-0"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "گاہک نے ایس ایم ایس وصول کرنے کی اجازت دی ہے۔ محفوظ کرنے کے بعد اس نمبر پر میرے موبائل سم سے خوش آمدید پیغام بھیجیں (سم ایس ایم ایس چارجز لاگو ہو سکتے ہیں)۔" : "Customer agreed to receive SMS communication. Send the personalized welcome SMS via my SIM after saving (standard carrier SMS charges may apply)." })]
+						}),
+						!phoneCheck.valid && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-[11px] text-[#647082] dark:text-[#9BA8BA]",
+							children: isUrdu ? "خوش آمدید پیغام بھیجنے کے لیے درست فون نمبر درج کریں۔" : "Enter a valid phone number above to enable the welcome SMS."
+						})
+					]
+				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "submit",
 					disabled: saving,
@@ -66383,103 +67174,35 @@ var SplashScreen = ({ language, onFinish }) => {
 		]
 	});
 };
-// src/utils/smsUtils.ts
-var GSM7_BASIC = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞ\x1BÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà";
-var GSM7_EXTENDED = "^{}\\[~]|€";
-function analyzeSmsMessage(text) {
-	if (!text) return {
-		charCount: 0,
-		encoding: "gsm7",
-		segments: 0,
-		perSegmentLimit: 160,
-		remainingInSegment: 160,
-		currentSegmentMax: 160
-	};
-	let isUnicode = false;
-	let gsmSeptets = 0;
-	for (const ch of text) if (GSM7_BASIC.includes(ch)) gsmSeptets += 1;
-	else if (GSM7_EXTENDED.includes(ch)) gsmSeptets += 2;
-	else {
-		isUnicode = true;
-		break;
-	}
-	if (isUnicode) {
-		const len = text.length;
-		if (len <= 70) return {
-			charCount: len,
-			encoding: "unicode",
-			segments: 1,
-			perSegmentLimit: 70,
-			remainingInSegment: 70 - len,
-			currentSegmentMax: 70
-		};
-		const segments = Math.ceil(len / 67);
-		const currentSegmentMax = segments * 67;
-		return {
-			charCount: len,
-			encoding: "unicode",
-			segments,
-			perSegmentLimit: 67,
-			remainingInSegment: currentSegmentMax - len,
-			currentSegmentMax
-		};
-	}
-	if (gsmSeptets <= 160) return {
-		charCount: gsmSeptets,
-		encoding: "gsm7",
-		segments: 1,
-		perSegmentLimit: 160,
-		remainingInSegment: 160 - gsmSeptets,
-		currentSegmentMax: 160
-	};
-	const segments = Math.ceil(gsmSeptets / 153);
-	const currentSegmentMax = segments * 153;
-	return {
-		charCount: gsmSeptets,
-		encoding: "gsm7",
-		segments,
-		perSegmentLimit: 153,
-		remainingInSegment: currentSegmentMax - gsmSeptets,
-		currentSegmentMax
-	};
-}
-function sanitizePhoneForSms(raw) {
-	if (!raw) return "";
-	const trimmed = raw.trim();
-	let out = "";
-	for (const ch of trimmed) if (ch >= "0" && ch <= "9") out += ch;
-	else if (ch === "+" && out.length === 0) out += ch;
-	return out;
-}
-function validateCustomerPhone(raw) {
-	const trimmed = (raw || "").trim();
-	if (!trimmed) return {
-		valid: false,
-		sanitized: "",
-		reason: "missing"
-	};
-	const sanitized = sanitizePhoneForSms(trimmed);
-	const digits = sanitized.startsWith("+") ? sanitized.slice(1) : sanitized;
-	if (digits.length < 7 || digits.length > 15) return {
-		valid: false,
-		sanitized,
-		reason: "invalid"
-	};
-	return {
-		valid: true,
-		sanitized,
-		reason: "ok"
-	};
-}
 // src/components/SmsComposerSection.tsx
-var SmsComposerSection = ({ language, message, onChangeMessage, customers, selectedCustomerIds, onChangeSelectedIds, templates, onSaveTemplate, onDeleteTemplate, sims, selectedSubscriptionId, onChangeSubscriptionId, airplaneMode, hasActiveSim, isAndroidNative, permissions, onRequestPermissions }) => {
+var SmsComposerSection = ({ language, message, onChangeMessage, customers, selectedCustomerIds, onChangeSelectedIds, templates, onSaveTemplate, onDeleteTemplate, sims, selectedSubscriptionId, onChangeSubscriptionId, airplaneMode, hasActiveSim, isAndroidNative, permissions, onRequestPermissions, shop }) => {
 	const [customerSearch, setCustomerSearch] = (0, import_react.useState)("");
 	const [templateModalOpen, setTemplateModalOpen] = (0, import_react.useState)(false);
 	const [saveTplModalOpen, setSaveTplModalOpen] = (0, import_react.useState)(false);
 	const [templateTitle, setTemplateTitle] = (0, import_react.useState)("");
 	const [savingTpl, setSavingTpl] = (0, import_react.useState)(false);
 	const [previewOpen, setPreviewOpen] = (0, import_react.useState)(false);
-	const metrics = (0, import_react.useMemo)(() => analyzeSmsMessage(message), [message]);
+	const firstSelectedCustomer = (0, import_react.useMemo)(() => {
+		const firstId = selectedCustomerIds[0];
+		return customers.find((c) => c.id === firstId) ?? null;
+	}, [customers, selectedCustomerIds]);
+	const resolvedPreview = (0, import_react.useMemo)(() => {
+		if (!message.trim()) return "";
+		return renderPersonalizedSms(message, {
+			customerName: firstSelectedCustomer?.fullName || (language === "ur" ? "احمد" : "Ahmed"),
+			shopName: shop?.shopName || "",
+			ownerName: shop?.ownerName || "",
+			shopPhone: shop?.phone || ""
+		});
+	}, [
+		message,
+		firstSelectedCustomer,
+		shop?.shopName,
+		shop?.ownerName,
+		shop?.phone,
+		language
+	]);
+	const metrics = (0, import_react.useMemo)(() => analyzeSmsMessage(hasPersonalizationVariables(message) ? resolvedPreview : message), [message, resolvedPreview]);
 	const customerRows = (0, import_react.useMemo)(() => {
 		const q = customerSearch.trim().toLowerCase();
 		return customers.map((c) => {
@@ -66596,6 +67319,17 @@ var SmsComposerSection = ({ language, message, onChangeMessage, customers, selec
 						placeholder: t$1(language, "smsMessagePlaceholder"),
 						className: "w-full rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 py-3 text-sm text-[#0B1424] dark:text-[#F8F7F3] placeholder:text-[#8C96A5] focus:outline-none focus:border-[#D6A64B] resize-y"
 					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex flex-wrap items-center gap-1.5",
+						children: SMS_VARIABLES.map((v) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => {
+								onChangeMessage(`${message}${message && !message.endsWith(" ") && !message.endsWith("\n") ? " " : ""}${v.token}`);
+							},
+							className: "px-2.5 py-1 rounded-full bg-[#0B1424]/[0.05] dark:bg-[#17263B] border border-[#D6A64B]/35 text-[11px] font-medium text-[#9F7422] dark:text-[#E5BE6D] hover:bg-[#D6A64B]/15 transition-colors",
+							children: ["+ ", v.token]
+						}, v.token))
+					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-wrap items-center justify-between gap-2 text-xs text-[#4B5565] dark:text-[#CBD2DC] tabular-nums",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
@@ -66618,10 +67352,16 @@ var SmsComposerSection = ({ language, message, onChangeMessage, customers, selec
 							]
 						})]
 					}),
-					previewOpen && message.trim() && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#D6A64B]/40 p-3.5 text-sm text-[#0B1424] dark:text-[#F8F7F3] whitespace-pre-wrap leading-relaxed",
-						dir: "auto",
-						children: message
+					previewOpen && message.trim() && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-1",
+						children: [hasPersonalizationVariables(message) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-[11px] text-[#9F7422] dark:text-[#D6A64B]",
+							children: language === "ur" ? `پیش منظر (${firstSelectedCustomer ? firstSelectedCustomer.fullName : "نمونہ: احمد"}) — خالی متغیرات خودکار ہٹا دیے جائیں گے` : `Personalized preview (${firstSelectedCustomer ? firstSelectedCustomer.fullName : "Sample: Ahmed"}) — missing values omitted`
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#D6A64B]/40 p-3.5 text-sm text-[#0B1424] dark:text-[#F8F7F3] whitespace-pre-wrap leading-relaxed",
+							dir: "auto",
+							children: resolvedPreview
+						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1",
@@ -66851,49 +67591,489 @@ var SmsComposerSection = ({ language, message, onChangeMessage, customers, selec
 		]
 	});
 };
-// src/components/SmsSubNav.tsx
-var SmsSubNav = ({ language, activeScreen, onNavigate, historyCount }) => {
-	const tabs = [
-		{
-			id: "sms_center",
-			label: t$1(language, "sendSms"),
-			icon: Send
-		},
-		{
-			id: "sms_schedule",
-			label: t$1(language, "scheduleSms"),
-			icon: CalendarClock
-		},
-		{
-			id: "sms_history",
-			label: typeof historyCount === "number" && historyCount > 0 ? `${t$1(language, "smsHistory")} (${historyCount})` : t$1(language, "smsHistory"),
-			icon: History
+// src/components/WelcomeSmsEditorCard.tsx
+var WelcomeSmsEditorCard = ({ language, shop, settings, isAndroidNative, permissions, hasActiveSim, airplaneMode, onRequestPermissions, onUpdateSettings, onSendTestWelcomeSms }) => {
+	const rtl = isRtl(language);
+	const isUrdu = language === "ur";
+	const [expanded, setExpanded] = (0, import_react.useState)(false);
+	const [editing, setEditing] = (0, import_react.useState)(false);
+	const [activeEditorLang, setActiveEditorLang] = (0, import_react.useState)(settings.defaultLanguage);
+	const [draftEn, setDraftEn] = (0, import_react.useState)(settings.templateEn);
+	const [draftUr, setDraftUr] = (0, import_react.useState)(settings.templateUr);
+	const [saving, setSaving] = (0, import_react.useState)(false);
+	const [savedNotice, setSavedNotice] = (0, import_react.useState)(false);
+	const [enableModalOpen, setEnableModalOpen] = (0, import_react.useState)(false);
+	const [enabling, setEnabling] = (0, import_react.useState)(false);
+	const [testOpen, setTestOpen] = (0, import_react.useState)(false);
+	const [testPhone, setTestPhone] = (0, import_react.useState)(shop.phone || "");
+	const [testSending, setTestSending] = (0, import_react.useState)(false);
+	const [testResult, setTestResult] = (0, import_react.useState)(null);
+	(0, import_react.useEffect)(() => {
+		setDraftEn(settings.templateEn);
+		setDraftUr(settings.templateUr);
+	}, [settings.templateEn, settings.templateUr]);
+	const currentTemplateText = activeEditorLang === "ur" ? draftUr : draftEn;
+	const setCurrentTemplateText = (next) => {
+		if (activeEditorLang === "ur") setDraftUr(next);
+		else setDraftEn(next);
+	};
+	const previewText = (0, import_react.useMemo)(() => {
+		return renderPersonalizedSms(currentTemplateText, {
+			customerName: activeEditorLang === "ur" ? "احمد" : "Ahmed",
+			shopName: shop.shopName || "TailorMate Studio",
+			ownerName: shop.ownerName || "",
+			shopPhone: shop.phone || "",
+			languageHint: activeEditorLang
+		});
+	}, [
+		currentTemplateText,
+		activeEditorLang,
+		shop.shopName,
+		shop.ownerName,
+		shop.phone
+	]);
+	const previewMetrics = (0, import_react.useMemo)(() => analyzeSmsMessage(previewText), [previewText]);
+	const handleTogglePress = async () => {
+		if (settings.enabled) {
+			await onUpdateSettings({ enabled: false });
+			return;
 		}
-	];
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "grid grid-cols-3 gap-2 rounded-2xl bg-[#0B1424] p-1.5 border border-white/10 shadow-sm",
-		children: tabs.map((tab) => {
-			const Icon = tab.icon;
-			const active = activeScreen === tab.id;
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-				type: "button",
-				onClick: () => onNavigate(tab.id),
-				className: `min-h-[44px] px-2.5 py-2 rounded-xl flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${active ? "bg-[#D6A64B] text-[#0B1424] shadow-sm" : "text-[#CBD2DC] hover:bg-white/10 hover:text-white"}`,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: "truncate tabular-nums",
-					children: tab.label
-				})]
-			}, tab.id);
-		})
+		setEnableModalOpen(true);
+	};
+	const handleConfirmEnable = async () => {
+		setEnabling(true);
+		try {
+			if (isAndroidNative && (permissions.sms !== "granted" || permissions.phoneState !== "granted")) await onRequestPermissions();
+			await onUpdateSettings({ enabled: true });
+			setEnableModalOpen(false);
+		} finally {
+			setEnabling(false);
+		}
+	};
+	const handleSaveTemplates = async () => {
+		setSaving(true);
+		try {
+			await onUpdateSettings({
+				templateEn: draftEn.trim() || "Dear [Customer Name],\n\nThank you for choosing [Shop Name].\n\nWe truly appreciate your trust and look forward to serving you with quality, precision and care.\n\nBest regards,\n[Shop Name]\n[Shop Phone]",
+				templateUr: draftUr.trim() || "محترم [Customer Name]،\n\n[Shop Name] پر اعتماد کرنے اور ہمیں منتخب کرنے کا تہہ دل سے شکریہ۔\n\nہم آپ کی قدر کرتے ہیں اور معیاری سلائی، نفاست اور بہترین خدمت کے ساتھ آپ کی توقعات پر پورا اترنے کے لیے پُرعزم ہیں۔\n\nوالسلام،\n[Shop Name]\nرابطہ: [Shop Phone]"
+			});
+			setEditing(false);
+			setSavedNotice(true);
+			window.setTimeout(() => setSavedNotice(false), 2600);
+		} finally {
+			setSaving(false);
+		}
+	};
+	const handleResetDefaults = () => {
+		if (activeEditorLang === "ur") setDraftUr(DEFAULT_WELCOME_TEMPLATE_UR);
+		else setDraftEn(DEFAULT_WELCOME_TEMPLATE_EN);
+	};
+	const handleInsertVariable = (token) => {
+		if (!editing) setEditing(true);
+		const current = currentTemplateText;
+		const spacer = current && !current.endsWith(" ") && !current.endsWith("\n") ? " " : "";
+		setCurrentTemplateText(`${current}${spacer}${token}`);
+	};
+	const handleSendTest = async () => {
+		setTestResult(null);
+		const check = validateCustomerPhone(testPhone);
+		if (!check.valid) {
+			setTestResult({
+				ok: false,
+				text: isUrdu ? "براہ کرم ٹیسٹ پیغام کے لیے درست موبائل نمبر درج کریں۔" : "Please enter a valid mobile number to send a test SMS."
+			});
+			return;
+		}
+		setTestSending(true);
+		try {
+			const res = await onSendTestWelcomeSms({
+				phoneNumber: check.sanitized,
+				message: previewText,
+				language: activeEditorLang
+			});
+			setTestResult({
+				ok: res.ok,
+				text: res.statusText
+			});
+		} finally {
+			setTestSending(false);
+		}
+	};
+	const needsPermission = isAndroidNative && permissions.sms !== "granted";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+		"aria-label": isUrdu ? "خودکار خوش آمدید پیغام" : "Automatic Welcome Message",
+		className: "rounded-[22px] bg-[#0F1B2E] text-[#F8F7F3] border border-[#D6A64B]/60 shadow-[0_14px_34px_rgba(4,10,22,0.45)] overflow-hidden",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-4 sm:p-5 space-y-3.5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-start justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-start gap-3 min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "pt-0.5 shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "h-7 w-7 text-[#E0B55E] stroke-[1.75]" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+									className: "font-display text-[20px] sm:text-[22px] font-medium text-[#F8F7F3] leading-tight tracking-tight",
+									children: isUrdu ? "خودکار خوش آمدید پیغام" : "Automatic Welcome Message"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1 text-[12.5px] text-[#B8C4D4] leading-snug",
+									children: isUrdu ? "نئے گاہکوں کو خودکار شکریہ اور خوش آمدید پیغام بھیجیں" : "Send a thank you message to new customers automatically"
+								})]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							role: "switch",
+							"aria-checked": settings.enabled,
+							"aria-label": isUrdu ? "خودکار خوش آمدید پیغام فعال کریں" : "Toggle automatic welcome message",
+							onClick: () => void handleTogglePress(),
+							className: `relative inline-flex h-[32px] w-[58px] shrink-0 items-center rounded-full transition-colors mt-0.5 ${settings.enabled ? "bg-gradient-to-r from-[#C8963B] to-[#E5BE6D]" : "bg-white/18"}`,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `inline-block h-[26px] w-[26px] transform rounded-full bg-white shadow-md transition-transform ${settings.enabled ? rtl ? "-translate-x-[29px]" : "translate-x-[29px]" : rtl ? "-translate-x-[3px]" : "translate-x-[3px]"}` })
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-2xl bg-[#0B1424]/85 border border-white/12 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-[12px]",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "inline-flex items-center gap-2 min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: `h-3.5 w-3.5 shrink-0 ${settings.enabled ? "text-emerald-400" : "text-[#9BA8BA]"}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: `font-medium truncate ${settings.enabled ? "text-emerald-400" : "text-[#9BA8BA]"}`,
+									children: settings.enabled ? isUrdu ? "خوش آمدید پیغام فعال ہے" : "Welcome Message is Active" : isUrdu ? "خودکار پیغام بند ہے" : "Automatic Welcome is Off"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								className: "hidden sm:inline-block h-3.5 w-px bg-white/15"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "inline-flex items-center gap-1.5 text-[#CBD5E1] tabular-nums",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "h-3.5 w-3.5 text-[#D6A64B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [isUrdu ? "آخری پیغام: " : "Last Sent: ", formatFriendlySmsTimestamp(settings.lastSentAt, language)] })]
+							})
+						]
+					}),
+					settings.enabled && needsPermission && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-xl bg-amber-500/12 border border-amber-400/40 px-3 py-2.5 flex items-center justify-between gap-2 text-[11.5px] text-amber-200",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "inline-flex items-center gap-2 min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldAlert, { className: "h-4 w-4 shrink-0 text-amber-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "truncate",
+								children: isUrdu ? "اینڈرائیڈ ایس ایم ایس اجازت درکار ہے" : "Android SMS permission required to send"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => void onRequestPermissions(),
+							className: "px-2.5 py-1 rounded-full bg-[#D6A64B] text-[#0B1424] font-semibold text-[11px] shrink-0",
+							children: isUrdu ? "اجازت دیں" : "Grant"
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between gap-2 pt-0.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-[11px] text-[#9BA8BA]",
+							children: isUrdu ? `ڈیفالٹ زبان: ${settings.defaultLanguage === "ur" ? "اردو" : "English"} • سم ایس ایم ایس چارجز لاگو ہو سکتے ہیں` : `Default: ${settings.defaultLanguage === "ur" ? "اردو" : "English"} • Carrier SMS charges may apply`
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setExpanded((v) => !v),
+							"aria-expanded": expanded,
+							className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D6A64B]/55 bg-[#0B1424]/70 hover:bg-[#D6A64B]/12 text-[11.5px] font-semibold text-[#E5BE6D] shrink-0 transition-colors",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenLine, { className: "h-3.5 w-3.5" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "ٹیمپلیٹ ترتیب دیں" : "Edit Template" }),
+								expanded ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronUp, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "h-3.5 w-3.5" })
+							]
+						})]
+					})
+				]
+			}),
+			expanded && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "border-t border-white/10 bg-[#0B1424]/75 p-4 sm:p-5 space-y-4",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-xs font-semibold text-[#F8F7F3]",
+							children: isUrdu ? "خودکار پیغام کی ڈیفالٹ زبان" : "Default Welcome Language"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-[11px] text-[#9BA8BA]",
+							children: isUrdu ? "نئے گاہک کو یہ زبان خودکار بھیجی جائے گی" : "Used when automatically welcoming a new customer"
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "inline-flex items-center rounded-full border border-white/15 bg-[#101C30] p-0.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									onUpdateSettings({ defaultLanguage: "en" });
+									setActiveEditorLang("en");
+								},
+								className: `px-3.5 py-1 rounded-full text-xs font-semibold transition-colors ${settings.defaultLanguage === "en" ? "bg-[#D6A64B] text-[#0B1424]" : "text-[#CBD5E1] hover:text-white"}`,
+								children: "English"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									onUpdateSettings({ defaultLanguage: "ur" });
+									setActiveEditorLang("ur");
+								},
+								className: `px-3.5 py-1 rounded-full text-xs font-semibold transition-colors ${settings.defaultLanguage === "ur" ? "bg-[#D6A64B] text-[#0B1424]" : "text-[#CBD5E1] hover:text-white"}`,
+								children: "اردو"
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between gap-2 border-t border-white/8 pt-3.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "inline-flex items-center gap-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setActiveEditorLang("en"),
+								className: `px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${activeEditorLang === "en" ? "bg-[#D6A64B]/18 border-[#D6A64B] text-[#E5BE6D]" : "border-white/12 text-[#9BA8BA] hover:text-white"}`,
+								children: isUrdu ? "انگلش ٹیمپلیٹ" : "English Template"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setActiveEditorLang("ur"),
+								className: `px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${activeEditorLang === "ur" ? "bg-[#D6A64B]/18 border-[#D6A64B] text-[#E5BE6D]" : "border-white/12 text-[#9BA8BA] hover:text-white"}`,
+								children: isUrdu ? "اردو ٹیمپلیٹ" : "اردو Template"
+							})]
+						}), !editing ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setEditing(true),
+							className: "inline-flex items-center gap-1.5 text-xs font-semibold text-[#D6A64B] hover:text-[#E5BE6D]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenLine, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "ترمیم کریں" : "Edit" })]
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: handleResetDefaults,
+							className: "inline-flex items-center gap-1 text-[11.5px] text-[#9BA8BA] hover:text-white",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "ڈیفالٹ بحال کریں" : "Reset Default" })]
+						})]
+					}),
+					editing && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-2.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex flex-wrap items-center gap-1.5",
+								children: SMS_VARIABLES.map((v) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => handleInsertVariable(v.token),
+									className: "px-2.5 py-1 rounded-full bg-[#17263B] border border-[#D6A64B]/35 text-[11px] font-medium text-[#E5BE6D] hover:bg-[#D6A64B]/15",
+									children: ["+ ", v.token]
+								}, v.token))
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+								rows: 6,
+								dir: activeEditorLang === "ur" ? "rtl" : "ltr",
+								value: currentTemplateText,
+								onChange: (e) => setCurrentTemplateText(e.target.value),
+								className: `w-full rounded-2xl bg-[#101C30] border border-[#D6A64B]/45 p-3.5 text-sm text-[#F8F7F3] focus:outline-none focus:border-[#D6A64B] leading-relaxed ${activeEditorLang === "ur" ? "text-right font-urdu" : "text-left"}`
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-end gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										setDraftEn(settings.templateEn);
+										setDraftUr(settings.templateUr);
+										setEditing(false);
+									},
+									className: "min-h-[40px] px-4 rounded-full border border-white/15 text-xs font-semibold text-[#CBD5E1]",
+									children: isUrdu ? "منسوخ" : "Cancel"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									disabled: saving,
+									onClick: () => void handleSaveTemplates(),
+									className: "min-h-[40px] px-5 rounded-full bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-60",
+									children: [saving ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "ٹیمپلیٹ محفوظ کریں" : "Save Template" })]
+								})]
+							})
+						]
+					}),
+					savedNotice && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-xl bg-emerald-500/12 border border-emerald-500/40 px-3 py-2 text-xs text-emerald-300 flex items-center gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "خوش آمدید ٹیمپلیٹ محفوظ ہو گیا۔" : "Welcome template saved to local database." })]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-1.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between text-[11.5px] text-[#9BA8BA]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-semibold text-[#CBD5E1]",
+								children: isUrdu ? "لائیو پیغام کا پیش منظر" : "Live Message Preview"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "tabular-nums",
+								children: [
+									previewMetrics.charCount,
+									" ",
+									isUrdu ? "حروف" : "chars",
+									" •",
+									" ",
+									previewMetrics.segments,
+									" SMS (",
+									previewMetrics.encoding === "unicode" ? "Unicode" : "GSM-7",
+									")"
+								]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							dir: activeEditorLang === "ur" ? "rtl" : "ltr",
+							className: `rounded-2xl bg-[#101C30] border border-white/10 p-3.5 text-[13px] text-[#F8F7F3] whitespace-pre-wrap leading-relaxed ${activeEditorLang === "ur" ? "text-right" : "text-left"}`,
+							children: previewText
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "pt-1 space-y-2.5",
+						children: !testOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => {
+								setTestOpen(true);
+								setTestResult(null);
+							},
+							className: "w-full min-h-[42px] rounded-full border border-[#D6A64B]/60 bg-[#101C30] hover:bg-[#D6A64B]/12 text-[#E5BE6D] text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "ٹیسٹ پیغام بھیجیں" : "Send Test Message" })]
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-2xl bg-[#101C30] border border-[#D6A64B]/35 p-3 space-y-2.5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-xs font-semibold text-[#F8F7F3]",
+										children: isUrdu ? "ٹیسٹ نمبر درج کریں" : "Send Test SMS via Your SIM"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => setTestOpen(false),
+										className: "text-[#9BA8BA] hover:text-white p-1",
+										"aria-label": "Close test sender",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$2, { className: "h-4 w-4" })
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "tel",
+										value: testPhone,
+										onChange: (e) => setTestPhone(e.target.value),
+										placeholder: "0300-1234567",
+										className: "flex-1 min-h-[42px] rounded-xl bg-[#0B1424] border border-white/15 px-3 text-sm text-[#F8F7F3] placeholder:text-[#7E8BA0] focus:outline-none focus:border-[#D6A64B]"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: testSending,
+										onClick: () => void handleSendTest(),
+										className: "min-h-[42px] px-4 rounded-xl bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] text-xs font-bold inline-flex items-center gap-1.5 shrink-0 disabled:opacity-60",
+										children: [testSending ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "بھیجیں" : "Send" })]
+									})]
+								}),
+								isAndroidNative && (airplaneMode || !hasActiveSim) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-[11px] text-amber-300",
+									children: airplaneMode ? isUrdu ? "ائیرپلین موڈ آن ہے۔ ایس ایم ایس بھیجنے کے لیے بند کریں۔" : "Airplane mode is on. Turn it off to send SMS." : isUrdu ? "کوئی فعال سم کارڈ نہیں ملا۔" : "No active SIM card detected."
+								}),
+								testResult && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: `rounded-xl px-3 py-2 text-[11.5px] flex items-start gap-2 ${testResult.ok ? "bg-emerald-500/12 border border-emerald-500/40 text-emerald-300" : "bg-rose-500/12 border border-rose-400/40 text-rose-200"}`,
+									children: [testResult.ok ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4 w-4 shrink-0 mt-0.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: testResult.text })]
+								})
+							]
+						})
+					})
+				]
+			}),
+			enableModalOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "fixed inset-0 z-50 bg-[#050A14]/80 flex items-center justify-center p-4",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "w-full max-w-md rounded-3xl bg-[#101C30] border border-[#D6A64B]/45 p-6 shadow-2xl space-y-4 text-[#F8F7F3]",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-11 w-11 rounded-2xl bg-[#D6A64B]/15 border border-[#D6A64B]/40 flex items-center justify-center text-[#D6A64B] shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "h-5 w-5" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "font-display text-lg font-medium leading-tight",
+								children: isUrdu ? "خودکار خوش آمدید ایس ایم ایس فعال کریں؟" : "Enable Automatic Welcome SMS?"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[11.5px] text-[#9BA8BA]",
+								children: isUrdu ? "آپ اسے کسی بھی وقت بند کر سکتے ہیں" : "You can turn this off at any time"
+							})] })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
+							className: "space-y-2 text-xs text-[#CBD5E1] leading-relaxed bg-[#0B1424] rounded-2xl p-3.5 border border-white/10",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
+									"•",
+									" ",
+									isUrdu ? "پیغام آپ کے اپنے اینڈرائیڈ موبائل سم سے بھیجا جائے گا — عام سم ایس ایم ایس چارجز لاگو ہو سکتے ہیں۔" : "Messages are sent using your own Android SIM — standard mobile carrier SMS charges may apply."
+								] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
+									"•",
+									" ",
+									isUrdu ? "صرف اُن نئے گاہکوں کو پیغام جائے گا جن کا فون نمبر درست ہو اور جن کی ایس ایم ایس رضامندی چیک باکس پر نشان لگا ہو۔" : "Only sent to brand-new customers with a valid phone number when customer SMS consent is checked."
+								] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
+									"•",
+									" ",
+									isUrdu ? "پرانے گاہک میں ترمیم، پروفائل کھولنے یا بیک اپ بحال کرنے پر دوبارہ پیغام نہیں بھیجا جائے گا۔" : "Never sent when editing existing customers, opening profiles, or restoring backups."
+								] })
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-3 pt-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setEnableModalOpen(false),
+								className: "min-h-[44px] rounded-full border border-white/18 text-xs font-semibold text-[#CBD5E1]",
+								children: isUrdu ? "منسوخ کریں" : "Cancel"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: enabling,
+								onClick: () => void handleConfirmEnable(),
+								className: "min-h-[44px] rounded-full bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] text-xs font-bold inline-flex items-center justify-center gap-1.5",
+								children: [enabling && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "فعال کریں" : "Enable" })]
+							})]
+						})
+					]
+				})
+			})
+		]
 	});
 };
 // src/screens/SmsCenterScreen.tsx
-var SmsCenterScreen = ({ language, message, onChangeMessage, customers, selectedCustomerIds, onChangeSelectedIds, templates, onSaveTemplate, onDeleteTemplate, sims, selectedSubscriptionId, onChangeSubscriptionId, airplaneMode, hasActiveSim, isAndroidNative, permissions, onRequestPermissions, onSendImmediateBatch, liveRecipientsByBatch, historyCount, onNavigate }) => {
+function getTemplateIcon(icon) {
+	switch (icon) {
+		case "handshake": return Handshake;
+		case "gift": return Gift;
+		case "ruler": return Ruler;
+		case "star": return Star;
+		case "check": return ClipboardCheck;
+		case "shirt": return Shirt;
+		default: return MessageCircle;
+	}
+}
+var SmsCenterScreen = ({ language, shop, message, onChangeMessage, customers, selectedCustomerIds, onChangeSelectedIds, templates, bilingualTemplates, onSaveBilingualTemplate, onResetBilingualTemplate, onSaveTemplate, onDeleteTemplate, welcomeSettings, onUpdateWelcomeSettings, onSendTestWelcomeSms, sims, selectedSubscriptionId, onChangeSubscriptionId, airplaneMode, hasActiveSim, isAndroidNative, permissions, onRequestPermissions, onSendImmediateBatch, liveRecipientsByBatch, historyCount, onNavigate, onBack }) => {
+	const rtl = isRtl(language);
+	const isUrdu = language === "ur";
+	const Chevron = rtl ? ChevronLeft : ChevronRight;
+	const BackChevron = rtl ? ChevronRight : ChevronLeft;
+	const composerSectionRef = (0, import_react.useRef)(null);
+	const [templateLangMap, setTemplateLangMap] = (0, import_react.useState)({});
+	const [expandedTemplateKey, setExpandedTemplateKey] = (0, import_react.useState)(null);
+	const [editingTplKey, setEditingTplKey] = (0, import_react.useState)(null);
+	const [editDraftEn, setEditDraftEn] = (0, import_react.useState)("");
+	const [editDraftUr, setEditDraftUr] = (0, import_react.useState)("");
+	const [editActiveLang, setEditActiveLang] = (0, import_react.useState)("en");
+	const [savingTplEdit, setSavingTplEdit] = (0, import_react.useState)(false);
+	const [createCustomOpen, setCreateCustomOpen] = (0, import_react.useState)(false);
+	const [customTitle, setCustomTitle] = (0, import_react.useState)("");
+	const [customBody, setCustomBody] = (0, import_react.useState)("");
+	const [savingCustom, setSavingCustom] = (0, import_react.useState)(false);
+	const [composerOpen, setComposerOpen] = (0, import_react.useState)(() => Boolean(message.trim()) || selectedCustomerIds.length > 0);
 	const [formError, setFormError] = (0, import_react.useState)(null);
 	const [confirmOpen, setConfirmOpen] = (0, import_react.useState)(false);
 	const [dispatching, setDispatching] = (0, import_react.useState)(false);
 	const [activeBatchId, setActiveBatchId] = (0, import_react.useState)(null);
 	const [initialResultRecipients, setInitialResultRecipients] = (0, import_react.useState)([]);
+	const getTplLang = (key) => templateLangMap[key] ?? language;
+	const setTplLang = (key, next) => {
+		setTemplateLangMap((prev) => ({
+			...prev,
+			[key]: next
+		}));
+	};
 	const selectedValidRecipients = (0, import_react.useMemo)(() => {
 		const selectedSet = new Set(selectedCustomerIds);
 		return customers.filter((c) => selectedSet.has(c.id)).map((c) => {
@@ -66905,6 +68085,7 @@ var SmsCenterScreen = ({ language, message, onChangeMessage, customers, selected
 			} : null;
 		}).filter((item) => Boolean(item));
 	}, [customers, selectedCustomerIds]);
+	const previewCustomerName = selectedValidRecipients[0]?.customerName || null;
 	const selectedSimLabel = (0, import_react.useMemo)(() => {
 		const sim = sims.find((s) => s.subscriptionId === selectedSubscriptionId) ?? sims[0];
 		if (!sim) return t$1(language, "defaultSim");
@@ -66918,14 +68099,84 @@ var SmsCenterScreen = ({ language, message, onChangeMessage, customers, selected
 		selectedSubscriptionId,
 		language
 	]);
+	const userSavedTemplates = (0, import_react.useMemo)(() => templates.filter((tpl) => !tpl.isBuiltIn), [templates]);
+	const confirmResolvedPreview = (0, import_react.useMemo)(() => {
+		const first = selectedValidRecipients[0];
+		return renderPersonalizedSms(message.trim(), {
+			customerName: first?.customerName || "",
+			shopName: shop.shopName || "",
+			ownerName: shop.ownerName || "",
+			shopPhone: shop.phone || ""
+		});
+	}, [
+		message,
+		selectedValidRecipients,
+		shop.shopName,
+		shop.ownerName,
+		shop.phone
+	]);
+	const confirmMetrics = (0, import_react.useMemo)(() => analyzeSmsMessage(confirmResolvedPreview), [confirmResolvedPreview]);
+	const openComposerAndFocus = () => {
+		setComposerOpen(true);
+		window.setTimeout(() => {
+			composerSectionRef.current?.scrollIntoView({
+				behavior: "smooth",
+				block: "start"
+			});
+		}, 80);
+	};
+	const handleUseBilingualTemplate = (tpl, langChoice) => {
+		const rawBody = langChoice === "ur" ? tpl.bodyUr : tpl.bodyEn;
+		setFormError(null);
+		onChangeMessage(rawBody);
+		openComposerAndFocus();
+	};
+	const handleOpenTemplateEditor = (tpl, langChoice) => {
+		setEditingTplKey(tpl.key);
+		setEditDraftEn(tpl.bodyEn);
+		setEditDraftUr(tpl.bodyUr);
+		setEditActiveLang(langChoice);
+	};
+	const handleSaveTemplateEdit = async () => {
+		if (!editingTplKey) return;
+		setSavingTplEdit(true);
+		try {
+			await onSaveBilingualTemplate(editingTplKey, editDraftEn, editDraftUr);
+			if (editingTplKey === "customer_welcome") await onUpdateWelcomeSettings({
+				templateEn: editDraftEn,
+				templateUr: editDraftUr
+			});
+			setEditingTplKey(null);
+		} finally {
+			setSavingTplEdit(false);
+		}
+	};
+	const handleCreateCustomTemplate = async () => {
+		if (!customBody.trim()) return;
+		setSavingCustom(true);
+		try {
+			await onSaveTemplate(customTitle.trim() || (isUrdu ? "ذاتی پیغام" : customBody.trim().slice(0, 28)), customBody.trim());
+			onChangeMessage(customBody.trim());
+			setCustomTitle("");
+			setCustomBody("");
+			setCreateCustomOpen(false);
+			openComposerAndFocus();
+		} finally {
+			setSavingCustom(false);
+		}
+	};
 	const handleOpenConfirm = async () => {
 		setFormError(null);
 		if (!message.trim()) {
+			setComposerOpen(true);
 			setFormError(t$1(language, "smsEmptyMessageError"));
+			openComposerAndFocus();
 			return;
 		}
 		if (selectedValidRecipients.length === 0) {
+			setComposerOpen(true);
 			setFormError(t$1(language, "smsSelectCustomerError"));
+			openComposerAndFocus();
 			return;
 		}
 		if (isAndroidNative) {
@@ -66976,98 +68227,603 @@ var SmsCenterScreen = ({ language, message, onChangeMessage, customers, selected
 			case "cancelled": return t$1(language, "smsStatusCancelled");
 		}
 	};
+	const editingTemplate = editingTplKey ? bilingualTemplates.find((tpl) => tpl.key === editingTplKey) ?? null : null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-4",
+		className: "min-h-full bg-[#F8F7F3] dark:bg-[#08101E] transition-colors",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SmsSubNav, {
-				language,
-				activeScreen: "sms_center",
-				onNavigate,
-				historyCount
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
+				className: "relative overflow-hidden bg-[#0B1424] pt-safe",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"aria-hidden": "true",
+						className: `pointer-events-none absolute inset-y-0 w-[64%] sm:w-[50%] max-w-[420px] ${rtl ? "left-0" : "right-0"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: welcome_mannequin_studio_1796377515296_default,
+							alt: "",
+							className: `h-full w-full object-cover object-[center_14%] opacity-75 ${rtl ? "-scale-x-100" : ""}`
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "absolute inset-0",
+							style: { background: rtl ? "linear-gradient(to left, #0B1424 10%, rgba(11,20,36,0.72) 48%, rgba(11,20,36,0.16) 100%)" : "linear-gradient(to right, #0B1424 10%, rgba(11,20,36,0.72) 48%, rgba(11,20,36,0.16) 100%)" }
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"aria-hidden": "true",
+						className: "pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#08101E] via-[#0B1424]/70 to-transparent"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"aria-hidden": "true",
+						className: "pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#F8F7F3] to-transparent dark:hidden"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+						"aria-hidden": "true",
+						viewBox: "0 0 420 150",
+						fill: "none",
+						preserveAspectRatio: "none",
+						className: `pointer-events-none absolute inset-0 w-full h-full opacity-90 ${rtl ? "-scale-x-100" : ""}`,
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+								id: "tmMsgGoldWave",
+								x1: "0",
+								y1: "55",
+								x2: "420",
+								y2: "95",
+								gradientUnits: "userSpaceOnUse",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "0%",
+										stopColor: "#D6A64B",
+										stopOpacity: "0.95"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "50%",
+										stopColor: "#E6BF6F",
+										stopOpacity: "0.6"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+										offset: "100%",
+										stopColor: "#D6A64B",
+										stopOpacity: "0.1"
+									})
+								]
+							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								d: "M-12 74 C 66 44, 146 66, 232 98 C 296 122, 352 126, 432 108",
+								stroke: "url(#tmMsgGoldWave)",
+								strokeWidth: "1.2"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								d: "M-12 58 C 72 86, 152 46, 240 82 C 306 108, 362 114, 432 94",
+								stroke: "url(#tmMsgGoldWave)",
+								strokeWidth: "0.65",
+								strokeOpacity: "0.55"
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-3 pb-12 space-y-5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: onBack,
+									"aria-label": t$1(language, "back"),
+									className: "h-10 w-10 -ms-2 rounded-full flex items-center justify-center text-[#E0B55E] hover:bg-white/10 transition-colors",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackChevron, { className: "h-6 w-6" })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2.5 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, {
+										size: 30,
+										className: "shrink-0"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0 leading-none",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "font-display text-[18px] font-medium tracking-tight truncate",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[#F8F7F3]",
+												children: "Tailor"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[#D6A64B]",
+												children: "Mate"
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "mt-0.5 text-[8.5px] uppercase tracking-[0.18em] text-[#B8C4D4] truncate",
+											children: "Plan • Measure • Manage"
+										})]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => onNavigate("sms_history"),
+									"aria-label": t$1(language, "smsHistory"),
+									className: "relative h-10 w-10 -me-1 rounded-full flex items-center justify-center text-[#E0B55E] hover:bg-white/10 transition-colors",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "h-5.5 w-5.5 stroke-[1.8]" }), historyCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "absolute top-1 end-1 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center tabular-nums",
+										children: historyCount > 99 ? "99+" : historyCount
+									})]
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-4 pt-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-[62px] w-[62px] rounded-full bg-[#0B1424]/90 border-[1.75px] border-[#E0B55E] shadow-[0_0_0_4px_rgba(214,166,75,0.12)] flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-7 w-7 text-[#E0B55E] stroke-[1.75]" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+									className: "font-display text-[29px] sm:text-[33px] font-medium tracking-tight text-[#F8F7F3] leading-none",
+									children: isUrdu ? "میسج سینٹر" : "Message Center"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1.5 text-[13px] text-[#C5D0DF] leading-snug max-w-[260px]",
+									children: isUrdu ? "اپنے گاہکوں سے پیشہ ورانہ انداز میں رابطہ کریں" : "Communicate with your customers professionally"
+								})]
+							})]
+						})]
+					})
+				]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SmsComposerSection, {
-				language,
-				message,
-				onChangeMessage: (next) => {
-					setFormError(null);
-					onChangeMessage(next);
-				},
-				customers,
-				selectedCustomerIds,
-				onChangeSelectedIds: (ids) => {
-					setFormError(null);
-					onChangeSelectedIds(ids);
-				},
-				templates,
-				onSaveTemplate,
-				onDeleteTemplate,
-				sims,
-				selectedSubscriptionId,
-				onChangeSubscriptionId,
-				airplaneMode,
-				hasActiveSim,
-				isAndroidNative,
-				permissions,
-				onRequestPermissions: async () => onRequestPermissions()
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "relative z-20 max-w-2xl mx-auto px-4 sm:px-6 -mt-7 pb-8 space-y-6",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WelcomeSmsEditorCard, {
+						language,
+						shop,
+						settings: welcomeSettings,
+						isAndroidNative,
+						permissions,
+						hasActiveSim,
+						airplaneMode,
+						onRequestPermissions,
+						onUpdateSettings: onUpdateWelcomeSettings,
+						onSendTestWelcomeSms
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "space-y-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2 px-0.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2.5 min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									"aria-hidden": "true",
+									className: "w-[3.5px] h-[18px] rounded-full bg-gradient-to-b from-[#E5BC6A] to-[#B8862D] shrink-0"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+									className: "font-display text-[20px] font-medium tracking-tight text-[#0B1424] dark:text-[#F8F7F3] truncate",
+									children: isUrdu ? "پیغام کے ٹیمپلیٹس" : "Message Templates"
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setCreateCustomOpen(true),
+								className: "min-h-[34px] px-3.5 rounded-full border border-[#D6A64B] bg-[#0B1424] dark:bg-[#0F1B2E] text-[#E6BF6F] hover:bg-[#D6A64B]/15 text-[12px] font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "نیا بنائیں" : "Create Custom" })]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-2.5",
+							children: [bilingualTemplates.map((tpl) => {
+								const Icon = getTemplateIcon(tpl.icon);
+								const tplLang = getTplLang(tpl.key);
+								const isExpanded = expandedTemplateKey === tpl.key;
+								const isFeatured = Boolean(tpl.isNew);
+								const resolvedPreview = renderPersonalizedSms(tplLang === "ur" ? tpl.bodyUr : tpl.bodyEn, {
+									customerName: previewCustomerName || (tplLang === "ur" ? "احمد" : "Ahmed"),
+									shopName: shop.shopName || "",
+									ownerName: shop.ownerName || "",
+									shopPhone: shop.phone || "",
+									languageHint: tplLang
+								});
+								const tplMetrics = analyzeSmsMessage(resolvedPreview);
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: `relative rounded-[18px] overflow-hidden border transition-colors ${isFeatured ? "bg-[#0F1B2E] text-[#F8F7F3] border-[#D6A64B]/70 shadow-[0_6px_18px_rgba(4,10,22,0.22)]" : "bg-white dark:bg-[#0F1B2E] text-[#0B1424] dark:text-[#F8F7F3] border-[#0B1424]/10 dark:border-white/12 shadow-[0_2px_8px_rgba(11,20,36,0.04)] dark:shadow-none"}`,
+									children: [
+										isFeatured && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: `absolute top-0 ${rtl ? "right-0 rounded-bl-xl" : "left-0 rounded-br-xl"} bg-gradient-to-r from-[#E6BF6F] to-[#C8963B] text-[#0B1424] text-[10px] font-bold px-2.5 py-0.5 leading-tight tracking-wide`,
+											children: isUrdu ? "نیا" : "New"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "px-3.5 sm:px-4 py-3.5 flex items-center justify-between gap-2.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => setExpandedTemplateKey((prev) => prev === tpl.key ? null : tpl.key),
+												className: "flex items-center gap-3 min-w-0 flex-1 text-start",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													className: "h-9 w-9 flex items-center justify-center shrink-0",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: `h-[26px] w-[26px] stroke-[1.7] ${isFeatured ? "text-[#E0B55E]" : "text-[#C28F33] dark:text-[#D6A64B]"}` })
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "min-w-0",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+														className: "text-[14.5px] font-semibold leading-snug truncate",
+														children: tplLang === "ur" ? tpl.titleUr : tpl.titleEn
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+														className: `text-[11.5px] truncate ${isFeatured ? "text-[#B8C4D4]" : "text-[#647082] dark:text-[#9BA8BA]"}`,
+														children: tplLang === "ur" ? tpl.subtitleUr : tpl.subtitleEn
+													})]
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center gap-1.5 shrink-0",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													role: "group",
+													"aria-label": `${tpl.titleEn} language`,
+													className: `inline-flex items-center rounded-full p-[2px] border ${isFeatured ? "bg-[#0B1424] border-white/18" : "bg-[#F3F1EA] dark:bg-[#0B1424] border-[#0B1424]/14 dark:border-white/16"}`,
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => setTplLang(tpl.key, "en"),
+														className: `px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${tplLang === "en" ? "bg-gradient-to-r from-[#D6A64B] to-[#E5BE6D] text-[#0B1424]" : isFeatured ? "text-[#CBD5E1] hover:text-white" : "text-[#4B5565] dark:text-[#CBD5E1]"}`,
+														children: "English"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => setTplLang(tpl.key, "ur"),
+														className: `px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${tplLang === "ur" ? "bg-gradient-to-r from-[#D6A64B] to-[#E5BE6D] text-[#0B1424]" : isFeatured ? "text-[#CBD5E1] hover:text-white" : "text-[#4B5565] dark:text-[#CBD5E1]"}`,
+														children: "اردو"
+													})]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													"aria-expanded": isExpanded,
+													"aria-label": isUrdu ? "پیش منظر کھولیں" : "Toggle template preview",
+													onClick: () => setExpandedTemplateKey((prev) => prev === tpl.key ? null : tpl.key),
+													className: "p-1 text-[#8C96A5] hover:text-[#D6A64B]",
+													children: isExpanded ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4 w-4" })
+												})]
+											})]
+										}),
+										isExpanded && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: `px-4 pb-4 pt-3 border-t space-y-3 ${isFeatured ? "bg-[#0B1424]/70 border-white/10" : "bg-[#F8F7F3]/80 dark:bg-[#0B1424]/65 border-[#0B1424]/8 dark:border-white/8"}`,
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between gap-2 text-[11px] text-[#647082] dark:text-[#9BA8BA]",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: tplLang === "ur" ? `پیش منظر (${previewCustomerName || "نمونہ: احمد"})` : `Preview (${previewCustomerName || "Sample: Ahmed"})` }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "tabular-nums",
+														children: [
+															tplMetrics.charCount,
+															" ",
+															isUrdu ? "حروف" : "chars",
+															" •",
+															" ",
+															tplMetrics.segments,
+															" SMS (",
+															tplMetrics.encoding === "unicode" ? "Unicode" : "GSM-7",
+															")"
+														]
+													})]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													dir: tplLang === "ur" ? "rtl" : "ltr",
+													className: `rounded-2xl p-3.5 text-[13px] whitespace-pre-wrap leading-relaxed border ${isFeatured ? "bg-[#101C30] border-white/10 text-[#F8F7F3]" : "bg-white dark:bg-[#101C30] border-[#0B1424]/10 dark:border-white/10 text-[#0B1424] dark:text-[#F8F7F3]"} ${tplLang === "ur" ? "text-right" : "text-left"}`,
+													children: resolvedPreview || (tplLang === "ur" ? "اپنا پیغام لکھنے کے لیے استعمال کریں پر ٹیپ کریں..." : "Tap Use Template to write your own custom message...")
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex flex-wrap items-center justify-between gap-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+														type: "button",
+														onClick: () => handleOpenTemplateEditor(tpl, tplLang),
+														className: `min-h-[38px] px-3.5 rounded-full border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${isFeatured ? "border-white/20 text-[#E5BE6D] hover:bg-white/6" : "border-[#0B1424]/15 dark:border-white/18 text-[#0B1424] dark:text-[#E5BE6D] hover:border-[#D6A64B]"}`,
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenLine, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "ترمیم کریں" : "Edit Template" })]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+														type: "button",
+														onClick: () => handleUseBilingualTemplate(tpl, tplLang),
+														className: "min-h-[38px] px-4 rounded-full bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] text-xs font-bold inline-flex items-center gap-1.5 transition-colors",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: tplLang === "ur" ? "اردو پیغام استعمال کریں" : "Use English Template" })]
+													})]
+												})
+											]
+										})
+									]
+								}, tpl.key);
+							}), userSavedTemplates.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "pt-1 space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "px-1 text-[11px] font-semibold uppercase tracking-wider text-[#647082] dark:text-[#9BA8BA]",
+									children: isUrdu ? "آپ کے محفوظ کردہ ٹیمپلیٹس" : "Your Saved Templates"
+								}), userSavedTemplates.map((utpl) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "rounded-[16px] bg-white dark:bg-[#0F1B2E] border border-[#0B1424]/10 dark:border-white/12 px-4 py-3 flex items-center justify-between gap-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => {
+											onChangeMessage(utpl.body);
+											openComposerAndFocus();
+										},
+										className: "min-w-0 flex-1 text-start",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3] truncate",
+											children: utpl.title
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											dir: "auto",
+											className: "mt-0.5 text-xs text-[#647082] dark:text-[#9BA8BA] line-clamp-1",
+											children: utpl.body
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => void onDeleteTemplate(utpl.id),
+										"aria-label": t$1(language, "delete"),
+										className: "h-9 w-9 rounded-full flex items-center justify-center text-rose-500 hover:bg-rose-500/10 shrink-0",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+									})]
+								}, utpl.id))]
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						ref: composerSectionRef,
+						className: "space-y-3 scroll-mt-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2 px-0.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										"aria-hidden": "true",
+										className: "w-[3.5px] h-[18px] rounded-full bg-gradient-to-b from-[#E5BC6A] to-[#B8862D] shrink-0"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+										className: "font-display text-[20px] font-medium tracking-tight text-[#0B1424] dark:text-[#F8F7F3]",
+										children: isUrdu ? "پیغام تحریر کریں" : "Compose Message"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => onNavigate("sms_schedule"),
+										className: "px-2.5 py-1 rounded-full border border-[#0B1424]/14 dark:border-white/14 bg-white dark:bg-[#0F1B2E] text-[11px] font-medium text-[#4B5565] dark:text-[#CBD5E1] hover:border-[#D6A64B] inline-flex items-center gap-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CalendarClock, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "شیڈول" : "Schedule" })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => onNavigate("sms_history"),
+										className: "px-2.5 py-1 rounded-full border border-[#0B1424]/14 dark:border-white/14 bg-white dark:bg-[#0F1B2E] text-[11px] font-medium text-[#4B5565] dark:text-[#CBD5E1] hover:border-[#D6A64B] inline-flex items-center gap-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(History, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "tabular-nums",
+											children: [isUrdu ? "ہسٹری" : "History", historyCount > 0 ? ` (${historyCount})` : ""]
+										})]
+									})]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								"aria-expanded": composerOpen,
+								onClick: () => setComposerOpen((prev) => !prev),
+								className: "w-full rounded-[18px] bg-white dark:bg-[#0F1B2E] border border-[#0B1424]/12 dark:border-white/14 px-4 sm:px-5 py-4 flex items-center justify-between gap-3 text-start hover:border-[#D6A64B]/60 transition-colors shadow-[0_2px_10px_rgba(11,20,36,0.04)] dark:shadow-none",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-3.5 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "h-6 w-6 text-[#C28F33] dark:text-[#E0B55E] stroke-[1.8] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-[15.5px] font-semibold text-[#0B1424] dark:text-[#F8F7F3] leading-snug",
+											children: isUrdu ? "اپنا پیغام لکھیں" : "Write Your Message"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-[12px] text-[#647082] dark:text-[#9BA8BA] truncate",
+											children: message.trim() ? isUrdu ? `${selectedValidRecipients.length} گاہک منتخب • پیغام تیار ہے` : `${selectedValidRecipients.length} recipient${selectedValidRecipients.length === 1 ? "" : "s"} selected • Draft ready` : isUrdu ? "پیشہ ورانہ پیغام تیار کریں اور گاہک منتخب کریں" : "Create a professional message"
+										})]
+									})]
+								}), composerOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "h-5 w-5 text-[#8C96A5] shrink-0" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-5 w-5 text-[#8C96A5] shrink-0" })]
+							}),
+							composerOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SmsComposerSection, {
+								language,
+								shop,
+								message,
+								onChangeMessage: (next) => {
+									setFormError(null);
+									onChangeMessage(next);
+								},
+								customers,
+								selectedCustomerIds,
+								onChangeSelectedIds: (ids) => {
+									setFormError(null);
+									onChangeSelectedIds(ids);
+								},
+								templates,
+								onSaveTemplate,
+								onDeleteTemplate,
+								sims,
+								selectedSubscriptionId,
+								onChangeSubscriptionId,
+								airplaneMode,
+								hasActiveSim,
+								isAndroidNative,
+								permissions,
+								onRequestPermissions: async () => onRequestPermissions()
+							}),
+							formError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-500/40 p-3.5 flex items-start gap-2.5 text-xs text-rose-700 dark:text-rose-200",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formError })]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => void handleOpenConfirm(),
+								className: "w-full min-h-[60px] rounded-full bg-gradient-to-b from-[#E8C272] via-[#D6A64B] to-[#C28E32] hover:brightness-105 active:scale-[0.995] text-[#0B1424] px-6 py-2.5 flex flex-col items-center justify-center shadow-[0_10px_26px_rgba(214,166,75,0.28)] transition",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-2 text-[17px] font-bold leading-tight",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: "h-4.5 w-4.5 fill-current" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: selectedValidRecipients.length > 0 ? isUrdu ? `پیغام بھیجیں (${selectedValidRecipients.length})` : `Send Message (${selectedValidRecipients.length})` : isUrdu ? "پیغام بھیجیں" : "Send Message" })]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[11.5px] font-medium text-[#0B1424]/80 leading-tight mt-0.5",
+									children: isUrdu ? "اپنے گاہکوں تک فوری طور پر پہنچیں" : "Reach your customers instantly"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[11px] text-center text-[#7A879A] dark:text-[#8C96A5] px-2 leading-relaxed",
+								children: t$1(language, "smsPlayPolicyNote")
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
+						className: "pt-1 pb-1 flex items-center justify-center gap-3",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								className: "h-px flex-1 max-w-[72px] bg-gradient-to-r from-transparent to-[#D6A64B]/70"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "font-display italic text-[13px] tracking-wide text-[#9F7422] dark:text-[#D6A64B] text-center whitespace-nowrap",
+								children: isUrdu ? "ٹیلر میٹ — اسمارٹ۔ سادہ۔ پیشہ ورانہ۔" : "TailorMate — Smart. Simple. Professional."
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								className: "h-px flex-1 max-w-[72px] bg-gradient-to-l from-transparent to-[#D6A64B]/70"
+							})
+						]
+					})
+				]
 			}),
-			formError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-500/40 p-3.5 flex items-start gap-2.5 text-xs text-red-700 dark:text-red-300",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formError })]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-				type: "button",
-				onClick: () => void handleOpenConfirm(),
-				className: "w-full min-h-[52px] rounded-2xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md transition-colors",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-					className: "tabular-nums",
+			editingTemplate && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "fixed inset-0 z-50 bg-[#050A14]/80 flex items-end sm:items-center justify-center p-0 sm:p-4",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "w-full max-w-lg rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/12 dark:border-[#D6A64B]/40 p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto",
 					children: [
-						t$1(language, "sendSmsBtnPrefix"),
-						" ",
-						selectedValidRecipients.length,
-						" ",
-						selectedValidRecipients.length === 1 ? t$1(language, "customerWord") : t$1(language, "customersWord")
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2 pb-2 border-b border-[#0B1424]/10 dark:border-white/10",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "font-display text-lg font-medium text-[#0B1424] dark:text-[#F8F7F3] truncate",
+								children: editActiveLang === "ur" ? editingTemplate.titleUr : editingTemplate.titleEn
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setEditingTplKey(null),
+								className: "h-9 w-9 rounded-full flex items-center justify-center text-[#8C96A5] hover:bg-white/10",
+								"aria-label": t$1(language, "cancel"),
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$2, { className: "h-5 w-5" })
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "inline-flex rounded-full border border-[#0B1424]/15 dark:border-white/15 bg-[#F8F7F3] dark:bg-[#0B1424] p-0.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setEditActiveLang("en"),
+									className: `px-3.5 py-1 rounded-full text-xs font-semibold ${editActiveLang === "en" ? "bg-[#D6A64B] text-[#0B1424]" : "text-[#4B5565] dark:text-[#CBD5E1]"}`,
+									children: "English"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setEditActiveLang("ur"),
+									className: `px-3.5 py-1 rounded-full text-xs font-semibold ${editActiveLang === "ur" ? "bg-[#D6A64B] text-[#0B1424]" : "text-[#4B5565] dark:text-[#CBD5E1]"}`,
+									children: "اردو"
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: async () => {
+									await onResetBilingualTemplate(editingTemplate.key);
+									setEditingTplKey(null);
+								},
+								className: "inline-flex items-center gap-1 text-xs text-[#647082] dark:text-[#9BA8BA] hover:text-[#D6A64B]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isUrdu ? "ڈیفالٹ بحال کریں" : "Reset Default" })]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex flex-wrap gap-1.5",
+							children: SMS_VARIABLES.map((v) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									if (editActiveLang === "ur") setEditDraftUr((prev) => `${prev}${prev && !prev.endsWith(" ") && !prev.endsWith("\n") ? " " : ""}${v.token}`);
+									else setEditDraftEn((prev) => `${prev}${prev && !prev.endsWith(" ") && !prev.endsWith("\n") ? " " : ""}${v.token}`);
+								},
+								className: "px-2.5 py-1 rounded-full bg-[#0B1424]/[0.05] dark:bg-[#17263B] border border-[#D6A64B]/35 text-[11px] font-medium text-[#9F7422] dark:text-[#E5BE6D]",
+								children: ["+ ", v.token]
+							}, v.token))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+							rows: 6,
+							dir: editActiveLang === "ur" ? "rtl" : "ltr",
+							value: editActiveLang === "ur" ? editDraftUr : editDraftEn,
+							onChange: (e) => editActiveLang === "ur" ? setEditDraftUr(e.target.value) : setEditDraftEn(e.target.value),
+							className: `w-full rounded-2xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 p-3.5 text-sm text-[#0B1424] dark:text-[#F8F7F3] focus:outline-none focus:border-[#D6A64B] leading-relaxed ${editActiveLang === "ur" ? "text-right" : "text-left"}`
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-3 pt-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setEditingTplKey(null),
+								className: "min-h-[44px] rounded-full border border-[#0B1424]/15 dark:border-white/18 text-xs font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
+								children: t$1(language, "cancel")
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: savingTplEdit,
+								onClick: () => void handleSaveTemplateEdit(),
+								className: "min-h-[44px] rounded-full bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] text-xs font-bold inline-flex items-center justify-center gap-1.5",
+								children: [savingTplEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "save") })]
+							})]
+						})
 					]
-				})]
+				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-[11px] text-center text-[#8C96A5] px-2 leading-relaxed",
-				children: t$1(language, "smsPlayPolicyNote")
+			createCustomOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "fixed inset-0 z-50 bg-[#050A14]/80 flex items-center justify-center p-4",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "w-full max-w-md rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/12 dark:border-[#D6A64B]/40 p-5 shadow-2xl space-y-4",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "font-display text-lg font-medium text-[#0B1424] dark:text-[#F8F7F3]",
+								children: isUrdu ? "نیا کسٹم ٹیمپلیٹ بنائیں" : "Create Custom Template"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setCreateCustomOpen(false),
+								className: "h-9 w-9 rounded-full flex items-center justify-center text-[#8C96A5]",
+								"aria-label": t$1(language, "cancel"),
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$2, { className: "h-5 w-5" })
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "text",
+							value: customTitle,
+							onChange: (e) => setCustomTitle(e.target.value),
+							placeholder: isUrdu ? "ٹیمپلیٹ کا نام (مثلاً عید مبارک)" : "Template name (e.g. Suit Ready)",
+							className: "w-full min-h-[46px] rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 text-sm text-[#0B1424] dark:text-[#F8F7F3] focus:outline-none focus:border-[#D6A64B]"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex flex-wrap gap-1.5",
+							children: SMS_VARIABLES.map((v) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setCustomBody((prev) => `${prev}${prev && !prev.endsWith(" ") && !prev.endsWith("\n") ? " " : ""}${v.token}`),
+								className: "px-2.5 py-1 rounded-full bg-[#0B1424]/[0.05] dark:bg-[#17263B] border border-[#D6A64B]/35 text-[11px] font-medium text-[#9F7422] dark:text-[#E5BE6D]",
+								children: ["+ ", v.token]
+							}, v.token))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+							rows: 5,
+							dir: "auto",
+							value: customBody,
+							onChange: (e) => setCustomBody(e.target.value),
+							placeholder: isUrdu ? "اپنا پیغام لکھیں..." : "Dear [Customer Name], your order at [Shop Name] is ready...",
+							className: "w-full rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 p-3.5 text-sm text-[#0B1424] dark:text-[#F8F7F3] focus:outline-none focus:border-[#D6A64B]"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setCreateCustomOpen(false),
+								className: "min-h-[44px] rounded-full border border-[#0B1424]/15 dark:border-white/18 text-xs font-semibold",
+								children: t$1(language, "cancel")
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								disabled: savingCustom || !customBody.trim(),
+								onClick: () => void handleCreateCustomTemplate(),
+								className: "min-h-[44px] rounded-full bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] text-xs font-bold disabled:opacity-50",
+								children: isUrdu ? "محفوظ کریں اور استعمال کریں" : "Save & Use"
+							})]
+						})
+					]
+				})
 			}),
 			confirmOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed inset-0 z-50 bg-[#060C17]/75 flex items-center justify-center p-4",
+				className: "fixed inset-0 z-50 bg-[#050A14]/80 flex items-center justify-center p-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "w-full max-w-md rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/10 dark:border-white/15 p-6 shadow-2xl space-y-5",
+					className: "w-full max-w-md rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/10 dark:border-[#D6A64B]/40 p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "text-center space-y-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "h-14 w-14 rounded-2xl bg-[#0B1424] text-[#D6A64B] flex items-center justify-center mx-auto",
+								className: "h-14 w-14 rounded-2xl bg-[#0B1424] border border-[#D6A64B]/50 text-[#D6A64B] flex items-center justify-center mx-auto",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MailCheck, { className: "h-7 w-7" })
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								className: "font-display text-xl font-bold text-[#0B1424] dark:text-[#F8F7F3]",
+								className: "font-display text-xl font-medium text-[#0B1424] dark:text-[#F8F7F3]",
 								children: t$1(language, "confirmSendTitle")
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-2",
+							className: "rounded-2xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/10 dark:border-white/10 p-3 space-y-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-xs font-bold text-[#0B1424] dark:text-[#CBD2DC]",
-								children: [t$1(language, "previewMessage"), ":"]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "rounded-2xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/10 dark:border-white/10 p-3.5 text-sm text-[#0B1424] dark:text-[#F8F7F3] max-h-36 overflow-y-auto whitespace-pre-wrap",
-								dir: "auto",
-								children: message.trim()
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-2.5 text-sm",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-2",
+								className: "flex items-center justify-between text-xs font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "flex items-center gap-2 text-[#4B5565] dark:text-[#CBD2DC]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [t$1(language, "recipientsLabel"), ":"] })]
+									className: "inline-flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "recipientsLabel") })]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-bold text-[#0B1424] dark:text-white tabular-nums",
+									className: "text-[#9F7422] dark:text-[#D6A64B] tabular-nums",
 									children: [
 										selectedValidRecipients.length,
 										" ",
@@ -67075,35 +68831,77 @@ var SmsCenterScreen = ({ language, message, onChangeMessage, customers, selected
 									]
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "flex items-center gap-2 text-[#4B5565] dark:text-[#CBD2DC]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [t$1(language, "selectedSimLabel"), ":"] })]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "font-bold text-[#0B1424] dark:text-white truncate max-w-[190px]",
-									children: selectedSimLabel
+								className: "flex flex-wrap gap-1.5 max-h-20 overflow-y-auto",
+								children: [selectedValidRecipients.slice(0, 6).map((r) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "px-2.5 py-0.5 rounded-full bg-white dark:bg-[#17263B] border border-[#0B1424]/10 dark:border-white/10 text-[11px] text-[#0B1424] dark:text-[#E2E8F0]",
+									children: [
+										r.customerName,
+										" (",
+										r.phoneNumber,
+										")"
+									]
+								}, r.customerId)), selectedValidRecipients.length > 6 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "px-2.5 py-0.5 rounded-full bg-[#D6A64B]/15 text-[11px] font-semibold text-[#9F7422] dark:text-[#E5BE6D]",
+									children: [
+										"+",
+										selectedValidRecipients.length - 6,
+										" ",
+										isUrdu ? "مزید" : "more"
+									]
 								})]
 							})]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-[#4B5565] dark:text-[#CBD2DC] bg-[#F8F7F3] dark:bg-[#0B1424] rounded-xl p-3 leading-relaxed",
-							children: t$1(language, "carrierChargesNote")
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-center text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
-							children: t$1(language, "confirmSendQuestion")
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-1.5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between text-xs font-semibold text-[#0B1424] dark:text-[#CBD2DC]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: selectedValidRecipients.length > 1 && hasPersonalizationVariables(message) ? isUrdu ? `حتمی پیغام (${selectedValidRecipients[0].customerName} کے لیے):` : `Final message (for ${selectedValidRecipients[0].customerName}):` : `${t$1(language, "previewMessage")}:` }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-[11px] font-normal text-[#647082] dark:text-[#9BA8BA] tabular-nums",
+										children: [
+											confirmMetrics.charCount,
+											" / ",
+											confirmMetrics.segments,
+											" SMS"
+										]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "rounded-2xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#D6A64B]/35 p-3.5 text-sm text-[#0B1424] dark:text-[#F8F7F3] max-h-40 overflow-y-auto whitespace-pre-wrap leading-relaxed",
+									dir: "auto",
+									children: confirmResolvedPreview
+								}),
+								selectedValidRecipients.length > 1 && hasPersonalizationVariables(message) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-[11px] text-[#647082] dark:text-[#9BA8BA]",
+									children: isUrdu ? "ہر گاہک کو اُس کے اپنے نام کے ساتھ ذاتی پیغام بھیجا جائے گا۔" : "Each recipient will automatically receive this message personalized with their own name."
+								})
+							]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-2 gap-3",
+							className: "flex items-center justify-between gap-2 text-xs",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "flex items-center gap-2 text-[#4B5565] dark:text-[#CBD2DC]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [t$1(language, "selectedSimLabel"), ":"] })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-bold text-[#0B1424] dark:text-white truncate max-w-[190px]",
+								children: selectedSimLabel
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-[11.5px] text-[#4B5565] dark:text-[#CBD2DC] bg-[#F8F7F3] dark:bg-[#0B1424] rounded-xl p-3 leading-relaxed",
+							children: t$1(language, "carrierChargesNote")
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-3 pt-1",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => setConfirmOpen(false),
-								className: "min-h-[46px] rounded-xl border border-[#0B1424]/15 dark:border-white/20 text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
+								className: "min-h-[46px] rounded-full border border-[#0B1424]/15 dark:border-white/20 text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
 								children: t$1(language, "cancel")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => void handleConfirmSend(),
-								className: "min-h-[46px] rounded-xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] text-sm font-bold",
+								className: "min-h-[46px] rounded-full bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] text-sm font-bold",
 								children: t$1(language, "confirm")
 							})]
 						})
@@ -67111,7 +68909,7 @@ var SmsCenterScreen = ({ language, message, onChangeMessage, customers, selected
 				})
 			}),
 			(dispatching || activeBatchId) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed inset-0 z-50 bg-[#060C17]/75 flex items-center justify-center p-4",
+				className: "fixed inset-0 z-50 bg-[#050A14]/80 flex items-center justify-center p-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "w-full max-w-md rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/10 dark:border-white/15 p-6 shadow-2xl space-y-5 max-h-[88vh] flex flex-col",
 					children: [
@@ -67120,8 +68918,8 @@ var SmsCenterScreen = ({ language, message, onChangeMessage, customers, selected
 							children: [
 								dispatching || pendingCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-12 w-12 text-[#D6A64B] animate-spin mx-auto" }) : failedCount > 0 && sentOrDeliveredCount === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleX, { className: "h-12 w-12 text-red-500 mx-auto" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-12 w-12 text-emerald-500 mx-auto" }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-									className: "font-display text-xl font-bold text-[#0B1424] dark:text-[#F8F7F3]",
-									children: dispatching || pendingCount > 0 ? t$1(language, "smsSendingTitle") : t$1(language, "smsDispatchAcceptedTitle")
+									className: "font-display text-xl font-medium text-[#0B1424] dark:text-[#F8F7F3]",
+									children: dispatching || pendingCount > 0 ? t$1(language, "smsSendingTitle") : failedCount > 0 && sentOrDeliveredCount === 0 ? isUrdu ? "ایس ایم ایس نہیں بھیجا جا سکا" : "SMS Could Not Be Sent" : t$1(language, "smsDispatchAcceptedTitle")
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "text-xs text-[#4B5565] dark:text-[#CBD2DC]",
@@ -67169,13 +68967,13 @@ var SmsCenterScreen = ({ language, message, onChangeMessage, customers, selected
 									setActiveBatchId(null);
 									onNavigate("sms_history");
 								},
-								className: "min-h-[46px] rounded-xl border border-[#0B1424]/15 dark:border-white/20 text-xs font-bold text-[#0B1424] dark:text-[#F8F7F3]",
+								className: "min-h-[46px] rounded-full border border-[#0B1424]/15 dark:border-white/20 text-xs font-bold text-[#0B1424] dark:text-[#F8F7F3]",
 								children: t$1(language, "smsHistory")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								disabled: dispatching,
 								onClick: () => setActiveBatchId(null),
-								className: "min-h-[46px] rounded-xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] text-sm font-bold disabled:opacity-50",
+								className: "min-h-[46px] rounded-full bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] text-sm font-bold disabled:opacity-50",
 								children: t$1(language, "smsResultOk")
 							})]
 						})
@@ -67183,6 +68981,42 @@ var SmsCenterScreen = ({ language, message, onChangeMessage, customers, selected
 				})
 			})
 		]
+	});
+};
+// src/components/SmsSubNav.tsx
+var SmsSubNav = ({ language, activeScreen, onNavigate, historyCount }) => {
+	const tabs = [
+		{
+			id: "sms_center",
+			label: t$1(language, "sendSms"),
+			icon: Send
+		},
+		{
+			id: "sms_schedule",
+			label: t$1(language, "scheduleSms"),
+			icon: CalendarClock
+		},
+		{
+			id: "sms_history",
+			label: typeof historyCount === "number" && historyCount > 0 ? `${t$1(language, "smsHistory")} (${historyCount})` : t$1(language, "smsHistory"),
+			icon: History
+		}
+	];
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "grid grid-cols-3 gap-2 rounded-2xl bg-[#0B1424] p-1.5 border border-white/10 shadow-sm",
+		children: tabs.map((tab) => {
+			const Icon = tab.icon;
+			const active = activeScreen === tab.id;
+			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				type: "button",
+				onClick: () => onNavigate(tab.id),
+				className: `min-h-[44px] px-2.5 py-2 rounded-xl flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${active ? "bg-[#D6A64B] text-[#0B1424] shadow-sm" : "text-[#CBD2DC] hover:bg-white/10 hover:text-white"}`,
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "truncate tabular-nums",
+					children: tab.label
+				})]
+			}, tab.id);
+		})
 	});
 };
 // src/screens/SmsHistoryScreen.tsx
@@ -68751,10 +70585,10 @@ var Encoding;
 	Encoding["UTF16"] = "utf16";
 })(Encoding || (Encoding = {}));
 // node_modules/@capacitor/filesystem/dist/esm/index.js
-var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-Cb7NJaD_.js").then((m) => new m.FilesystemWeb()), []) });
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-DPDRccgV.js").then((m) => new m.FilesystemWeb()), []) });
 f$1();
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-p8N6mzHN.js").then((m) => new m.ShareWeb()), []) });
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-CZqP9asc.js").then((m) => new m.ShareWeb()), []) });
 // src/services/capacitorBridge.ts
 var TailorPrint = registerPlugin("TailorPrint");
 function uint8ToBase64(bytes) {
@@ -88984,7 +90818,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-C--aIgwu.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-DiZBeVhZ.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -90151,7 +91985,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-gq7rzP4k.js"), [])).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-sLIAbinJ.js"), [])).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -94576,6 +96410,16 @@ function App() {
 		sdkInt: 0
 	});
 	const [liveRecipientsByBatch, setLiveRecipientsByBatch] = (0, import_react.useState)({});
+	const [bilingualSmsTemplates, setBilingualSmsTemplates] = (0, import_react.useState)(BUILT_IN_BILINGUAL_TEMPLATES);
+	const [welcomeSmsSettings, setWelcomeSmsSettings] = (0, import_react.useState)({
+		enabled: false,
+		defaultLanguage: "en",
+		templateEn: DEFAULT_WELCOME_TEMPLATE_EN,
+		templateUr: DEFAULT_WELCOME_TEMPLATE_UR,
+		lastSentAt: null,
+		updatedAt: ""
+	});
+	const [welcomeSmsBanner, setWelcomeSmsBanner] = (0, import_react.useState)(null);
 	const androidNative = isAndroidNativeRuntime();
 	const [authUser, setAuthUser] = (0, import_react.useState)(null);
 	const [accountState, setAccountState] = (0, import_react.useState)({
@@ -94624,14 +96468,18 @@ function App() {
 		});
 	}, []);
 	const refreshSmsData = (0, import_react.useCallback)(async () => {
-		const [tpls, recs, sched] = await Promise.all([
+		const [tpls, recs, sched, bilingualTpls, welcomeCfg] = await Promise.all([
 			listSmsTemplates(),
 			listSmsRecipients("all"),
-			listScheduledSmsBatches()
+			listScheduledSmsBatches(),
+			listBilingualSmsTemplates(),
+			getWelcomeSmsSettings()
 		]);
 		setSmsTemplates(tpls);
 		setSmsRecipients(recs);
 		setScheduledBatches(sched);
+		setBilingualSmsTemplates(bilingualTpls);
+		setWelcomeSmsSettings(welcomeCfg);
 	}, []);
 	const refreshNativeSmsEnvironment = (0, import_react.useCallback)(async () => {
 		if (!isAndroidNativeRuntime()) return;
@@ -94763,6 +96611,7 @@ function App() {
 			(async () => {
 				const tsIso = event.timestamp ? new Date(event.timestamp).toISOString() : (/* @__PURE__ */ new Date()).toISOString();
 				await updateSmsRecipientStatus(event.recipientId, event.status, event.errorCode || "", event.errorMessage || "", tsIso);
+				if (event.status === "sent_to_carrier" || event.status === "delivered" || event.status === "failed" || event.status === "sending") await syncWelcomeSmsStatusByRecipientId(event.recipientId, event.status, event.errorCode || "", event.errorMessage || "");
 				if (event.batchId) {
 					const batchRecs = await listSmsBatchRecipients(event.batchId);
 					setLiveRecipientsByBatch((prev) => ({
@@ -95261,10 +97110,16 @@ function App() {
 		return nextPerms;
 	};
 	const handleSendImmediateSmsBatch = async (payload) => {
-		const metrics = analyzeSmsMessage(payload.message);
+		const sampleResolved = renderPersonalizedSms(payload.message, {
+			customerName: payload.recipients[0]?.customerName || "",
+			shopName: shop.shopName,
+			ownerName: shop.ownerName,
+			shopPhone: shop.phone
+		});
+		const metrics = analyzeSmsMessage(sampleResolved);
 		const created = await createSmsBatchWithRecipients({
 			mode: "immediate",
-			message: payload.message,
+			message: payload.recipients.length === 1 ? sampleResolved : payload.message,
 			encoding: metrics.encoding,
 			segments: metrics.segments,
 			subscriptionId: payload.subscriptionId,
@@ -95278,12 +97133,18 @@ function App() {
 			[created.batch.id]: created.recipients
 		}));
 		for (const r of created.recipients) {
+			const personalizedMessage = renderPersonalizedSms(payload.message, {
+				customerName: r.customerName,
+				shopName: shop.shopName,
+				ownerName: shop.ownerName,
+				shopPhone: shop.phone
+			});
 			try {
 				const res = await TailorSms.sendSingleSms({
 					batchId: created.batch.id,
 					recipientId: r.id,
 					phoneNumber: r.phoneNumber,
-					message: payload.message,
+					message: personalizedMessage,
 					subscriptionId: payload.subscriptionId
 				});
 				if (!res.accepted) await updateSmsRecipientStatus(r.id, "failed", res.errorCode || "DISPATCH_REJECTED", res.errorMessage || "Unable to send SMS via SIM.");
@@ -95301,6 +97162,161 @@ function App() {
 		return {
 			batchId: created.batch.id,
 			recipients: finalRecs
+		};
+	};
+	const getActiveSimLabel = () => {
+		const sim = smsSims.find((s) => s.subscriptionId === smsSubscriptionId) ?? smsSims[0];
+		if (!sim) return t$1(shop.language, "defaultSim");
+		return [
+			`SIM ${sim.slotIndex + 1}`,
+			sim.carrierName || sim.displayName,
+			sim.number
+		].filter(Boolean).join(" · ");
+	};
+	/**
+	* Automatic Welcome SMS trigger — ONLY called after creating a brand-new customer
+	* with explicit owner activation + customer SMS consent + valid phone number.
+	* Uses SQLite customer_id PRIMARY KEY idempotency to prevent duplicate sends.
+	*/
+	const dispatchAutomaticWelcomeSms = async (customer, consentGiven) => {
+		const latestSettings = await getWelcomeSmsSettings();
+		if (!latestSettings.enabled || !consentGiven) return;
+		const phoneCheck = validateCustomerPhone(customer.phone);
+		if (!phoneCheck.valid) return;
+		if (!(await claimWelcomeSmsDispatch({
+			customerId: customer.id,
+			phoneNumber: phoneCheck.sanitized,
+			language: latestSettings.defaultLanguage,
+			consentGiven: true
+		})).claimed) return;
+		const isUrUi = shop.language === "ur";
+		const personalizedBody = renderPersonalizedSms(latestSettings.defaultLanguage === "ur" ? latestSettings.templateUr : latestSettings.templateEn, {
+			customerName: customer.fullName,
+			shopName: shop.shopName,
+			ownerName: shop.ownerName,
+			shopPhone: shop.phone,
+			languageHint: latestSettings.defaultLanguage
+		});
+		const metrics = analyzeSmsMessage(personalizedBody);
+		const simLabel = getActiveSimLabel();
+		const createdBatch = await createSmsBatchWithRecipients({
+			mode: "immediate",
+			message: personalizedBody,
+			encoding: metrics.encoding,
+			segments: metrics.segments,
+			subscriptionId: smsSubscriptionId,
+			simLabel,
+			scheduledAt: null,
+			exactAlarmUsed: false,
+			recipients: [{
+				customerId: customer.id,
+				customerName: customer.fullName,
+				phoneNumber: phoneCheck.sanitized
+			}]
+		});
+		const rec = createdBatch.recipients[0];
+		const recordFailure = async (code, reason) => {
+			if (rec) await updateSmsRecipientStatus(rec.id, "failed", code, reason);
+			await updateWelcomeSmsLogStatus({
+				customerId: customer.id,
+				status: "failed",
+				batchId: createdBatch.batch.id,
+				recipientId: rec?.id ?? null,
+				errorCode: code,
+				errorMessage: reason
+			});
+			await refreshSmsData();
+			setWelcomeSmsBanner({
+				tone: "error",
+				text: isUrUi ? `خوش آمدید ایس ایم ایس نہیں بھیجا جا سکا (${customer.fullName}): ${reason}` : `Welcome SMS not sent to ${customer.fullName}: ${reason}`
+			});
+		};
+		if (!isAndroidNativeRuntime()) {
+			await recordFailure("NATIVE_ANDROID_REQUIRED", isUrUi ? "ویب پیش منظر میں موبائل سم دستیاب نہیں۔ اصل ایس ایم ایس اینڈرائیڈ ایپ سے بھیجا جائے گا۔" : "Android SIM required. Install the Android APK to send automatic welcome SMS.");
+			return;
+		}
+		try {
+			const [perms, simState] = await Promise.all([TailorSms.checkPermissionsStatus(), TailorSms.getSimCards()]);
+			setSmsPermissions(perms);
+			setSmsSims(simState.sims ?? []);
+			setSmsAirplaneMode(Boolean(simState.airplaneMode));
+			setSmsHasActiveSim(Boolean(simState.hasActiveSim));
+			if (perms.sms !== "granted") {
+				await recordFailure("SMS_PERMISSION_MISSING", isUrUi ? "اینڈرائیڈ ایس ایم ایس اجازت نہیں دی گئی۔" : "Android SMS permission is not granted.");
+				return;
+			}
+			if (simState.airplaneMode) {
+				await recordFailure("AIRPLANE_MODE", isUrUi ? "ائیرپلین موڈ آن ہے۔" : "Airplane mode is turned on.");
+				return;
+			}
+			if (!simState.hasActiveSim) {
+				await recordFailure("NO_ACTIVE_SIM", isUrUi ? "کوئی فعال سم کارڈ موجود نہیں۔" : "No active SIM card detected.");
+				return;
+			}
+			const targetSubId = simState.sims.some((s) => s.subscriptionId === smsSubscriptionId) ? smsSubscriptionId : simState.sims[0]?.subscriptionId ?? -1;
+			const res = await TailorSms.sendSingleSms({
+				batchId: createdBatch.batch.id,
+				recipientId: rec.id,
+				phoneNumber: phoneCheck.sanitized,
+				message: personalizedBody,
+				subscriptionId: targetSubId
+			});
+			if (!res.accepted) {
+				await recordFailure(res.errorCode || "DISPATCH_REJECTED", res.errorMessage || "SIM could not accept SMS dispatch.");
+				return;
+			}
+			await updateWelcomeSmsLogStatus({
+				customerId: customer.id,
+				status: "sending",
+				batchId: createdBatch.batch.id,
+				recipientId: rec.id
+			});
+			await refreshSmsData();
+			setWelcomeSmsBanner({
+				tone: "info",
+				text: isUrUi ? `${customer.fullName} کو خوش آمدید ایس ایم ایس سم کے ذریعے بھیجا جا رہا ہے۔ تفصیل SMS History میں دیکھیں۔` : `Welcome SMS queued via your SIM for ${customer.fullName}. Check SMS History for carrier confirmation.`
+			});
+		} catch (err) {
+			await recordFailure("NATIVE_CALL_FAILED", err instanceof Error ? err.message : "Native SIM SMS call failed.");
+		}
+	};
+	const handleSendTestWelcomeSms = async (payload) => {
+		const isUrUi = shop.language === "ur";
+		if (!isAndroidNativeRuntime()) return {
+			ok: false,
+			statusText: isUrUi ? "ویب پیش منظر میں موبائل سم دستیاب نہیں۔ اینڈرائیڈ APK میں ٹیسٹ ایس ایم ایس بھیجا جا سکے گا۔" : "Web preview cannot access a mobile SIM. Install the Android APK on your phone to send a real test SMS."
+		};
+		let currentPerms = smsPermissions;
+		if (currentPerms.sms !== "granted") currentPerms = await handleRequestSmsPermissions();
+		if (currentPerms.sms !== "granted") return {
+			ok: false,
+			statusText: isUrUi ? "ایس ایم ایس بھیجنے کی اجازت نہیں دی گئی۔" : "Android SMS permission was not granted."
+		};
+		if (smsAirplaneMode) return {
+			ok: false,
+			statusText: t$1(shop.language, "airplaneModeWarning")
+		};
+		if (!smsHasActiveSim) return {
+			ok: false,
+			statusText: t$1(shop.language, "noSimDetected")
+		};
+		const first = (await handleSendImmediateSmsBatch({
+			message: payload.message,
+			subscriptionId: smsSubscriptionId,
+			simLabel: getActiveSimLabel(),
+			recipients: [{
+				customerId: "welcome_test",
+				customerName: isUrUi ? "ٹیسٹ پیغام" : "Welcome Test",
+				phoneNumber: payload.phoneNumber
+			}]
+		})).recipients[0];
+		if (first?.status === "failed") return {
+			ok: false,
+			statusText: first.errorMessage || (isUrUi ? "ٹیسٹ ایس ایم ایس ناکام ہو گیا۔" : "Test SMS failed.")
+		};
+		return {
+			ok: true,
+			statusText: isUrUi ? "ٹیسٹ پیغام آپ کے سم کے ذریعے بھیجنے کے لیے قطار میں شامل کر دیا گیا ہے۔" : "Test SMS handed to your Android SIM. Check SMS History for carrier status."
 		};
 	};
 	const handleRetrySmsRecipient = async (recipientId) => {
@@ -95635,8 +97651,8 @@ function App() {
 			}
 			navigateTo(next);
 		},
-		hideTopBar: screen === "settings",
-		syncBadge: screen !== "settings" && (authUser || pendingSyncCount > 0 || syncConflicts.length > 0) ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SyncStatusBadge, {
+		hideTopBar: screen === "settings" || screen === "sms_center",
+		syncBadge: screen !== "settings" && screen !== "sms_center" && (authUser || pendingSyncCount > 0 || syncConflicts.length > 0) ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SyncStatusBadge, {
 			language: lang,
 			phase: syncPhase,
 			pendingCount: pendingSyncCount,
@@ -95681,13 +97697,17 @@ function App() {
 			}),
 			screen === "add_customer" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AddCustomerScreen, {
 				language: lang,
+				welcomeSmsEnabled: welcomeSmsSettings.enabled,
+				welcomeSmsLanguage: welcomeSmsSettings.defaultLanguage,
 				onCheckDuplicate: (name, phone) => findPotentialDuplicateCustomer(name, phone),
 				onOpenExistingCustomer: (id) => void handleOpenCustomer(id),
 				onSave: async (input) => {
-					const created = await createCustomer(input);
+					const { smsConsent, ...customerInput } = input;
+					const created = await createCustomer(customerInput);
 					await refreshData();
 					triggerAutoSync();
 					await handleOpenCustomer(created.id);
+					if (welcomeSmsSettings.enabled && smsConsent) dispatchAutomaticWelcomeSms(created, smsConsent);
 				}
 			}),
 			screen === "customer_list" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomerListScreen, {
@@ -95910,12 +97930,22 @@ function App() {
 			}),
 			screen === "sms_center" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SmsCenterScreen, {
 				language: lang,
+				shop,
 				message: smsMessage,
 				onChangeMessage: setSmsMessage,
 				customers,
 				selectedCustomerIds: smsSelectedCustomerIds,
 				onChangeSelectedIds: setSmsSelectedCustomerIds,
 				templates: smsTemplates,
+				bilingualTemplates: bilingualSmsTemplates,
+				onSaveBilingualTemplate: async (key, bodyEn, bodyUr) => {
+					await saveBilingualTemplateOverride(key, bodyEn, bodyUr);
+					await refreshSmsData();
+				},
+				onResetBilingualTemplate: async (key) => {
+					await resetBilingualTemplateOverride(key);
+					await refreshSmsData();
+				},
 				onSaveTemplate: async (title, body) => {
 					await saveSmsTemplate(title, body);
 					await refreshSmsData();
@@ -95924,6 +97954,12 @@ function App() {
 					await deleteSmsTemplate(id);
 					await refreshSmsData();
 				},
+				welcomeSettings: welcomeSmsSettings,
+				onUpdateWelcomeSettings: async (updates) => {
+					const updated = await saveWelcomeSmsSettings(updates);
+					setWelcomeSmsSettings(updated);
+				},
+				onSendTestWelcomeSms: handleSendTestWelcomeSms,
 				sims: smsSims,
 				selectedSubscriptionId: smsSubscriptionId,
 				onChangeSubscriptionId: setSmsSubscriptionId,
@@ -95938,7 +97974,8 @@ function App() {
 				onNavigate: (next) => {
 					refreshSmsData();
 					navigateTo(next);
-				}
+				},
+				onBack: navigateBack
 			}),
 			screen === "sms_schedule" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SmsScheduleScreen, {
 				language: lang,
@@ -95984,6 +98021,19 @@ function App() {
 					refreshSmsData();
 					navigateTo(next);
 				}
+			}),
+			welcomeSmsBanner && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				role: "status",
+				className: "fixed bottom-20 lg:bottom-6 inset-x-4 z-50 max-w-lg mx-auto",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: `rounded-2xl border px-4 py-3 shadow-2xl flex items-start justify-between gap-3 text-xs leading-relaxed ${welcomeSmsBanner.tone === "error" ? "bg-[#1D0F16] border-rose-400/50 text-rose-100" : welcomeSmsBanner.tone === "success" ? "bg-[#0C211A] border-emerald-400/50 text-emerald-100" : "bg-[#101C30] border-[#D6A64B]/60 text-[#F8F7F3]"}`,
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: welcomeSmsBanner.text }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setWelcomeSmsBanner(null),
+						className: "px-2 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-semibold shrink-0",
+						children: lang === "ur" ? "بند کریں" : "Dismiss"
+					})]
+				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmailAuthModal, {
 				open: emailAuthModalOpen,

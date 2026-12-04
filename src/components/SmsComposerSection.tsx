@@ -17,10 +17,16 @@ import { t } from '../i18n/translations';
 import {
   Customer,
   Language,
+  ShopProfile,
   SimCardInfo,
   SmsPermissionsSnapshot,
   SmsTemplate,
 } from '../types/models';
+import {
+  hasPersonalizationVariables,
+  renderPersonalizedSms,
+  SMS_VARIABLES,
+} from '../utils/smsTemplates';
 import { analyzeSmsMessage, validateCustomerPhone } from '../utils/smsUtils';
 
 interface SmsComposerSectionProps {
@@ -41,6 +47,7 @@ interface SmsComposerSectionProps {
   isAndroidNative: boolean;
   permissions: SmsPermissionsSnapshot;
   onRequestPermissions: () => Promise<SmsPermissionsSnapshot | void>;
+  shop?: ShopProfile;
 }
 
 export const SmsComposerSection: React.FC<SmsComposerSectionProps> = ({
@@ -61,6 +68,7 @@ export const SmsComposerSection: React.FC<SmsComposerSectionProps> = ({
   isAndroidNative,
   permissions,
   onRequestPermissions,
+  shop,
 }) => {
   const [customerSearch, setCustomerSearch] = useState('');
   const [templateModalOpen, setTemplateModalOpen] = useState(false);
@@ -69,7 +77,25 @@ export const SmsComposerSection: React.FC<SmsComposerSectionProps> = ({
   const [savingTpl, setSavingTpl] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
 
-  const metrics = useMemo(() => analyzeSmsMessage(message), [message]);
+  const firstSelectedCustomer = useMemo(() => {
+    const firstId = selectedCustomerIds[0];
+    return customers.find((c) => c.id === firstId) ?? null;
+  }, [customers, selectedCustomerIds]);
+
+  const resolvedPreview = useMemo(() => {
+    if (!message.trim()) return '';
+    return renderPersonalizedSms(message, {
+      customerName: firstSelectedCustomer?.fullName || (language === 'ur' ? 'احمد' : 'Ahmed'),
+      shopName: shop?.shopName || '',
+      ownerName: shop?.ownerName || '',
+      shopPhone: shop?.phone || '',
+    });
+  }, [message, firstSelectedCustomer, shop?.shopName, shop?.ownerName, shop?.phone, language]);
+
+  const metrics = useMemo(
+    () => analyzeSmsMessage(hasPersonalizationVariables(message) ? resolvedPreview : message),
+    [message, resolvedPreview]
+  );
 
   const customerRows = useMemo(() => {
     const q = customerSearch.trim().toLowerCase();
@@ -209,6 +235,24 @@ export const SmsComposerSection: React.FC<SmsComposerSectionProps> = ({
           className="w-full rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 py-3 text-sm text-[#0B1424] dark:text-[#F8F7F3] placeholder:text-[#8C96A5] focus:outline-none focus:border-[#D6A64B] resize-y"
         />
 
+        {/* Personalization Variable Chips */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {SMS_VARIABLES.map((v) => (
+            <button
+              key={v.token}
+              type="button"
+              onClick={() => {
+                const spacer =
+                  message && !message.endsWith(' ') && !message.endsWith('\n') ? ' ' : '';
+                onChangeMessage(`${message}${spacer}${v.token}`);
+              }}
+              className="px-2.5 py-1 rounded-full bg-[#0B1424]/[0.05] dark:bg-[#17263B] border border-[#D6A64B]/35 text-[11px] font-medium text-[#9F7422] dark:text-[#E5BE6D] hover:bg-[#D6A64B]/15 transition-colors"
+            >
+              + {v.token}
+            </button>
+          ))}
+        </div>
+
         {/* Character, Encoding, and Segment Metrics */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4B5565] dark:text-[#CBD2DC] tabular-nums">
           <span>
@@ -224,8 +268,20 @@ export const SmsComposerSection: React.FC<SmsComposerSectionProps> = ({
         </div>
 
         {previewOpen && message.trim() && (
-          <div className="rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#D6A64B]/40 p-3.5 text-sm text-[#0B1424] dark:text-[#F8F7F3] whitespace-pre-wrap leading-relaxed" dir="auto">
-            {message}
+          <div className="space-y-1">
+            {hasPersonalizationVariables(message) && (
+              <div className="text-[11px] text-[#9F7422] dark:text-[#D6A64B]">
+                {language === 'ur'
+                  ? `پیش منظر (${firstSelectedCustomer ? firstSelectedCustomer.fullName : 'نمونہ: احمد'}) — خالی متغیرات خودکار ہٹا دیے جائیں گے`
+                  : `Personalized preview (${firstSelectedCustomer ? firstSelectedCustomer.fullName : 'Sample: Ahmed'}) — missing values omitted`}
+              </div>
+            )}
+            <div
+              className="rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#D6A64B]/40 p-3.5 text-sm text-[#0B1424] dark:text-[#F8F7F3] whitespace-pre-wrap leading-relaxed"
+              dir="auto"
+            >
+              {resolvedPreview}
+            </div>
           </div>
         )}
 

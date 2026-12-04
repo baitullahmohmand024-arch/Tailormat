@@ -1,12 +1,15 @@
-import React, { useState } from 'react';
-import { Camera, Check, User, X } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Camera, Check, MessageSquare, User, X } from 'lucide-react';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { t } from '../i18n/translations';
 import { Customer, Gender, Language } from '../types/models';
 import { readAndResizeImageFile } from '../utils/imageHelper';
+import { validateCustomerPhone } from '../utils/smsUtils';
 
 interface AddCustomerScreenProps {
   language: Language;
+  welcomeSmsEnabled?: boolean;
+  welcomeSmsLanguage?: Language;
   onCheckDuplicate: (name: string, phone: string) => Promise<Customer | null>;
   onSave: (input: {
     fullName: string;
@@ -15,12 +18,15 @@ interface AddCustomerScreenProps {
     gender: Gender;
     notes: string;
     avatarDataUrl: string | null;
+    smsConsent: boolean;
   }) => Promise<void>;
   onOpenExistingCustomer: (customerId: string) => void;
 }
 
 export const AddCustomerScreen: React.FC<AddCustomerScreenProps> = ({
   language,
+  welcomeSmsEnabled = false,
+  welcomeSmsLanguage = 'en',
   onCheckDuplicate,
   onSave,
   onOpenExistingCustomer,
@@ -31,9 +37,14 @@ export const AddCustomerScreen: React.FC<AddCustomerScreenProps> = ({
   const [gender, setGender] = useState<Gender>('male');
   const [notes, setNotes] = useState('');
   const [avatarDataUrl, setAvatarDataUrl] = useState<string | null>(null);
+  const [smsConsent, setSmsConsent] = useState(false);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [duplicateCustomer, setDuplicateCustomer] = useState<Customer | null>(null);
+  const submitLockRef = useRef(false);
+
+  const isUrdu = language === 'ur';
+  const phoneCheck = validateCustomerPhone(phone);
 
   const handlePhotoSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -47,6 +58,8 @@ export const AddCustomerScreen: React.FC<AddCustomerScreenProps> = ({
   };
 
   const commitSave = async () => {
+    if (submitLockRef.current) return;
+    submitLockRef.current = true;
     setSaving(true);
     try {
       await onSave({
@@ -56,16 +69,19 @@ export const AddCustomerScreen: React.FC<AddCustomerScreenProps> = ({
         gender,
         notes: notes.trim(),
         avatarDataUrl,
+        smsConsent: Boolean(welcomeSmsEnabled && smsConsent && phoneCheck.valid),
       });
     } finally {
       setSaving(false);
+      submitLockRef.current = false;
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitLockRef.current) return;
     if (!fullName.trim()) {
-      setError(language === 'ur' ? 'براہ کرم گاہک کا نام درج کریں' : 'Customer name is required.');
+      setError(isUrdu ? 'براہ کرم گاہک کا نام درج کریں' : 'Customer name is required.');
       return;
     }
     setError('');
@@ -148,7 +164,7 @@ export const AddCustomerScreen: React.FC<AddCustomerScreenProps> = ({
             type="text"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
-            placeholder={language === 'ur' ? 'شہر یا محلہ (اختیاری)' : 'e.g. Mohmand, KPK'}
+            placeholder={isUrdu ? 'شہر یا محلہ (اختیاری)' : 'e.g. Mohmand, KPK'}
             className="w-full min-h-[48px] rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-4 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
           />
         </div>
@@ -194,10 +210,53 @@ export const AddCustomerScreen: React.FC<AddCustomerScreenProps> = ({
             rows={3}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder={language === 'ur' ? 'خاص ہدایات یا فٹنگ نوٹ...' : 'e.g. Special size, collar preference...'}
+            placeholder={isUrdu ? 'خاص ہدایات یا فٹنگ نوٹ...' : 'e.g. Special size, collar preference...'}
             className="w-full rounded-xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 p-3.5 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
           />
         </div>
+
+        {/* Explicit Customer Consent for Automatic Welcome SMS */}
+        {welcomeSmsEnabled && (
+          <div className="rounded-2xl bg-[#0B1424]/[0.03] dark:bg-[#0B1424] border border-[#D6A64B]/40 p-3.5 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#9F7422] dark:text-[#D6A64B]">
+              <MessageSquare className="h-4 w-4 shrink-0" />
+              <span>
+                {isUrdu
+                  ? `خودکار خوش آمدید ایس ایم ایس (${welcomeSmsLanguage === 'ur' ? 'اردو' : 'English'})`
+                  : `Automatic Welcome SMS (${welcomeSmsLanguage === 'ur' ? 'اردو' : 'English'})`}
+              </span>
+            </div>
+
+            <label
+              className={`flex items-start gap-3 text-xs leading-relaxed ${
+                phoneCheck.valid
+                  ? 'cursor-pointer text-[#0B1424] dark:text-[#F8F7F3]'
+                  : 'opacity-60 cursor-not-allowed text-[#647082] dark:text-[#9BA8BA]'
+              }`}
+            >
+              <input
+                type="checkbox"
+                checked={smsConsent && phoneCheck.valid}
+                disabled={!phoneCheck.valid}
+                onChange={(e) => setSmsConsent(e.target.checked)}
+                className="mt-0.5 h-4.5 w-4.5 rounded border-[#D6A64B] accent-[#D6A64B] shrink-0"
+              />
+              <span>
+                {isUrdu
+                  ? 'گاہک نے ایس ایم ایس وصول کرنے کی اجازت دی ہے۔ محفوظ کرنے کے بعد اس نمبر پر میرے موبائل سم سے خوش آمدید پیغام بھیجیں (سم ایس ایم ایس چارجز لاگو ہو سکتے ہیں)۔'
+                  : 'Customer agreed to receive SMS communication. Send the personalized welcome SMS via my SIM after saving (standard carrier SMS charges may apply).'}
+              </span>
+            </label>
+
+            {!phoneCheck.valid && (
+              <p className="text-[11px] text-[#647082] dark:text-[#9BA8BA]">
+                {isUrdu
+                  ? 'خوش آمدید پیغام بھیجنے کے لیے درست فون نمبر درج کریں۔'
+                  : 'Enter a valid phone number above to enable the welcome SMS.'}
+              </p>
+            )}
+          </div>
+        )}
 
         <button
           type="submit"

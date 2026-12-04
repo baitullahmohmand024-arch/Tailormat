@@ -329,3 +329,56 @@ export interface SmsRecipientRecord {
   batchScheduledAt?: string | null;
   simLabel?: string;
 }
+
+export type BilingualTemplateIcon =
+  | 'handshake'
+  | 'gift'
+  | 'ruler'
+  | 'star'
+  | 'check'
+  | 'shirt'
+  | 'message';
+
+export interface BilingualSmsTemplate {
+  key: string;
+  icon: BilingualTemplateIcon;
+  isNew?: boolean;
+  isEditable?: boolean;
+  titleEn: string;
+  titleUr: string;
+  subtitleEn: string;
+  subtitleUr: string;
+  bodyEn: string;
+  bodyUr: string;
+}
+
+export interface WelcomeSmsSettings {
+  enabled: boolean;
+  defaultLanguage: Language;
+  templateEn: string;
+  templateUr: string;
+  lastSentAt: string | null;
+  updatedAt: string;
+}
+
+export type WelcomeSmsLogStatus =
+  | 'sending'
+  | 'sent_to_carrier'
+  | 'delivered'
+  | 'failed'
+  | 'skipped';
+
+export interface WelcomeSmsLogRecord {
+  customerId: string;
+  phoneNumber: string;
+  language: Language;
+  status: WelcomeSmsLogStatus;
+  batchId: string | null;
+  recipientId: string | null;
+  errorCode: string;
+  errorMessage: string;
+  consentGiven: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+

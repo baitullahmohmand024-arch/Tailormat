@@ -48,6 +48,16 @@ import {
   validateBackupPayload,
 } from './db/repository';
 import { exportSqliteBytes, loadPdfBlobLocal } from './db/sqliteEngine';
+import {
+  claimWelcomeSmsDispatch,
+  getWelcomeSmsSettings,
+  listBilingualSmsTemplates,
+  resetBilingualTemplateOverride,
+  saveBilingualTemplateOverride,
+  saveWelcomeSmsSettings,
+  syncWelcomeSmsStatusByRecipientId,
+  updateWelcomeSmsLogStatus,
+} from './db/welcomeSmsRepo';
 import { isRtl, t } from './i18n/translations';
 import { AboutDeveloperScreen } from './screens/AboutDeveloperScreen';
 import { AboutTailorMateScreen } from './screens/AboutTailorMateScreen';
@@ -104,6 +114,7 @@ import { buildPdfFileName, generateMeasurementPdfBytes } from './services/pdfGen
 import { isAndroidNativeRuntime, TailorSms } from './services/tailorSmsPlugin';
 import {
   BackupPayload,
+  BilingualSmsTemplate,
   CloudAccountState,
   CloudInspectSummary,
   CloudSyncPhase,
@@ -125,7 +136,14 @@ import {
   SmsTemplate,
   SyncConflict,
   TemplateField,
+  WelcomeSmsSettings,
 } from './types/models';
+import {
+  BUILT_IN_BILINGUAL_TEMPLATES,
+  DEFAULT_WELCOME_TEMPLATE_EN,
+  DEFAULT_WELCOME_TEMPLATE_UR,
+  renderPersonalizedSms,
+} from './utils/smsTemplates';
 import { analyzeSmsMessage, validateCustomerPhone } from './utils/smsUtils';
 
 const INITIAL_SHOP: ShopProfile = {
@@ -210,6 +228,21 @@ export default function App() {
   const [liveRecipientsByBatch, setLiveRecipientsByBatch] = useState<
     Record<string, SmsRecipientRecord[]>
   >({});
+  const [bilingualSmsTemplates, setBilingualSmsTemplates] = useState<BilingualSmsTemplate[]>(
+    BUILT_IN_BILINGUAL_TEMPLATES
+  );
+  const [welcomeSmsSettings, setWelcomeSmsSettings] = useState<WelcomeSmsSettings>({
+    enabled: false,
+    defaultLanguage: 'en',
+    templateEn: DEFAULT_WELCOME_TEMPLATE_EN,
+    templateUr: DEFAULT_WELCOME_TEMPLATE_UR,
+    lastSentAt: null,
+    updatedAt: '',
+  });
+  const [welcomeSmsBanner, setWelcomeSmsBanner] = useState<{
+    tone: 'info' | 'success' | 'error';
+    text: string;
+  } | null>(null);
   const androidNative = isAndroidNativeRuntime();
 
   // Google Auth & Cloud Sync State
@@ -268,14 +301,18 @@ export default function App() {
   }, []);
 
   const refreshSmsData = useCallback(async () => {
-    const [tpls, recs, sched] = await Promise.all([
+    const [tpls, recs, sched, bilingualTpls, welcomeCfg] = await Promise.all([
       listSmsTemplates(),
       listSmsRecipients('all'),
       listScheduledSmsBatches(),
+      listBilingualSmsTemplates(),
+      getWelcomeSmsSettings(),
     ]);
     setSmsTemplates(tpls);
     setSmsRecipients(recs);
     setScheduledBatches(sched);
+    setBilingualSmsTemplates(bilingualTpls);
+    setWelcomeSmsSettings(welcomeCfg);
   }, []);
 
   const refreshNativeSmsEnvironment = useCallback(async () => {
@@ -454,6 +491,19 @@ export default function App() {
           event.errorMessage || '',
           tsIso
         );
+        if (
+          event.status === 'sent_to_carrier' ||
+          event.status === 'delivered' ||
+          event.status === 'failed' ||
+          event.status === 'sending'
+        ) {
+          await syncWelcomeSmsStatusByRecipientId(
+            event.recipientId,
+            event.status,
+            event.errorCode || '',
+            event.errorMessage || ''
+          );
+        }
         if (event.batchId) {
           const batchRecs = await listSmsBatchRecipients(event.batchId);
           setLiveRecipientsByBatch((prev) => ({ ...prev, [event.batchId]: batchRecs }));
@@ -1082,10 +1132,16 @@ export default function App() {
     simLabel: string;
     recipients: Array<{ customerId: string; customerName: string; phoneNumber: string }>;
   }): Promise<{ batchId: string; recipients: SmsRecipientRecord[] }> => {
-    const metrics = analyzeSmsMessage(payload.message);
+    const sampleResolved = renderPersonalizedSms(payload.message, {
+      customerName: payload.recipients[0]?.customerName || '',
+      shopName: shop.shopName,
+      ownerName: shop.ownerName,
+      shopPhone: shop.phone,
+    });
+    const metrics = analyzeSmsMessage(sampleResolved);
     const created = await createSmsBatchWithRecipients({
       mode: 'immediate',
-      message: payload.message,
+      message: payload.recipients.length === 1 ? sampleResolved : payload.message,
       encoding: metrics.encoding,
       segments: metrics.segments,
       subscriptionId: payload.subscriptionId,
@@ -1101,12 +1157,18 @@ export default function App() {
     }));
 
     for (const r of created.recipients) {
+      const personalizedMessage = renderPersonalizedSms(payload.message, {
+        customerName: r.customerName,
+        shopName: shop.shopName,
+        ownerName: shop.ownerName,
+        shopPhone: shop.phone,
+      });
       try {
         const res = await TailorSms.sendSingleSms({
           batchId: created.batch.id,
           recipientId: r.id,
           phoneNumber: r.phoneNumber,
-          message: payload.message,
+          message: personalizedMessage,
           subscriptionId: payload.subscriptionId,
         });
         if (!res.accepted) {
@@ -1135,6 +1197,252 @@ export default function App() {
     await refreshSmsData();
     const finalRecs = await listSmsBatchRecipients(created.batch.id);
     return { batchId: created.batch.id, recipients: finalRecs };
+  };
+
+  const getActiveSimLabel = () => {
+    const sim = smsSims.find((s) => s.subscriptionId === smsSubscriptionId) ?? smsSims[0];
+    if (!sim) return t(shop.language, 'defaultSim');
+    return [`SIM ${sim.slotIndex + 1}`, sim.carrierName || sim.displayName, sim.number]
+      .filter(Boolean)
+      .join(' · ');
+  };
+
+  /**
+   * Automatic Welcome SMS trigger — ONLY called after creating a brand-new customer
+   * with explicit owner activation + customer SMS consent + valid phone number.
+   * Uses SQLite customer_id PRIMARY KEY idempotency to prevent duplicate sends.
+   */
+  const dispatchAutomaticWelcomeSms = async (
+    customer: Customer,
+    consentGiven: boolean
+  ): Promise<void> => {
+    const latestSettings = await getWelcomeSmsSettings();
+    if (!latestSettings.enabled || !consentGiven) return;
+
+    const phoneCheck = validateCustomerPhone(customer.phone);
+    if (!phoneCheck.valid) return;
+
+    const claim = await claimWelcomeSmsDispatch({
+      customerId: customer.id,
+      phoneNumber: phoneCheck.sanitized,
+      language: latestSettings.defaultLanguage,
+      consentGiven: true,
+    });
+    if (!claim.claimed) {
+      // Already claimed/sent/attempted for this customer — never auto-send duplicates
+      return;
+    }
+
+    const isUrUi = shop.language === 'ur';
+    const rawTemplate =
+      latestSettings.defaultLanguage === 'ur'
+        ? latestSettings.templateUr
+        : latestSettings.templateEn;
+    const personalizedBody = renderPersonalizedSms(rawTemplate, {
+      customerName: customer.fullName,
+      shopName: shop.shopName,
+      ownerName: shop.ownerName,
+      shopPhone: shop.phone,
+      languageHint: latestSettings.defaultLanguage,
+    });
+    const metrics = analyzeSmsMessage(personalizedBody);
+    const simLabel = getActiveSimLabel();
+
+    const createdBatch = await createSmsBatchWithRecipients({
+      mode: 'immediate',
+      message: personalizedBody,
+      encoding: metrics.encoding,
+      segments: metrics.segments,
+      subscriptionId: smsSubscriptionId,
+      simLabel,
+      scheduledAt: null,
+      exactAlarmUsed: false,
+      recipients: [
+        {
+          customerId: customer.id,
+          customerName: customer.fullName,
+          phoneNumber: phoneCheck.sanitized,
+        },
+      ],
+    });
+    const rec = createdBatch.recipients[0];
+
+    const recordFailure = async (code: string, reason: string) => {
+      if (rec) {
+        await updateSmsRecipientStatus(rec.id, 'failed', code, reason);
+      }
+      await updateWelcomeSmsLogStatus({
+        customerId: customer.id,
+        status: 'failed',
+        batchId: createdBatch.batch.id,
+        recipientId: rec?.id ?? null,
+        errorCode: code,
+        errorMessage: reason,
+      });
+      await refreshSmsData();
+      setWelcomeSmsBanner({
+        tone: 'error',
+        text: isUrUi
+          ? `خوش آمدید ایس ایم ایس نہیں بھیجا جا سکا (${customer.fullName}): ${reason}`
+          : `Welcome SMS not sent to ${customer.fullName}: ${reason}`,
+      });
+    };
+
+    if (!isAndroidNativeRuntime()) {
+      await recordFailure(
+        'NATIVE_ANDROID_REQUIRED',
+        isUrUi
+          ? 'ویب پیش منظر میں موبائل سم دستیاب نہیں۔ اصل ایس ایم ایس اینڈرائیڈ ایپ سے بھیجا جائے گا۔'
+          : 'Android SIM required. Install the Android APK to send automatic welcome SMS.'
+      );
+      return;
+    }
+
+    try {
+      const [perms, simState] = await Promise.all([
+        TailorSms.checkPermissionsStatus(),
+        TailorSms.getSimCards(),
+      ]);
+      setSmsPermissions(perms);
+      setSmsSims(simState.sims ?? []);
+      setSmsAirplaneMode(Boolean(simState.airplaneMode));
+      setSmsHasActiveSim(Boolean(simState.hasActiveSim));
+
+      if (perms.sms !== 'granted') {
+        await recordFailure(
+          'SMS_PERMISSION_MISSING',
+          isUrUi
+            ? 'اینڈرائیڈ ایس ایم ایس اجازت نہیں دی گئی۔'
+            : 'Android SMS permission is not granted.'
+        );
+        return;
+      }
+      if (simState.airplaneMode) {
+        await recordFailure(
+          'AIRPLANE_MODE',
+          isUrUi
+            ? 'ائیرپلین موڈ آن ہے۔'
+            : 'Airplane mode is turned on.'
+        );
+        return;
+      }
+      if (!simState.hasActiveSim) {
+        await recordFailure(
+          'NO_ACTIVE_SIM',
+          isUrUi
+            ? 'کوئی فعال سم کارڈ موجود نہیں۔'
+            : 'No active SIM card detected.'
+        );
+        return;
+      }
+
+      const targetSubId =
+        simState.sims.some((s) => s.subscriptionId === smsSubscriptionId)
+          ? smsSubscriptionId
+          : (simState.sims[0]?.subscriptionId ?? -1);
+
+      const res = await TailorSms.sendSingleSms({
+        batchId: createdBatch.batch.id,
+        recipientId: rec.id,
+        phoneNumber: phoneCheck.sanitized,
+        message: personalizedBody,
+        subscriptionId: targetSubId,
+      });
+
+      if (!res.accepted) {
+        await recordFailure(
+          res.errorCode || 'DISPATCH_REJECTED',
+          res.errorMessage || 'SIM could not accept SMS dispatch.'
+        );
+        return;
+      }
+
+      // Honest pending/sending state until Android carrier broadcast confirms sent/delivered
+      await updateWelcomeSmsLogStatus({
+        customerId: customer.id,
+        status: 'sending',
+        batchId: createdBatch.batch.id,
+        recipientId: rec.id,
+      });
+      await refreshSmsData();
+      setWelcomeSmsBanner({
+        tone: 'info',
+        text: isUrUi
+          ? `${customer.fullName} کو خوش آمدید ایس ایم ایس سم کے ذریعے بھیجا جا رہا ہے۔ تفصیل SMS History میں دیکھیں۔`
+          : `Welcome SMS queued via your SIM for ${customer.fullName}. Check SMS History for carrier confirmation.`,
+      });
+    } catch (err) {
+      await recordFailure(
+        'NATIVE_CALL_FAILED',
+        err instanceof Error ? err.message : 'Native SIM SMS call failed.'
+      );
+    }
+  };
+
+  const handleSendTestWelcomeSms = async (payload: {
+    phoneNumber: string;
+    message: string;
+    language: Language;
+  }): Promise<{ ok: boolean; statusText: string }> => {
+    const isUrUi = shop.language === 'ur';
+    if (!isAndroidNativeRuntime()) {
+      return {
+        ok: false,
+        statusText: isUrUi
+          ? 'ویب پیش منظر میں موبائل سم دستیاب نہیں۔ اینڈرائیڈ APK میں ٹیسٹ ایس ایم ایس بھیجا جا سکے گا۔'
+          : 'Web preview cannot access a mobile SIM. Install the Android APK on your phone to send a real test SMS.',
+      };
+    }
+    let currentPerms = smsPermissions;
+    if (currentPerms.sms !== 'granted') {
+      currentPerms = await handleRequestSmsPermissions();
+    }
+    if (currentPerms.sms !== 'granted') {
+      return {
+        ok: false,
+        statusText: isUrUi
+          ? 'ایس ایم ایس بھیجنے کی اجازت نہیں دی گئی۔'
+          : 'Android SMS permission was not granted.',
+      };
+    }
+    if (smsAirplaneMode) {
+      return {
+        ok: false,
+        statusText: t(shop.language, 'airplaneModeWarning'),
+      };
+    }
+    if (!smsHasActiveSim) {
+      return {
+        ok: false,
+        statusText: t(shop.language, 'noSimDetected'),
+      };
+    }
+
+    const res = await handleSendImmediateSmsBatch({
+      message: payload.message,
+      subscriptionId: smsSubscriptionId,
+      simLabel: getActiveSimLabel(),
+      recipients: [
+        {
+          customerId: 'welcome_test',
+          customerName: isUrUi ? 'ٹیسٹ پیغام' : 'Welcome Test',
+          phoneNumber: payload.phoneNumber,
+        },
+      ],
+    });
+    const first = res.recipients[0];
+    if (first?.status === 'failed') {
+      return {
+        ok: false,
+        statusText: first.errorMessage || (isUrUi ? 'ٹیسٹ ایس ایم ایس ناکام ہو گیا۔' : 'Test SMS failed.'),
+      };
+    }
+    return {
+      ok: true,
+      statusText: isUrUi
+        ? 'ٹیسٹ پیغام آپ کے سم کے ذریعے بھیجنے کے لیے قطار میں شامل کر دیا گیا ہے۔'
+        : 'Test SMS handed to your Android SIM. Check SMS History for carrier status.',
+    };
   };
 
   const handleRetrySmsRecipient = async (recipientId: string) => {
@@ -1565,9 +1873,11 @@ export default function App() {
         }
         navigateTo(next);
       }}
-      hideTopBar={screen === 'settings'}
+      hideTopBar={screen === 'settings' || screen === 'sms_center'}
       syncBadge={
-        screen !== 'settings' && (authUser || pendingSyncCount > 0 || syncConflicts.length > 0) ? (
+        screen !== 'settings' &&
+        screen !== 'sms_center' &&
+        (authUser || pendingSyncCount > 0 || syncConflicts.length > 0) ? (
           <SyncStatusBadge
             language={lang}
             phase={syncPhase}
@@ -1628,13 +1938,19 @@ export default function App() {
       {screen === 'add_customer' && (
         <AddCustomerScreen
           language={lang}
+          welcomeSmsEnabled={welcomeSmsSettings.enabled}
+          welcomeSmsLanguage={welcomeSmsSettings.defaultLanguage}
           onCheckDuplicate={(name, phone) => findPotentialDuplicateCustomer(name, phone)}
           onOpenExistingCustomer={(id) => void handleOpenCustomer(id)}
           onSave={async (input) => {
-            const created = await createCustomer(input);
+            const { smsConsent, ...customerInput } = input;
+            const created = await createCustomer(customerInput);
             await refreshData();
             void triggerAutoSync();
             await handleOpenCustomer(created.id);
+            if (welcomeSmsSettings.enabled && smsConsent) {
+              void dispatchAutomaticWelcomeSms(created, smsConsent);
+            }
           }}
         />
       )}
@@ -1902,12 +2218,22 @@ export default function App() {
       {screen === 'sms_center' && (
         <SmsCenterScreen
           language={lang}
+          shop={shop}
           message={smsMessage}
           onChangeMessage={setSmsMessage}
           customers={customers}
           selectedCustomerIds={smsSelectedCustomerIds}
           onChangeSelectedIds={setSmsSelectedCustomerIds}
           templates={smsTemplates}
+          bilingualTemplates={bilingualSmsTemplates}
+          onSaveBilingualTemplate={async (key, bodyEn, bodyUr) => {
+            await saveBilingualTemplateOverride(key, bodyEn, bodyUr);
+            await refreshSmsData();
+          }}
+          onResetBilingualTemplate={async (key) => {
+            await resetBilingualTemplateOverride(key);
+            await refreshSmsData();
+          }}
           onSaveTemplate={async (title, body) => {
             await saveSmsTemplate(title, body);
             await refreshSmsData();
@@ -1916,6 +2242,12 @@ export default function App() {
             await deleteSmsTemplate(id);
             await refreshSmsData();
           }}
+          welcomeSettings={welcomeSmsSettings}
+          onUpdateWelcomeSettings={async (updates) => {
+            const updated = await saveWelcomeSmsSettings(updates);
+            setWelcomeSmsSettings(updated);
+          }}
+          onSendTestWelcomeSms={handleSendTestWelcomeSms}
           sims={smsSims}
           selectedSubscriptionId={smsSubscriptionId}
           onChangeSubscriptionId={setSmsSubscriptionId}
@@ -1931,6 +2263,7 @@ export default function App() {
             void refreshSmsData();
             navigateTo(next);
           }}
+          onBack={navigateBack}
         />
       )}
 
@@ -1983,6 +2316,32 @@ export default function App() {
             navigateTo(next);
           }}
         />
+      )}
+
+      {welcomeSmsBanner && (
+        <div
+          role="status"
+          className="fixed bottom-20 lg:bottom-6 inset-x-4 z-50 max-w-lg mx-auto"
+        >
+          <div
+            className={`rounded-2xl border px-4 py-3 shadow-2xl flex items-start justify-between gap-3 text-xs leading-relaxed ${
+              welcomeSmsBanner.tone === 'error'
+                ? 'bg-[#1D0F16] border-rose-400/50 text-rose-100'
+                : welcomeSmsBanner.tone === 'success'
+                  ? 'bg-[#0C211A] border-emerald-400/50 text-emerald-100'
+                  : 'bg-[#101C30] border-[#D6A64B]/60 text-[#F8F7F3]'
+            }`}
+          >
+            <span>{welcomeSmsBanner.text}</span>
+            <button
+              type="button"
+              onClick={() => setWelcomeSmsBanner(null)}
+              className="px-2 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-semibold shrink-0"
+            >
+              {lang === 'ur' ? 'بند کریں' : 'Dismiss'}
+            </button>
+          </div>
+        </div>
       )}
 
       <EmailAuthModal
