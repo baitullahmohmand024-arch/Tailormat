@@ -86,7 +86,7 @@ export const SignaturePadModal: React.FC<SignaturePadModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-[#060C17]/80 flex items-center justify-center p-4">
       <div className="w-full max-w-md rounded-3xl bg-[#0B1424] border border-[#D6A64B]/60 p-5 space-y-4 text-[#F8F7F3] shadow-2xl">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-lg font-bold text-[#F4C65E]">

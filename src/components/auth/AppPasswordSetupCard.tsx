@@ -44,26 +44,25 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
 
   const isAdaptive = variant === 'adaptive';
   const containerClass = isAdaptive
-    ? 'rounded-3xl bg-white dark:bg-[#0C1932] border border-[#D6A64B]/40 p-5 space-y-4 shadow-sm'
-    : 'rounded-[24px] bg-[#0B1934] border border-[#F4C65E]/40 p-5 space-y-4 shadow-[0_14px_34px_rgba(0,0,0,0.45)]';
+    ? 'tm-card p-5 space-y-4'
+    : 'tm-card-dark p-5 space-y-4';
   const titleClass = isAdaptive
-    ? 'font-bold text-sm sm:text-base text-[#0B1424] dark:text-[#F4C65E]'
-    : 'font-bold text-base text-[#F4C65E]';
+    ? 'font-semibold text-sm sm:text-base text-[#0B1424] dark:text-[#F8F7F3]'
+    : 'font-semibold text-sm sm:text-base text-[#F8F7F3]';
   const descClass = isAdaptive
-    ? 'text-xs text-[#4B5565] dark:text-[#C7CBD4] leading-relaxed mt-0.5'
-    : 'text-xs text-[#C7CBD4] leading-relaxed mt-0.5';
+    ? 'text-xs text-[#515C6E] dark:text-[#9BA8BA] leading-relaxed mt-0.5'
+    : 'text-xs text-[#9BA8BA] leading-relaxed mt-0.5';
   const labelClass = isAdaptive
-    ? 'block text-xs font-semibold text-[#0B1424] dark:text-[#FFE8A3] mb-1.5'
-    : 'block text-xs font-semibold text-[#FFE8A3] mb-1.5';
-  const inputClass = isAdaptive
-    ? 'w-full min-h-[48px] ps-10 pe-10 rounded-2xl bg-[#F8F7F3] dark:bg-[#071327] border border-[#0B1424]/15 dark:border-[#F4C65E]/25 focus:border-[#D6A64B] focus:outline-none text-sm text-[#0B1424] dark:text-white placeholder:text-[#8C96A5]'
-    : 'w-full min-h-[48px] ps-10 pe-10 rounded-2xl bg-[#071327] border border-[#F4C65E]/25 focus:border-[#F4C65E] focus:ring-2 focus:ring-[#F4C65E]/20 focus:outline-none text-sm text-white placeholder:text-[#8C96A5]';
+    ? 'block text-xs font-medium text-[#0B1424] dark:text-[#F8F7F3]/90 mb-1.5'
+    : 'block text-xs font-medium text-[#F8F7F3]/90 mb-1.5';
+  const inputClass = isAdaptive ? 'tm-input ps-10 pe-10' : 'tm-input-dark ps-10 pe-10';
 
   const meetsLength = password.length >= 6;
   const matchesConfirm = confirmPassword.length > 0 && password === confirmPassword;
 
   const handleSavePassword = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (saving || reauthing) return;
     setErrorMsg(null);
     setSuccessMsg(null);
     setNeedsReauth(false);
@@ -98,6 +97,7 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
   };
 
   const handleReauthGoogle = async () => {
+    if (reauthing) return;
     setErrorMsg(null);
     setReauthing(true);
     try {
@@ -126,7 +126,7 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
   };
 
   const handleSendReset = async () => {
-    if (!user.email) return;
+    if (!user.email || saving || reauthing) return;
     setErrorMsg(null);
     setSuccessMsg(null);
     setSaving(true);
@@ -146,8 +146,14 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
     <section className={containerClass}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
-          <span className="h-10 w-10 rounded-xl bg-[#F4C65E]/18 border border-[#F4C65E]/45 flex items-center justify-center shrink-0">
-            <KeyRound className="h-5 w-5 text-[#F4C65E]" />
+          <span
+            className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 border ${
+              isAdaptive
+                ? 'bg-[#D6A64B]/12 border-[#D6A64B]/25 text-[#9F7422] dark:text-[#D6A64B]'
+                : 'bg-[#17263B] border-white/10 text-[#D6A64B]'
+            }`}
+          >
+            <KeyRound className="h-4.5 w-4.5" />
           </span>
           <div className="min-w-0">
             <h3 className={titleClass}>
@@ -159,7 +165,7 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
               {user.hasPasswordProvider
                 ? `${t(language, 'changeAppPasswordDesc')} `
                 : `${t(language, 'setAppPasswordDesc')} `}
-              <strong className={isAdaptive ? 'text-[#0B1424] dark:text-white' : 'text-white'}>
+              <strong className={isAdaptive ? 'text-[#0B1424] dark:text-[#F8F7F3]' : 'text-[#F8F7F3]'}>
                 {user.email}
               </strong>
             </p>
@@ -167,15 +173,18 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
         </div>
 
         {user.hasPasswordProvider && (
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-300 shrink-0 pt-0.5">
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300 shrink-0 pt-0.5">
             <ShieldCheck className="h-3.5 w-3.5" />
-            <span>{language === 'ur' ? 'فعال' : 'Active'}</span>
+            <span>{language === 'ur' ? 'فعال' : 'Linked'}</span>
           </span>
         )}
       </div>
 
       {errorMsg && (
-        <div className="rounded-2xl bg-red-500/15 border border-red-400/40 p-3 space-y-2 text-xs text-red-700 dark:text-red-200">
+        <div
+          role="alert"
+          className="rounded-xl bg-red-500/12 border border-red-400/35 p-3 space-y-2 text-xs text-red-700 dark:text-red-200"
+        >
           <div className="flex items-start gap-2">
             <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
@@ -185,7 +194,7 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
               type="button"
               disabled={reauthing}
               onClick={() => void handleReauthGoogle()}
-              className="min-h-[38px] px-3.5 rounded-xl bg-[#F4C65E] text-[#061329] font-bold text-xs inline-flex items-center gap-1.5"
+              className="min-h-[38px] px-3.5 rounded-lg bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] font-semibold text-xs inline-flex items-center gap-1.5"
             >
               {reauthing && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               <span>{t(language, 'reverifyGoogleBtn')}</span>
@@ -195,8 +204,11 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
       )}
 
       {successMsg && (
-        <div className="rounded-2xl bg-emerald-500/15 border border-emerald-400/40 p-3 flex items-start gap-2 text-xs text-emerald-700 dark:text-emerald-200">
-          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-500 dark:text-emerald-300" />
+        <div
+          role="status"
+          className="rounded-xl bg-emerald-500/12 border border-emerald-400/35 p-3 flex items-start gap-2 text-xs text-emerald-700 dark:text-emerald-200"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-300" />
           <span>{successMsg}</span>
         </div>
       )}
@@ -209,11 +221,12 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
             </label>
             <div className="relative">
               <span className="pointer-events-none absolute inset-y-0 start-0 ps-3.5 flex items-center">
-                <KeyRound className="h-4 w-4 text-[#D6A64B]" />
+                <KeyRound className="h-4 w-4 text-[#9BA8BA]" />
               </span>
               <input
                 id={`app-pass-${variant}`}
                 type={showPass ? 'text' : 'password'}
+                enterKeyHint="next"
                 autoComplete="new-password"
                 minLength={6}
                 required
@@ -226,7 +239,7 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
                 type="button"
                 onClick={() => setShowPass((v) => !v)}
                 aria-label={showPass ? 'Hide password' : 'Show password'}
-                className="absolute inset-y-0 end-0 px-3 flex items-center justify-center text-[#8C96A5] hover:text-[#F4C65E]"
+                className="absolute inset-y-0 end-0 px-3 flex items-center justify-center text-[#9BA8BA] hover:text-[#D6A64B] transition-colors"
               >
                 {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -239,11 +252,12 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
             </label>
             <div className="relative">
               <span className="pointer-events-none absolute inset-y-0 start-0 ps-3.5 flex items-center">
-                <ShieldCheck className="h-4 w-4 text-[#D6A64B]" />
+                <ShieldCheck className="h-4 w-4 text-[#9BA8BA]" />
               </span>
               <input
                 id={`app-pass-confirm-${variant}`}
                 type={showPass ? 'text' : 'password'}
+                enterKeyHint="done"
                 autoComplete="new-password"
                 minLength={6}
                 required
@@ -261,8 +275,8 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
             <span
               className={`inline-flex items-center gap-1 font-medium ${
                 meetsLength
-                  ? 'text-emerald-600 dark:text-emerald-300'
-                  : 'text-[#8C96A5]'
+                  ? 'text-emerald-700 dark:text-emerald-300'
+                  : 'text-[#9BA8BA]'
               }`}
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
@@ -271,8 +285,8 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
             <span
               className={`inline-flex items-center gap-1 font-medium ${
                 matchesConfirm
-                  ? 'text-emerald-600 dark:text-emerald-300'
-                  : 'text-[#8C96A5]'
+                  ? 'text-emerald-700 dark:text-emerald-300'
+                  : 'text-[#9BA8BA]'
               }`}
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
@@ -281,11 +295,11 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
           <button
             type="submit"
             disabled={saving || reauthing}
-            className="min-h-[46px] px-5 rounded-2xl bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] hover:from-[#FFF1C2] hover:to-[#E2AE46] text-[#061329] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-md active:scale-[0.985] transition-transform disabled:opacity-60"
+            className="tm-btn-primary min-h-[44px] px-4 text-xs sm:text-sm"
           >
             {saving ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -306,10 +320,10 @@ export const AppPasswordSetupCard: React.FC<AppPasswordSetupCardProps> = ({
               type="button"
               disabled={saving || reauthing}
               onClick={() => void handleSendReset()}
-              className={`min-h-[46px] px-4 rounded-2xl border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors active:scale-[0.985] ${
+              className={`min-h-[44px] px-4 rounded-xl border text-xs font-medium inline-flex items-center gap-1.5 transition-colors active:scale-[0.985] ${
                 isAdaptive
-                  ? 'border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-[#C7CBD4] hover:border-[#D6A64B]'
-                  : 'border-white/15 text-[#C7CBD4] hover:text-white hover:border-[#F4C65E]'
+                  ? 'border-[#0B1424]/14 dark:border-white/14 text-[#0B1424] dark:text-[#9BA8BA] hover:border-[#D6A64B]/50'
+                  : 'border-white/12 bg-[#17263B] text-[#9BA8BA] hover:text-[#F8F7F3] hover:border-[#D6A64B]/45'
               }`}
             >
               <Mail className="h-3.5 w-3.5 text-[#D6A64B]" />

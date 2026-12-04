@@ -148,7 +148,7 @@ export const PdfPreviewScreen: React.FC<PdfPreviewScreenProps> = ({
       }`}
     >
       {/* Top Luxury Navigation & Action Bar */}
-      <header className="no-print sticky top-0 z-30 pt-safe bg-[#061329]/95 backdrop-blur-md border-b border-[#D6A64B]/30 shadow-[0_6px_24px_rgba(0,0,0,0.45)]">
+      <header className="no-print sticky top-0 z-30 pt-safe bg-[#0B1424] border-b border-white/10">
         <div className="max-w-4xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2.5">
           {/* Circular Gold Back Button */}
           <button
@@ -310,7 +310,7 @@ export const PdfPreviewScreen: React.FC<PdfPreviewScreenProps> = ({
       </main>
 
       {/* Bottom Sticky Luxury Action Bar */}
-      <footer className="no-print sticky bottom-0 z-30 pb-safe bg-[#061329]/95 backdrop-blur-md border-t border-[#D6A64B]/35 shadow-[0_-8px_28px_rgba(0,0,0,0.5)]">
+      <footer className="no-print sticky bottom-0 z-30 pb-safe bg-[#0B1424] border-t border-white/10">
         <div className="max-w-4xl mx-auto px-3.5 py-3 grid grid-cols-3 gap-2.5">
           <button
             type="button"

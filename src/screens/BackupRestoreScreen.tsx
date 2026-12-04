@@ -14,7 +14,9 @@ interface BackupRestoreScreenProps {
   language: Language;
   onExportJsonBackup: () => Promise<string>;
   onExportSqliteFile: () => Promise<string>;
-  onValidateBackupFile: (rawText: string) => { valid: true; payload: BackupPayload } | { valid: false; error: string };
+  onValidateBackupFile: (
+    rawText: string
+  ) => { valid: true; payload: BackupPayload } | { valid: false; error: string };
   onRestoreBackup: (payload: BackupPayload) => Promise<void>;
 }
 
@@ -102,37 +104,43 @@ export const BackupRestoreScreen: React.FC<BackupRestoreScreenProps> = ({
   return (
     <div className="max-w-xl mx-auto space-y-5">
       {/* Warning Banner */}
-      <div className="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-4 flex items-start gap-3">
-        <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+      <div className="rounded-xl bg-amber-500/10 border border-amber-500/25 p-4 flex items-start gap-3">
+        <AlertTriangle className="h-4.5 w-4.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
         <p className="text-xs sm:text-sm leading-relaxed text-[#0B1424] dark:text-[#F8F7F3]">
           {t(language, 'backupWarning')}
         </p>
       </div>
 
       {statusMsg && (
-        <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-4 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-300">
-          <CheckCircle2 className="h-5 w-5 shrink-0" />
+        <div
+          role="status"
+          className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3.5 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-300"
+        >
+          <CheckCircle2 className="h-4.5 w-4.5 shrink-0" />
           <span>{statusMsg}</span>
         </div>
       )}
 
       {errorMsg && (
-        <div className="rounded-2xl bg-red-500/10 border border-red-500/30 p-4 text-xs sm:text-sm font-medium text-red-700 dark:text-red-300">
+        <div
+          role="alert"
+          className="rounded-xl bg-red-500/10 border border-red-500/30 p-3.5 text-xs sm:text-sm font-medium text-red-700 dark:text-red-300"
+        >
           {errorMsg}
         </div>
       )}
 
       {/* Export Section */}
-      <section className="rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-5 space-y-3 shadow-sm">
-        <div className="flex items-center gap-2 text-sm font-bold text-[#0B1424] dark:text-white">
-          <DatabaseBackup className="h-5 w-5 text-[#D6A64B]" />
+      <section className="tm-card p-5 space-y-3">
+        <div className="flex items-center gap-2 text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]">
+          <DatabaseBackup className="h-4.5 w-4.5 text-[#D6A64B]" />
           <span>{t(language, 'backupData')}</span>
         </div>
 
         <button
           type="button"
           onClick={() => void handleExportJson()}
-          className="w-full min-h-[48px] flex items-center justify-center gap-2 rounded-2xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] font-bold text-sm transition-colors"
+          className="tm-btn-primary w-full min-h-[48px] text-sm"
         >
           <Download className="h-4 w-4" />
           <span>{t(language, 'exportBackupBtn')}</span>
@@ -141,7 +149,7 @@ export const BackupRestoreScreen: React.FC<BackupRestoreScreenProps> = ({
         <button
           type="button"
           onClick={() => void handleExportSqlite()}
-          className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-2xl border border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-[#F8F7F3] font-semibold text-xs hover:border-[#D6A64B] transition-colors"
+          className="tm-btn-secondary w-full min-h-[44px] text-xs"
         >
           <Download className="h-4 w-4 text-[#D6A64B]" />
           <span>Export Raw SQLite (.sqlite)</span>
@@ -149,9 +157,9 @@ export const BackupRestoreScreen: React.FC<BackupRestoreScreenProps> = ({
       </section>
 
       {/* Restore Section */}
-      <section className="rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-5 space-y-3 shadow-sm">
-        <div className="flex items-center gap-2 text-sm font-bold text-[#0B1424] dark:text-white">
-          <Upload className="h-5 w-5 text-[#D6A64B]" />
+      <section className="tm-card p-5 space-y-3">
+        <div className="flex items-center gap-2 text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]">
+          <Upload className="h-4.5 w-4.5 text-[#D6A64B]" />
           <span>{t(language, 'restoreData')}</span>
         </div>
 
@@ -166,7 +174,7 @@ export const BackupRestoreScreen: React.FC<BackupRestoreScreenProps> = ({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="w-full min-h-[48px] flex items-center justify-center gap-2 rounded-2xl bg-[#0B1424] text-white font-bold text-sm hover:opacity-90 transition-opacity"
+          className="w-full min-h-[48px] flex items-center justify-center gap-2 rounded-xl bg-[#0B1424] dark:bg-[#17263B] border border-transparent dark:border-white/12 text-[#F8F7F3] font-semibold text-sm hover:opacity-90 active:scale-[0.985] transition"
         >
           <Upload className="h-4 w-4 text-[#D6A64B]" />
           <span>{t(language, 'restoreBackupBtn')}</span>

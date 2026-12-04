@@ -405,7 +405,7 @@ export const SmsComposerSection: React.FC<SmsComposerSectionProps> = ({
 
       {/* Use Template Modal */}
       {templateModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div className="fixed inset-0 z-50 bg-[#060C17]/75 flex items-end sm:items-center justify-center p-0 sm:p-4">
           <div className="w-full max-w-lg rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/10 dark:border-white/15 p-5 shadow-2xl max-h-[85vh] flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-[#0B1424]/10 dark:border-white/10">
               <h3 className="font-display text-lg font-bold text-[#0B1424] dark:text-[#F8F7F3]">
@@ -461,7 +461,7 @@ export const SmsComposerSection: React.FC<SmsComposerSectionProps> = ({
 
       {/* Save As Template Modal */}
       {saveTplModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#060C17]/75 flex items-center justify-center p-4">
           <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/10 dark:border-white/15 p-5 shadow-2xl space-y-4">
             <h3 className="font-display text-lg font-bold text-[#0B1424] dark:text-[#F8F7F3]">
               {t(language, 'saveAsTemplate')}

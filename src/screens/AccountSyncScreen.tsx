@@ -81,16 +81,12 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
   const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [confirmDeleteCloud, setConfirmDeleteCloud] = useState(false);
   const [actionBusy, setActionBusy] = useState(false);
-  const [statusFeedback, setStatusFeedback] = useState<string | null>(null);
 
   const handleSyncNowClick = async () => {
-    setStatusFeedback(null);
+    if (actionBusy || syncPhase === 'syncing') return;
     setActionBusy(true);
     try {
       await onSyncNow();
-      setStatusFeedback(
-        language === 'ur' ? 'کلاؤڈ سنک مکمل ہوگیا۔' : 'Cloud sync check completed.'
-      );
     } finally {
       setActionBusy(false);
     }
@@ -99,7 +95,7 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
   return (
     <div className="max-w-2xl mx-auto space-y-5">
       {/* Account Identity Card */}
-      <section className="rounded-3xl bg-[#0B1424] text-[#F8F7F3] border border-[#D6A64B]/35 p-5 space-y-4 shadow-md">
+      <section className="rounded-2xl bg-[#0B1424] text-[#F8F7F3] border border-white/10 p-5 space-y-4">
         {authUser ? (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
@@ -108,20 +104,20 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
                   src={authUser.photoUrl}
                   alt={authUser.displayName}
                   referrerPolicy="no-referrer"
-                  className="h-14 w-14 rounded-full object-cover border-2 border-[#D6A64B] shrink-0"
+                  className="h-13 w-13 rounded-full object-cover border border-[#D6A64B]/50 shrink-0"
                 />
               ) : (
-                <div className="h-14 w-14 rounded-full bg-[#D6A64B] text-[#0B1424] font-display text-xl font-bold flex items-center justify-center shrink-0">
+                <div className="h-13 w-13 rounded-full bg-[#17263B] border border-[#D6A64B]/35 text-[#D6A64B] font-display text-lg font-semibold flex items-center justify-center shrink-0">
                   {authUser.displayName.charAt(0).toUpperCase()}
                 </div>
               )}
               <div className="min-w-0">
-                <h2 className="font-display text-lg font-bold text-white truncate">
+                <h2 className="font-display text-lg font-semibold text-[#F8F7F3] truncate tracking-tight">
                   {authUser.displayName}
                 </h2>
-                <p className="text-xs text-[#C7CBD4] truncate">{authUser.email}</p>
-                <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300">
+                <p className="text-xs text-[#9BA8BA] truncate">{authUser.email}</p>
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-300">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     <span>{t(language, 'accountStatusConnected')}</span>
                   </span>
@@ -129,28 +125,35 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
               </div>
             </div>
 
-            <SyncStatusBadge language={language} phase={syncPhase} pendingCount={pendingCount} conflictCount={conflicts.length} />
+            <SyncStatusBadge
+              language={language}
+              phase={syncPhase}
+              pendingCount={pendingCount}
+              conflictCount={conflicts.length}
+              surface="dark"
+            />
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-2xl bg-[#101C30] border border-white/15 flex items-center justify-center shrink-0">
-                  <CloudOff className="h-6 w-6 text-[#D6A64B]" />
-                </div>
-                <div>
-                  <h2 className="font-display text-lg font-bold text-white">
-                    {t(language, 'notSignedIn')}
-                  </h2>
-                  <p className="text-xs text-[#C7CBD4] leading-relaxed">
-                    {t(language, 'notSignedInDesc')}
-                  </p>
-                </div>
+            <div className="flex items-start gap-3">
+              <div className="h-11 w-11 rounded-xl bg-[#17263B] border border-white/10 flex items-center justify-center shrink-0">
+                <CloudOff className="h-5 w-5 text-[#D6A64B]" />
+              </div>
+              <div>
+                <h2 className="font-display text-lg font-semibold text-[#F8F7F3] tracking-tight">
+                  {t(language, 'notSignedIn')}
+                </h2>
+                <p className="text-xs text-[#9BA8BA] leading-relaxed mt-0.5">
+                  {t(language, 'notSignedInDesc')}
+                </p>
               </div>
             </div>
 
             {authError && (
-              <div className="rounded-xl bg-red-500/15 border border-red-400/40 p-3 text-xs text-red-200">
+              <div
+                role="alert"
+                className="rounded-xl bg-red-500/12 border border-red-400/35 p-3 text-xs text-red-200"
+              >
                 {authError}
               </div>
             )}
@@ -160,7 +163,7 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
                 type="button"
                 disabled={authLoading}
                 onClick={() => void onSignInGoogle()}
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-gradient-to-b from-[#FFE699] via-[#F4C65E] to-[#C8932E] text-[#061329] font-bold text-sm flex items-center justify-center gap-2 shadow-md disabled:opacity-60"
+                className="tm-btn-primary w-full min-h-[48px] text-sm"
               >
                 {authLoading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -176,9 +179,9 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
                 type="button"
                 disabled={authLoading}
                 onClick={onOpenEmailLogin}
-                className="w-full min-h-[48px] px-4 rounded-2xl bg-[#101C30] hover:bg-[#162746] border border-[#D6A64B]/60 text-[#F8F7F3] font-bold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+                className="w-full min-h-[48px] px-4 rounded-xl bg-[#17263B] hover:bg-[#1E314C] border border-white/12 hover:border-[#D6A64B]/45 text-[#F8F7F3] font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.985] disabled:opacity-60"
               >
-                <Mail className="h-4 w-4 text-[#F4C65E]" />
+                <Mail className="h-4 w-4 text-[#D6A64B]" />
                 <span>{t(language, 'emailLogin')}</span>
               </button>
             </div>
@@ -195,30 +198,26 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
         />
       )}
 
-      {statusFeedback && (
-        <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-3.5 text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-300">
-          {statusFeedback}
-        </div>
-      )}
-
       {accountState.lastError && authUser && (
-        <div className="rounded-2xl bg-red-500/10 border border-red-500/30 p-3.5 flex items-start gap-2.5 text-xs text-red-700 dark:text-red-300">
+        <div
+          role="alert"
+          className="rounded-xl bg-red-500/10 border border-red-500/30 p-3.5 flex items-start gap-2.5 text-xs text-red-700 dark:text-red-300"
+        >
           <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
-          <span>{accountState.lastError}</span>
+          <span className="leading-relaxed">{accountState.lastError}</span>
         </div>
       )}
 
       {/* Sync Controls & Metrics */}
-      <section className="rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 divide-y divide-[#0B1424]/8 dark:divide-white/10 overflow-hidden shadow-sm">
+      <section className="tm-card divide-y divide-[#0B1424]/8 dark:divide-white/8 overflow-hidden">
         {authUser && (
           <>
-            {/* Cloud Sync Switch */}
             <div className="px-5 py-4 flex items-center justify-between gap-4">
               <div>
-                <div className="text-sm font-bold text-[#0B1424] dark:text-white">
+                <div className="text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]">
                   {t(language, 'cloudSyncToggle')}
                 </div>
-                <div className="text-xs text-[#8C96A5]">
+                <div className="text-xs text-[#647082] dark:text-[#9BA8BA] mt-0.5">
                   {accountState.cloudSyncEnabled
                     ? language === 'ur'
                       ? 'تبدیلیاں آن لائن ہونے پر خودکار سنک ہوں گی'
@@ -234,7 +233,9 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
                 aria-checked={accountState.cloudSyncEnabled}
                 onClick={() => void onToggleCloudSync(!accountState.cloudSyncEnabled)}
                 className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${
-                  accountState.cloudSyncEnabled ? 'bg-[#D6A64B]' : 'bg-black/20 dark:bg-white/20'
+                  accountState.cloudSyncEnabled
+                    ? 'bg-[#D6A64B]'
+                    : 'bg-[#0B1424]/18 dark:bg-white/18'
                 }`}
               >
                 <span
@@ -251,35 +252,35 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
               </button>
             </div>
 
-            {/* Metrics rows */}
             <div className="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div>
-                <div className="text-[#8C96A5]">{t(language, 'lastSyncLabel')}</div>
-                <div className="font-semibold text-[#0B1424] dark:text-[#F8F7F3] mt-0.5">
+                <div className="text-[#647082] dark:text-[#9BA8BA]">{t(language, 'lastSyncLabel')}</div>
+                <div className="font-medium text-[#0B1424] dark:text-[#F8F7F3] mt-0.5 tabular-nums">
                   {formatTimestamp(accountState.lastSyncAt, t(language, 'neverSynced'))}
                 </div>
               </div>
               <div>
-                <div className="text-[#8C96A5]">{t(language, 'lastBackupLabel')}</div>
-                <div className="font-semibold text-[#0B1424] dark:text-[#F8F7F3] mt-0.5">
+                <div className="text-[#647082] dark:text-[#9BA8BA]">{t(language, 'lastBackupLabel')}</div>
+                <div className="font-medium text-[#0B1424] dark:text-[#F8F7F3] mt-0.5 tabular-nums">
                   {formatTimestamp(accountState.lastBackupAt, t(language, 'neverSynced'))}
                 </div>
               </div>
               <div>
-                <div className="text-[#8C96A5]">{t(language, 'pendingChangesLabel')}</div>
-                <div className="font-bold text-[#0B1424] dark:text-[#F4C65E] mt-0.5 tabular-nums">
+                <div className="text-[#647082] dark:text-[#9BA8BA]">
+                  {t(language, 'pendingChangesLabel')}
+                </div>
+                <div className="font-semibold text-[#0B1424] dark:text-[#D6A64B] mt-0.5 tabular-nums">
                   {pendingCount}
                 </div>
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <button
                 type="button"
                 disabled={actionBusy || syncPhase === 'syncing'}
                 onClick={() => void handleSyncNowClick()}
-                className="min-h-[46px] px-4 rounded-2xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+                className="tm-btn-primary min-h-[44px] px-4 text-xs sm:text-sm"
               >
                 <RefreshCw
                   className={`h-4 w-4 ${actionBusy || syncPhase === 'syncing' ? 'animate-spin' : ''}`}
@@ -294,7 +295,7 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
               <button
                 type="button"
                 onClick={() => void onOpenCloudConnect()}
-                className="min-h-[46px] px-4 rounded-2xl border border-[#0B1424]/15 dark:border-white/15 hover:border-[#D6A64B] text-[#0B1424] dark:text-[#F8F7F3] font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                className="tm-btn-secondary min-h-[44px] px-4 text-xs sm:text-sm"
               >
                 <CloudDownload className="h-4 w-4 text-[#D6A64B]" />
                 <span>{t(language, 'restoreFromCloudBtn')}</span>
@@ -305,11 +306,11 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
 
         {/* Device Info Row */}
         <div className="px-5 py-3.5 flex items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2.5 text-[#4B5565] dark:text-[#CBD2DC]">
-            <Smartphone className="h-4 w-4 text-[#D6A64B]" />
+          <div className="flex items-center gap-2.5 text-[#515C6E] dark:text-[#9BA8BA]">
+            <Smartphone className="h-4 w-4 text-[#D6A64B] shrink-0" />
             <span>{t(language, 'deviceInfoLabel')}</span>
           </div>
-          <span className="font-mono text-[11px] text-[#8C96A5]">
+          <span className="font-mono text-[11px] text-[#647082] dark:text-[#9BA8BA] truncate">
             {accountState.deviceLabel} ({accountState.deviceId})
           </span>
         </div>
@@ -317,9 +318,9 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
 
       {/* Conflict Resolution Panel */}
       {conflicts.length > 0 && authUser && (
-        <section className="rounded-3xl bg-white dark:bg-[#101C30] border-2 border-orange-500/50 p-5 space-y-4 shadow-sm">
-          <div className="flex items-center gap-2 text-sm font-bold text-orange-600 dark:text-orange-300">
-            <AlertTriangle className="h-5 w-5 shrink-0" />
+        <section className="tm-card border-orange-500/45 p-5 space-y-4">
+          <div className="flex items-center gap-2 text-sm font-semibold text-orange-700 dark:text-orange-300">
+            <AlertTriangle className="h-4.5 w-4.5 shrink-0" />
             <span>
               {t(language, 'conflictResolutionTitle')} ({conflicts.length})
             </span>
@@ -327,40 +328,33 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
 
           <div className="space-y-3">
             {conflicts.map((conflict) => (
-              <div
-                key={conflict.id}
-                className="rounded-2xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/10 dark:border-white/10 p-4 space-y-3"
-              >
-                <div className="font-bold text-sm text-[#0B1424] dark:text-white">
+              <div key={conflict.id} className="tm-card-subtle p-4 space-y-3">
+                <div className="font-semibold text-sm text-[#0B1424] dark:text-[#F8F7F3]">
                   {conflict.title}
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#8C96A5]">
-                  <div>
-                    Local updated: {formatTimestamp(conflict.localUpdatedAt, '—')}
-                  </div>
-                  <div>
-                    Cloud updated: {formatTimestamp(conflict.cloudUpdatedAt, '—')}
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#647082] dark:text-[#9BA8BA] tabular-nums">
+                  <div>Local updated: {formatTimestamp(conflict.localUpdatedAt, '—')}</div>
+                  <div>Cloud updated: {formatTimestamp(conflict.cloudUpdatedAt, '—')}</div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <button
                     type="button"
                     onClick={() => void onResolveConflict(conflict, 'local')}
-                    className="min-h-[40px] rounded-xl bg-[#0B1424] text-white text-xs font-semibold hover:opacity-90"
+                    className="min-h-[40px] rounded-xl bg-[#0B1424] text-[#F8F7F3] text-xs font-semibold hover:opacity-90"
                   >
                     {t(language, 'keepLocalBtn')}
                   </button>
                   <button
                     type="button"
                     onClick={() => void onResolveConflict(conflict, 'cloud')}
-                    className="min-h-[40px] rounded-xl bg-[#D6A64B] text-[#0B1424] text-xs font-bold hover:bg-[#E7C170]"
+                    className="tm-btn-primary min-h-[40px] text-xs"
                   >
                     {t(language, 'keepCloudBtn')}
                   </button>
                   <button
                     type="button"
                     onClick={() => void onResolveConflict(conflict, 'keep_both')}
-                    className="min-h-[40px] rounded-xl border border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-white text-xs font-semibold hover:border-[#D6A64B]"
+                    className="tm-btn-secondary min-h-[40px] text-xs"
                   >
                     {t(language, 'keepBothBtn')}
                   </button>
@@ -372,24 +366,24 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
       )}
 
       {/* Privacy, Sign Out & Deletion Controls */}
-      <section className="rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-5 space-y-4 shadow-sm">
+      <section className="tm-card p-5 space-y-4">
         <div className="flex items-start gap-2.5">
           <ShieldCheck className="h-5 w-5 text-[#D6A64B] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <h3 className="text-sm font-bold text-[#0B1424] dark:text-white">
+            <h3 className="text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]">
               {t(language, 'privacyAccountTitle')}
             </h3>
-            <p className="text-xs text-[#4B5565] dark:text-[#CBD2DC] leading-relaxed">
+            <p className="text-xs text-[#515C6E] dark:text-[#9BA8BA] leading-relaxed">
               {t(language, 'privacyAccountDesc')}
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={onOpenLocalBackup}
-            className="min-h-[42px] px-4 rounded-xl border border-[#0B1424]/15 dark:border-white/15 text-xs font-semibold text-[#0B1424] dark:text-[#F8F7F3] hover:border-[#D6A64B]"
+            className="tm-btn-secondary min-h-[42px] px-4 text-xs"
           >
             {t(language, 'backupData')} (JSON / SQLite)
           </button>
@@ -399,7 +393,7 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmSignOut(true)}
-                className="min-h-[42px] px-4 rounded-xl border border-amber-500/40 text-xs font-semibold text-amber-700 dark:text-amber-300 inline-flex items-center gap-1.5 hover:bg-amber-500/10"
+                className="min-h-[42px] px-4 rounded-xl border border-amber-600/30 dark:border-amber-400/30 text-xs font-medium text-amber-800 dark:text-amber-300 inline-flex items-center gap-1.5 hover:bg-amber-500/10 transition-colors"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>{t(language, 'signOutBtn')}</span>
@@ -408,7 +402,7 @@ export const AccountSyncScreen: React.FC<AccountSyncScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmDeleteCloud(true)}
-                className="min-h-[42px] px-4 rounded-xl border border-red-500/35 text-xs font-semibold text-red-600 dark:text-red-300 inline-flex items-center gap-1.5 hover:bg-red-500/10"
+                className="min-h-[42px] px-4 rounded-xl border border-red-500/30 text-xs font-medium text-red-600 dark:text-red-300 inline-flex items-center gap-1.5 hover:bg-red-500/10 transition-colors"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>{t(language, 'deleteCloudDataBtn')}</span>

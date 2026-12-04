@@ -118,27 +118,27 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
     >
       {/* Desktop Sidebar Rail */}
       {!hideNav && (
-        <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col bg-[#061329] text-[#F8F7F3] border-e border-white/10">
-          <div className="px-5 py-5 flex items-center gap-3 border-b border-white/10">
-            <BrandMark size={44} className="shrink-0" />
+        <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col bg-[#0B1424] text-[#F8F7F3] border-e border-white/10">
+          <div className="px-5 h-16 flex items-center gap-3 border-b border-white/8">
+            <BrandMark size={34} className="shrink-0" />
             <div className="min-w-0">
               {shop.shopName ? (
-                <div className="font-display text-lg font-bold tracking-tight text-[#F4C65E] truncate">
+                <div className="font-display text-base font-semibold tracking-tight text-[#F8F7F3] truncate">
                   {shop.shopName}
                 </div>
               ) : (
-                <div className="font-display text-lg font-bold tracking-tight truncate">
+                <div className="font-display text-base font-semibold tracking-tight truncate">
                   <span className="text-[#F8F7F3]">Tailor</span>
-                  <span className="text-[#F4C65E]">Mate</span>
+                  <span className="text-[#D6A64B]">Mate</span>
                 </div>
               )}
-              <div className="text-xs text-[#C7CBD4] truncate">
+              <div className="text-[11px] text-[#9BA8BA] truncate">
                 {shop.ownerName || t(lang, 'tagline')}
               </div>
             </div>
           </div>
 
-          <nav className="flex-1 px-3 py-5 space-y-1.5" aria-label="Primary navigation">
+          <nav className="flex-1 px-3 py-4 space-y-1" aria-label="Primary navigation">
             {desktopNavItems.map((item) => {
               const active = item.matchScreens.includes(currentScreen);
               const Icon = item.icon;
@@ -147,22 +147,35 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
                   key={item.key}
                   type="button"
                   onClick={() => onNavigate(item.screen)}
-                  className={`w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors whitespace-nowrap ${
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-[#D6A64B] text-[#0B1424] font-semibold shadow-sm'
-                      : 'text-[#CBD2DC] hover:bg-white/5 hover:text-white'
+                      ? 'bg-[#17263B] text-[#F8F7F3] font-semibold border border-[#D6A64B]/30'
+                      : 'text-[#9BA8BA] hover:bg-white/[0.04] hover:text-[#F8F7F3] font-medium border border-transparent'
                   }`}
                 >
-                  <Icon className="h-5 w-5 shrink-0" />
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute start-0 top-2.5 bottom-2.5 w-[3px] rounded-full bg-[#D6A64B]"
+                    />
+                  )}
+                  <Icon
+                    className={`h-4.5 w-4.5 shrink-0 ${
+                      active ? 'text-[#D6A64B]' : 'text-[#9BA8BA]'
+                    }`}
+                  />
                   <span>{item.label}</span>
                 </button>
               );
             })}
           </nav>
 
-          <div className="p-4 border-t border-white/10 text-xs text-[#8C96A5]">
-            <p className="font-medium text-[#D6A64B]">TailorMate</p>
-            <p className="mt-0.5">{t(lang, 'offlineBadge')}</p>
+          <div className="px-5 py-4 border-t border-white/8 text-[11px] text-[#9BA8BA]">
+            <p className="font-semibold text-[#F8F7F3]">
+              Tailor<span className="text-[#D6A64B]">Mate</span>
+            </p>
+            <p className="mt-0.5 text-[#9BA8BA]">{t(lang, 'offlineBadge')}</p>
           </div>
         </aside>
       )}
@@ -171,34 +184,34 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top App Bar */}
         <header className="sticky top-0 z-30 bg-[#0B1424] text-[#F8F7F3] border-b border-white/10 pt-safe">
-          <div className="max-w-6xl mx-auto h-14 px-4 flex items-center justify-between gap-3">
+          <div className="max-w-6xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               {showBack && onBack ? (
                 <button
                   type="button"
                   onClick={onBack}
-                  className="min-h-[44px] min-w-[44px] -ms-2 flex items-center justify-center rounded-xl text-[#F8F7F3] hover:bg-white/10 transition-colors shrink-0"
+                  className="min-h-[40px] min-w-[40px] -ms-1.5 flex items-center justify-center rounded-lg text-[#F8F7F3] hover:bg-white/8 transition-colors shrink-0"
                   aria-label={t(lang, 'back')}
                 >
                   <BackIcon className="h-5 w-5" />
                 </button>
               ) : (
                 <div className="lg:hidden shrink-0">
-                  <BrandMark size={30} />
+                  <BrandMark size={28} />
                 </div>
               )}
 
               <div className="min-w-0">
-                <h1 className="font-display text-base sm:text-lg font-bold text-[#D6A64B] truncate leading-tight">
+                <h1 className="font-display text-base sm:text-lg font-semibold text-[#F8F7F3] truncate leading-tight tracking-tight">
                   {title}
                 </h1>
                 {subtitle && (
-                  <p className="text-[11px] text-[#CBD2DC] truncate leading-tight">{subtitle}</p>
+                  <p className="text-[11px] text-[#9BA8BA] truncate leading-tight">{subtitle}</p>
                 )}
               </div>
             </div>
 
-            {(syncBadge || rightAction) ? (
+            {syncBadge || rightAction ? (
               <div className="shrink-0 flex items-center gap-2">
                 {syncBadge}
                 {rightAction}
@@ -208,8 +221,14 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
         </header>
 
         {/* Scrollable Content */}
-        <main className={`flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:px-6 ${!hideNav ? 'pb-24 lg:pb-8' : 'pb-8'}`}>
-          {children}
+        <main
+          className={`flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:px-6 sm:py-6 ${
+            !hideNav ? 'pb-24 lg:pb-10' : 'pb-10'
+          }`}
+        >
+          <div key={currentScreen} className="tm-screen-enter">
+            {children}
+          </div>
         </main>
       </div>
 
@@ -217,9 +236,9 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
       {!hideNav && (
         <nav
           aria-label="Mobile bottom navigation"
-          className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B1424] border-t border-white/12 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.25)]"
+          className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B1424] border-t border-white/10 pb-safe"
         >
-          <div className="grid grid-cols-5 items-center h-16 max-w-lg mx-auto px-1">
+          <div className="grid grid-cols-5 items-center h-[60px] max-w-lg mx-auto px-1">
             {mobileNavItems.map((item) => {
               const active = item.matchScreens.includes(currentScreen);
               const Icon = item.icon;
@@ -228,11 +247,18 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
                   key={item.key}
                   type="button"
                   onClick={() => onNavigate(item.screen)}
-                  className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-colors ${
-                    active ? 'text-[#D6A64B]' : 'text-[#8C96A5] hover:text-[#F8F7F3]'
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative h-full flex flex-col items-center justify-center gap-1 transition-colors ${
+                    active ? 'text-[#D6A64B]' : 'text-[#9BA8BA] hover:text-[#F8F7F3]'
                   }`}
                 >
-                  <Icon className="h-5 w-5" />
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0 inset-x-4 h-[2px] rounded-b-full bg-[#D6A64B]"
+                    />
+                  )}
+                  <Icon className={`h-[19px] w-[19px] ${active ? 'stroke-[2.2]' : 'stroke-[1.75]'}`} />
                   <span className="text-[10px] font-medium tracking-tight truncate max-w-full px-1">
                     {item.label}
                   </span>

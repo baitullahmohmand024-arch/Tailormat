@@ -18,32 +18,31 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
       dir="ltr"
       role="group"
       aria-label="Language selector"
-      className={`inline-flex items-center rounded-full bg-[#061329]/94 border border-[#D6A64B]/80 shadow-md ${
-        compact ? 'px-2.5 py-1' : 'px-3 py-1'
+      className={`inline-flex items-center gap-0.5 rounded-lg bg-[#101C30] border border-white/12 ${
+        compact ? 'p-0.5' : 'p-1'
       }`}
     >
-      <Globe className="h-4 w-4 text-[#F4C65E] shrink-0 me-1.5" />
+      <Globe className="h-3.5 w-3.5 text-[#9BA8BA] shrink-0 mx-1.5" />
       <button
         type="button"
         onClick={() => onChangeLanguage('en')}
         aria-pressed={language === 'en'}
-        className={`min-h-[34px] px-2 rounded-full text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+        className={`min-h-[30px] px-2.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
           language === 'en'
-            ? 'text-[#F8F7F3] underline decoration-[#F4C65E] decoration-2 underline-offset-4'
-            : 'text-[#C7CBD4] hover:text-[#F8F7F3]'
+            ? 'bg-[#17263B] text-[#F8F7F3] border border-[#D6A64B]/40'
+            : 'text-[#9BA8BA] hover:text-[#F8F7F3] border border-transparent'
         }`}
       >
         English
       </button>
-      <span aria-hidden="true" className="mx-1 h-3.5 w-px bg-[#D6A64B]/50" />
       <button
         type="button"
         onClick={() => onChangeLanguage('ur')}
         aria-pressed={language === 'ur'}
-        className={`min-h-[34px] px-2 rounded-full text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+        className={`min-h-[30px] px-2.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap font-urdu ${
           language === 'ur'
-            ? 'text-[#F4C65E] underline decoration-[#F4C65E] decoration-2 underline-offset-4'
-            : 'text-[#D6A64B]/85 hover:text-[#F4C65E]'
+            ? 'bg-[#17263B] text-[#D6A64B] border border-[#D6A64B]/40'
+            : 'text-[#9BA8BA] hover:text-[#F8F7F3] border border-transparent'
         }`}
       >
         اردو

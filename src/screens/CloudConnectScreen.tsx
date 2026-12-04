@@ -10,7 +10,6 @@ import {
   GitMerge,
   Loader2,
   Smartphone,
-  Sparkles,
 } from 'lucide-react';
 import { BrandMark } from '../components/BrandMark';
 import { AppPasswordSetupCard } from '../components/auth/AppPasswordSetupCard';
@@ -60,6 +59,7 @@ export const CloudConnectScreen: React.FC<CloudConnectScreenProps> = ({
   const hasCloudData = Boolean(summary?.cloudExists);
 
   const runAction = async (kind: 'backup' | 'restore' | 'merge', fn: () => Promise<void>) => {
+    if (busyAction) return;
     setActionError(null);
     setBusyAction(kind);
     try {
@@ -78,58 +78,54 @@ export const CloudConnectScreen: React.FC<CloudConnectScreenProps> = ({
   return (
     <div
       dir={rtl ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#061329] text-[#F8F7F3] px-4 py-6 sm:py-10 pt-safe pb-safe"
-      style={{
-        backgroundImage:
-          'radial-gradient(ellipse at top center, rgba(244, 198, 94, 0.14) 0%, rgba(6, 19, 41, 0) 55%)',
-      }}
+      className="min-h-screen bg-[#0B1424] text-[#F8F7F3] px-4 py-8 sm:py-12 pt-safe pb-safe"
     >
-      <div className="max-w-lg mx-auto space-y-5">
-        {/* Luxury Atelier Header */}
-        <header className="text-center space-y-2.5 pt-1">
+      <div className="tm-screen-enter max-w-lg mx-auto space-y-5">
+        {/* Header */}
+        <header className="text-center space-y-2.5">
           <div className="flex justify-center">
-            <BrandMark size={54} />
+            <BrandMark size={48} />
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#F4C65E] leading-tight">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#F8F7F3] tracking-tight leading-tight">
             {mode === 'account_setup'
               ? t(language, 'accountSetupTitle')
               : t(language, 'syncChoiceTitle')}
           </h1>
-          <p className="text-xs sm:text-sm text-[#C7CBD4] max-w-md mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#9BA8BA] max-w-md mx-auto leading-relaxed">
             {mode === 'account_setup'
               ? t(language, 'accountSetupSubtitle')
               : t(language, 'syncChoiceSubtitle')}
           </p>
         </header>
 
-        {/* Connected Google Identity Card */}
-        <section className="rounded-[22px] bg-[#0B1934] border border-[#F4C65E]/40 p-4 flex items-center justify-between gap-3 shadow-lg">
+        {/* Connected Account Identity Card */}
+        <section className="tm-card-dark p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             {user.photoUrl ? (
               <img
                 src={user.photoUrl}
                 alt={user.displayName}
                 referrerPolicy="no-referrer"
-                className="h-12 w-12 rounded-full object-cover border-2 border-[#F4C65E] shrink-0"
+                className="h-11 w-11 rounded-full object-cover border border-[#D6A64B]/50 shrink-0"
               />
             ) : (
-              <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#FFE8A3] to-[#D49D35] text-[#061329] font-bold flex items-center justify-center text-lg shrink-0">
+              <div className="h-11 w-11 rounded-full bg-[#17263B] border border-[#D6A64B]/40 text-[#D6A64B] font-semibold flex items-center justify-center text-base shrink-0">
                 {user.displayName.charAt(0).toUpperCase()}
               </div>
             )}
             <div className="min-w-0">
-              <div className="font-bold text-sm text-[#F8F7F3] truncate">{user.displayName}</div>
-              <div className="text-xs text-[#C7CBD4] truncate">{user.email}</div>
+              <div className="font-semibold text-sm text-[#F8F7F3] truncate">{user.displayName}</div>
+              <div className="text-xs text-[#9BA8BA] truncate">{user.email}</div>
             </div>
           </div>
 
-          <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-semibold inline-flex items-center gap-1 shrink-0">
+          <span className="text-emerald-300 text-[11px] font-medium inline-flex items-center gap-1 shrink-0">
             <CheckCircle2 className="h-3.5 w-3.5" />
             <span>{t(language, 'accountStatusConnected')}</span>
           </span>
         </section>
 
-        {/* Mode 1: Clean App Password Setup After Google Sign-In */}
+        {/* Mode 1: Optional App Password Setup After Google Sign-In */}
         {mode === 'account_setup' && (
           <>
             <AppPasswordSetupCard
@@ -143,31 +139,16 @@ export const CloudConnectScreen: React.FC<CloudConnectScreenProps> = ({
             <button
               type="button"
               onClick={onContinueToStudio}
-              className={`w-full min-h-[54px] px-4 rounded-2xl flex items-center justify-between gap-3 font-bold text-sm sm:text-[15px] active:scale-[0.985] transition-transform ${
+              className={`w-full min-h-[50px] px-5 rounded-xl flex items-center justify-center gap-2 font-semibold text-sm active:scale-[0.985] transition ${
                 passwordSaved
-                  ? 'bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] text-[#061329] shadow-[0_12px_28px_rgba(244,198,94,0.28)] border border-[#FFF4CC]/80'
-                  : 'bg-[#0E203F] hover:bg-[#142A50] text-[#F8F7F3] border border-[#F4C65E]/55'
+                  ? 'bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424]'
+                  : 'bg-[#17263B] hover:bg-[#1E314C] text-[#F8F7F3] border border-white/12 hover:border-[#D6A64B]/45'
               }`}
             >
-              <span
-                className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 ${
-                  passwordSaved
-                    ? 'bg-[#061329] text-[#F4C65E]'
-                    : 'bg-[#F4C65E]/15 text-[#F4C65E]'
-                }`}
-              >
-                <Sparkles className="h-4.5 w-4.5" />
-              </span>
-              <span className="flex-1 text-center">
+              <span>
                 {passwordSaved ? t(language, 'continueToStudioBtn') : t(language, 'skipForNowBtn')}
               </span>
-              <span
-                className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 ${
-                  passwordSaved ? 'bg-[#061329]/12' : 'bg-white/10'
-                }`}
-              >
-                <ForwardArrow className="h-4 w-4 stroke-[2.5]" />
-              </span>
+              <ForwardArrow className="h-4 w-4" />
             </button>
           </>
         )}
@@ -176,9 +157,9 @@ export const CloudConnectScreen: React.FC<CloudConnectScreenProps> = ({
         {mode === 'sync_choice' && (
           <>
             {inspecting ? (
-              <section className="rounded-3xl bg-[#0B1934] border border-white/10 p-8 text-center space-y-3">
-                <Loader2 className="h-8 w-8 text-[#F4C65E] animate-spin mx-auto" />
-                <p className="text-sm text-[#C7CBD4]">
+              <section className="tm-card-dark p-8 text-center space-y-3">
+                <Loader2 className="h-7 w-7 text-[#D6A64B] animate-spin mx-auto" />
+                <p className="text-sm text-[#9BA8BA]">
                   {language === 'ur'
                     ? 'آپ کا اسٹوڈیو ڈیٹا چیک کیا جا رہا ہے...'
                     : 'Checking your studio records...'}
@@ -186,36 +167,36 @@ export const CloudConnectScreen: React.FC<CloudConnectScreenProps> = ({
               </section>
             ) : (
               <section className="grid grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-[#0B1934] border border-white/12 p-3.5 space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F4C65E]">
-                    <Smartphone className="h-3.5 w-3.5 shrink-0" />
-                    <span>{language === 'ur' ? 'یہ فون' : 'This Phone'}</span>
+                <div className="tm-card-dark p-4 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[#9BA8BA]">
+                    <Smartphone className="h-3.5 w-3.5 text-[#D6A64B] shrink-0" />
+                    <span>{language === 'ur' ? 'یہ فون' : 'This Device'}</span>
                   </div>
-                  <div className="text-sm font-bold text-white tabular-nums">
+                  <div className="text-base font-semibold text-[#F8F7F3] tabular-nums">
                     {summary?.localCustomerCount ?? 0} {t(language, 'customersWord')}
                   </div>
-                  <div className="text-[11px] text-[#8C96A5] tabular-nums">
+                  <div className="text-xs text-[#9BA8BA] tabular-nums">
                     {summary?.localMeasurementCount ?? 0} {t(language, 'measurements')}
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#0B1934] border border-[#F4C65E]/35 p-3.5 space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F4C65E]">
+                <div className="tm-card-dark p-4 space-y-1.5 border-[#D6A64B]/25">
+                  <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[#D6A64B]">
                     <Cloud className="h-3.5 w-3.5 shrink-0" />
-                    <span>{language === 'ur' ? 'آپ کا اکاؤنٹ' : 'Your Account'}</span>
+                    <span>{language === 'ur' ? 'کلاؤڈ بیک اپ' : 'Cloud Backup'}</span>
                   </div>
                   {hasCloudData ? (
                     <>
-                      <div className="text-sm font-bold text-[#F4C65E] tabular-nums">
+                      <div className="text-base font-semibold text-[#F8F7F3] tabular-nums">
                         {summary?.cloudCustomers.length ?? 0} {t(language, 'customersWord')}
                       </div>
-                      <div className="text-[11px] text-[#C7CBD4] truncate">
+                      <div className="text-xs text-[#9BA8BA] truncate">
                         {summary?.cloudShop?.shopName || t(language, 'configuredWord')}
                       </div>
                     </>
                   ) : (
-                    <div className="text-xs text-[#8C96A5]">
-                      {language === 'ur' ? 'کوئی ریکارڈ نہیں' : 'No saved records'}
+                    <div className="text-xs text-[#9BA8BA] pt-1">
+                      {language === 'ur' ? 'کوئی ریکارڈ نہیں' : 'No saved backup'}
                     </div>
                   )}
                 </div>
@@ -223,15 +204,18 @@ export const CloudConnectScreen: React.FC<CloudConnectScreenProps> = ({
             )}
 
             {(summary?.errorMessage && !summary.inspectedOffline) || actionError ? (
-              <div className="rounded-2xl bg-red-500/15 border border-red-400/40 p-3.5 flex items-start gap-2.5 text-xs text-red-200">
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+              <div
+                role="alert"
+                className="rounded-xl bg-red-500/12 border border-red-400/35 p-3.5 flex items-start gap-2.5 text-xs text-red-200"
+              >
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-300" />
                 <div className="flex-1 space-y-1">
                   <p>{actionError || summary?.errorMessage}</p>
                   {summary?.errorMessage && (
                     <button
                       type="button"
                       onClick={() => void onRefreshInspect()}
-                      className="text-[#F4C65E] font-semibold underline"
+                      className="text-[#D6A64B] font-semibold underline"
                     >
                       {language === 'ur' ? 'دوبارہ چیک کریں' : 'Retry'}
                     </button>
@@ -241,26 +225,26 @@ export const CloudConnectScreen: React.FC<CloudConnectScreenProps> = ({
             ) : null}
 
             {!inspecting && (
-              <section className="space-y-3">
+              <section className="space-y-2.5">
                 {hasCloudData && hasLocalData && (
                   <button
                     type="button"
                     disabled={Boolean(busyAction)}
                     onClick={() => void runAction('merge', onMergeBoth)}
-                    className="w-full p-4 rounded-2xl bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] text-[#061329] flex items-center gap-3.5 text-start shadow-lg active:scale-[0.985] transition-transform disabled:opacity-55"
+                    className="w-full p-4 rounded-xl bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] flex items-center gap-3.5 text-start active:scale-[0.985] transition disabled:opacity-55"
                   >
-                    <span className="h-10 w-10 rounded-xl bg-[#061329] text-[#F4C65E] flex items-center justify-center shrink-0">
+                    <span className="h-9 w-9 rounded-lg bg-[#0B1424]/12 flex items-center justify-center shrink-0">
                       {busyAction === 'merge' ? (
-                        <Loader2 className="h-5 w-5 animate-spin" />
+                        <Loader2 className="h-4.5 w-4.5 animate-spin" />
                       ) : (
-                        <GitMerge className="h-5 w-5" />
+                        <GitMerge className="h-4.5 w-4.5" />
                       )}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="font-bold text-sm sm:text-base">
+                      <div className="font-semibold text-sm sm:text-[15px]">
                         {t(language, 'mergeBothBtn')}
                       </div>
-                      <p className="text-xs text-[#061329]/80 mt-0.5 leading-snug">
+                      <p className="text-xs text-[#0B1424]/75 mt-0.5 leading-snug">
                         {t(language, 'mergeBothDesc')}
                       </p>
                     </div>
@@ -272,20 +256,20 @@ export const CloudConnectScreen: React.FC<CloudConnectScreenProps> = ({
                     type="button"
                     disabled={Boolean(busyAction)}
                     onClick={() => void runAction('restore', onRestoreCloudData)}
-                    className="w-full p-4 rounded-2xl bg-[#0B1934] hover:bg-[#112448] border border-[#F4C65E]/65 text-[#F8F7F3] flex items-center gap-3.5 text-start active:scale-[0.985] transition-transform disabled:opacity-55"
+                    className="w-full p-4 rounded-xl bg-[#101C30] hover:bg-[#17263B] border border-[#D6A64B]/40 text-[#F8F7F3] flex items-center gap-3.5 text-start active:scale-[0.985] transition disabled:opacity-55"
                   >
-                    <span className="h-10 w-10 rounded-xl bg-[#F4C65E]/18 text-[#F4C65E] flex items-center justify-center shrink-0">
+                    <span className="h-9 w-9 rounded-lg bg-[#17263B] border border-white/10 text-[#D6A64B] flex items-center justify-center shrink-0">
                       {busyAction === 'restore' ? (
-                        <Loader2 className="h-5 w-5 animate-spin" />
+                        <Loader2 className="h-4.5 w-4.5 animate-spin" />
                       ) : (
-                        <CloudDownload className="h-5 w-5" />
+                        <CloudDownload className="h-4.5 w-4.5" />
                       )}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="font-bold text-sm sm:text-base text-[#F4C65E]">
+                      <div className="font-semibold text-sm sm:text-[15px] text-[#F8F7F3]">
                         {t(language, 'restoreCloudBtn')}
                       </div>
-                      <p className="text-xs text-[#C7CBD4] mt-0.5 leading-snug">
+                      <p className="text-xs text-[#9BA8BA] mt-0.5 leading-snug">
                         {t(language, 'restoreCloudDesc')}
                       </p>
                     </div>
@@ -296,24 +280,24 @@ export const CloudConnectScreen: React.FC<CloudConnectScreenProps> = ({
                   type="button"
                   disabled={Boolean(busyAction) || summary?.inspectedOffline}
                   onClick={() => void runAction('backup', onBackupLocalToCloud)}
-                  className="w-full p-4 rounded-2xl bg-[#0B1934] hover:bg-[#112448] border border-white/15 hover:border-[#F4C65E]/50 text-[#F8F7F3] flex items-center gap-3.5 text-start active:scale-[0.985] transition-transform disabled:opacity-55"
+                  className="w-full p-4 rounded-xl bg-[#101C30] hover:bg-[#17263B] border border-white/12 hover:border-[#D6A64B]/40 text-[#F8F7F3] flex items-center gap-3.5 text-start active:scale-[0.985] transition disabled:opacity-55"
                 >
-                  <span className="h-10 w-10 rounded-xl bg-white/10 text-[#F4C65E] flex items-center justify-center shrink-0">
+                  <span className="h-9 w-9 rounded-lg bg-[#17263B] border border-white/10 text-[#D6A64B] flex items-center justify-center shrink-0">
                     {busyAction === 'backup' ? (
-                      <Loader2 className="h-5 w-5 animate-spin" />
+                      <Loader2 className="h-4.5 w-4.5 animate-spin" />
                     ) : (
-                      <CloudUpload className="h-5 w-5" />
+                      <CloudUpload className="h-4.5 w-4.5" />
                     )}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="font-bold text-sm sm:text-base text-white">
+                    <div className="font-semibold text-sm sm:text-[15px] text-[#F8F7F3]">
                       {hasLocalData
                         ? t(language, 'backupLocalToCloudBtn')
                         : language === 'ur'
                           ? 'اس ڈیوائس کا اسٹوڈیو منسلک کریں'
-                          : 'Use This Phone & Connect'}
+                          : 'Use This Device & Connect'}
                     </div>
-                    <p className="text-xs text-[#C7CBD4] mt-0.5 leading-snug">
+                    <p className="text-xs text-[#9BA8BA] mt-0.5 leading-snug">
                       {t(language, 'backupLocalToCloudDesc')}
                     </p>
                   </div>
@@ -323,7 +307,7 @@ export const CloudConnectScreen: React.FC<CloudConnectScreenProps> = ({
                   type="button"
                   disabled={Boolean(busyAction)}
                   onClick={onContinueToStudio}
-                  className="w-full min-h-[46px] px-4 rounded-2xl text-xs font-semibold text-[#C7CBD4] hover:text-white hover:bg-white/5 transition-colors"
+                  className="w-full min-h-[44px] px-4 rounded-xl text-xs font-medium text-[#9BA8BA] hover:text-[#F8F7F3] hover:bg-white/5 transition-colors"
                 >
                   {t(language, 'continueToStudioBtn')}
                 </button>

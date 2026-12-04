@@ -13454,19 +13454,20 @@ var TRANSLATIONS = {
 		zoomIn: "Zoom In",
 		zoomOut: "Zoom Out",
 		resetZoom: "Reset",
-		welcomeGetStartedSub: "Use TailorMate on this device.",
-		startApp: "Start",
-		welcomeStartSub: "Open TailorMate Studio",
-		continueWithGoogle: "Login with Google",
-		loginWithGoogle: "Login with Google",
-		welcomeGoogleSub: "Quick Google access",
-		signIn: "Login with Email",
-		emailLogin: "Login with Email",
-		welcomeSignInSub: "Registered email & password",
-		welcomeEmailLoginSub: "Registered email & password",
-		signingInWithGoogle: "Connecting...",
-		emailLoginTitle: "Login with Email",
-		emailLoginSubtitle: "Sign in with your registered TailorMate email and app password.",
+		welcomeGetStartedSub: "Use TailorMate offline on this device.",
+		startApp: "Start Without Account",
+		welcomeStartSub: "Offline local storage · No registration",
+		continueWithGoogle: "Continue with Google",
+		loginWithGoogle: "Continue with Google",
+		welcomeGoogleSub: "Cloud backup & sync · Requires internet",
+		signIn: "Sign in with Email",
+		emailLogin: "Sign in with Email",
+		welcomeSignInSub: "Existing accounts with linked app password",
+		welcomeEmailLoginSub: "Existing accounts with linked app password",
+		signingInWithGoogle: "Connecting with Google...",
+		emailLoginTitle: "Sign in with Email",
+		emailLoginSubtitle: "For existing accounts with an app password linked after Google sign-in.",
+		emailLoginExistingOnlyNote: "New email sign-up is not enabled here. Start without an account or continue with Google first, then set an optional app password.",
 		emailAddressLabel: "Registered Email",
 		emailPlaceholder: "name@example.com",
 		appPasswordLabel: "App Password",
@@ -13798,19 +13799,20 @@ var TRANSLATIONS = {
 		zoomIn: "بڑا کریں",
 		zoomOut: "چھوٹا کریں",
 		resetZoom: "اصل سائز",
-		welcomeGetStartedSub: "اس ڈیوائس پر ٹیلر میٹ استعمال کریں۔",
-		startApp: "شروع کریں",
-		welcomeStartSub: "ٹیلر میٹ اسٹوڈیو کھولیں",
-		continueWithGoogle: "گوگل سے لاگ ان کریں",
-		loginWithGoogle: "گوگل سے لاگ ان کریں",
-		welcomeGoogleSub: "تیز گوگل رسائی",
-		signIn: "ای میل سے لاگ ان کریں",
-		emailLogin: "ای میل سے لاگ ان کریں",
-		welcomeSignInSub: "رجسٹرڈ ای میل اور پاسورڈ",
-		welcomeEmailLoginSub: "رجسٹرڈ ای میل اور پاسورڈ",
-		signingInWithGoogle: "منسلک ہو رہا ہے...",
-		emailLoginTitle: "ای میل سے لاگ ان کریں",
-		emailLoginSubtitle: "اپنے رجسٹرڈ ٹیلر میٹ ای میل اور ایپ پاسورڈ کے ذریعے لاگ ان کریں۔",
+		welcomeGetStartedSub: "اس ڈیوائس پر آف لائن استعمال کریں۔",
+		startApp: "اکاؤنٹ کے بغیر شروع کریں",
+		welcomeStartSub: "آف لائن مقامی ڈیٹا · رجسٹریشن ضروری نہیں",
+		continueWithGoogle: "گوگل کے ساتھ جاری رکھیں",
+		loginWithGoogle: "گوگل کے ساتھ جاری رکھیں",
+		welcomeGoogleSub: "کلاؤڈ بیک اپ اور سنک · انٹرنیٹ درکار ہے",
+		signIn: "ای میل سے سائن ان کریں",
+		emailLogin: "ای میل سے سائن ان کریں",
+		welcomeSignInSub: "موجودہ اکاؤنٹس جن کا ایپ پاسورڈ منسلک ہے",
+		welcomeEmailLoginSub: "موجودہ اکاؤنٹس جن کا ایپ پاسورڈ منسلک ہے",
+		signingInWithGoogle: "گوگل سے منسلک ہو رہا ہے...",
+		emailLoginTitle: "ای میل سے سائن ان کریں",
+		emailLoginSubtitle: "ان موجودہ اکاؤنٹس کے لیے جنہوں نے گوگل سائن ان کے بعد ایپ پاسورڈ سیٹ کیا ہے۔",
+		emailLoginExistingOnlyNote: "یہاں نیا ای میل اکاؤنٹ بنانے کی سہولت نہیں ہے۔ پہلے گوگل سے سائن ان کریں یا اکاؤنٹ کے بغیر شروع کریں۔",
 		emailAddressLabel: "رجسٹرڈ ای میل",
 		emailPlaceholder: "name@example.com",
 		appPasswordLabel: "ایپ پاسورڈ",
@@ -14254,35 +14256,35 @@ var LayoutShell = ({ shop, currentScreen, title, subtitle, showBack = false, onB
 		className: "min-h-screen flex flex-col lg:flex-row bg-[#F8F7F3] dark:bg-[#0B1424] text-[#0B1424] dark:text-[#F8F7F3] transition-colors",
 		children: [
 			!hideNav && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
-				className: "hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col bg-[#061329] text-[#F8F7F3] border-e border-white/10",
+				className: "hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col bg-[#0B1424] text-[#F8F7F3] border-e border-white/10",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "px-5 py-5 flex items-center gap-3 border-b border-white/10",
+						className: "px-5 h-16 flex items-center gap-3 border-b border-white/8",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, {
-							size: 44,
+							size: 34,
 							className: "shrink-0"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "min-w-0",
 							children: [shop.shopName ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "font-display text-lg font-bold tracking-tight text-[#F4C65E] truncate",
+								className: "font-display text-base font-semibold tracking-tight text-[#F8F7F3] truncate",
 								children: shop.shopName
 							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "font-display text-lg font-bold tracking-tight truncate",
+								className: "font-display text-base font-semibold tracking-tight truncate",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "text-[#F8F7F3]",
 									children: "Tailor"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[#F4C65E]",
+									className: "text-[#D6A64B]",
 									children: "Mate"
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-xs text-[#C7CBD4] truncate",
+								className: "text-[11px] text-[#9BA8BA] truncate",
 								children: shop.ownerName || t$1(lang, "tagline")
 							})]
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
-						className: "flex-1 px-3 py-5 space-y-1.5",
+						className: "flex-1 px-3 py-4 space-y-1",
 						"aria-label": "Primary navigation",
 						children: desktopNavItems.map((item) => {
 							const active = item.matchScreens.includes(currentScreen);
@@ -14290,18 +14292,29 @@ var LayoutShell = ({ shop, currentScreen, title, subtitle, showBack = false, onB
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => onNavigate(item.screen),
-								className: `w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors whitespace-nowrap ${active ? "bg-[#D6A64B] text-[#0B1424] font-semibold shadow-sm" : "text-[#CBD2DC] hover:bg-white/5 hover:text-white"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-5 w-5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
+								"aria-current": active ? "page" : void 0,
+								className: `relative w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition-colors whitespace-nowrap ${active ? "bg-[#17263B] text-[#F8F7F3] font-semibold border border-[#D6A64B]/30" : "text-[#9BA8BA] hover:bg-white/[0.04] hover:text-[#F8F7F3] font-medium border border-transparent"}`,
+								children: [
+									active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										"aria-hidden": "true",
+										className: "absolute start-0 top-2.5 bottom-2.5 w-[3px] rounded-full bg-[#D6A64B]"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: `h-4.5 w-4.5 shrink-0 ${active ? "text-[#D6A64B]" : "text-[#9BA8BA]"}` }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })
+								]
 							}, item.key);
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "p-4 border-t border-white/10 text-xs text-[#8C96A5]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "font-medium text-[#D6A64B]",
-							children: "TailorMate"
+						className: "px-5 py-4 border-t border-white/8 text-[11px] text-[#9BA8BA]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "font-semibold text-[#F8F7F3]",
+							children: ["Tailor", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[#D6A64B]",
+								children: "Mate"
+							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "mt-0.5",
+							className: "mt-0.5 text-[#9BA8BA]",
 							children: t$1(lang, "offlineBadge")
 						})]
 					})
@@ -14312,25 +14325,25 @@ var LayoutShell = ({ shop, currentScreen, title, subtitle, showBack = false, onB
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
 					className: "sticky top-0 z-30 bg-[#0B1424] text-[#F8F7F3] border-b border-white/10 pt-safe",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "max-w-6xl mx-auto h-14 px-4 flex items-center justify-between gap-3",
+						className: "max-w-6xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-2.5 min-w-0",
 							children: [showBack && onBack ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: onBack,
-								className: "min-h-[44px] min-w-[44px] -ms-2 flex items-center justify-center rounded-xl text-[#F8F7F3] hover:bg-white/10 transition-colors shrink-0",
+								className: "min-h-[40px] min-w-[40px] -ms-1.5 flex items-center justify-center rounded-lg text-[#F8F7F3] hover:bg-white/8 transition-colors shrink-0",
 								"aria-label": t$1(lang, "back"),
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackIcon, { className: "h-5 w-5" })
 							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "lg:hidden shrink-0",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 30 })
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 28 })
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "min-w-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-									className: "font-display text-base sm:text-lg font-bold text-[#D6A64B] truncate leading-tight",
+									className: "font-display text-base sm:text-lg font-semibold text-[#F8F7F3] truncate leading-tight tracking-tight",
 									children: title
 								}), subtitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-[11px] text-[#CBD2DC] truncate leading-tight",
+									className: "text-[11px] text-[#9BA8BA] truncate leading-tight",
 									children: subtitle
 								})]
 							})]
@@ -14340,26 +14353,37 @@ var LayoutShell = ({ shop, currentScreen, title, subtitle, showBack = false, onB
 						}) : null]
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
-					className: `flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:px-6 ${!hideNav ? "pb-24 lg:pb-8" : "pb-8"}`,
-					children
+					className: `flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:px-6 sm:py-6 ${!hideNav ? "pb-24 lg:pb-10" : "pb-10"}`,
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "tm-screen-enter",
+						children
+					}, currentScreen)
 				})]
 			}),
 			!hideNav && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
 				"aria-label": "Mobile bottom navigation",
-				className: "lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B1424] border-t border-white/12 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.25)]",
+				className: "lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B1424] border-t border-white/10 pb-safe",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "grid grid-cols-5 items-center h-16 max-w-lg mx-auto px-1",
+					className: "grid grid-cols-5 items-center h-[60px] max-w-lg mx-auto px-1",
 					children: mobileNavItems.map((item) => {
 						const active = item.matchScreens.includes(currentScreen);
 						const Icon = item.icon;
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => onNavigate(item.screen),
-							className: `min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-colors ${active ? "text-[#D6A64B]" : "text-[#8C96A5] hover:text-[#F8F7F3]"}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-5 w-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[10px] font-medium tracking-tight truncate max-w-full px-1",
-								children: item.label
-							})]
+							"aria-current": active ? "page" : void 0,
+							className: `relative h-full flex flex-col items-center justify-center gap-1 transition-colors ${active ? "text-[#D6A64B]" : "text-[#9BA8BA] hover:text-[#F8F7F3]"}`,
+							children: [
+								active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									"aria-hidden": "true",
+									className: "absolute top-0 inset-x-4 h-[2px] rounded-b-full bg-[#D6A64B]"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: `h-[19px] w-[19px] ${active ? "stroke-[2.2]" : "stroke-[1.75]"}` }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[10px] font-medium tracking-tight truncate max-w-full px-1",
+									children: item.label
+								})
+							]
 						}, item.key);
 					})
 				})
@@ -14368,60 +14392,56 @@ var LayoutShell = ({ shop, currentScreen, title, subtitle, showBack = false, onB
 	});
 };
 // src/components/SyncStatusBadge.tsx
-var SyncStatusBadge = ({ language, phase, pendingCount = 0, conflictCount = 0, compact = false, onClick }) => {
+var SyncStatusBadge = ({ language, phase, pendingCount = 0, conflictCount = 0, compact = false, surface = "dark", onClick }) => {
+	const isAdaptive = surface === "adaptive";
 	let label = t$1(language, "syncStatusLocalOnly");
-	let styleClass = "bg-white/8 text-[#C7CBD4] border-white/15 hover:border-[#D6A64B]/50";
+	let styleClass = isAdaptive ? "bg-[#0B1424]/[0.04] dark:bg-white/[0.05] text-[#465164] dark:text-[#9BA8BA] border-[#0B1424]/12 dark:border-white/12 hover:border-[#D6A64B]/45" : "bg-[#17263B] text-[#9BA8BA] border-white/12 hover:border-[#D6A64B]/45 hover:text-[#F8F7F3]";
 	let Icon = CloudOff;
 	let spin = false;
 	switch (phase) {
 		case "synced":
 			label = t$1(language, "syncStatusSynced");
-			styleClass = "bg-emerald-500/15 text-emerald-300 border-emerald-400/35 hover:bg-emerald-500/20";
+			styleClass = isAdaptive ? "bg-emerald-600/10 dark:bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-600/25 dark:border-emerald-400/25" : "bg-emerald-500/12 text-emerald-300 border-emerald-400/25 hover:bg-emerald-500/18";
 			Icon = CircleCheck;
 			break;
 		case "syncing":
 			label = t$1(language, "syncStatusSyncing");
-			styleClass = "bg-[#D6A64B]/20 text-[#F4C65E] border-[#F4C65E]/50";
+			styleClass = isAdaptive ? "bg-[#D6A64B]/14 text-[#8E651B] dark:text-[#D6A64B] border-[#D6A64B]/35" : "bg-[#D6A64B]/14 text-[#D6A64B] border-[#D6A64B]/35";
 			Icon = LoaderCircle;
 			spin = true;
 			break;
 		case "offline_saved":
 			label = compact ? language === "ur" ? "آف لائن محفوظ" : "Offline Saved" : t$1(language, "syncStatusOfflineSaved");
-			styleClass = "bg-amber-500/15 text-amber-200 border-amber-400/35 hover:bg-amber-500/20";
+			styleClass = isAdaptive ? "bg-amber-600/10 dark:bg-amber-500/12 text-amber-800 dark:text-amber-200 border-amber-600/25 dark:border-amber-400/25" : "bg-amber-500/12 text-amber-200 border-amber-400/25 hover:bg-amber-500/18";
 			Icon = CloudOff;
 			break;
 		case "pending_upload":
 			label = `${t$1(language, "syncStatusPending")}${pendingCount > 0 ? ` (${pendingCount})` : ""}`;
-			styleClass = "bg-amber-500/15 text-[#F4C65E] border-[#D6A64B]/45 hover:bg-amber-500/20";
+			styleClass = isAdaptive ? "bg-[#D6A64B]/12 text-[#8E651B] dark:text-[#E2BE74] border-[#D6A64B]/30" : "bg-[#D6A64B]/12 text-[#E2BE74] border-[#D6A64B]/30 hover:bg-[#D6A64B]/18";
 			Icon = CloudUpload;
 			break;
 		case "failed":
 			label = t$1(language, "syncStatusFailed");
-			styleClass = "bg-red-500/15 text-red-300 border-red-400/40 hover:bg-red-500/20";
+			styleClass = isAdaptive ? "bg-red-600/10 dark:bg-red-500/12 text-red-700 dark:text-red-300 border-red-600/25 dark:border-red-400/25" : "bg-red-500/12 text-red-300 border-red-400/30 hover:bg-red-500/18";
 			Icon = RefreshCw;
 			break;
 		case "conflict":
 			label = `${t$1(language, "syncStatusConflict")}${conflictCount > 0 ? ` (${conflictCount})` : ""}`;
-			styleClass = "bg-orange-500/20 text-orange-200 border-orange-400/50 hover:bg-orange-500/25";
+			styleClass = isAdaptive ? "bg-orange-600/10 dark:bg-orange-500/12 text-orange-700 dark:text-orange-200 border-orange-600/25 dark:border-orange-400/30" : "bg-orange-500/15 text-orange-200 border-orange-400/30 hover:bg-orange-500/20";
 			Icon = TriangleAlert;
 			break;
 		case "awaiting_authorization":
 			label = t$1(language, "syncStatusSetupRequired");
-			styleClass = "bg-[#D6A64B]/15 text-[#F4C65E] border-[#D6A64B]/45 hover:bg-[#D6A64B]/25";
+			styleClass = isAdaptive ? "bg-[#D6A64B]/12 text-[#8E651B] dark:text-[#D6A64B] border-[#D6A64B]/35" : "bg-[#D6A64B]/12 text-[#D6A64B] border-[#D6A64B]/35 hover:bg-[#D6A64B]/18";
 			Icon = ShieldAlert;
-			break;
-		default:
-			label = t$1(language, "syncStatusLocalOnly");
-			styleClass = "bg-white/8 text-[#C7CBD4] border-white/15 hover:border-[#D6A64B]/50";
-			Icon = CloudOff;
 	}
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 		type: "button",
 		onClick,
-		className: `min-h-[34px] px-2.5 py-1 rounded-full border text-[11px] font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${styleClass}`,
+		className: `min-h-[34px] px-2.5 py-1 rounded-lg border text-[11px] font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${styleClass}`,
 		title: label,
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: `h-3.5 w-3.5 shrink-0 ${spin ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-			className: "truncate max-w-[140px] sm:max-w-none",
+			className: "truncate max-w-[132px] sm:max-w-none",
 			children: label
 		})]
 	});
@@ -14430,6 +14450,7 @@ var SyncStatusBadge = ({ language, phase, pendingCount = 0, conflictCount = 0, c
 var EmailAuthModal = ({ open, language, initialEmail = "", loading = false, onClose, onSubmitLogin, onSendResetEmail }) => {
 	const rtl = isRtl(language);
 	const ForwardArrow = rtl ? ArrowLeft : ArrowRight;
+	const BackArrow = rtl ? ArrowRight : ArrowLeft;
 	const [mode, setMode] = (0, import_react.useState)("login");
 	const [email, setEmail] = (0, import_react.useState)(initialEmail);
 	const [password, setPassword] = (0, import_react.useState)("");
@@ -14457,6 +14478,7 @@ var EmailAuthModal = ({ open, language, initialEmail = "", loading = false, onCl
 	};
 	const handleLoginSubmit = async (e) => {
 		e.preventDefault();
+		if (isBusy) return;
 		setLocalError(null);
 		const trimmedEmail = email.trim();
 		if (!trimmedEmail || !trimmedEmail.includes("@")) {
@@ -14477,6 +14499,7 @@ var EmailAuthModal = ({ open, language, initialEmail = "", loading = false, onCl
 	};
 	const handleResetSubmit = async (e) => {
 		e.preventDefault();
+		if (isBusy) return;
 		setLocalError(null);
 		setResetSent(false);
 		const trimmedEmail = email.trim();
@@ -14498,55 +14521,52 @@ var EmailAuthModal = ({ open, language, initialEmail = "", loading = false, onCl
 		onClick: (e) => {
 			if (e.target === e.currentTarget && !isBusy) onClose();
 		},
-		className: "fixed inset-0 z-50 bg-[#030916]/85 flex items-end sm:items-center justify-center p-0 sm:p-4",
+		className: "fixed inset-0 z-50 bg-[#060C17]/80 flex items-end sm:items-center justify-center p-0 sm:p-4",
 		role: "dialog",
 		"aria-modal": "true",
 		"aria-labelledby": "email-auth-modal-title",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] bg-[#07152D] text-[#F8F7F3] border border-[#F4C65E]/50 shadow-[0_24px_60px_rgba(0,0,0,0.75)] pb-safe",
+			className: "tm-screen-enter w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#101C30] text-[#F8F7F3] border border-white/12 shadow-2xl pb-safe",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-1 w-full bg-gradient-to-r from-[#B88326] via-[#FFE8A3] to-[#B88326]" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-[2px] w-full bg-[#D6A64B]/70" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "sm:hidden flex justify-center pt-2.5",
+					"aria-hidden": "true",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1 w-10 rounded-full bg-white/15" })
+				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "relative px-5 pt-5 pb-4 border-b border-[#F4C65E]/15",
-					style: { background: "radial-gradient(ellipse at top center, rgba(244, 198, 94, 0.16) 0%, rgba(7, 21, 45, 0) 72%)" },
+					className: "relative px-5 sm:px-6 pt-4 sm:pt-6 pb-4 border-b border-white/8",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: onClose,
 							disabled: isBusy,
 							"aria-label": t$1(language, "cancel"),
-							className: "absolute top-4 end-4 min-h-[40px] min-w-[40px] rounded-xl bg-white/5 hover:bg-white/12 border border-white/10 text-[#C7CBD4] hover:text-white flex items-center justify-center transition-colors",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$2, { className: "h-4.5 w-4.5" })
+							className: "absolute top-3.5 sm:top-5 end-4 min-h-[38px] min-w-[38px] rounded-lg bg-[#17263B] hover:bg-[#1E314C] border border-white/10 text-[#9BA8BA] hover:text-[#F8F7F3] flex items-center justify-center transition-colors",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$2, { className: "h-4 w-4" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-col items-center text-center pt-1",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "relative mb-2.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 44 }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "absolute -bottom-1 -end-1 h-5 w-5 rounded-full bg-[#F4C65E] text-[#061329] flex items-center justify-center border-2 border-[#07152D]",
-										children: mode === "login" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-2.5 w-2.5 stroke-[2.6]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-2.5 w-2.5 stroke-[2.6]" })
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "flex items-center gap-3 pe-10",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 38 }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 									id: "email-auth-modal-title",
-									className: "font-display text-xl font-bold text-[#F4C65E] tracking-tight leading-tight",
+									className: "font-display text-lg sm:text-xl font-semibold text-[#F8F7F3] tracking-tight leading-snug",
 									children: mode === "login" ? t$1(language, "emailLoginTitle") : t$1(language, "resetPasswordTitle")
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-[#C7CBD4] mt-1 max-w-xs leading-relaxed",
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs text-[#9BA8BA] mt-0.5 leading-relaxed",
 									children: mode === "login" ? t$1(language, "emailLoginSubtitle") : t$1(language, "resetPasswordSubtitle")
-								})
-							]
+								})]
+							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "mt-4 grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#040D1E] border border-[#F4C65E]/20",
+							className: "mt-4 grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0B1424] border border-white/10",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								disabled: isBusy,
 								onClick: () => switchMode("login"),
-								className: `min-h-[40px] px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] ${mode === "login" ? "bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] text-[#061329] shadow-sm" : "text-[#C7CBD4] hover:text-white"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: `min-h-[38px] px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${mode === "login" ? "bg-[#17263B] text-[#F8F7F3] border border-[#D6A64B]/40" : "text-[#9BA8BA] hover:text-[#F8F7F3] border border-transparent"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-3.5 w-3.5 text-[#D6A64B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "truncate",
 									children: t$1(language, "emailLogin")
 								})]
@@ -14554,8 +14574,8 @@ var EmailAuthModal = ({ open, language, initialEmail = "", loading = false, onCl
 								type: "button",
 								disabled: isBusy,
 								onClick: () => switchMode("reset"),
-								className: `min-h-[40px] px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] ${mode === "reset" ? "bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] text-[#061329] shadow-sm" : "text-[#C7CBD4] hover:text-white"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: `min-h-[38px] px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${mode === "reset" ? "bg-[#17263B] text-[#F8F7F3] border border-[#D6A64B]/40" : "text-[#9BA8BA] hover:text-[#F8F7F3] border border-transparent"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-3.5 w-3.5 text-[#D6A64B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "truncate",
 									children: t$1(language, "resetPasswordTitle")
 								})]
@@ -14564,17 +14584,19 @@ var EmailAuthModal = ({ open, language, initialEmail = "", loading = false, onCl
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "p-5 space-y-4",
+					className: "p-5 sm:p-6 space-y-4",
 					children: [
 						localError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-2xl bg-red-500/15 border border-red-400/45 p-3.5 flex items-start gap-2.5 text-xs text-red-100",
+							role: "alert",
+							className: "rounded-xl bg-red-500/12 border border-red-400/35 p-3.5 flex items-start gap-2.5 text-xs text-red-200",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4 shrink-0 mt-0.5 text-red-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "leading-relaxed",
 								children: localError
 							})]
 						}),
 						resetSent && mode === "reset" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-2xl bg-emerald-500/15 border border-emerald-400/45 p-3.5 flex items-start gap-2.5 text-xs text-emerald-100",
+							role: "status",
+							className: "rounded-xl bg-emerald-500/12 border border-emerald-400/35 p-3.5 flex items-start gap-2.5 text-xs text-emerald-200",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4 w-4 shrink-0 mt-0.5 text-emerald-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "leading-relaxed",
 								children: t$1(language, "resetEmailSentSuccess")
@@ -14586,35 +14608,36 @@ var EmailAuthModal = ({ open, language, initialEmail = "", loading = false, onCl
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 									htmlFor: "tailormate-email-login",
-									className: "block text-xs font-semibold text-[#FFE8A3] mb-1.5",
+									className: "block text-xs font-medium text-[#F8F7F3]/90 mb-1.5",
 									children: t$1(language, "emailAddressLabel")
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "relative",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "pointer-events-none absolute inset-y-0 start-0 ps-3.5 flex items-center",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4 text-[#F4C65E]" })
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4 text-[#9BA8BA]" })
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 										id: "tailormate-email-login",
 										type: "email",
 										inputMode: "email",
+										enterKeyHint: "next",
 										autoComplete: "email",
 										required: true,
 										value: email,
 										onChange: (e) => setEmail(e.target.value),
 										placeholder: t$1(language, "emailPlaceholder"),
-										className: "w-full min-h-[50px] ps-10 pe-4 rounded-2xl bg-[#0D1E3A] border border-[#F4C65E]/25 focus:border-[#F4C65E] focus:ring-2 focus:ring-[#F4C65E]/20 focus:outline-none text-sm text-white placeholder:text-[#8C96A5]"
+										className: "tm-input-dark ps-10 pe-4"
 									})]
 								})] }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between gap-2 mb-1.5",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 										htmlFor: "tailormate-password-login",
-										className: "text-xs font-semibold text-[#FFE8A3]",
+										className: "text-xs font-medium text-[#F8F7F3]/90",
 										children: t$1(language, "appPasswordLabel")
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => switchMode("reset"),
-										className: "text-xs font-semibold text-[#F4C65E] hover:text-[#FFE8A3] py-0.5",
+										className: "text-xs font-medium text-[#D6A64B] hover:text-[#E0B55E] py-0.5 transition-colors",
 										children: t$1(language, "resetPasswordLink")
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -14622,45 +14645,41 @@ var EmailAuthModal = ({ open, language, initialEmail = "", loading = false, onCl
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "pointer-events-none absolute inset-y-0 start-0 ps-3.5 flex items-center",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4 w-4 text-[#F4C65E]" })
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4 w-4 text-[#9BA8BA]" })
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 											id: "tailormate-password-login",
 											type: showPassword ? "text" : "password",
+											enterKeyHint: "done",
 											autoComplete: "current-password",
 											required: true,
 											value: password,
 											onChange: (e) => setPassword(e.target.value),
 											placeholder: t$1(language, "appPasswordPlaceholder"),
-											className: "w-full min-h-[50px] ps-10 pe-12 rounded-2xl bg-[#0D1E3A] border border-[#F4C65E]/25 focus:border-[#F4C65E] focus:ring-2 focus:ring-[#F4C65E]/20 focus:outline-none text-sm text-white placeholder:text-[#8C96A5]"
+											className: "tm-input-dark ps-10 pe-12"
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
 											onClick: () => setShowPassword((v) => !v),
 											"aria-label": showPassword ? "Hide password" : "Show password",
-											className: "absolute inset-y-0 end-0 px-3.5 flex items-center justify-center text-[#9CA7B8] hover:text-[#F4C65E]",
-											children: showPassword ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, { className: "h-4.5 w-4.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "h-4.5 w-4.5" })
+											className: "absolute inset-y-0 end-0 px-3.5 flex items-center justify-center text-[#9BA8BA] hover:text-[#F8F7F3] transition-colors",
+											children: showPassword ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "h-4 w-4" })
 										})
 									]
 								})] }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "submit",
 									disabled: isBusy,
-									className: "w-full min-h-[54px] px-4 rounded-2xl bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] hover:from-[#FFF1C2] hover:to-[#E2AE46] text-[#061329] font-bold text-sm sm:text-[15px] flex items-center justify-between gap-3 shadow-[0_12px_28px_rgba(244,198,94,0.25),inset_0_1px_0_rgba(255,255,255,0.65)] border border-[#FFF4CC]/80 active:scale-[0.985] transition-transform disabled:opacity-60",
+									className: "tm-btn-primary w-full min-h-[50px] text-sm",
 									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "h-9 w-9 rounded-xl bg-[#061329] text-[#F4C65E] flex items-center justify-center shrink-0",
-											children: isBusy ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4.5 w-4.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "h-4.5 w-4.5" })
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "flex-1 text-center",
-											children: isBusy ? t$1(language, "signingInWithEmail") : t$1(language, "emailLogin")
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "h-8 w-8 rounded-full bg-[#061329]/12 flex items-center justify-center shrink-0",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardArrow, { className: "h-4 w-4 stroke-[2.5]" })
-										})
+										isBusy ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isBusy ? t$1(language, "signingInWithEmail") : t$1(language, "emailLogin") }),
+										!isBusy && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardArrow, { className: "h-4 w-4" })
 									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "rounded-xl bg-[#0B1424]/70 border border-white/8 p-3 flex items-start gap-2.5 text-[11.5px] text-[#9BA8BA] leading-relaxed",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { className: "h-4 w-4 text-[#D6A64B] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "emailLoginExistingOnlyNote") })]
 								})
 							]
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
@@ -14669,49 +14688,37 @@ var EmailAuthModal = ({ open, language, initialEmail = "", loading = false, onCl
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 									htmlFor: "tailormate-email-reset",
-									className: "block text-xs font-semibold text-[#FFE8A3] mb-1.5",
+									className: "block text-xs font-medium text-[#F8F7F3]/90 mb-1.5",
 									children: t$1(language, "emailAddressLabel")
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "relative",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "pointer-events-none absolute inset-y-0 start-0 ps-3.5 flex items-center",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4 text-[#F4C65E]" })
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4 text-[#9BA8BA]" })
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 										id: "tailormate-email-reset",
 										type: "email",
 										inputMode: "email",
+										enterKeyHint: "send",
 										autoComplete: "email",
 										required: true,
 										value: email,
 										onChange: (e) => setEmail(e.target.value),
 										placeholder: t$1(language, "emailPlaceholder"),
-										className: "w-full min-h-[50px] ps-10 pe-4 rounded-2xl bg-[#0D1E3A] border border-[#F4C65E]/25 focus:border-[#F4C65E] focus:ring-2 focus:ring-[#F4C65E]/20 focus:outline-none text-sm text-white placeholder:text-[#8C96A5]"
+										className: "tm-input-dark ps-10 pe-4"
 									})]
 								})] }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "submit",
 									disabled: isBusy,
-									className: "w-full min-h-[54px] px-4 rounded-2xl bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] hover:from-[#FFF1C2] hover:to-[#E2AE46] text-[#061329] font-bold text-sm sm:text-[15px] flex items-center justify-between gap-3 shadow-[0_12px_28px_rgba(244,198,94,0.25),inset_0_1px_0_rgba(255,255,255,0.65)] border border-[#FFF4CC]/80 active:scale-[0.985] transition-transform disabled:opacity-60",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "h-9 w-9 rounded-xl bg-[#061329] text-[#F4C65E] flex items-center justify-center shrink-0",
-											children: isBusy ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4.5 w-4.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4.5 w-4.5" })
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "flex-1 text-center",
-											children: isBusy ? t$1(language, "sendingResetLink") : t$1(language, "sendResetLinkBtn")
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "h-8 w-8 rounded-full bg-[#061329]/12 flex items-center justify-center shrink-0",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardArrow, { className: "h-4 w-4 stroke-[2.5]" })
-										})
-									]
+									className: "tm-btn-primary w-full min-h-[50px] text-sm",
+									children: [isBusy ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isBusy ? t$1(language, "sendingResetLink") : t$1(language, "sendResetLinkBtn") })]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => switchMode("login"),
-									className: "w-full min-h-[46px] px-4 rounded-2xl bg-[#0D1E3A] border border-white/12 hover:border-[#F4C65E]/50 text-xs font-semibold text-[#C7CBD4] hover:text-white flex items-center justify-center gap-1.5 transition-colors active:scale-[0.985]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-3.5 w-3.5 text-[#F4C65E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "backToEmailLogin") })]
+									className: "w-full min-h-[44px] px-4 rounded-xl bg-[#17263B] border border-white/10 hover:border-[#D6A64B]/40 text-xs font-medium text-[#9BA8BA] hover:text-[#F8F7F3] flex items-center justify-center gap-1.5 transition-colors active:scale-[0.985]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackArrow, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "backToEmailLogin") })]
 								})
 							]
 						})
@@ -20133,25 +20140,21 @@ var LanguageSelector = ({ language, onChangeLanguage, compact = false }) => {
 		dir: "ltr",
 		role: "group",
 		"aria-label": "Language selector",
-		className: `inline-flex items-center rounded-full bg-[#061329]/94 border border-[#D6A64B]/80 shadow-md ${compact ? "px-2.5 py-1" : "px-3 py-1"}`,
+		className: `inline-flex items-center gap-0.5 rounded-lg bg-[#101C30] border border-white/12 ${compact ? "p-0.5" : "p-1"}`,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "h-4 w-4 text-[#F4C65E] shrink-0 me-1.5" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "h-3.5 w-3.5 text-[#9BA8BA] shrink-0 mx-1.5" }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
 				onClick: () => onChangeLanguage("en"),
 				"aria-pressed": language === "en",
-				className: `min-h-[34px] px-2 rounded-full text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${language === "en" ? "text-[#F8F7F3] underline decoration-[#F4C65E] decoration-2 underline-offset-4" : "text-[#C7CBD4] hover:text-[#F8F7F3]"}`,
+				className: `min-h-[30px] px-2.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${language === "en" ? "bg-[#17263B] text-[#F8F7F3] border border-[#D6A64B]/40" : "text-[#9BA8BA] hover:text-[#F8F7F3] border border-transparent"}`,
 				children: "English"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				"aria-hidden": "true",
-				className: "mx-1 h-3.5 w-px bg-[#D6A64B]/50"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
 				onClick: () => onChangeLanguage("ur"),
 				"aria-pressed": language === "ur",
-				className: `min-h-[34px] px-2 rounded-full text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${language === "ur" ? "text-[#F4C65E] underline decoration-[#F4C65E] decoration-2 underline-offset-4" : "text-[#D6A64B]/85 hover:text-[#F4C65E]"}`,
+				className: `min-h-[30px] px-2.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap font-urdu ${language === "ur" ? "bg-[#17263B] text-[#D6A64B] border border-[#D6A64B]/40" : "text-[#9BA8BA] hover:text-[#F8F7F3] border border-transparent"}`,
 				children: "اردو"
 			})
 		]
@@ -30269,7 +30272,7 @@ var ProviderId;
 	ProviderId["PHONE"] = "phone";
 })(ProviderId || (ProviderId = {}));
 // node_modules/@capacitor-firebase/authentication/dist/esm/index.js
-var FirebaseAuthentication = registerPlugin("FirebaseAuthentication", { web: () => __vitePreload(() => import("./web-B6wWYCBQ.js").then((m) => new m.FirebaseAuthenticationWeb()), []) });
+var FirebaseAuthentication = registerPlugin("FirebaseAuthentication", { web: () => __vitePreload(() => import("./web-Dpl6GbuA.js").then((m) => new m.FirebaseAuthenticationWeb()), []) });
 // node_modules/@firebase/util/dist/postinstall.mjs
 /**
 * @license
@@ -69145,15 +69148,16 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated, o
 	const [errorMsg, setErrorMsg] = (0, import_react.useState)(null);
 	const [successMsg, setSuccessMsg] = (0, import_react.useState)(null);
 	const isAdaptive = variant === "adaptive";
-	const containerClass = isAdaptive ? "rounded-3xl bg-white dark:bg-[#0C1932] border border-[#D6A64B]/40 p-5 space-y-4 shadow-sm" : "rounded-[24px] bg-[#0B1934] border border-[#F4C65E]/40 p-5 space-y-4 shadow-[0_14px_34px_rgba(0,0,0,0.45)]";
-	const titleClass = isAdaptive ? "font-bold text-sm sm:text-base text-[#0B1424] dark:text-[#F4C65E]" : "font-bold text-base text-[#F4C65E]";
-	const descClass = isAdaptive ? "text-xs text-[#4B5565] dark:text-[#C7CBD4] leading-relaxed mt-0.5" : "text-xs text-[#C7CBD4] leading-relaxed mt-0.5";
-	const labelClass = isAdaptive ? "block text-xs font-semibold text-[#0B1424] dark:text-[#FFE8A3] mb-1.5" : "block text-xs font-semibold text-[#FFE8A3] mb-1.5";
-	const inputClass = isAdaptive ? "w-full min-h-[48px] ps-10 pe-10 rounded-2xl bg-[#F8F7F3] dark:bg-[#071327] border border-[#0B1424]/15 dark:border-[#F4C65E]/25 focus:border-[#D6A64B] focus:outline-none text-sm text-[#0B1424] dark:text-white placeholder:text-[#8C96A5]" : "w-full min-h-[48px] ps-10 pe-10 rounded-2xl bg-[#071327] border border-[#F4C65E]/25 focus:border-[#F4C65E] focus:ring-2 focus:ring-[#F4C65E]/20 focus:outline-none text-sm text-white placeholder:text-[#8C96A5]";
+	const containerClass = isAdaptive ? "tm-card p-5 space-y-4" : "tm-card-dark p-5 space-y-4";
+	const titleClass = isAdaptive ? "font-semibold text-sm sm:text-base text-[#0B1424] dark:text-[#F8F7F3]" : "font-semibold text-sm sm:text-base text-[#F8F7F3]";
+	const descClass = isAdaptive ? "text-xs text-[#515C6E] dark:text-[#9BA8BA] leading-relaxed mt-0.5" : "text-xs text-[#9BA8BA] leading-relaxed mt-0.5";
+	const labelClass = isAdaptive ? "block text-xs font-medium text-[#0B1424] dark:text-[#F8F7F3]/90 mb-1.5" : "block text-xs font-medium text-[#F8F7F3]/90 mb-1.5";
+	const inputClass = isAdaptive ? "tm-input ps-10 pe-10" : "tm-input-dark ps-10 pe-10";
 	const meetsLength = password.length >= 6;
 	const matchesConfirm = confirmPassword.length > 0 && password === confirmPassword;
 	const handleSavePassword = async (e) => {
 		e.preventDefault();
+		if (saving || reauthing) return;
 		setErrorMsg(null);
 		setSuccessMsg(null);
 		setNeedsReauth(false);
@@ -69183,6 +69187,7 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated, o
 		}
 	};
 	const handleReauthGoogle = async () => {
+		if (reauthing) return;
 		setErrorMsg(null);
 		setReauthing(true);
 		try {
@@ -69208,7 +69213,7 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated, o
 		}
 	};
 	const handleSendReset = async () => {
-		if (!user.email) return;
+		if (!user.email || saving || reauthing) return;
 		setErrorMsg(null);
 		setSuccessMsg(null);
 		setSaving(true);
@@ -69228,8 +69233,8 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated, o
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-start gap-3 min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "h-10 w-10 rounded-xl bg-[#F4C65E]/18 border border-[#F4C65E]/45 flex items-center justify-center shrink-0",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-5 w-5 text-[#F4C65E]" })
+						className: `h-9 w-9 rounded-xl flex items-center justify-center shrink-0 border ${isAdaptive ? "bg-[#D6A64B]/12 border-[#D6A64B]/25 text-[#9F7422] dark:text-[#D6A64B]" : "bg-[#17263B] border-white/10 text-[#D6A64B]"}`,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4.5 w-4.5" })
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
@@ -69238,18 +69243,19 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated, o
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 							className: descClass,
 							children: [user.hasPasswordProvider ? `${t$1(language, "changeAppPasswordDesc")} ` : `${t$1(language, "setAppPasswordDesc")} `, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
-								className: isAdaptive ? "text-[#0B1424] dark:text-white" : "text-white",
+								className: isAdaptive ? "text-[#0B1424] dark:text-[#F8F7F3]" : "text-[#F8F7F3]",
 								children: user.email
 							})]
 						})]
 					})]
 				}), user.hasPasswordProvider && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-					className: "inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-300 shrink-0 pt-0.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "ur" ? "فعال" : "Active" })]
+					className: "inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300 shrink-0 pt-0.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "ur" ? "فعال" : "Linked" })]
 				})]
 			}),
 			errorMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-2xl bg-red-500/15 border border-red-400/40 p-3 space-y-2 text-xs text-red-700 dark:text-red-200",
+				role: "alert",
+				className: "rounded-xl bg-red-500/12 border border-red-400/35 p-3 space-y-2 text-xs text-red-700 dark:text-red-200",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-start gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: errorMsg })]
@@ -69257,13 +69263,14 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated, o
 					type: "button",
 					disabled: reauthing,
 					onClick: () => void handleReauthGoogle(),
-					className: "min-h-[38px] px-3.5 rounded-xl bg-[#F4C65E] text-[#061329] font-bold text-xs inline-flex items-center gap-1.5",
+					className: "min-h-[38px] px-3.5 rounded-lg bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] font-semibold text-xs inline-flex items-center gap-1.5",
 					children: [reauthing && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "reverifyGoogleBtn") })]
 				})]
 			}),
 			successMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-2xl bg-emerald-500/15 border border-emerald-400/40 p-3 flex items-start gap-2 text-xs text-emerald-700 dark:text-emerald-200",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4 w-4 shrink-0 mt-0.5 text-emerald-500 dark:text-emerald-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: successMsg })]
+				role: "status",
+				className: "rounded-xl bg-emerald-500/12 border border-emerald-400/35 p-3 flex items-start gap-2 text-xs text-emerald-700 dark:text-emerald-200",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4 w-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: successMsg })]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 				onSubmit: handleSavePassword,
@@ -69280,11 +69287,12 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated, o
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "pointer-events-none absolute inset-y-0 start-0 ps-3.5 flex items-center",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4 w-4 text-[#D6A64B]" })
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4 w-4 text-[#9BA8BA]" })
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 									id: `app-pass-${variant}`,
 									type: showPass ? "text" : "password",
+									enterKeyHint: "next",
 									autoComplete: "new-password",
 									minLength: 6,
 									required: true,
@@ -69297,7 +69305,7 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated, o
 									type: "button",
 									onClick: () => setShowPass((v) => !v),
 									"aria-label": showPass ? "Hide password" : "Show password",
-									className: "absolute inset-y-0 end-0 px-3 flex items-center justify-center text-[#8C96A5] hover:text-[#F4C65E]",
+									className: "absolute inset-y-0 end-0 px-3 flex items-center justify-center text-[#9BA8BA] hover:text-[#D6A64B] transition-colors",
 									children: showPass ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "h-4 w-4" })
 								})
 							]
@@ -69309,10 +69317,11 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated, o
 							className: "relative",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "pointer-events-none absolute inset-y-0 start-0 ps-3.5 flex items-center",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "h-4 w-4 text-[#D6A64B]" })
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "h-4 w-4 text-[#9BA8BA]" })
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 								id: `app-pass-confirm-${variant}`,
 								type: showPass ? "text" : "password",
+								enterKeyHint: "done",
 								autoComplete: "new-password",
 								minLength: 6,
 								required: true,
@@ -69326,25 +69335,25 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated, o
 					(password.length > 0 || confirmPassword.length > 0) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: `inline-flex items-center gap-1 font-medium ${meetsLength ? "text-emerald-600 dark:text-emerald-300" : "text-[#8C96A5]"}`,
+							className: `inline-flex items-center gap-1 font-medium ${meetsLength ? "text-emerald-700 dark:text-emerald-300" : "text-[#9BA8BA]"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "ur" ? "کم از کم 6 حروف" : "At least 6 characters" })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: `inline-flex items-center gap-1 font-medium ${matchesConfirm ? "text-emerald-600 dark:text-emerald-300" : "text-[#8C96A5]"}`,
+							className: `inline-flex items-center gap-1 font-medium ${matchesConfirm ? "text-emerald-700 dark:text-emerald-300" : "text-[#9BA8BA]"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "ur" ? "دونوں پاسورڈ یکساں ہیں" : "Passwords match" })]
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-wrap items-center gap-2.5",
+						className: "flex flex-wrap items-center gap-2.5 pt-0.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "submit",
 							disabled: saving || reauthing,
-							className: "min-h-[46px] px-5 rounded-2xl bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] hover:from-[#FFF1C2] hover:to-[#E2AE46] text-[#061329] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-md active:scale-[0.985] transition-transform disabled:opacity-60",
+							className: "tm-btn-primary min-h-[44px] px-4 text-xs sm:text-sm",
 							children: [saving ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: saving ? t$1(language, "savingAppPassword") : user.hasPasswordProvider ? t$1(language, "updateAppPasswordBtn") : t$1(language, "saveAppPasswordBtn") })]
 						}), user.hasPasswordProvider && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							disabled: saving || reauthing,
 							onClick: () => void handleSendReset(),
-							className: `min-h-[46px] px-4 rounded-2xl border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors active:scale-[0.985] ${isAdaptive ? "border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-[#C7CBD4] hover:border-[#D6A64B]" : "border-white/15 text-[#C7CBD4] hover:text-white hover:border-[#F4C65E]"}`,
+							className: `min-h-[44px] px-4 rounded-xl border text-xs font-medium inline-flex items-center gap-1.5 transition-colors active:scale-[0.985] ${isAdaptive ? "border-[#0B1424]/14 dark:border-white/14 text-[#0B1424] dark:text-[#9BA8BA] hover:border-[#D6A64B]/50" : "border-white/12 bg-[#17263B] text-[#9BA8BA] hover:text-[#F8F7F3] hover:border-[#D6A64B]/45"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "resetPasswordLink") })]
 						})]
 					})
@@ -69357,48 +69366,51 @@ var AppPasswordSetupCard = ({ language, user, variant = "dark", onUserUpdated, o
 var ConfirmDialog = ({ open, title, message, confirmLabel, cancelLabel, destructive = false, onConfirm, onCancel }) => {
 	if (!open) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4",
+		className: "fixed inset-0 z-50 flex items-center justify-center bg-[#060C17]/75 p-4",
 		role: "dialog",
 		"aria-modal": "true",
 		"aria-labelledby": "confirm-dialog-title",
+		onClick: (e) => {
+			if (e.target === e.currentTarget) onCancel();
+		},
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-sm rounded-2xl bg-[#F8F7F3] dark:bg-[#101C30] border border-[#0B1424]/10 dark:border-white/10 p-6 shadow-2xl",
+			className: "tm-screen-enter w-full max-w-sm rounded-2xl bg-[#F8F7F3] dark:bg-[#101C30] border border-[#0B1424]/12 dark:border-white/12 p-6 shadow-2xl",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-start justify-between gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: `flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${destructive ? "bg-red-500/15 text-red-600 dark:text-red-400" : "bg-[#D6A64B]/20 text-[#B8872E] dark:text-[#D6A64B]"}`,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "h-5 w-5" })
+							className: `flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${destructive ? "bg-red-500/12 border-red-500/25 text-red-600 dark:text-red-400" : "bg-[#D6A64B]/14 border-[#D6A64B]/30 text-[#9F7422] dark:text-[#D6A64B]"}`,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "h-4.5 w-4.5" })
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 							id: "confirm-dialog-title",
-							className: "text-base font-bold text-[#0B1424] dark:text-[#F8F7F3]",
+							className: "text-base font-semibold tracking-tight text-[#0B1424] dark:text-[#F8F7F3]",
 							children: title
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onCancel,
-						className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#8C96A5] hover:text-[#0B1424] dark:hover:text-white transition-colors",
+						className: "min-h-[38px] min-w-[38px] -m-1.5 flex items-center justify-center rounded-lg text-[#6B7688] dark:text-[#9BA8BA] hover:text-[#0B1424] dark:hover:text-[#F8F7F3] hover:bg-black/5 dark:hover:bg-white/5 transition-colors",
 						"aria-label": cancelLabel,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$2, { className: "h-4 w-4" })
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-3 text-sm leading-relaxed text-[#4B5565] dark:text-[#CBD2DC]",
+					className: "mt-3.5 text-sm leading-relaxed text-[#465164] dark:text-[#9BA8BA]",
 					children: message
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mt-6 flex items-center justify-end gap-3",
+					className: "mt-6 flex items-center justify-end gap-2.5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onCancel,
-						className: "min-h-[44px] px-4 py-2 rounded-xl border border-[#0B1424]/15 dark:border-white/15 text-sm font-medium text-[#0B1424] dark:text-[#F8F7F3] hover:bg-black/5 dark:hover:bg-white/5 transition-colors whitespace-nowrap",
+						className: "min-h-[44px] px-4 py-2 rounded-xl border border-[#0B1424]/14 dark:border-white/14 bg-transparent text-sm font-medium text-[#0B1424] dark:text-[#F8F7F3] hover:bg-[#0B1424]/5 dark:hover:bg-white/5 active:scale-[0.985] transition whitespace-nowrap",
 						children: cancelLabel
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onConfirm,
-						className: `min-h-[44px] px-5 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap ${destructive ? "bg-red-600 text-white hover:bg-red-700" : "bg-[#D6A64B] text-[#0B1424] hover:bg-[#E7C170]"}`,
+						className: `min-h-[44px] px-5 py-2 rounded-xl text-sm font-semibold active:scale-[0.985] transition whitespace-nowrap ${destructive ? "bg-red-600 text-white hover:bg-red-700" : "bg-[#D6A64B] text-[#0B1424] hover:bg-[#E0B55E]"}`,
 						children: confirmLabel
 					})]
 				})
@@ -69419,13 +69431,11 @@ var AccountSyncScreen = ({ language, authUser, accountState, syncPhase, pendingC
 	const [confirmSignOut, setConfirmSignOut] = (0, import_react.useState)(false);
 	const [confirmDeleteCloud, setConfirmDeleteCloud] = (0, import_react.useState)(false);
 	const [actionBusy, setActionBusy] = (0, import_react.useState)(false);
-	const [statusFeedback, setStatusFeedback] = (0, import_react.useState)(null);
 	const handleSyncNowClick = async () => {
-		setStatusFeedback(null);
+		if (actionBusy || syncPhase === "syncing") return;
 		setActionBusy(true);
 		try {
 			await onSyncNow();
-			setStatusFeedback(language === "ur" ? "کلاؤڈ سنک مکمل ہوگیا۔" : "Cloud sync check completed.");
 		} finally {
 			setActionBusy(false);
 		}
@@ -69434,7 +69444,7 @@ var AccountSyncScreen = ({ language, authUser, accountState, syncPhase, pendingC
 		className: "max-w-2xl mx-auto space-y-5",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
-				className: "rounded-3xl bg-[#0B1424] text-[#F8F7F3] border border-[#D6A64B]/35 p-5 space-y-4 shadow-md",
+				className: "rounded-2xl bg-[#0B1424] text-[#F8F7F3] border border-white/10 p-5 space-y-4",
 				children: authUser ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -69443,25 +69453,25 @@ var AccountSyncScreen = ({ language, authUser, accountState, syncPhase, pendingC
 							src: authUser.photoUrl,
 							alt: authUser.displayName,
 							referrerPolicy: "no-referrer",
-							className: "h-14 w-14 rounded-full object-cover border-2 border-[#D6A64B] shrink-0"
+							className: "h-13 w-13 rounded-full object-cover border border-[#D6A64B]/50 shrink-0"
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "h-14 w-14 rounded-full bg-[#D6A64B] text-[#0B1424] font-display text-xl font-bold flex items-center justify-center shrink-0",
+							className: "h-13 w-13 rounded-full bg-[#17263B] border border-[#D6A64B]/35 text-[#D6A64B] font-display text-lg font-semibold flex items-center justify-center shrink-0",
 							children: authUser.displayName.charAt(0).toUpperCase()
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "min-w-0",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-									className: "font-display text-lg font-bold text-white truncate",
+									className: "font-display text-lg font-semibold text-[#F8F7F3] truncate tracking-tight",
 									children: authUser.displayName
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-[#C7CBD4] truncate",
+									className: "text-xs text-[#9BA8BA] truncate",
 									children: authUser.email
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "mt-1.5 flex flex-wrap items-center gap-2",
+									className: "mt-1 flex flex-wrap items-center gap-2",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300",
+										className: "inline-flex items-center gap-1 text-[11px] font-medium text-emerald-300",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "accountStatusConnected") })]
 									})
 								})
@@ -69471,29 +69481,28 @@ var AccountSyncScreen = ({ language, authUser, accountState, syncPhase, pendingC
 						language,
 						phase: syncPhase,
 						pendingCount,
-						conflictCount: conflicts.length
+						conflictCount: conflicts.length,
+						surface: "dark"
 					})]
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "space-y-4",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "flex items-start justify-between gap-3",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "h-12 w-12 rounded-2xl bg-[#101C30] border border-white/15 flex items-center justify-center shrink-0",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudOff, { className: "h-6 w-6 text-[#D6A64B]" })
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-									className: "font-display text-lg font-bold text-white",
-									children: t$1(language, "notSignedIn")
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-[#C7CBD4] leading-relaxed",
-									children: t$1(language, "notSignedInDesc")
-								})] })]
-							})
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-start gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-11 w-11 rounded-xl bg-[#17263B] border border-white/10 flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudOff, { className: "h-5 w-5 text-[#D6A64B]" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								className: "font-display text-lg font-semibold text-[#F8F7F3] tracking-tight",
+								children: t$1(language, "notSignedIn")
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-[#9BA8BA] leading-relaxed mt-0.5",
+								children: t$1(language, "notSignedInDesc")
+							})] })]
 						}),
 						authError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "rounded-xl bg-red-500/15 border border-red-400/40 p-3 text-xs text-red-200",
+							role: "alert",
+							className: "rounded-xl bg-red-500/12 border border-red-400/35 p-3 text-xs text-red-200",
 							children: authError
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -69502,14 +69511,14 @@ var AccountSyncScreen = ({ language, authUser, accountState, syncPhase, pendingC
 								type: "button",
 								disabled: authLoading,
 								onClick: () => void onSignInGoogle(),
-								className: "w-full min-h-[48px] px-4 rounded-2xl bg-gradient-to-b from-[#FFE699] via-[#F4C65E] to-[#C8932E] text-[#061329] font-bold text-sm flex items-center justify-center gap-2 shadow-md disabled:opacity-60",
+								className: "tm-btn-primary w-full min-h-[48px] text-sm",
 								children: [authLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: authLoading ? t$1(language, "signingInWithGoogle") : t$1(language, "loginWithGoogle") })]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								disabled: authLoading,
 								onClick: onOpenEmailLogin,
-								className: "w-full min-h-[48px] px-4 rounded-2xl bg-[#101C30] hover:bg-[#162746] border border-[#D6A64B]/60 text-[#F8F7F3] font-bold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-60",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4 text-[#F4C65E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "emailLogin") })]
+								className: "w-full min-h-[48px] px-4 rounded-xl bg-[#17263B] hover:bg-[#1E314C] border border-white/12 hover:border-[#D6A64B]/45 text-[#F8F7F3] font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.985] disabled:opacity-60",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "emailLogin") })]
 							})]
 						})
 					]
@@ -69521,31 +69530,31 @@ var AccountSyncScreen = ({ language, authUser, accountState, syncPhase, pendingC
 				variant: "adaptive",
 				onUserUpdated
 			}),
-			statusFeedback && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-3.5 text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-300",
-				children: statusFeedback
-			}),
 			accountState.lastError && authUser && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-2xl bg-red-500/10 border border-red-500/30 p-3.5 flex items-start gap-2.5 text-xs text-red-700 dark:text-red-300",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "h-4 w-4 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: accountState.lastError })]
+				role: "alert",
+				className: "rounded-xl bg-red-500/10 border border-red-500/30 p-3.5 flex items-start gap-2.5 text-xs text-red-700 dark:text-red-300",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "h-4 w-4 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "leading-relaxed",
+					children: accountState.lastError
+				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 divide-y divide-[#0B1424]/8 dark:divide-white/10 overflow-hidden shadow-sm",
+				className: "tm-card divide-y divide-[#0B1424]/8 dark:divide-white/8 overflow-hidden",
 				children: [authUser && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "px-5 py-4 flex items-center justify-between gap-4",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-sm font-bold text-[#0B1424] dark:text-white",
+							className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
 							children: t$1(language, "cloudSyncToggle")
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-xs text-[#8C96A5]",
+							className: "text-xs text-[#647082] dark:text-[#9BA8BA] mt-0.5",
 							children: accountState.cloudSyncEnabled ? language === "ur" ? "تبدیلیاں آن لائن ہونے پر خودکار سنک ہوں گی" : "Changes sync automatically when online" : language === "ur" ? "صرف اس ڈیوائس پر محفوظ رہے گا" : "Paused — changes remain saved locally"
 						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							role: "switch",
 							"aria-checked": accountState.cloudSyncEnabled,
 							onClick: () => void onToggleCloudSync(!accountState.cloudSyncEnabled),
-							className: `relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${accountState.cloudSyncEnabled ? "bg-[#D6A64B]" : "bg-black/20 dark:bg-white/20"}`,
+							className: `relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${accountState.cloudSyncEnabled ? "bg-[#D6A64B]" : "bg-[#0B1424]/18 dark:bg-white/18"}`,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${accountState.cloudSyncEnabled ? language === "ur" ? "-translate-x-6" : "translate-x-6" : language === "ur" ? "-translate-x-1" : "translate-x-1"}` })
 						})]
 					}),
@@ -69553,50 +69562,50 @@ var AccountSyncScreen = ({ language, authUser, accountState, syncPhase, pendingC
 						className: "px-5 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-[#8C96A5]",
+								className: "text-[#647082] dark:text-[#9BA8BA]",
 								children: t$1(language, "lastSyncLabel")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "font-semibold text-[#0B1424] dark:text-[#F8F7F3] mt-0.5",
+								className: "font-medium text-[#0B1424] dark:text-[#F8F7F3] mt-0.5 tabular-nums",
 								children: formatTimestamp(accountState.lastSyncAt, t$1(language, "neverSynced"))
 							})] }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-[#8C96A5]",
+								className: "text-[#647082] dark:text-[#9BA8BA]",
 								children: t$1(language, "lastBackupLabel")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "font-semibold text-[#0B1424] dark:text-[#F8F7F3] mt-0.5",
+								className: "font-medium text-[#0B1424] dark:text-[#F8F7F3] mt-0.5 tabular-nums",
 								children: formatTimestamp(accountState.lastBackupAt, t$1(language, "neverSynced"))
 							})] }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-[#8C96A5]",
+								className: "text-[#647082] dark:text-[#9BA8BA]",
 								children: t$1(language, "pendingChangesLabel")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "font-bold text-[#0B1424] dark:text-[#F4C65E] mt-0.5 tabular-nums",
+								className: "font-semibold text-[#0B1424] dark:text-[#D6A64B] mt-0.5 tabular-nums",
 								children: pendingCount
 							})] })
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "p-4 grid grid-cols-1 sm:grid-cols-2 gap-3",
+						className: "p-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							disabled: actionBusy || syncPhase === "syncing",
 							onClick: () => void handleSyncNowClick(),
-							className: "min-h-[46px] px-4 rounded-2xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60",
+							className: "tm-btn-primary min-h-[44px] px-4 text-xs sm:text-sm",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `h-4 w-4 ${actionBusy || syncPhase === "syncing" ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: !accountState.initialBackupAuthorized ? t$1(language, "syncStatusSetupRequired") : t$1(language, "syncNow") })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => void onOpenCloudConnect(),
-							className: "min-h-[46px] px-4 rounded-2xl border border-[#0B1424]/15 dark:border-white/15 hover:border-[#D6A64B] text-[#0B1424] dark:text-[#F8F7F3] font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors",
+							className: "tm-btn-secondary min-h-[44px] px-4 text-xs sm:text-sm",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudDownload, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "restoreFromCloudBtn") })]
 						})]
 					})
 				] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "px-5 py-3.5 flex items-center justify-between gap-3 text-xs",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2.5 text-[#4B5565] dark:text-[#CBD2DC]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "deviceInfoLabel") })]
+						className: "flex items-center gap-2.5 text-[#515C6E] dark:text-[#9BA8BA]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-4 w-4 text-[#D6A64B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "deviceInfoLabel") })]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						className: "font-mono text-[11px] text-[#8C96A5]",
+						className: "font-mono text-[11px] text-[#647082] dark:text-[#9BA8BA] truncate",
 						children: [
 							accountState.deviceLabel,
 							" (",
@@ -69607,10 +69616,10 @@ var AccountSyncScreen = ({ language, authUser, accountState, syncPhase, pendingC
 				})]
 			}),
 			conflicts.length > 0 && authUser && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-3xl bg-white dark:bg-[#101C30] border-2 border-orange-500/50 p-5 space-y-4 shadow-sm",
+				className: "tm-card border-orange-500/45 p-5 space-y-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-2 text-sm font-bold text-orange-600 dark:text-orange-300",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "h-5 w-5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+					className: "flex items-center gap-2 text-sm font-semibold text-orange-700 dark:text-orange-300",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "h-4.5 w-4.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
 						t$1(language, "conflictResolutionTitle"),
 						" (",
 						conflicts.length,
@@ -69619,14 +69628,14 @@ var AccountSyncScreen = ({ language, authUser, accountState, syncPhase, pendingC
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "space-y-3",
 					children: conflicts.map((conflict) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "rounded-2xl bg-[#F8F7F3] dark:bg-[#0B1424] border border-[#0B1424]/10 dark:border-white/10 p-4 space-y-3",
+						className: "tm-card-subtle p-4 space-y-3",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "font-bold text-sm text-[#0B1424] dark:text-white",
+								className: "font-semibold text-sm text-[#0B1424] dark:text-[#F8F7F3]",
 								children: conflict.title
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#8C96A5]",
+								className: "grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#647082] dark:text-[#9BA8BA] tabular-nums",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: ["Local updated: ", formatTimestamp(conflict.localUpdatedAt, "—")] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: ["Cloud updated: ", formatTimestamp(conflict.cloudUpdatedAt, "—")] })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -69635,19 +69644,19 @@ var AccountSyncScreen = ({ language, authUser, accountState, syncPhase, pendingC
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => void onResolveConflict(conflict, "local"),
-										className: "min-h-[40px] rounded-xl bg-[#0B1424] text-white text-xs font-semibold hover:opacity-90",
+										className: "min-h-[40px] rounded-xl bg-[#0B1424] text-[#F8F7F3] text-xs font-semibold hover:opacity-90",
 										children: t$1(language, "keepLocalBtn")
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => void onResolveConflict(conflict, "cloud"),
-										className: "min-h-[40px] rounded-xl bg-[#D6A64B] text-[#0B1424] text-xs font-bold hover:bg-[#E7C170]",
+										className: "tm-btn-primary min-h-[40px] text-xs",
 										children: t$1(language, "keepCloudBtn")
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => void onResolveConflict(conflict, "keep_both"),
-										className: "min-h-[40px] rounded-xl border border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-white text-xs font-semibold hover:border-[#D6A64B]",
+										className: "tm-btn-secondary min-h-[40px] text-xs",
 										children: t$1(language, "keepBothBtn")
 									})
 								]
@@ -69657,35 +69666,35 @@ var AccountSyncScreen = ({ language, authUser, accountState, syncPhase, pendingC
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-5 space-y-4 shadow-sm",
+				className: "tm-card p-5 space-y-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-start gap-2.5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "h-5 w-5 text-[#D6A64B] shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-1",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "text-sm font-bold text-[#0B1424] dark:text-white",
+							className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
 							children: t$1(language, "privacyAccountTitle")
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-[#4B5565] dark:text-[#CBD2DC] leading-relaxed",
+							className: "text-xs text-[#515C6E] dark:text-[#9BA8BA] leading-relaxed",
 							children: t$1(language, "privacyAccountDesc")
 						})]
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap gap-2.5",
+					className: "flex flex-wrap gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: onOpenLocalBackup,
-						className: "min-h-[42px] px-4 rounded-xl border border-[#0B1424]/15 dark:border-white/15 text-xs font-semibold text-[#0B1424] dark:text-[#F8F7F3] hover:border-[#D6A64B]",
+						className: "tm-btn-secondary min-h-[42px] px-4 text-xs",
 						children: [t$1(language, "backupData"), " (JSON / SQLite)"]
 					}), authUser && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => setConfirmSignOut(true),
-						className: "min-h-[42px] px-4 rounded-xl border border-amber-500/40 text-xs font-semibold text-amber-700 dark:text-amber-300 inline-flex items-center gap-1.5 hover:bg-amber-500/10",
+						className: "min-h-[42px] px-4 rounded-xl border border-amber-600/30 dark:border-amber-400/30 text-xs font-medium text-amber-800 dark:text-amber-300 inline-flex items-center gap-1.5 hover:bg-amber-500/10 transition-colors",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "signOutBtn") })]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => setConfirmDeleteCloud(true),
-						className: "min-h-[42px] px-4 rounded-xl border border-red-500/35 text-xs font-semibold text-red-600 dark:text-red-300 inline-flex items-center gap-1.5 hover:bg-red-500/10",
+						className: "min-h-[42px] px-4 rounded-xl border border-red-500/30 text-xs font-medium text-red-600 dark:text-red-300 inline-flex items-center gap-1.5 hover:bg-red-500/10 transition-colors",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "deleteCloudDataBtn") })]
 					})] })]
 				})]
@@ -69978,47 +69987,49 @@ var BackupRestoreScreen = ({ language, onExportJsonBackup, onExportSqliteFile, o
 		className: "max-w-xl mx-auto space-y-5",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-2xl bg-amber-500/10 border border-amber-500/30 p-4 flex items-start gap-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "rounded-xl bg-amber-500/10 border border-amber-500/25 p-4 flex items-start gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "h-4.5 w-4.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-xs sm:text-sm leading-relaxed text-[#0B1424] dark:text-[#F8F7F3]",
 					children: t$1(language, "backupWarning")
 				})]
 			}),
 			statusMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-4 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-300",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-5 w-5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: statusMsg })]
+				role: "status",
+				className: "rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3.5 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-300",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4.5 w-4.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: statusMsg })]
 			}),
 			errorMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "rounded-2xl bg-red-500/10 border border-red-500/30 p-4 text-xs sm:text-sm font-medium text-red-700 dark:text-red-300",
+				role: "alert",
+				className: "rounded-xl bg-red-500/10 border border-red-500/30 p-3.5 text-xs sm:text-sm font-medium text-red-700 dark:text-red-300",
 				children: errorMsg
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-5 space-y-3 shadow-sm",
+				className: "tm-card p-5 space-y-3",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 text-sm font-bold text-[#0B1424] dark:text-white",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DatabaseBackup, { className: "h-5 w-5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "backupData") })]
+						className: "flex items-center gap-2 text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DatabaseBackup, { className: "h-4.5 w-4.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "backupData") })]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => void handleExportJson(),
-						className: "w-full min-h-[48px] flex items-center justify-center gap-2 rounded-2xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] font-bold text-sm transition-colors",
+						className: "tm-btn-primary w-full min-h-[48px] text-sm",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "exportBackupBtn") })]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => void handleExportSqlite(),
-						className: "w-full min-h-[44px] flex items-center justify-center gap-2 rounded-2xl border border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-[#F8F7F3] font-semibold text-xs hover:border-[#D6A64B] transition-colors",
+						className: "tm-btn-secondary w-full min-h-[44px] text-xs",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export Raw SQLite (.sqlite)" })]
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-5 space-y-3 shadow-sm",
+				className: "tm-card p-5 space-y-3",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 text-sm font-bold text-[#0B1424] dark:text-white",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-5 w-5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "restoreData") })]
+						className: "flex items-center gap-2 text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4.5 w-4.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "restoreData") })]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 						ref: fileInputRef,
@@ -70030,7 +70041,7 @@ var BackupRestoreScreen = ({ language, onExportJsonBackup, onExportSqliteFile, o
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => fileInputRef.current?.click(),
-						className: "w-full min-h-[48px] flex items-center justify-center gap-2 rounded-2xl bg-[#0B1424] text-white font-bold text-sm hover:opacity-90 transition-opacity",
+						className: "w-full min-h-[48px] flex items-center justify-center gap-2 rounded-xl bg-[#0B1424] dark:bg-[#17263B] border border-transparent dark:border-white/12 text-[#F8F7F3] font-semibold text-sm hover:opacity-90 active:scale-[0.985] transition",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "restoreBackupBtn") })]
 					})
 				]
@@ -70058,6 +70069,7 @@ var CloudConnectScreen = ({ mode, language, user, summary, inspecting, onUserUpd
 	const hasLocalData = Boolean(summary && (summary.localShopConfigured || summary.localCustomerCount > 0 || summary.localMeasurementCount > 0));
 	const hasCloudData = Boolean(summary?.cloudExists);
 	const runAction = async (kind, fn) => {
+		if (busyAction) return;
 		setActionError(null);
 		setBusyAction(kind);
 		try {
@@ -70070,52 +70082,51 @@ var CloudConnectScreen = ({ mode, language, user, summary, inspecting, onUserUpd
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		dir: rtl ? "rtl" : "ltr",
-		className: "min-h-screen bg-[#061329] text-[#F8F7F3] px-4 py-6 sm:py-10 pt-safe pb-safe",
-		style: { backgroundImage: "radial-gradient(ellipse at top center, rgba(244, 198, 94, 0.14) 0%, rgba(6, 19, 41, 0) 55%)" },
+		className: "min-h-screen bg-[#0B1424] text-[#F8F7F3] px-4 py-8 sm:py-12 pt-safe pb-safe",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "max-w-lg mx-auto space-y-5",
+			className: "tm-screen-enter max-w-lg mx-auto space-y-5",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-					className: "text-center space-y-2.5 pt-1",
+					className: "text-center space-y-2.5",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "flex justify-center",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 54 })
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 48 })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-							className: "font-display text-2xl sm:text-3xl font-bold text-[#F4C65E] leading-tight",
+							className: "font-display text-2xl sm:text-3xl font-semibold text-[#F8F7F3] tracking-tight leading-tight",
 							children: mode === "account_setup" ? t$1(language, "accountSetupTitle") : t$1(language, "syncChoiceTitle")
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs sm:text-sm text-[#C7CBD4] max-w-md mx-auto leading-relaxed",
+							className: "text-xs sm:text-sm text-[#9BA8BA] max-w-md mx-auto leading-relaxed",
 							children: mode === "account_setup" ? t$1(language, "accountSetupSubtitle") : t$1(language, "syncChoiceSubtitle")
 						})
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "rounded-[22px] bg-[#0B1934] border border-[#F4C65E]/40 p-4 flex items-center justify-between gap-3 shadow-lg",
+					className: "tm-card-dark p-4 flex items-center justify-between gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-3 min-w-0",
 						children: [user.photoUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 							src: user.photoUrl,
 							alt: user.displayName,
 							referrerPolicy: "no-referrer",
-							className: "h-12 w-12 rounded-full object-cover border-2 border-[#F4C65E] shrink-0"
+							className: "h-11 w-11 rounded-full object-cover border border-[#D6A64B]/50 shrink-0"
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "h-12 w-12 rounded-full bg-gradient-to-br from-[#FFE8A3] to-[#D49D35] text-[#061329] font-bold flex items-center justify-center text-lg shrink-0",
+							className: "h-11 w-11 rounded-full bg-[#17263B] border border-[#D6A64B]/40 text-[#D6A64B] font-semibold flex items-center justify-center text-base shrink-0",
 							children: user.displayName.charAt(0).toUpperCase()
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "min-w-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "font-bold text-sm text-[#F8F7F3] truncate",
+								className: "font-semibold text-sm text-[#F8F7F3] truncate",
 								children: user.displayName
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-xs text-[#C7CBD4] truncate",
+								className: "text-xs text-[#9BA8BA] truncate",
 								children: user.email
 							})]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						className: "px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-semibold inline-flex items-center gap-1 shrink-0",
+						className: "text-emerald-300 text-[11px] font-medium inline-flex items-center gap-1 shrink-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "accountStatusConnected") })]
 					})]
 				}),
@@ -70128,40 +70139,27 @@ var CloudConnectScreen = ({ mode, language, user, summary, inspecting, onUserUpd
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: onContinueToStudio,
-					className: `w-full min-h-[54px] px-4 rounded-2xl flex items-center justify-between gap-3 font-bold text-sm sm:text-[15px] active:scale-[0.985] transition-transform ${passwordSaved ? "bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] text-[#061329] shadow-[0_12px_28px_rgba(244,198,94,0.28)] border border-[#FFF4CC]/80" : "bg-[#0E203F] hover:bg-[#142A50] text-[#F8F7F3] border border-[#F4C65E]/55"}`,
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: `h-9 w-9 rounded-xl flex items-center justify-center shrink-0 ${passwordSaved ? "bg-[#061329] text-[#F4C65E]" : "bg-[#F4C65E]/15 text-[#F4C65E]"}`,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "h-4.5 w-4.5" })
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "flex-1 text-center",
-							children: passwordSaved ? t$1(language, "continueToStudioBtn") : t$1(language, "skipForNowBtn")
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: `h-8 w-8 rounded-full flex items-center justify-center shrink-0 ${passwordSaved ? "bg-[#061329]/12" : "bg-white/10"}`,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardArrow, { className: "h-4 w-4 stroke-[2.5]" })
-						})
-					]
+					className: `w-full min-h-[50px] px-5 rounded-xl flex items-center justify-center gap-2 font-semibold text-sm active:scale-[0.985] transition ${passwordSaved ? "bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424]" : "bg-[#17263B] hover:bg-[#1E314C] text-[#F8F7F3] border border-white/12 hover:border-[#D6A64B]/45"}`,
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: passwordSaved ? t$1(language, "continueToStudioBtn") : t$1(language, "skipForNowBtn") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardArrow, { className: "h-4 w-4" })]
 				})] }),
 				mode === "sync_choice" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 					inspecting ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-						className: "rounded-3xl bg-[#0B1934] border border-white/10 p-8 text-center space-y-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-8 w-8 text-[#F4C65E] animate-spin mx-auto" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-sm text-[#C7CBD4]",
+						className: "tm-card-dark p-8 text-center space-y-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-7 w-7 text-[#D6A64B] animate-spin mx-auto" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-sm text-[#9BA8BA]",
 							children: language === "ur" ? "آپ کا اسٹوڈیو ڈیٹا چیک کیا جا رہا ہے..." : "Checking your studio records..."
 						})]
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 						className: "grid grid-cols-2 gap-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-2xl bg-[#0B1934] border border-white/12 p-3.5 space-y-1.5",
+							className: "tm-card-dark p-4 space-y-1.5",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F4C65E]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "ur" ? "یہ فون" : "This Phone" })]
+									className: "flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[#9BA8BA]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-3.5 w-3.5 text-[#D6A64B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "ur" ? "یہ فون" : "This Device" })]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "text-sm font-bold text-white tabular-nums",
+									className: "text-base font-semibold text-[#F8F7F3] tabular-nums",
 									children: [
 										summary?.localCustomerCount ?? 0,
 										" ",
@@ -70169,7 +70167,7 @@ var CloudConnectScreen = ({ mode, language, user, summary, inspecting, onUserUpd
 									]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "text-[11px] text-[#8C96A5] tabular-nums",
+									className: "text-xs text-[#9BA8BA] tabular-nums",
 									children: [
 										summary?.localMeasurementCount ?? 0,
 										" ",
@@ -70178,56 +70176,57 @@ var CloudConnectScreen = ({ mode, language, user, summary, inspecting, onUserUpd
 								})
 							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-2xl bg-[#0B1934] border border-[#F4C65E]/35 p-3.5 space-y-1.5",
+							className: "tm-card-dark p-4 space-y-1.5 border-[#D6A64B]/25",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F4C65E]",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "ur" ? "آپ کا اکاؤنٹ" : "Your Account" })]
+								className: "flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[#D6A64B]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: language === "ur" ? "کلاؤڈ بیک اپ" : "Cloud Backup" })]
 							}), hasCloudData ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-sm font-bold text-[#F4C65E] tabular-nums",
+								className: "text-base font-semibold text-[#F8F7F3] tabular-nums",
 								children: [
 									summary?.cloudCustomers.length ?? 0,
 									" ",
 									t$1(language, "customersWord")
 								]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-[11px] text-[#C7CBD4] truncate",
+								className: "text-xs text-[#9BA8BA] truncate",
 								children: summary?.cloudShop?.shopName || t$1(language, "configuredWord")
 							})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-xs text-[#8C96A5]",
-								children: language === "ur" ? "کوئی ریکارڈ نہیں" : "No saved records"
+								className: "text-xs text-[#9BA8BA] pt-1",
+								children: language === "ur" ? "کوئی ریکارڈ نہیں" : "No saved backup"
 							})]
 						})]
 					}),
 					summary?.errorMessage && !summary.inspectedOffline || actionError ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "rounded-2xl bg-red-500/15 border border-red-400/40 p-3.5 flex items-start gap-2.5 text-xs text-red-200",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						role: "alert",
+						className: "rounded-xl bg-red-500/12 border border-red-400/35 p-3.5 flex items-start gap-2.5 text-xs text-red-200",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4 shrink-0 mt-0.5 text-red-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex-1 space-y-1",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: actionError || summary?.errorMessage }), summary?.errorMessage && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => void onRefreshInspect(),
-								className: "text-[#F4C65E] font-semibold underline",
+								className: "text-[#D6A64B] font-semibold underline",
 								children: language === "ur" ? "دوبارہ چیک کریں" : "Retry"
 							})]
 						})]
 					}) : null,
 					!inspecting && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-						className: "space-y-3",
+						className: "space-y-2.5",
 						children: [
 							hasCloudData && hasLocalData && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								disabled: Boolean(busyAction),
 								onClick: () => void runAction("merge", onMergeBoth),
-								className: "w-full p-4 rounded-2xl bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] text-[#061329] flex items-center gap-3.5 text-start shadow-lg active:scale-[0.985] transition-transform disabled:opacity-55",
+								className: "w-full p-4 rounded-xl bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] flex items-center gap-3.5 text-start active:scale-[0.985] transition disabled:opacity-55",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "h-10 w-10 rounded-xl bg-[#061329] text-[#F4C65E] flex items-center justify-center shrink-0",
-									children: busyAction === "merge" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-5 w-5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitMerge, { className: "h-5 w-5" })
+									className: "h-9 w-9 rounded-lg bg-[#0B1424]/12 flex items-center justify-center shrink-0",
+									children: busyAction === "merge" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4.5 w-4.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitMerge, { className: "h-4.5 w-4.5" })
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0 flex-1",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "font-bold text-sm sm:text-base",
+										className: "font-semibold text-sm sm:text-[15px]",
 										children: t$1(language, "mergeBothBtn")
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs text-[#061329]/80 mt-0.5 leading-snug",
+										className: "text-xs text-[#0B1424]/75 mt-0.5 leading-snug",
 										children: t$1(language, "mergeBothDesc")
 									})]
 								})]
@@ -70236,17 +70235,17 @@ var CloudConnectScreen = ({ mode, language, user, summary, inspecting, onUserUpd
 								type: "button",
 								disabled: Boolean(busyAction),
 								onClick: () => void runAction("restore", onRestoreCloudData),
-								className: "w-full p-4 rounded-2xl bg-[#0B1934] hover:bg-[#112448] border border-[#F4C65E]/65 text-[#F8F7F3] flex items-center gap-3.5 text-start active:scale-[0.985] transition-transform disabled:opacity-55",
+								className: "w-full p-4 rounded-xl bg-[#101C30] hover:bg-[#17263B] border border-[#D6A64B]/40 text-[#F8F7F3] flex items-center gap-3.5 text-start active:scale-[0.985] transition disabled:opacity-55",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "h-10 w-10 rounded-xl bg-[#F4C65E]/18 text-[#F4C65E] flex items-center justify-center shrink-0",
-									children: busyAction === "restore" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-5 w-5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudDownload, { className: "h-5 w-5" })
+									className: "h-9 w-9 rounded-lg bg-[#17263B] border border-white/10 text-[#D6A64B] flex items-center justify-center shrink-0",
+									children: busyAction === "restore" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4.5 w-4.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudDownload, { className: "h-4.5 w-4.5" })
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0 flex-1",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "font-bold text-sm sm:text-base text-[#F4C65E]",
+										className: "font-semibold text-sm sm:text-[15px] text-[#F8F7F3]",
 										children: t$1(language, "restoreCloudBtn")
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs text-[#C7CBD4] mt-0.5 leading-snug",
+										className: "text-xs text-[#9BA8BA] mt-0.5 leading-snug",
 										children: t$1(language, "restoreCloudDesc")
 									})]
 								})]
@@ -70255,17 +70254,17 @@ var CloudConnectScreen = ({ mode, language, user, summary, inspecting, onUserUpd
 								type: "button",
 								disabled: Boolean(busyAction) || summary?.inspectedOffline,
 								onClick: () => void runAction("backup", onBackupLocalToCloud),
-								className: "w-full p-4 rounded-2xl bg-[#0B1934] hover:bg-[#112448] border border-white/15 hover:border-[#F4C65E]/50 text-[#F8F7F3] flex items-center gap-3.5 text-start active:scale-[0.985] transition-transform disabled:opacity-55",
+								className: "w-full p-4 rounded-xl bg-[#101C30] hover:bg-[#17263B] border border-white/12 hover:border-[#D6A64B]/40 text-[#F8F7F3] flex items-center gap-3.5 text-start active:scale-[0.985] transition disabled:opacity-55",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "h-10 w-10 rounded-xl bg-white/10 text-[#F4C65E] flex items-center justify-center shrink-0",
-									children: busyAction === "backup" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-5 w-5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudUpload, { className: "h-5 w-5" })
+									className: "h-9 w-9 rounded-lg bg-[#17263B] border border-white/10 text-[#D6A64B] flex items-center justify-center shrink-0",
+									children: busyAction === "backup" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4.5 w-4.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudUpload, { className: "h-4.5 w-4.5" })
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0 flex-1",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "font-bold text-sm sm:text-base text-white",
-										children: hasLocalData ? t$1(language, "backupLocalToCloudBtn") : language === "ur" ? "اس ڈیوائس کا اسٹوڈیو منسلک کریں" : "Use This Phone & Connect"
+										className: "font-semibold text-sm sm:text-[15px] text-[#F8F7F3]",
+										children: hasLocalData ? t$1(language, "backupLocalToCloudBtn") : language === "ur" ? "اس ڈیوائس کا اسٹوڈیو منسلک کریں" : "Use This Device & Connect"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs text-[#C7CBD4] mt-0.5 leading-snug",
+										className: "text-xs text-[#9BA8BA] mt-0.5 leading-snug",
 										children: t$1(language, "backupLocalToCloudDesc")
 									})]
 								})]
@@ -70274,7 +70273,7 @@ var CloudConnectScreen = ({ mode, language, user, summary, inspecting, onUserUpd
 								type: "button",
 								disabled: Boolean(busyAction),
 								onClick: onContinueToStudio,
-								className: "w-full min-h-[46px] px-4 rounded-2xl text-xs font-semibold text-[#C7CBD4] hover:text-white hover:bg-white/5 transition-colors",
+								className: "w-full min-h-[44px] px-4 rounded-xl text-xs font-medium text-[#9BA8BA] hover:text-[#F8F7F3] hover:bg-white/5 transition-colors",
 								children: t$1(language, "continueToStudioBtn")
 							})
 						]
@@ -70294,18 +70293,19 @@ var CustomerListScreen = ({ language, customers, searchQuery, genderFilter, onSe
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "relative flex-1",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "h-4 w-4 text-[#8C96A5] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "h-4 w-4 text-[#9BA8BA] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 						type: "text",
+						enterKeyHint: "search",
 						value: searchQuery,
 						onChange: (e) => onSearchChange(e.target.value),
 						placeholder: t$1(language, "searchCustomersPlaceholder"),
-						className: "w-full min-h-[48px] rounded-2xl bg-white dark:bg-[#101C30] border border-[#0B1424]/12 dark:border-white/12 ps-10 pe-10 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
+						className: "tm-input min-h-[46px] ps-10 pe-10"
 					}),
 					searchQuery && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: () => onSearchChange(""),
-						className: "absolute top-1/2 -translate-y-1/2 end-2 min-h-[36px] min-w-[36px] flex items-center justify-center text-[#8C96A5] hover:text-[#0B1424] dark:hover:text-white",
+						className: "absolute top-1/2 -translate-y-1/2 end-1.5 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-[#9BA8BA] hover:text-[#0B1424] dark:hover:text-[#F8F7F3]",
 						"aria-label": "Clear search",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$2, { className: "h-4 w-4" })
 					})
@@ -70313,88 +70313,85 @@ var CustomerListScreen = ({ language, customers, searchQuery, genderFilter, onSe
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-center gap-2",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "flex items-center gap-1 p-1 rounded-xl bg-black/5 dark:bg-white/10",
+					role: "group",
+					"aria-label": t$1(language, "gender"),
+					className: "flex items-center gap-0.5 p-1 rounded-xl bg-[#0B1424]/[0.05] dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10",
 					children: [
 						"all",
 						"male",
 						"female"
 					].map((g) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
+						"aria-pressed": genderFilter === g,
 						onClick: () => onGenderFilterChange(g),
-						className: `min-h-[38px] px-3 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${genderFilter === g ? "bg-[#0B1424] text-[#D6A64B] dark:bg-[#D6A64B] dark:text-[#0B1424] shadow-sm" : "text-[#4B5565] dark:text-[#CBD2DC]"}`,
+						className: `min-h-[36px] px-3 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${genderFilter === g ? "bg-[#0B1424] text-[#F8F7F3] dark:bg-[#17263B] dark:text-[#D6A64B] border border-transparent dark:border-[#D6A64B]/35" : "text-[#515C6E] dark:text-[#9BA8BA] hover:text-[#0B1424] dark:hover:text-[#F8F7F3] border border-transparent"}`,
 						children: g === "all" ? language === "ur" ? "سب" : "All" : t$1(language, g)
 					}, g))
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: onAddCustomer,
-					className: "min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] px-4 text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0",
+					className: "tm-btn-primary min-h-[44px] px-4 text-xs sm:text-sm whitespace-nowrap shrink-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "addCustomer") })]
 				})]
 			})]
 		}), customers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-10 text-center",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-base font-bold text-[#0B1424] dark:text-white",
-					children: searchQuery ? t$1(language, "noSearchMatches") : t$1(language, "noCustomersTitle")
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-1.5 text-sm text-[#8C96A5]",
-					children: searchQuery ? "" : t$1(language, "noCustomersSub")
-				}),
-				!searchQuery && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					type: "button",
-					onClick: onAddCustomer,
-					className: "mt-5 min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[#D6A64B] text-[#0B1424] px-5 py-2.5 text-sm font-bold hover:bg-[#E7C170] transition-colors",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "addCustomer") })]
-				})
-			]
+			className: "tm-card p-10 text-center",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-base font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
+				children: searchQuery ? t$1(language, "noSearchMatches") : t$1(language, "noCustomersTitle")
+			}), !searchQuery && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "mt-1.5 text-sm text-[#647082] dark:text-[#9BA8BA]",
+				children: t$1(language, "noCustomersSub")
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				type: "button",
+				onClick: onAddCustomer,
+				className: "tm-btn-primary mt-5 min-h-[44px] px-5 text-sm",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "addCustomer") })]
+			})] })]
 		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "grid grid-cols-1 md:grid-cols-2 gap-3",
-			children: customers.map((customer, index) => {
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					type: "button",
-					onClick: () => onOpenCustomer(customer.id),
-					className: `min-h-[72px] rounded-2xl border px-4 py-3.5 flex items-center justify-between gap-3 text-start transition-all ${index === 0 && !searchQuery ? "bg-[#F5E4B8] dark:bg-[#D6A64B]/20 border-[#D6A64B]/60 text-[#0B1424] dark:text-white shadow-sm" : "bg-white dark:bg-[#101C30] border-[#0B1424]/8 dark:border-white/10 hover:border-[#D6A64B]"}`,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-3.5 min-w-0",
-						children: [customer.avatarDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-							src: customer.avatarDataUrl,
-							alt: customer.fullName,
-							className: "h-12 w-12 rounded-full object-cover shrink-0 border border-[#D6A64B]/50"
-						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "h-12 w-12 rounded-full bg-[#0B1424] text-[#D6A64B] flex items-center justify-center font-bold text-base shrink-0",
-							children: customer.fullName.charAt(0).toUpperCase()
+			className: "grid grid-cols-1 md:grid-cols-2 gap-2.5",
+			children: customers.map((customer) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				type: "button",
+				onClick: () => onOpenCustomer(customer.id),
+				className: "tm-card min-h-[70px] px-4 py-3 flex items-center justify-between gap-3 text-start hover:border-[#D6A64B]/55 transition-colors active:scale-[0.985]",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-3.5 min-w-0",
+					children: [customer.avatarDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						src: customer.avatarDataUrl,
+						alt: customer.fullName,
+						className: "h-11 w-11 rounded-full object-cover shrink-0 border border-[#D6A64B]/35"
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "h-11 w-11 rounded-full bg-[#0B1424] dark:bg-[#17263B] border border-transparent dark:border-white/10 text-[#D6A64B] flex items-center justify-center font-semibold text-sm shrink-0",
+						children: customer.fullName.charAt(0).toUpperCase()
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "text-sm sm:text-[15px] font-semibold text-[#0B1424] dark:text-[#F8F7F3] truncate",
+							children: customer.fullName
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-sm sm:text-base font-bold text-[#0B1424] dark:text-[#F8F7F3] truncate",
-								children: customer.fullName
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-0.5 flex items-center gap-2 text-xs text-[#4B5565] dark:text-[#CBD2DC] tabular-nums",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "truncate",
-										children: customer.phone || "—"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										"aria-hidden": "true",
-										children: "·"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "shrink-0",
-										children: [
-											customer.measurementCount ?? 0,
-											" ",
-											t$1(language, "measurements")
-										]
-									})
-								]
-							})]
+							className: "mt-0.5 flex items-center gap-1.5 text-xs text-[#647082] dark:text-[#9BA8BA] tabular-nums",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate",
+									children: customer.phone || "—"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									"aria-hidden": "true",
+									children: "·"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "shrink-0",
+									children: [
+										customer.measurementCount ?? 0,
+										" ",
+										t$1(language, "measurements")
+									]
+								})
+							]
 						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-5 w-5 text-[#4B5565] dark:text-[#CBD2DC] shrink-0" })]
-				}, customer.id);
-			})
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4.5 w-4.5 text-[#9BA8BA] shrink-0" })]
+			}, customer.id))
 		})]
 	});
 };
@@ -70449,7 +70446,7 @@ var CustomerProfileScreen = ({ language, unit, customer, measurements, onEditCus
 		className: "space-y-6",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-5 sm:p-6 shadow-sm",
+				className: "tm-card p-5 sm:p-6",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -70457,19 +70454,19 @@ var CustomerProfileScreen = ({ language, unit, customer, measurements, onEditCus
 						children: [customer.avatarDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 							src: customer.avatarDataUrl,
 							alt: customer.fullName,
-							className: "h-16 w-16 rounded-full object-cover border-2 border-[#D6A64B] shrink-0"
+							className: "h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover border border-[#D6A64B]/50 shrink-0"
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "h-16 w-16 rounded-full bg-[#0B1424] text-[#D6A64B] flex items-center justify-center font-display text-2xl font-bold shrink-0",
+							className: "h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-[#0B1424] dark:bg-[#17263B] border border-transparent dark:border-white/10 text-[#D6A64B] flex items-center justify-center font-display text-xl sm:text-2xl font-semibold shrink-0",
 							children: customer.fullName.charAt(0).toUpperCase()
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "min-w-0",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-									className: "font-display text-xl sm:text-2xl font-bold text-[#0B1424] dark:text-white truncate",
+									className: "font-display text-xl sm:text-2xl font-semibold text-[#0B1424] dark:text-[#F8F7F3] tracking-tight truncate",
 									children: customer.fullName
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "mt-1 flex flex-wrap items-center gap-2 text-xs text-[#4B5565] dark:text-[#CBD2DC]",
+									className: "mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#5B6678] dark:text-[#9BA8BA]",
 									children: [
 										customer.phone && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 											className: "inline-flex items-center gap-1 tabular-nums",
@@ -70491,15 +70488,18 @@ var CustomerProfileScreen = ({ language, unit, customer, measurements, onEditCus
 											"aria-hidden": "true",
 											children: "·"
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-											t$1(language, "created"),
-											": ",
-											new Date(customer.createdAt).toLocaleDateString()
-										] })
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "tabular-nums",
+											children: [
+												t$1(language, "created"),
+												": ",
+												new Date(customer.createdAt).toLocaleDateString()
+											]
+										})
 									]
 								}),
 								customer.notes && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mt-2 text-xs text-[#4B5565] dark:text-[#CBD2DC] leading-relaxed",
+									className: "mt-2 text-xs text-[#515C6E] dark:text-[#9BA8BA] leading-relaxed",
 									children: customer.notes
 								})
 							]
@@ -70509,27 +70509,27 @@ var CustomerProfileScreen = ({ language, unit, customer, measurements, onEditCus
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onEditCustomer,
-							className: "min-h-[44px] inline-flex items-center gap-1.5 rounded-xl border border-[#0B1424]/15 dark:border-white/15 px-3.5 py-2 text-xs font-semibold text-[#0B1424] dark:text-[#F8F7F3] hover:border-[#D6A64B] transition-colors",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenLine, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "editCustomer") })]
+							className: "tm-btn-secondary min-h-[42px] px-3.5 text-xs",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenLine, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "editCustomer") })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: () => setConfirmDeleteOpen(true),
-							className: "min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-red-500/30 text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors",
+							className: "min-h-[42px] min-w-[42px] inline-flex items-center justify-center rounded-xl border border-red-500/25 text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors",
 							"aria-label": t$1(language, "deleteCustomer"),
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
 						})]
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mt-5 pt-4 border-t border-[#0B1424]/8 dark:border-white/10 flex flex-wrap gap-3",
+					className: "mt-5 pt-4 border-t border-[#0B1424]/8 dark:border-white/8 flex flex-wrap gap-2.5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: onNewMeasurement,
-						className: "w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] px-6 font-bold text-sm shadow-sm transition-colors",
+						className: "tm-btn-primary w-full sm:w-auto min-h-[46px] px-5 text-sm",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "takeMeasurement") })]
 					}), onSendSms && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: onSendSms,
-						className: "w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-2xl border border-[#D6A64B] text-[#0B1424] dark:text-[#F8F7F3] px-5 font-bold text-sm hover:bg-[#D6A64B]/10 transition-colors",
+						className: "tm-btn-secondary w-full sm:w-auto min-h-[46px] px-5 text-sm",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "sendSms") })]
 					})]
 				})]
@@ -70539,7 +70539,7 @@ var CustomerProfileScreen = ({ language, unit, customer, measurements, onEditCus
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "flex items-center justify-between",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
-						className: "text-sm font-bold text-[#0B1424] dark:text-[#F8F7F3]",
+						className: "text-xs font-semibold uppercase tracking-wider text-[#5B6678] dark:text-[#9BA8BA]",
 						children: [
 							t$1(language, "measurements"),
 							" (",
@@ -70548,13 +70548,13 @@ var CustomerProfileScreen = ({ language, unit, customer, measurements, onEditCus
 						]
 					})
 				}), measurements.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "rounded-2xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-8 text-center",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ruler, { className: "h-8 w-8 text-[#D6A64B] mx-auto mb-2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-sm text-[#4B5565] dark:text-[#CBD2DC]",
+					className: "tm-card p-8 text-center",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ruler, { className: "h-7 w-7 text-[#D6A64B] mx-auto mb-2.5 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-sm text-[#5B6678] dark:text-[#9BA8BA]",
 						children: t$1(language, "noMeasurementsYet")
 					})]
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "grid grid-cols-1 md:grid-cols-2 gap-4",
+					className: "grid grid-cols-1 md:grid-cols-2 gap-3.5",
 					children: measurements.map((record) => {
 						const title = language === "ur" ? record.garmentNameUr : record.garmentNameEn;
 						const dateStr = new Date(record.createdAt).toLocaleDateString("en-GB", {
@@ -70563,15 +70563,15 @@ var CustomerProfileScreen = ({ language, unit, customer, measurements, onEditCus
 							year: "numeric"
 						});
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-2xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4",
+							className: "tm-card p-4 sm:p-5 flex flex-col justify-between gap-4",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "flex items-start justify-between gap-2",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
-										className: "text-base font-bold text-[#0B1424] dark:text-white",
+										className: "text-base font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
 										children: title
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "mt-0.5 text-xs text-[#8C96A5] tabular-nums",
+										className: "mt-0.5 text-xs text-[#647082] dark:text-[#9BA8BA] tabular-nums",
 										children: [
 											t$1(language, "versionLabel"),
 											" ",
@@ -70582,44 +70582,44 @@ var CustomerProfileScreen = ({ language, unit, customer, measurements, onEditCus
 									})] })
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "mt-3 grid grid-cols-3 gap-2 pt-3 border-t border-[#0B1424]/6 dark:border-white/10",
+									className: "mt-3.5 grid grid-cols-3 gap-x-3 gap-y-2.5 pt-3 border-t border-[#0B1424]/8 dark:border-white/8",
 									children: record.items.slice(0, 6).map((item) => {
 										const dual = formatDualUnit(item.valueInInches, unit);
 										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "min-w-0",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "text-[11px] text-[#8C96A5] truncate",
+												className: "text-[11px] text-[#647082] dark:text-[#9BA8BA] truncate",
 												children: language === "ur" ? item.labelUr : item.labelEn
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "font-mono text-xs font-semibold text-[#0B1424] dark:text-[#F8F7F3] tabular-nums",
+												className: "font-mono text-xs font-medium text-[#0B1424] dark:text-[#F8F7F3] tabular-nums mt-0.5",
 												children: dual.primary
 											})]
 										}, item.key);
 									})
 								}),
 								record.notes && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mt-2.5 text-xs text-[#4B5565] dark:text-[#CBD2DC] line-clamp-2",
+									className: "mt-3 text-xs text-[#515C6E] dark:text-[#9BA8BA] line-clamp-2 leading-relaxed",
 									children: record.notes
 								})
 							] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-wrap items-center gap-2 pt-2 border-t border-[#0B1424]/6 dark:border-white/10",
+								className: "flex flex-wrap items-center gap-2 pt-3 border-t border-[#0B1424]/8 dark:border-white/8",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: () => onPreviewMeasurement(record),
-										className: "min-h-[40px] flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0B1424] dark:bg-white/10 text-white px-3 text-xs font-semibold hover:opacity-90 transition-opacity",
+										className: "min-h-[40px] flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0B1424] dark:bg-[#17263B] border border-transparent dark:border-white/10 text-[#F8F7F3] px-3 text-xs font-semibold hover:opacity-90 transition-opacity",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "preview") })]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: () => onGeneratePdf(record),
-										className: "min-h-[40px] flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#D6A64B] text-[#0B1424] px-3 text-xs font-bold hover:bg-[#E7C170] transition-colors",
+										className: "tm-btn-primary min-h-[40px] flex-1 px-3 text-xs",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "savePdf") })]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => onEditMeasurementVersion(record),
-										className: "min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-[#F8F7F3] hover:border-[#D6A64B]",
+										className: "min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-[#0B1424]/14 dark:border-white/14 text-[#0B1424] dark:text-[#F8F7F3] hover:border-[#D6A64B]/55 transition-colors",
 										title: t$1(language, "editMeasurements"),
 										"aria-label": t$1(language, "editMeasurements"),
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenLine, { className: "h-3.5 w-3.5" })
@@ -70627,7 +70627,7 @@ var CustomerProfileScreen = ({ language, unit, customer, measurements, onEditCus
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => onViewHistory(record.groupId),
-										className: "min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-[#0B1424]/15 dark:border-white/15 text-[#0B1424] dark:text-[#F8F7F3] hover:border-[#D6A64B]",
+										className: "min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-[#0B1424]/14 dark:border-white/14 text-[#0B1424] dark:text-[#F8F7F3] hover:border-[#D6A64B]/55 transition-colors",
 										title: t$1(language, "viewHistory"),
 										"aria-label": t$1(language, "viewHistory"),
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(History, { className: "h-3.5 w-3.5" })
@@ -70713,198 +70713,200 @@ var DashboardScreen = ({ shop, stats, recentCustomers, onNavigate, onOpenCustome
 		className: "space-y-6",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "relative overflow-hidden rounded-3xl bg-[#0B1424] text-[#F8F7F3] min-h-[156px] sm:min-h-[188px] flex items-center shadow-lg",
+				className: "relative overflow-hidden rounded-2xl bg-[#0B1424] border border-white/10 text-[#F8F7F3] min-h-[148px] sm:min-h-[172px] flex items-center",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 						src: BUNDLED_IMAGES.heroSuit,
-						alt: "Bespoke tailored suit",
-						referrerPolicy: "no-referrer",
-						className: "absolute inset-0 w-full h-full object-cover object-right opacity-85"
+						alt: lang === "ur" ? "ٹیلر میٹ اسٹوڈیو" : "Bespoke tailored suit",
+						decoding: "async",
+						className: "absolute inset-0 w-full h-full object-cover object-right opacity-55"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `absolute inset-0 ${rtl ? "bg-gradient-to-l from-[#0B1424] via-[#0B1424]/85 to-transparent" : "bg-gradient-to-r from-[#0B1424] via-[#0B1424]/85 to-transparent"}` }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"aria-hidden": "true",
+						className: `absolute inset-0 ${rtl ? "bg-gradient-to-l from-[#0B1424] via-[#0B1424]/88 to-[#0B1424]/25" : "bg-gradient-to-r from-[#0B1424] via-[#0B1424]/88 to-[#0B1424]/25"}`
+					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "relative z-10 p-6 sm:p-8 max-w-md",
+						className: "relative z-10 p-5 sm:p-7 max-w-lg space-y-1.5",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mb-2 flex items-center gap-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, {
-									size: 28,
-									className: "shrink-0"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-display text-sm font-bold tracking-wide",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[#F8F7F3]",
-										children: "Tailor"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[#F4C65E]",
-										children: "Mate"
-									})]
-								})]
+								className: "flex items-center gap-2 text-[11px] font-medium text-[#D6A64B]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "h-px w-5 bg-[#D6A64B]",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: shop.shopName || t$1(lang, "appName") })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								className: "font-display text-2xl sm:text-3xl font-bold leading-snug text-white [text-wrap:balance]",
+								className: "font-display text-xl sm:text-2xl font-semibold leading-snug text-[#F8F7F3] tracking-tight",
 								children: t$1(lang, "dashboardHeroTitle")
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mt-1.5 text-xs sm:text-sm text-[#CBD2DC]",
-								children: shop.address ? `${shop.shopName} · ${shop.address}` : t$1(lang, "dashboardHeroSub")
+								className: "text-xs sm:text-sm text-[#9BA8BA] leading-relaxed",
+								children: shop.address ? shop.address : t$1(lang, "dashboardHeroSub")
 							})
 						]
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
+				className: "grid grid-cols-1 lg:grid-cols-12 gap-5 items-start",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "lg:col-span-8 grid grid-cols-2 gap-3.5 sm:gap-4",
-					children: [quickActions.map((action) => {
-						const Icon = action.icon;
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => onNavigate(action.screen),
-							className: "group min-h-[112px] rounded-2xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-4 sm:p-5 flex flex-col items-center justify-center text-center shadow-sm hover:border-[#D6A64B] transition-all active:scale-[0.99]",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "h-11 w-11 rounded-xl bg-[#0B1424] dark:bg-[#D6A64B]/15 text-[#D6A64B] flex items-center justify-center mb-2.5 group-hover:scale-105 transition-transform",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-5 w-5" })
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-sm sm:text-base font-bold text-[#0B1424] dark:text-[#F8F7F3] leading-tight",
-									children: action.title
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "mt-1 text-[11px] text-[#8C96A5] leading-tight hidden sm:block",
-									children: action.subtitle
-								})
-							]
-						}, action.screen);
+					className: "lg:col-span-8 space-y-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-2 gap-3",
+						children: quickActions.map((action) => {
+							const Icon = action.icon;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => onNavigate(action.screen),
+								className: "group tm-card min-h-[104px] p-4 sm:p-5 flex flex-col items-start justify-between text-start hover:border-[#D6A64B]/55 transition-colors active:scale-[0.985]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "w-full flex items-center justify-between gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "h-9 w-9 rounded-lg bg-[#0B1424] dark:bg-[#17263B] border border-transparent dark:border-white/10 text-[#D6A64B] flex items-center justify-center shrink-0",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-4.5 w-4.5 stroke-[1.85]" })
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4 w-4 text-[#9BA8BA] group-hover:text-[#D6A64B] transition-colors shrink-0" })]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "mt-3.5 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "text-sm sm:text-[15px] font-semibold text-[#0B1424] dark:text-[#F8F7F3] leading-snug",
+										children: action.title
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "mt-0.5 text-[11px] text-[#647082] dark:text-[#9BA8BA] leading-snug hidden sm:block",
+										children: action.subtitle
+									})]
+								})]
+							}, action.screen);
+						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => onNavigate("sms_center"),
-						className: "col-span-2 group min-h-[84px] rounded-2xl bg-[#0B1424] dark:bg-[#101C30] border-2 border-[#D6A64B] p-4 sm:px-5 flex items-center justify-between gap-4 text-start shadow-md hover:bg-[#101C30] dark:hover:bg-[#15233B] transition-all active:scale-[0.99]",
+						className: "w-full group min-h-[72px] rounded-2xl bg-[#101C30] hover:bg-[#17263B] border border-[#D6A64B]/35 hover:border-[#D6A64B]/65 px-4 py-3.5 sm:px-5 flex items-center justify-between gap-4 text-start transition-colors active:scale-[0.985]",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-3.5 min-w-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "h-12 w-12 rounded-xl bg-[#D6A64B] text-[#0B1424] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, { className: "h-6 w-6" })
+								className: "h-10 w-10 rounded-xl bg-[#D6A64B]/14 border border-[#D6A64B]/30 text-[#D6A64B] flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, { className: "h-5 w-5" })
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "min-w-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-sm sm:text-base font-bold text-[#F8F7F3] leading-tight",
+									className: "text-sm sm:text-[15px] font-semibold text-[#F8F7F3] leading-snug",
 									children: t$1(lang, "smsCenter")
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "mt-0.5 text-xs text-[#CBD2DC] leading-tight truncate",
+									className: "mt-0.5 text-xs text-[#9BA8BA] leading-snug truncate",
 									children: t$1(lang, "smsCenterSub")
 								})]
 							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-5 w-5 text-[#D6A64B] shrink-0" })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4.5 w-4.5 text-[#D6A64B] shrink-0" })]
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "lg:col-span-4 space-y-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-						className: "text-sm font-bold text-[#0B1424] dark:text-[#F8F7F3] mb-3",
-						children: t$1(lang, "quickStats")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-2 lg:grid-cols-1 gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-2xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-4 flex items-center gap-3.5 shadow-sm",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "h-10 w-10 rounded-xl bg-[#0B1424]/5 dark:bg-white/10 flex items-center justify-center text-[#0B1424] dark:text-[#D6A64B] shrink-0",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "h-5 w-5" })
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-[11px] font-medium text-[#8C96A5] truncate",
-									children: t$1(lang, "totalCustomers")
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-2xl font-bold text-[#0B1424] dark:text-white tabular-nums leading-tight",
-									children: stats.totalCustomers
-								})]
-							})]
+					className: "lg:col-span-4 space-y-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "tm-card overflow-hidden",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "px-4 py-3 border-b border-[#0B1424]/8 dark:border-white/8 flex items-center justify-between",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-xs font-semibold uppercase tracking-wider text-[#5B6678] dark:text-[#9BA8BA]",
+								children: t$1(lang, "quickStats")
+							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-2xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-4 flex items-center gap-3.5 shadow-sm",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "h-10 w-10 rounded-xl bg-[#0B1424]/5 dark:bg-white/10 flex items-center justify-center text-[#0B1424] dark:text-[#D6A64B] shrink-0",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "h-5 w-5" })
+							className: "grid grid-cols-2 lg:grid-cols-1 divide-x lg:divide-x-0 lg:divide-y divide-[#0B1424]/8 dark:divide-white/8 rtl:divide-x-reverse",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-4 flex items-center justify-between gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "text-xs text-[#647082] dark:text-[#9BA8BA] truncate",
+										children: t$1(lang, "totalCustomers")
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "mt-1 text-2xl font-semibold text-[#0B1424] dark:text-[#F8F7F3] tabular-nums tracking-tight",
+										children: stats.totalCustomers
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "h-4.5 w-4.5 text-[#D6A64B] shrink-0" })]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-[11px] font-medium text-[#8C96A5] truncate",
-									children: t$1(lang, "totalRecords")
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-2xl font-bold text-[#0B1424] dark:text-white tabular-nums leading-tight",
-									children: stats.totalMeasurements
-								})]
+								className: "p-4 flex items-center justify-between gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "text-xs text-[#647082] dark:text-[#9BA8BA] truncate",
+										children: t$1(lang, "totalRecords")
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "mt-1 text-2xl font-semibold text-[#0B1424] dark:text-[#F8F7F3] tabular-nums tracking-tight",
+										children: stats.totalMeasurements
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ruler, { className: "h-4.5 w-4.5 text-[#D6A64B] shrink-0" })]
 							})]
 						})]
-					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => onNavigate("settings"),
-						className: "w-full min-h-[48px] rounded-2xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 px-4 py-3 flex items-center justify-between text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3] hover:border-[#D6A64B] transition-colors",
+						className: "w-full tm-card min-h-[48px] px-4 py-3 flex items-center justify-between text-sm font-medium text-[#0B1424] dark:text-[#F8F7F3] hover:border-[#D6A64B]/50 transition-colors active:scale-[0.985]",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "flex items-center gap-2.5",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Settings, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "navSettings") })]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4 w-4 text-[#8C96A5]" })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4 w-4 text-[#9BA8BA]" })]
 					})]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center justify-between mb-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					className: "text-sm font-bold text-[#0B1424] dark:text-[#F8F7F3]",
-					children: t$1(lang, "recentCustomers")
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					type: "button",
-					onClick: () => onNavigate("customer_list"),
-					className: "text-xs font-semibold text-[#B8872E] dark:text-[#D6A64B] hover:underline",
-					children: t$1(lang, "customerList")
-				})]
-			}), recentCustomers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-2xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 p-6 text-center",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
-						children: t$1(lang, "noCustomersTitle")
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-1 text-xs text-[#8C96A5]",
-						children: t$1(lang, "noCustomersSub")
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "space-y-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "text-xs font-semibold uppercase tracking-wider text-[#5B6678] dark:text-[#9BA8BA]",
+						children: t$1(lang, "recentCustomers")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
-						onClick: () => onNavigate("add_customer"),
-						className: "mt-4 min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[#D6A64B] text-[#0B1424] px-4 py-2 text-xs font-bold hover:bg-[#E7C170] transition-colors",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "addCustomer") })]
-					})
-				]
-			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3",
-				children: recentCustomers.slice(0, 6).map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					type: "button",
-					onClick: () => onOpenCustomer(c.id),
-					className: "min-h-[64px] rounded-2xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 px-4 py-3 flex items-center justify-between gap-3 text-start hover:border-[#D6A64B] transition-colors",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-3 min-w-0",
-						children: [c.avatarDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-							src: c.avatarDataUrl,
-							alt: c.fullName,
-							className: "h-10 w-10 rounded-full object-cover shrink-0 border border-[#D6A64B]/40"
-						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "h-10 w-10 rounded-full bg-[#0B1424] text-[#D6A64B] flex items-center justify-center font-bold text-sm shrink-0",
-							children: c.fullName.charAt(0).toUpperCase()
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-sm font-bold text-[#0B1424] dark:text-[#F8F7F3] truncate",
-								children: c.fullName
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-xs text-[#8C96A5] truncate tabular-nums",
-								children: c.phone || (c.gender === "male" ? t$1(lang, "male") : t$1(lang, "female"))
+						onClick: () => onNavigate("customer_list"),
+						className: "text-xs font-semibold text-[#9F7422] dark:text-[#D6A64B] hover:underline",
+						children: t$1(lang, "customerList")
+					})]
+				}), recentCustomers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "tm-card p-7 text-center",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
+							children: t$1(lang, "noCustomersTitle")
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1 text-xs text-[#647082] dark:text-[#9BA8BA]",
+							children: t$1(lang, "noCustomersSub")
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("add_customer"),
+							className: "tm-btn-primary mt-4 min-h-[42px] px-4 text-xs",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "addCustomer") })]
+						})
+					]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5",
+					children: recentCustomers.slice(0, 6).map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => onOpenCustomer(c.id),
+						className: "tm-card min-h-[64px] px-4 py-3 flex items-center justify-between gap-3 text-start hover:border-[#D6A64B]/55 transition-colors active:scale-[0.985]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-3 min-w-0",
+							children: [c.avatarDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+								src: c.avatarDataUrl,
+								alt: c.fullName,
+								className: "h-10 w-10 rounded-full object-cover shrink-0 border border-[#D6A64B]/35"
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-10 w-10 rounded-full bg-[#0B1424] dark:bg-[#17263B] border border-transparent dark:border-white/10 text-[#D6A64B] flex items-center justify-center font-semibold text-sm shrink-0",
+								children: c.fullName.charAt(0).toUpperCase()
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3] truncate",
+									children: c.fullName
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-xs text-[#647082] dark:text-[#9BA8BA] truncate tabular-nums",
+									children: c.phone || (c.gender === "male" ? t$1(lang, "male") : t$1(lang, "female"))
+								})]
 							})]
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4 w-4 text-[#8C96A5] shrink-0" })]
-				}, c.id))
-			})] })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4 w-4 text-[#9BA8BA] shrink-0" })]
+					}, c.id))
+				})]
+			})
 		]
 	});
 };
@@ -71404,7 +71406,7 @@ var GarmentSelectionScreen = ({ language, customers, selectedCustomer, templates
 				})]
 			}),
 			editingTemplate && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4",
+				className: "fixed inset-0 z-50 flex items-center justify-center bg-[#060C17]/75 p-4",
 				role: "dialog",
 				"aria-modal": "true",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -73292,7 +73294,7 @@ var PdfPreviewScreen = ({ shop, customer, record, unit, pdfBytes, fileName, isSa
 		className: `min-h-screen bg-[#061329] text-[#F8F7F3] flex flex-col ${rtl ? "font-urdu" : ""}`,
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-				className: "no-print sticky top-0 z-30 pt-safe bg-[#061329]/95 backdrop-blur-md border-b border-[#D6A64B]/30 shadow-[0_6px_24px_rgba(0,0,0,0.45)]",
+				className: "no-print sticky top-0 z-30 pt-safe bg-[#0B1424] border-b border-white/10",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "max-w-4xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2.5",
 					children: [
@@ -73427,7 +73429,7 @@ var PdfPreviewScreen = ({ shop, customer, record, unit, pdfBytes, fileName, isSa
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("footer", {
-				className: "no-print sticky bottom-0 z-30 pb-safe bg-[#061329]/95 backdrop-blur-md border-t border-[#D6A64B]/35 shadow-[0_-8px_28px_rgba(0,0,0,0.5)]",
+				className: "no-print sticky bottom-0 z-30 pb-safe bg-[#0B1424] border-t border-white/10",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "max-w-4xl mx-auto px-3.5 py-3 grid grid-cols-3 gap-2.5",
 					children: [
@@ -73608,20 +73610,20 @@ var SettingsScreen = ({ shop, authUser, accountState, syncPhase, pendingCount, c
 		className: "max-w-2xl mx-auto space-y-5",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-3xl bg-[#0B1424] text-[#F8F7F3] p-5 flex items-center justify-between gap-4 shadow-sm",
+				className: "rounded-2xl bg-[#0B1424] border border-white/10 text-[#F8F7F3] p-5 flex items-center justify-between gap-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-4 min-w-0",
+					className: "flex items-center gap-3.5 min-w-0",
 					children: [shop.logoDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 						src: shop.logoDataUrl,
 						alt: shop.shopName,
-						className: "h-14 w-14 rounded-full object-cover border-2 border-[#D6A64B] shrink-0"
+						className: "h-13 w-13 rounded-full object-cover border border-[#D6A64B]/50 shrink-0"
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "h-14 w-14 rounded-full bg-[#D6A64B] text-[#0B1424] flex items-center justify-center font-display text-xl font-bold shrink-0",
+						className: "h-13 w-13 rounded-full bg-[#17263B] border border-[#D6A64B]/35 text-[#D6A64B] flex items-center justify-center font-display text-lg font-semibold shrink-0",
 						children: (shop.ownerName || shop.shopName || "T").charAt(0).toUpperCase()
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							className: "font-display text-lg font-bold text-[#F8F7F3] truncate",
+							className: "font-display text-lg font-semibold text-[#F8F7F3] truncate tracking-tight",
 							children: shop.ownerName || "Tailor Owner"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-xs text-[#D6A64B] truncate",
@@ -73631,18 +73633,19 @@ var SettingsScreen = ({ shop, authUser, accountState, syncPhase, pendingCount, c
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, { compact: true })]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-3xl bg-white dark:bg-[#101C30] border border-[#D6A64B]/40 p-5 space-y-4 shadow-sm",
+				className: "tm-card p-5 space-y-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#B8872E] dark:text-[#F4C65E]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "accountCloudSyncSection") })]
+						className: "flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5B6678] dark:text-[#9BA8BA]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "accountCloudSyncSection") })]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SyncStatusBadge, {
 						language: lang,
 						phase: syncPhase,
 						pendingCount,
 						conflictCount,
 						compact: true,
+						surface: "adaptive",
 						onClick: () => onNavigate("account_sync")
 					})]
 				}), authUser ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -73656,17 +73659,17 @@ var SettingsScreen = ({ shop, authUser, accountState, syncPhase, pendingCount, c
 									src: authUser.photoUrl,
 									alt: authUser.displayName,
 									referrerPolicy: "no-referrer",
-									className: "h-11 w-11 rounded-full object-cover border border-[#D6A64B] shrink-0"
+									className: "h-10 w-10 rounded-full object-cover border border-[#D6A64B]/40 shrink-0"
 								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "h-11 w-11 rounded-full bg-[#0B1424] text-[#D6A64B] font-bold flex items-center justify-center shrink-0",
+									className: "h-10 w-10 rounded-full bg-[#0B1424] dark:bg-[#17263B] text-[#D6A64B] font-semibold flex items-center justify-center shrink-0",
 									children: authUser.displayName.charAt(0).toUpperCase()
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "text-sm font-bold text-[#0B1424] dark:text-white truncate",
+										className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3] truncate",
 										children: authUser.displayName
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "text-xs text-[#8C96A5] truncate",
+										className: "text-xs text-[#647082] dark:text-[#9BA8BA] truncate",
 										children: authUser.email
 									})]
 								})]
@@ -73675,24 +73678,24 @@ var SettingsScreen = ({ shop, authUser, accountState, syncPhase, pendingCount, c
 								role: "switch",
 								"aria-checked": accountState.cloudSyncEnabled,
 								onClick: () => void onToggleCloudSync(!accountState.cloudSyncEnabled),
-								className: `relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${accountState.cloudSyncEnabled ? "bg-[#D6A64B]" : "bg-black/20 dark:bg-white/20"}`,
+								className: `relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${accountState.cloudSyncEnabled ? "bg-[#D6A64B]" : "bg-[#0B1424]/18 dark:bg-white/18"}`,
 								"aria-label": t$1(lang, "cloudSyncToggle"),
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${accountState.cloudSyncEnabled ? lang === "ur" ? "-translate-x-6" : "translate-x-6" : lang === "ur" ? "-translate-x-1" : "translate-x-1"}` })
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-2 gap-2 text-[11px] text-[#4B5565] dark:text-[#CBD2DC] bg-[#F8F7F3] dark:bg-[#0B1424] rounded-2xl p-3",
+							className: "grid grid-cols-2 gap-3 text-xs tm-card-subtle p-3.5",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[#8C96A5] block",
+								className: "text-[11px] text-[#647082] dark:text-[#9BA8BA] block",
 								children: t$1(lang, "lastSyncLabel")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-semibold",
+								className: "font-medium text-[#0B1424] dark:text-[#F8F7F3] tabular-nums",
 								children: accountState.lastSyncAt ? new Date(accountState.lastSyncAt).toLocaleString() : t$1(lang, "neverSynced")
 							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[#8C96A5] block",
+								className: "text-[11px] text-[#647082] dark:text-[#9BA8BA] block",
 								children: t$1(lang, "pendingChangesLabel")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-bold tabular-nums",
+								className: "font-semibold text-[#0B1424] dark:text-[#F8F7F3] tabular-nums",
 								children: pendingCount
 							})] })]
 						}),
@@ -73703,25 +73706,25 @@ var SettingsScreen = ({ shop, authUser, accountState, syncPhase, pendingCount, c
 									type: "button",
 									disabled: syncPhase === "syncing",
 									onClick: () => void onSyncNow(),
-									className: "min-h-[40px] px-3 rounded-xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] text-xs font-bold inline-flex items-center justify-center gap-1.5",
+									className: "tm-btn-primary min-h-[40px] px-3 text-xs",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `h-3.5 w-3.5 ${syncPhase === "syncing" ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "syncNow") })]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => void onOpenRestoreCloud(),
-									className: "min-h-[40px] px-3 rounded-xl border border-[#0B1424]/15 dark:border-white/15 text-xs font-semibold text-[#0B1424] dark:text-white inline-flex items-center justify-center gap-1.5 hover:border-[#D6A64B]",
+									className: "tm-btn-secondary min-h-[40px] px-3 text-xs",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudDownload, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "restoreData") })]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => onNavigate("account_sync"),
-									className: "min-h-[40px] px-3 rounded-xl border border-[#0B1424]/15 dark:border-white/15 text-xs font-semibold text-[#0B1424] dark:text-white inline-flex items-center justify-center gap-1.5 hover:border-[#D6A64B]",
+									className: "tm-btn-secondary min-h-[40px] px-3 text-xs",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "accountCloudSyncTitle").split("&")[0].trim() })]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => setConfirmSignOut(true),
-									className: "min-h-[40px] px-3 rounded-xl border border-amber-500/35 text-xs font-semibold text-amber-700 dark:text-amber-300 inline-flex items-center justify-center gap-1.5 hover:bg-amber-500/10",
+									className: "min-h-[40px] px-3 rounded-xl border border-amber-600/30 dark:border-amber-400/30 text-xs font-medium text-amber-800 dark:text-amber-300 inline-flex items-center justify-center gap-1.5 hover:bg-amber-500/10 transition-colors",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "signOutBtn") })]
 								})
 							]
@@ -73730,7 +73733,7 @@ var SettingsScreen = ({ shop, authUser, accountState, syncPhase, pendingCount, c
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "space-y-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs text-[#4B5565] dark:text-[#CBD2DC] leading-relaxed",
+						className: "text-xs text-[#515C6E] dark:text-[#9BA8BA] leading-relaxed",
 						children: t$1(lang, "notSignedInDesc")
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-wrap gap-2",
@@ -73739,20 +73742,20 @@ var SettingsScreen = ({ shop, authUser, accountState, syncPhase, pendingCount, c
 								type: "button",
 								disabled: authLoading,
 								onClick: () => void onSignInGoogle(),
-								className: "flex-1 min-h-[44px] px-4 rounded-2xl bg-[#0B1424] text-[#F4C65E] border border-[#D6A64B]/60 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 hover:bg-[#15233D] transition-colors disabled:opacity-60",
+								className: "tm-btn-primary flex-1 min-h-[44px] px-4 text-xs sm:text-sm",
 								children: [authLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "loginWithGoogle") })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								disabled: authLoading,
 								onClick: onOpenEmailLogin,
-								className: "min-h-[44px] px-4 rounded-2xl bg-[#101C30] text-[#F8F7F3] border border-[#D6A64B]/45 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 hover:border-[#F4C65E] transition-colors disabled:opacity-60",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4 text-[#F4C65E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "emailLogin") })]
+								className: "tm-btn-secondary min-h-[44px] px-4 text-xs sm:text-sm",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(lang, "emailLogin") })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => onNavigate("account_sync"),
-								className: "min-h-[44px] px-4 rounded-2xl border border-[#0B1424]/15 dark:border-white/15 text-xs font-semibold text-[#0B1424] dark:text-[#F8F7F3] hover:border-[#D6A64B]",
+								className: "tm-btn-secondary min-h-[44px] px-4 text-xs",
 								children: t$1(lang, "manageAccountSyncBtn")
 							})
 						]
@@ -73760,85 +73763,88 @@ var SettingsScreen = ({ shop, authUser, accountState, syncPhase, pendingCount, c
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/8 dark:border-white/10 divide-y divide-[#0B1424]/8 dark:divide-white/10 overflow-hidden shadow-sm",
+				className: "tm-card divide-y divide-[#0B1424]/8 dark:divide-white/8 overflow-hidden",
 				children: [
 					menuRows.map((row) => {
 						const Icon = row.icon;
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => onNavigate(row.screen),
-							className: "w-full min-h-[58px] px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors text-start",
+							className: "w-full min-h-[54px] px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-3.5 min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-5 w-5 text-[#0B1424] dark:text-[#D6A64B] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3] truncate",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-4.5 w-4.5 text-[#515C6E] dark:text-[#D6A64B] shrink-0 stroke-[1.8]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-sm font-medium text-[#0B1424] dark:text-[#F8F7F3] truncate",
 									children: row.label
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-2 shrink-0",
 								children: [row.value && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-xs text-[#8C96A5]",
+									className: "text-xs text-[#647082] dark:text-[#9BA8BA] truncate max-w-[140px]",
 									children: row.value
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4 w-4 text-[#8C96A5]" })]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4 w-4 text-[#9BA8BA]" })]
 							})]
 						}, row.label);
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: onToggleTheme,
-						className: "w-full min-h-[58px] px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors text-start",
+						className: "w-full min-h-[54px] px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-3.5",
-							children: [shop.theme === "dark" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, { className: "h-5 w-5 text-[#D6A64B]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "h-5 w-5 text-[#0B1424]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
+							children: [shop.theme === "dark" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, { className: "h-4.5 w-4.5 text-[#D6A64B] stroke-[1.8]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "h-4.5 w-4.5 text-[#515C6E] stroke-[1.8]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-sm font-medium text-[#0B1424] dark:text-[#F8F7F3]",
 								children: t$1(lang, "appearance")
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-xs font-semibold text-[#B8872E] dark:text-[#D6A64B]",
+							className: "text-xs font-semibold text-[#9F7422] dark:text-[#D6A64B]",
 							children: shop.theme === "dark" ? t$1(lang, "darkMode") : t$1(lang, "lightMode")
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => setShowApkGuide((v) => !v),
-						className: "w-full min-h-[58px] px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors text-start",
+						className: "w-full min-h-[54px] px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#0B1424]/[0.025] dark:hover:bg-white/[0.03] transition-colors text-start",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-3.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { className: "h-5 w-5 text-[#0B1424] dark:text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-sm font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { className: "h-4.5 w-4.5 text-[#515C6E] dark:text-[#D6A64B] stroke-[1.8]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-sm font-medium text-[#0B1424] dark:text-[#F8F7F3]",
 								children: t$1(lang, "androidApkGuide")
 							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4 w-4 text-[#8C96A5]" })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chevron, { className: "h-4 w-4 text-[#9BA8BA]" })]
 					})
 				]
 			}),
 			showApkGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-3xl bg-white dark:bg-[#101C30] border border-[#D6A64B]/40 p-5 space-y-3 text-xs sm:text-sm text-[#4B5565] dark:text-[#CBD2DC]",
+				className: "tm-card p-5 space-y-3 text-xs sm:text-sm text-[#515C6E] dark:text-[#9BA8BA]",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 font-bold text-[#0B1424] dark:text-white",
+						className: "flex items-center gap-2 font-semibold text-[#0B1424] dark:text-[#F8F7F3]",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-4 w-4 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "TailorMate Android APK Build Steps" })]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
-						"TailorMate is pre-configured with Capacitor 8 (",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-							className: "font-mono",
-							children: "com.tailormate.studio"
-						}),
-						"), offline SQLite (",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-							className: "font-mono",
-							children: "sql-wasm.wasm"
-						}),
-						"), Firebase Google Auth + Firestore sync, native SIM SMS & Print support, and GitHub Actions workflow ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-							className: "font-mono",
-							children: ".github/workflows/tailormate-android.yml"
-						}),
-						"."
-					] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "leading-relaxed",
+						children: [
+							"TailorMate is pre-configured with Capacitor 8 (",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+								className: "font-mono",
+								children: "com.tailormate.studio"
+							}),
+							"), offline SQLite (",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+								className: "font-mono",
+								children: "sql-wasm.wasm"
+							}),
+							"), Firebase Google Auth + Firestore sync, native SIM SMS & Print support, and GitHub Actions workflow ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+								className: "font-mono",
+								children: ".github/workflows/tailormate-android.yml"
+							}),
+							"."
+						]
+					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ol", {
-						className: "list-decimal list-inside space-y-1.5 font-mono text-xs bg-[#F8F7F3] dark:bg-[#0B1424] p-3.5 rounded-xl",
+						className: "list-decimal list-inside space-y-1.5 font-mono text-xs tm-card-subtle p-3.5 text-[#0B1424] dark:text-[#F8F7F3]",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "npm run build" }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "npx cap sync android" }),
@@ -73929,7 +73935,7 @@ var SignaturePadModal = ({ open, language, onSave, onClose }) => {
 		onSave(canvas.toDataURL("image/png"));
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4",
+		className: "fixed inset-0 z-50 bg-[#060C17]/80 flex items-center justify-center p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "w-full max-w-md rounded-3xl bg-[#0B1424] border border-[#D6A64B]/60 p-5 space-y-4 text-[#F8F7F3] shadow-2xl",
 			children: [
@@ -74245,164 +74251,173 @@ var ShopSetupScreen = ({ shop, onBack, onComplete }) => {
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		dir: rtl ? "rtl" : "ltr",
-		className: "min-h-screen bg-[#0B1424] flex flex-col",
+		className: "min-h-screen bg-[#0B1424] flex flex-col pt-safe",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "relative h-56 sm:h-64 w-full overflow-hidden flex flex-col justify-between p-5",
+				className: "relative h-48 sm:h-56 w-full overflow-hidden flex flex-col justify-between p-5",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 						src: BUNDLED_IMAGES.setupFabric,
-						alt: "Tailor shop fabric background",
-						referrerPolicy: "no-referrer",
-						className: "absolute inset-0 w-full h-full object-cover opacity-55"
+						alt: "",
+						"aria-hidden": "true",
+						decoding: "async",
+						className: "absolute inset-0 w-full h-full object-cover opacity-40"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-b from-[#0B1424]/70 via-[#0B1424]/55 to-[#0B1424]" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"aria-hidden": "true",
+						className: "absolute inset-0 bg-gradient-to-b from-[#0B1424]/75 via-[#0B1424]/65 to-[#0B1424]"
+					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "relative z-10 max-w-2xl mx-auto w-full flex items-center justify-between",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: onBack,
-							className: "min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors",
+							className: "min-h-[42px] min-w-[42px] flex items-center justify-center rounded-xl bg-[#101C30]/90 border border-white/12 text-[#F8F7F3] hover:border-[#D6A64B]/50 transition-colors",
 							"aria-label": t$1(language, "back"),
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackIcon, { className: "h-5 w-5" })
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "relative z-10 text-center pb-8",
+						className: "relative z-10 text-center pb-7 space-y-1",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-							className: "font-display text-2xl sm:text-3xl font-bold text-white",
+							className: "font-display text-2xl sm:text-3xl font-semibold text-[#F8F7F3] tracking-tight",
 							children: t$1(language, "welcomeTitle")
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "mt-1 text-sm text-[#CBD2DC]",
+							className: "text-xs sm:text-sm text-[#9BA8BA]",
 							children: t$1(language, "welcomeSubtitle")
 						})]
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "relative -mt-6 flex-1 bg-[#F8F7F3] dark:bg-[#101C30] rounded-t-3xl px-4 sm:px-8 pt-12 pb-10",
+				className: "relative -mt-5 flex-1 bg-[#F8F7F3] dark:bg-[#101C30] rounded-t-2xl border-t border-white/10 px-4 sm:px-8 pt-12 pb-12 pb-safe",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "absolute left-1/2 -top-8 -translate-x-1/2 h-16 w-16 rounded-full bg-[#0B1424] border-4 border-[#F8F7F3] dark:border-[#101C30] shadow-lg flex items-center justify-center overflow-hidden",
+					className: "absolute left-1/2 -top-8 -translate-x-1/2 h-16 w-16 rounded-2xl bg-[#0B1424] border-4 border-[#F8F7F3] dark:border-[#101C30] shadow-md flex items-center justify-center overflow-hidden",
 					children: logoDataUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 						src: logoDataUrl,
 						alt: "Shop logo",
 						className: "h-full w-full object-cover"
-					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "h-7 w-7 text-[#D6A64B]" })
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "h-6 w-6 text-[#D6A64B]" })
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 					onSubmit: handleSubmit,
-					className: "max-w-xl mx-auto space-y-4",
+					className: "tm-screen-enter max-w-xl mx-auto space-y-4",
 					children: [
 						error && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-700 dark:text-red-300",
+							role: "alert",
+							className: "rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-xs sm:text-sm text-red-700 dark:text-red-300",
 							children: error
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-							className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+							className: "block text-xs font-medium text-[#515C6E] dark:text-[#9BA8BA] mb-1.5",
 							children: [t$1(language, "shopName"), " *"]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-3 rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 min-h-[48px] focus-within:border-[#D6A64B]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Building2, { className: "h-4 w-4 text-[#8C96A5] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							className: "relative",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Building2, { className: "h-4 w-4 text-[#9BA8BA] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 								type: "text",
+								enterKeyHint: "next",
 								value: shopName,
 								onChange: (e) => setShopName(e.target.value),
 								placeholder: "e.g. SK Tailors",
-								className: "w-full bg-transparent text-sm text-[#0B1424] dark:text-white focus:outline-none",
+								className: "tm-input ps-10",
 								required: true
 							})]
 						})] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-							className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+							className: "block text-xs font-medium text-[#515C6E] dark:text-[#9BA8BA] mb-1.5",
 							children: [t$1(language, "ownerName"), " *"]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-3 rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 min-h-[48px] focus-within:border-[#D6A64B]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(User$1, { className: "h-4 w-4 text-[#8C96A5] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							className: "relative",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(User$1, { className: "h-4 w-4 text-[#9BA8BA] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 								type: "text",
+								enterKeyHint: "next",
 								value: ownerName,
 								onChange: (e) => setOwnerName(e.target.value),
 								placeholder: "e.g. Bait Ullah",
-								className: "w-full bg-transparent text-sm text-[#0B1424] dark:text-white focus:outline-none",
+								className: "tm-input ps-10",
 								required: true
 							})]
 						})] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+								className: "block text-xs font-medium text-[#515C6E] dark:text-[#9BA8BA] mb-1.5",
 								children: t$1(language, "phoneNumber")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-3 rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 min-h-[48px] focus-within:border-[#D6A64B]",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, { className: "h-4 w-4 text-[#8C96A5] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								className: "relative",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, { className: "h-4 w-4 text-[#9BA8BA] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 									type: "tel",
+									enterKeyHint: "next",
 									value: phone,
 									onChange: (e) => setPhone(e.target.value),
 									placeholder: "0317-9833937",
-									className: "w-full bg-transparent text-sm text-[#0B1424] dark:text-white focus:outline-none"
+									className: "tm-input ps-10"
 								})]
 							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+								className: "block text-xs font-medium text-[#515C6E] dark:text-[#9BA8BA] mb-1.5",
 								children: t$1(language, "address")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-3 rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 min-h-[48px] focus-within:border-[#D6A64B]",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, { className: "h-4 w-4 text-[#8C96A5] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								className: "relative",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, { className: "h-4 w-4 text-[#9BA8BA] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 									type: "text",
+									enterKeyHint: "next",
 									value: address,
 									onChange: (e) => setAddress(e.target.value),
 									placeholder: "Islamia College Peshawar",
-									className: "w-full bg-transparent text-sm text-[#0B1424] dark:text-white focus:outline-none"
+									className: "tm-input ps-10"
 								})]
 							})] })]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+								className: "block text-xs font-medium text-[#515C6E] dark:text-[#9BA8BA] mb-1.5",
 								children: t$1(language, "language")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/5 dark:bg-white/5",
+								className: "grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0B1424]/[0.05] dark:bg-[#0B1424] border border-[#0B1424]/8 dark:border-white/10",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => setLanguage("en"),
-									className: `min-h-[40px] rounded-lg text-xs font-semibold transition-colors ${language === "en" ? "bg-[#0B1424] text-[#D6A64B] shadow-sm" : "text-[#4B5565] dark:text-[#CBD2DC]"}`,
+									className: `min-h-[38px] rounded-lg text-xs font-medium transition-colors ${language === "en" ? "bg-[#0B1424] text-[#F8F7F3] dark:bg-[#17263B] dark:text-[#D6A64B] border border-transparent dark:border-[#D6A64B]/35" : "text-[#515C6E] dark:text-[#9BA8BA]"}`,
 									children: "English"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => setLanguage("ur"),
-									className: `min-h-[40px] rounded-lg text-xs font-semibold transition-colors ${language === "ur" ? "bg-[#0B1424] text-[#D6A64B] shadow-sm" : "text-[#4B5565] dark:text-[#CBD2DC]"}`,
+									className: `min-h-[38px] rounded-lg text-xs font-medium font-urdu transition-colors ${language === "ur" ? "bg-[#0B1424] text-[#F8F7F3] dark:bg-[#17263B] dark:text-[#D6A64B] border border-transparent dark:border-[#D6A64B]/35" : "text-[#515C6E] dark:text-[#9BA8BA]"}`,
 									children: "اردو"
 								})]
 							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+								className: "block text-xs font-medium text-[#515C6E] dark:text-[#9BA8BA] mb-1.5",
 								children: t$1(language, "units")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/5 dark:bg-white/5",
+								className: "grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0B1424]/[0.05] dark:bg-[#0B1424] border border-[#0B1424]/8 dark:border-white/10",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => setDefaultUnit("in"),
-									className: `min-h-[40px] rounded-lg text-xs font-semibold transition-colors ${defaultUnit === "in" ? "bg-[#0B1424] text-[#D6A64B] shadow-sm" : "text-[#4B5565] dark:text-[#CBD2DC]"}`,
+									className: `min-h-[38px] rounded-lg text-xs font-medium transition-colors ${defaultUnit === "in" ? "bg-[#0B1424] text-[#F8F7F3] dark:bg-[#17263B] dark:text-[#D6A64B] border border-transparent dark:border-[#D6A64B]/35" : "text-[#515C6E] dark:text-[#9BA8BA]"}`,
 									children: t$1(language, "inches")
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => setDefaultUnit("cm"),
-									className: `min-h-[40px] rounded-lg text-xs font-semibold transition-colors ${defaultUnit === "cm" ? "bg-[#0B1424] text-[#D6A64B] shadow-sm" : "text-[#4B5565] dark:text-[#CBD2DC]"}`,
+									className: `min-h-[38px] rounded-lg text-xs font-medium transition-colors ${defaultUnit === "cm" ? "bg-[#0B1424] text-[#F8F7F3] dark:bg-[#17263B] dark:text-[#D6A64B] border border-transparent dark:border-[#D6A64B]/35" : "text-[#515C6E] dark:text-[#9BA8BA]"}`,
 									children: t$1(language, "centimeters")
 								})]
 							})] })]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid grid-cols-1 sm:grid-cols-2 gap-4 items-end",
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-end",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								className: "block text-xs font-semibold text-[#4B5565] dark:text-[#CBD2DC] mb-1.5",
+								className: "block text-xs font-medium text-[#515C6E] dark:text-[#9BA8BA] mb-1.5",
 								children: t$1(language, "pdfTagline")
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 								type: "text",
 								value: pdfTagline,
 								onChange: (e) => setPdfTagline(e.target.value),
 								placeholder: "Premium Tailoring Service",
-								className: "w-full min-h-[44px] rounded-xl bg-white dark:bg-[#0B1424] border border-[#0B1424]/15 dark:border-white/15 px-3.5 text-sm text-[#0B1424] dark:text-white focus:outline-none focus:border-[#D6A64B]"
+								className: "tm-input"
 							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-									className: "flex-1 min-h-[44px] flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#0B1424]/25 dark:border-white/20 bg-white dark:bg-[#0B1424] px-3 text-xs font-semibold text-[#0B1424] dark:text-[#F8F7F3] cursor-pointer hover:border-[#D6A64B]",
+									className: "flex-1 min-h-[46px] flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#0B1424]/25 dark:border-white/20 bg-white dark:bg-[#17263B] px-3 text-xs font-medium text-[#0B1424] dark:text-[#F8F7F3] cursor-pointer hover:border-[#D6A64B] transition-colors",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4 text-[#D6A64B]" }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "uploadLogo") }),
@@ -74416,19 +74431,19 @@ var ShopSetupScreen = ({ shop, onBack, onComplete }) => {
 								}), logoDataUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => setLogoDataUrl(null),
-									className: "min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-red-500/30 text-red-600 dark:text-red-400",
+									className: "min-h-[46px] min-w-[46px] flex items-center justify-center rounded-xl border border-red-500/25 text-red-600 dark:text-red-400 hover:bg-red-500/10",
 									"aria-label": t$1(language, "removeLogo"),
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$2, { className: "h-4 w-4" })
 								})]
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-2xl bg-[#0B1424] border border-[#D6A64B]/30 p-3.5 space-y-2.5 text-[#F8F7F3]",
+							className: "rounded-xl bg-[#0B1424] border border-white/10 p-4 space-y-2.5 text-[#F8F7F3]",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between gap-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-xs font-semibold text-[#F4C65E]",
+										className: "text-xs font-medium text-[#D6A64B]",
 										children: t$1(language, "shopSignature")
 									}), signatureDataUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
@@ -74438,7 +74453,7 @@ var ShopSetupScreen = ({ shop, onBack, onComplete }) => {
 									})]
 								}),
 								signatureDataUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "rounded-xl bg-[#061329] border border-[#D6A64B]/25 p-2 flex justify-center",
+									className: "rounded-lg bg-[#101C30] border border-white/10 p-2 flex justify-center",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 										src: signatureDataUrl,
 										alt: "Authorized signature",
@@ -74450,12 +74465,12 @@ var ShopSetupScreen = ({ shop, onBack, onComplete }) => {
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: () => setSignatureModalOpen(true),
-										className: "min-h-[40px] rounded-xl bg-[#101C30] border border-[#D6A64B]/50 px-3 text-xs font-semibold text-[#F8F7F3] inline-flex items-center justify-center gap-1.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenTool, { className: "h-3.5 w-3.5 text-[#F4C65E]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "drawSignature") })]
+										className: "min-h-[40px] rounded-lg bg-[#17263B] hover:bg-[#1E314C] border border-white/12 px-3 text-xs font-medium text-[#F8F7F3] inline-flex items-center justify-center gap-1.5 transition-colors",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenTool, { className: "h-3.5 w-3.5 text-[#D6A64B]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "drawSignature") })]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-										className: "min-h-[40px] rounded-xl bg-[#101C30] border border-white/15 px-3 text-xs font-semibold text-[#F8F7F3] inline-flex items-center justify-center gap-1.5 cursor-pointer",
+										className: "min-h-[40px] rounded-lg bg-[#17263B] hover:bg-[#1E314C] border border-white/12 px-3 text-xs font-medium text-[#F8F7F3] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors",
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-3.5 w-3.5 text-[#F4C65E]" }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-3.5 w-3.5 text-[#D6A64B]" }),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "uploadSignature") }),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 												type: "file",
@@ -74471,8 +74486,8 @@ var ShopSetupScreen = ({ shop, onBack, onComplete }) => {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "submit",
 							disabled: saving,
-							className: "w-full min-h-[50px] mt-4 flex items-center justify-center gap-2 rounded-2xl bg-[#D6A64B] hover:bg-[#E7C170] text-[#0B1424] font-bold text-base shadow-md transition-colors disabled:opacity-60",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "getStarted") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardIcon, { className: "h-5 w-5" })]
+							className: "tm-btn-primary w-full min-h-[50px] mt-3 text-sm sm:text-base",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "getStarted") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardIcon, { className: "h-4.5 w-4.5" })]
 						})
 					]
 				})]
@@ -74494,34 +74509,32 @@ var SplashScreen = ({ language, onFinish }) => {
 	(0, import_react.useEffect)(() => {
 		const timer = setTimeout(() => {
 			onFinish();
-		}, 1200);
+		}, 950);
 		return () => clearTimeout(timer);
 	}, [onFinish]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		onClick: onFinish,
-		className: "relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#061329] via-[#0B1424] to-[#061329] text-[#F8F7F3] flex flex-col items-center justify-between px-6 py-12 cursor-pointer select-none pt-safe pb-safe",
+		className: "relative min-h-screen w-full overflow-hidden bg-[#0B1424] text-[#F8F7F3] flex flex-col items-center justify-between px-6 py-12 cursor-pointer select-none pt-safe pb-safe",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				"aria-hidden": "true",
-				className: "pointer-events-none absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] rounded-full opacity-30",
-				style: { background: "radial-gradient(circle, rgba(244, 198, 94, 0.34) 0%, transparent 68%)" }
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-8" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-6" }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "relative z-10 flex flex-col items-center text-center max-w-md",
+				className: "tm-screen-enter relative z-10 flex flex-col items-center text-center max-w-sm",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "mb-3 drop-shadow-[0_12px_28px_rgba(244,198,94,0.3)]",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 136 })
+						className: "mb-5",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 88 })
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandWordmark, {
 						language,
 						size: "lg",
-						showTagline: true,
-						showScissors: true
+						showTagline: true
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "mt-5 h-px w-12 bg-[#D6A64B]/60",
+						"aria-hidden": "true"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-6 font-display italic text-base sm:text-lg text-[#F8F7F3]/90",
+						className: "mt-4 text-sm text-[#9BA8BA] tracking-wide",
 						children: t$1(language, "heroSlogan")
 					})
 				]
@@ -74529,30 +74542,11 @@ var SplashScreen = ({ language, onFinish }) => {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "relative z-10 flex flex-col items-center gap-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "h-8 w-8 rounded-full border-2 border-[#D6A64B]/25 border-t-[#F4C65E] animate-spin",
+					className: "h-6 w-6 rounded-full border-[1.5px] border-white/15 border-t-[#D6A64B] animate-spin",
 					"aria-label": "Loading TailorMate"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: "text-xs text-[#C7CBD4]",
+					className: "text-[11px] font-medium text-[#9BA8BA]",
 					children: t$1(language, "offlineBadge")
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-				viewBox: "0 0 1440 240",
-				className: "pointer-events-none absolute bottom-0 left-0 w-full h-32 opacity-50",
-				preserveAspectRatio: "none",
-				"aria-hidden": "true",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-					d: "M0,185 C340,105 720,220 1440,95",
-					fill: "none",
-					stroke: "#D6A64B",
-					strokeWidth: "3",
-					strokeOpacity: "0.5"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-					d: "M0,210 C420,130 900,235 1440,135",
-					fill: "none",
-					stroke: "#F4C65E",
-					strokeWidth: "1.5",
-					strokeOpacity: "0.35"
 				})]
 			})
 		]
@@ -74944,7 +74938,7 @@ var SmsComposerSection = ({ language, message, onChangeMessage, customers, selec
 				})]
 			}),
 			templateModalOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4",
+				className: "fixed inset-0 z-50 bg-[#060C17]/75 flex items-end sm:items-center justify-center p-0 sm:p-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "w-full max-w-lg rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/10 dark:border-white/15 p-5 shadow-2xl max-h-[85vh] flex flex-col",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -74990,7 +74984,7 @@ var SmsComposerSection = ({ language, message, onChangeMessage, customers, selec
 				})
 			}),
 			saveTplModalOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4",
+				className: "fixed inset-0 z-50 bg-[#060C17]/75 flex items-center justify-center p-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "w-full max-w-md rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/10 dark:border-white/15 p-5 shadow-2xl space-y-4",
 					children: [
@@ -75209,7 +75203,7 @@ var SmsCenterScreen = ({ language, message, onChangeMessage, customers, selected
 				children: t$1(language, "smsPlayPolicyNote")
 			}),
 			confirmOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4",
+				className: "fixed inset-0 z-50 bg-[#060C17]/75 flex items-center justify-center p-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "w-full max-w-md rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/10 dark:border-white/15 p-6 shadow-2xl space-y-5",
 					children: [
@@ -75286,7 +75280,7 @@ var SmsCenterScreen = ({ language, message, onChangeMessage, customers, selected
 				})
 			}),
 			(dispatching || activeBatchId) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4",
+				className: "fixed inset-0 z-50 bg-[#060C17]/75 flex items-center justify-center p-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "w-full max-w-md rounded-3xl bg-white dark:bg-[#101C30] border border-[#0B1424]/10 dark:border-white/15 p-6 shadow-2xl space-y-5 max-h-[88vh] flex flex-col",
 					children: [
@@ -75924,202 +75918,40 @@ var UnitScreen = ({ language, unit, onSelectUnit }) => {
 };
 // src/components/welcome/FeatureHighlightPanel.tsx
 var FeatureHighlightPanel = ({ language }) => {
-	const shouldReduceMotion = useReducedMotion();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.section, {
-		initial: shouldReduceMotion ? false : {
-			opacity: 0,
-			y: 8
+	const items = [
+		{
+			key: "customers",
+			label: t$1(language, "welcomeFeatureCustomers"),
+			Icon: Users
 		},
-		animate: {
-			opacity: 1,
-			y: 0
+		{
+			key: "measurements",
+			label: t$1(language, "welcomeFeatureMeasurements"),
+			Icon: Ruler
 		},
-		transition: {
-			duration: .22,
-			ease: [
-				.16,
-				1,
-				.3,
-				1
-			]
+		{
+			key: "sms",
+			label: t$1(language, "welcomeFeatureSms"),
+			Icon: MessageSquare
 		},
-		"aria-label": "TailorMate key features",
-		className: "w-full rounded-2xl sm:rounded-3xl bg-[#0B1424]/92 border border-[#F4C65E]/80 shadow-[0_10px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,240,184,0.22)] overflow-hidden",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "grid grid-cols-4 divide-x divide-white/20 rtl:divide-x-reverse",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-1.5 sm:px-3 py-3 sm:py-4 flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-							viewBox: "0 0 36 36",
-							className: "h-6 w-6 sm:h-7 sm:w-7",
-							fill: "none",
-							"aria-hidden": "true",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "18",
-									cy: "11.5",
-									r: "4.5",
-									fill: "#F4C65E"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									d: "M10.5 27.5 C10.5 22, 13.8 18.5 18 18.5 C22.2 18.5 25.5 22 25.5 27.5 Z",
-									fill: "#F4C65E"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "9",
-									cy: "14",
-									r: "3.2",
-									fill: "#D6A64B"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									d: "M3.5 27.5 C3.5 23.2 5.8 20.5 9 20.5 C10.4 20.5 11.4 21 12.1 21.7 C10.2 23.2 9.2 25.2 9.2 27.5 Z",
-									fill: "#D6A64B"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "27",
-									cy: "14",
-									r: "3.2",
-									fill: "#D6A64B"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									d: "M32.5 27.5 C32.5 23.2 30.2 20.5 27 20.5 C25.6 20.5 24.6 21 23.9 21.7 C25.8 23.2 26.8 25.2 26.8 27.5 Z",
-									fill: "#D6A64B"
-								})
-							]
-						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-[10px] sm:text-xs font-medium text-[#F8F7F3] leading-[1.2]",
-						children: t$1(language, "welcomeFeatureCustomers")
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-1.5 sm:px-3 py-3 sm:py-4 flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-							viewBox: "0 0 36 36",
-							className: "h-6 w-6 sm:h-7 sm:w-7",
-							fill: "none",
-							"aria-hidden": "true",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
-									cx: "16",
-									cy: "13.5",
-									rx: "10",
-									ry: "5.5",
-									stroke: "#F4C65E",
-									strokeWidth: "2.2",
-									fill: "#D6A64B",
-									fillOpacity: "0.28"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
-									cx: "16",
-									cy: "13.5",
-									rx: "4",
-									ry: "2",
-									fill: "#0B1424",
-									stroke: "#F4C65E",
-									strokeWidth: "1.5"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									d: "M6 13.5 V22 C6 25 10.5 27.5 16 27.5 H29 C30.7 27.5 32 26.2 32 24.5 V20.5 C32 19 30.8 18 29.2 18 H24",
-									stroke: "#F4C65E",
-									strokeWidth: "2.3",
-									strokeLinecap: "round"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									d: "M11 23 V26 M15 23.5 V27 M19 23.5 V27 M23 23.5 V27 M27 23.5 V27",
-									stroke: "#F4C65E",
-									strokeWidth: "1.35",
-									strokeLinecap: "round"
-								})
-							]
-						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-[10px] sm:text-xs font-medium text-[#F8F7F3] leading-[1.2]",
-						children: t$1(language, "welcomeFeatureMeasurements")
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-1.5 sm:px-3 py-3 sm:py-4 flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-							viewBox: "0 0 36 36",
-							className: "h-6 w-6 sm:h-7 sm:w-7",
-							fill: "none",
-							"aria-hidden": "true",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									d: "M7 12 C7 9.2 9.2 7 12 7 H24 C26.8 7 29 9.2 29 12 V20 C29 22.8 26.8 25 24 25 H15.5 L10.2 29.2 C9.5 29.8 8.5 29.3 8.5 28.4 V24.5 C7.5 23.4 7 21.8 7 20 V12 Z",
-									fill: "#F4C65E"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "13.2",
-									cy: "16",
-									r: "1.7",
-									fill: "#0B1424"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "18",
-									cy: "16",
-									r: "1.7",
-									fill: "#0B1424"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "22.8",
-									cy: "16",
-									r: "1.7",
-									fill: "#0B1424"
-								})
-							]
-						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-[10px] sm:text-xs font-medium text-[#F8F7F3] leading-[1.2]",
-						children: t$1(language, "welcomeFeatureSms")
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-1.5 sm:px-3 py-3 sm:py-4 flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-							viewBox: "0 0 36 36",
-							className: "h-6 w-6 sm:h-7 sm:w-7",
-							fill: "none",
-							"aria-hidden": "true",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									d: "M9.5 6 C8.1 6 7 7.1 7 8.5 V27.5 C7 28.9 8.1 30 9.5 30 H26.5 C27.9 30 29 28.9 29 27.5 V13 L22 6 H9.5 Z",
-									fill: "#F4C65E"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									d: "M22 6 V11.5 C22 12.3 22.7 13 23.5 13 H29 L22 6 Z",
-									fill: "#B88329"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									d: "M12 15.5 H20 M12 19.5 H24 M12 23.5 H19",
-									stroke: "#0B1424",
-									strokeWidth: "1.9",
-									strokeLinecap: "round"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "23.5",
-									cy: "24",
-									r: "1.5",
-									fill: "#0B1424"
-								})
-							]
-						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-[10px] sm:text-xs font-medium text-[#F8F7F3] leading-[1.2]",
-						children: t$1(language, "welcomeFeaturePdf")
-					})]
-				})
-			]
+		{
+			key: "pdf",
+			label: t$1(language, "welcomeFeaturePdf"),
+			Icon: FileText
+		}
+	];
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+		"aria-label": "TailorMate key capabilities",
+		className: "w-full rounded-xl bg-[#101C30] border border-white/10 overflow-hidden",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 divide-x divide-white/8 rtl:divide-x-reverse",
+			children: items.map(({ key, label, Icon }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "px-3 py-3 flex sm:flex-col items-center sm:justify-center gap-2.5 sm:gap-1.5 text-start sm:text-center",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-4 w-4 text-[#D6A64B] shrink-0 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "text-[11.5px] font-medium text-[#F8F7F3]/90 leading-snug",
+					children: label
+				})]
+			}, key))
 		})
 	});
 };
@@ -76128,287 +75960,25 @@ var TailoringBackground = () => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		dir: "ltr",
 		"aria-hidden": "true",
-		className: "pointer-events-none fixed inset-0 overflow-hidden bg-[#061329]",
+		className: "pointer-events-none fixed inset-0 overflow-hidden bg-[#0B1424]",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "absolute inset-0",
-				style: { background: "radial-gradient(ellipse 75% 55% at 52% 24%, rgba(214, 166, 75, 0.14) 0%, rgba(16, 28, 48, 0.85) 48%, #061329 100%)" }
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "absolute top-0 right-0 w-[56%] sm:w-[46%] h-[76%] opacity-35 overflow-hidden",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-						src: BUNDLED_IMAGES.setupFabric,
-						alt: "",
-						referrerPolicy: "no-referrer",
-						decoding: "async",
-						className: "w-full h-full object-cover object-right scale-105"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-l from-[#D6A64B]/20 via-[#061329]/78 to-[#061329]" }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-t from-[#061329] via-[#061329]/25 to-[#061329]/90" })
-				]
+				style: { background: "radial-gradient(ellipse 80% 55% at 50% 0%, rgba(23, 38, 59, 0.72) 0%, rgba(16, 28, 48, 0.4) 48%, #0B1424 100%)" }
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "flex absolute -right-4 sm:right-6 top-[22%] w-24 sm:w-32 h-32 sm:h-40 rounded-lg border border-[#D6A64B]/30 bg-[#0B1424]/88 flex-col items-center justify-center p-2 sm:p-3 opacity-35 sm:opacity-55 shadow-lg rotate-[1.5deg]",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "w-full h-full border border-[#D6A64B]/25 rounded flex flex-col items-center justify-center text-center px-1.5 sm:px-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						className: "font-display italic text-[10px] sm:text-xs text-[#F4C65E]/85 leading-snug",
-						children: [
-							"Tailoring",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
-							"with",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
-							"Excellence"
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mt-1.5 w-8 sm:w-10 h-px bg-gradient-to-r from-transparent via-[#D6A64B]/70 to-transparent" })]
-				})
+				className: "absolute inset-0 opacity-[0.035]",
+				style: {
+					backgroundImage: "linear-gradient(to right, #F8F7F3 1px, transparent 1px), linear-gradient(to bottom, #F8F7F3 1px, transparent 1px)",
+					backgroundSize: "64px 64px"
+				}
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "absolute -left-14 sm:-left-6 top-[4%] sm:top-[5%] w-[210px] sm:w-[300px] md:w-[345px] h-[60%] sm:h-[68%] opacity-90 overflow-hidden",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-						src: BUNDLED_IMAGES.heroSuit,
-						alt: "",
-						referrerPolicy: "no-referrer",
-						decoding: "async",
-						className: "w-full h-full object-cover object-[66%_6%] -scale-x-100 brightness-100 contrast-110 saturate-125"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-						viewBox: "0 0 64 340",
-						className: "absolute left-[31%] sm:left-[34%] top-[16%] w-6 sm:w-7 h-[64%] opacity-95",
-						fill: "none",
-						xmlns: "http://www.w3.org/2000/svg",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-								id: "mannequinTape",
-								x1: "0",
-								y1: "0",
-								x2: "64",
-								y2: "340",
-								gradientUnits: "userSpaceOnUse",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-										offset: "0%",
-										stopColor: "#FFF0B8"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-										offset: "45%",
-										stopColor: "#F4C65E"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-										offset: "100%",
-										stopColor: "#B88329"
-									})
-								]
-							}) }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-								d: "M14 6 C22 52, 31 112, 31 175 L31 322 L47 322 L47 175 C47 108, 37 48, 28 4 Z",
-								fill: "url(#mannequinTape)",
-								stroke: "#5E3E0B",
-								strokeWidth: "0.9"
-							}),
-							[
-								32,
-								48,
-								64,
-								80,
-								96,
-								112,
-								128,
-								144,
-								160,
-								176,
-								192,
-								208,
-								224,
-								240,
-								256,
-								272,
-								288,
-								304
-							].map((y, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
-								x1: i < 5 ? 28 : 31,
-								y1: y,
-								x2: i < 5 ? 37 : 40,
-								y2: y,
-								stroke: "#0B1424",
-								strokeWidth: i % 2 === 0 ? "1.4" : "0.9"
-							}, y)),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-								x: "30",
-								y: "317",
-								width: "18",
-								height: "8",
-								rx: "1.5",
-								fill: "#F4C65E",
-								stroke: "#5E3E0B",
-								strokeWidth: "0.8"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-								cx: "39",
-								cy: "321",
-								r: "1.4",
-								fill: "#0B1424"
-							})
-						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-r from-transparent via-[#061329]/30 to-[#061329]" }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-t from-[#061329] via-transparent to-[#061329]/55" })
-				]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "absolute inset-x-0 bottom-0 h-[36%] sm:h-[34%] overflow-hidden",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-						src: BUNDLED_IMAGES.setupFabric,
-						alt: "",
-						referrerPolicy: "no-referrer",
-						decoding: "async",
-						className: "w-full h-full object-cover object-left-bottom opacity-55 brightness-90 saturate-125"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "absolute inset-0",
-						style: { background: "linear-gradient(180deg, #061329 0%, rgba(6, 19, 41, 0.76) 38%, rgba(11, 20, 36, 0.76) 78%, rgba(6, 19, 41, 0.92) 100%)" }
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-						viewBox: "0 0 80 96",
-						className: "hidden sm:block absolute left-3 bottom-14 w-14 h-16 opacity-85",
-						fill: "none",
-						xmlns: "http://www.w3.org/2000/svg",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("defs", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-								id: "spoolGoldCap",
-								x1: "8",
-								y1: "8",
-								x2: "72",
-								y2: "24",
-								gradientUnits: "userSpaceOnUse",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-										offset: "0%",
-										stopColor: "#FFF0B8"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-										offset: "50%",
-										stopColor: "#F4C65E"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-										offset: "100%",
-										stopColor: "#B88329"
-									})
-								]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-								id: "spoolThreadBody",
-								x1: "16",
-								y1: "20",
-								x2: "64",
-								y2: "76",
-								gradientUnits: "userSpaceOnUse",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-										offset: "0%",
-										stopColor: "#1D2E4E"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-										offset: "50%",
-										stopColor: "#0E1B33"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-										offset: "100%",
-										stopColor: "#061022"
-									})
-								]
-							})] }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
-								cx: "40",
-								cy: "81",
-								rx: "28",
-								ry: "8",
-								fill: "url(#spoolGoldCap)"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-								x: "17",
-								y: "18",
-								width: "46",
-								height: "62",
-								rx: "4",
-								fill: "url(#spoolThreadBody)",
-								stroke: "#294066",
-								strokeWidth: "1"
-							}),
-							[
-								24,
-								29,
-								34,
-								39,
-								44,
-								49,
-								54,
-								59,
-								64,
-								69,
-								74
-							].map((y) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
-								x1: "18",
-								y1: y,
-								x2: "62",
-								y2: y,
-								stroke: "#36507A",
-								strokeOpacity: "0.45",
-								strokeWidth: "1"
-							}, y)),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
-								cx: "40",
-								cy: "17",
-								rx: "28",
-								ry: "8",
-								fill: "url(#spoolGoldCap)"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
-								cx: "40",
-								cy: "16",
-								rx: "21",
-								ry: "4.5",
-								fill: "#0B1424",
-								fillOpacity: "0.4"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-								cx: "40",
-								cy: "16",
-								r: "3",
-								fill: "#061329"
-							})
-						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-						viewBox: "0 0 1440 160",
-						className: "absolute bottom-0 left-0 w-full h-24 opacity-70",
-						preserveAspectRatio: "none",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-							d: "M0 130 C360 155, 920 115, 1440 55",
-							stroke: "#D6A64B",
-							strokeWidth: "2.5",
-							fill: "none"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-							d: "M0 142 C410 160, 990 125, 1440 72",
-							stroke: "#F4C65E",
-							strokeWidth: "1.2",
-							strokeOpacity: "0.65",
-							fill: "none"
-						})]
-					})
-				]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "absolute left-1/2 top-4 -translate-x-1/2 w-[380px] h-[240px] rounded-full opacity-30",
-				style: { background: "radial-gradient(circle, rgba(244, 198, 94, 0.28) 0%, transparent 68%)" }
-			})
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute top-0 inset-x-0 h-[2px] bg-[#D6A64B]/45" })
 		]
 	});
 };
 // src/components/welcome/WelcomeActions.tsx
-var GoogleMark = ({ className = "h-5 w-5" }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+var GoogleMark = ({ className = "h-4.5 w-4.5" }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 	viewBox: "0 0 24 24",
 	className,
 	"aria-hidden": "true",
@@ -76434,119 +76004,111 @@ var GoogleMark = ({ className = "h-5 w-5" }) => /* @__PURE__ */ (0, import_jsx_r
 var WelcomeActions = ({ language, googleLoading = false, googleError = null, onStart, onLoginWithGoogle, onEmailLogin, onOpenAboutDeveloper, onOpenHowToUse, onOpenAboutTailorMate }) => {
 	const rtl = isRtl(language);
 	const ForwardChevron = rtl ? ChevronLeft : ChevronRight;
+	const ForwardArrow = rtl ? ArrowLeft : ArrowRight;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "w-full max-w-md mx-auto space-y-3",
+		className: "w-full space-y-2.5",
 		children: [
-			googleError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "rounded-2xl bg-red-950/90 border border-red-400/50 px-3.5 py-2.5 text-xs text-red-100 text-start",
-				children: googleError
+			googleError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				role: "alert",
+				className: "rounded-xl bg-red-950/80 border border-red-400/35 px-3.5 py-2.5 flex items-start gap-2.5 text-xs text-red-100 text-start",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4 text-red-300 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "leading-relaxed",
+					children: googleError
+				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: onStart,
-				className: "group w-full min-h-[56px] px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#FFE8A3] via-[#F4C65E] to-[#D49D35] hover:from-[#FFF1C2] hover:to-[#E2AE46] text-[#061329] flex items-center justify-between gap-3 shadow-[0_12px_28px_rgba(244,198,94,0.28),inset_0_1px_0_rgba(255,255,255,0.65)] border border-[#FFF4CC]/80 active:scale-[0.985] active:brightness-95 transition-transform duration-100 text-start",
+				disabled: googleLoading,
+				className: "w-full min-h-[58px] px-4 py-3 rounded-xl bg-[#D6A64B] hover:bg-[#E0B55E] text-[#0B1424] flex items-center justify-between gap-3 shadow-sm active:scale-[0.985] transition text-start disabled:opacity-60",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-3.5 min-w-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "h-10 w-10 rounded-xl bg-[#061329] text-[#F4C65E] flex items-center justify-center shrink-0 shadow-sm",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(rtl ? ArrowLeft : ArrowRight, { className: "h-5 w-5 stroke-[2.5]" })
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "font-bold text-base tracking-wide leading-tight",
-							children: t$1(language, "startApp")
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-[11px] font-semibold text-[#061329]/75 leading-tight mt-0.5 truncate",
-							children: t$1(language, "welcomeStartSub")
-						})]
+					className: "min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "font-semibold text-[15px] tracking-tight leading-snug",
+						children: t$1(language, "startApp")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "text-[11.5px] font-medium text-[#0B1424]/75 leading-snug mt-0.5 truncate",
+						children: t$1(language, "welcomeStartSub")
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: "h-8 w-8 rounded-full bg-[#061329]/12 flex items-center justify-center shrink-0",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardChevron, { className: "h-4.5 w-4.5 stroke-[2.6]" })
+					className: "h-8 w-8 rounded-lg bg-[#0B1424]/12 flex items-center justify-center shrink-0",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardArrow, { className: "h-4 w-4 stroke-[2.25]" })
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: onLoginWithGoogle,
 				disabled: googleLoading,
-				className: "w-full min-h-[54px] px-4 py-2 rounded-2xl bg-[#F8F7F3] hover:bg-white border border-[#F4C65E]/85 text-[#061329] flex items-center justify-between gap-3 shadow-[0_8px_22px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.9)] active:scale-[0.985] transition-transform duration-100 text-start disabled:opacity-75",
+				className: "w-full min-h-[56px] px-4 py-2.5 rounded-xl bg-[#F8F7F3] hover:bg-white text-[#0B1424] border border-white/20 flex items-center justify-between gap-3 active:scale-[0.985] transition text-start disabled:opacity-70",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-3.5 min-w-0",
+					className: "flex items-center gap-3 min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "h-9 w-9 rounded-xl bg-white border border-[#061329]/10 flex items-center justify-center shrink-0 shadow-sm",
-						children: googleLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4.5 w-4.5 text-[#061329] animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GoogleMark, { className: "h-5 w-5" })
+						className: "h-8 w-8 rounded-lg bg-white border border-[#0B1424]/10 flex items-center justify-center shrink-0",
+						children: googleLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 text-[#0B1424] animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GoogleMark, { className: "h-4.5 w-4.5" })
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "font-bold text-[14.5px] text-[#061329] leading-tight",
+							className: "font-semibold text-[14.5px] text-[#0B1424] leading-snug",
 							children: googleLoading ? t$1(language, "signingInWithGoogle") : t$1(language, "loginWithGoogle")
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-[11px] font-medium text-[#4B5565] leading-tight mt-0.5 truncate",
+							className: "text-[11.5px] text-[#4B5565] leading-snug mt-0.5 truncate",
 							children: t$1(language, "welcomeGoogleSub")
 						})]
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardChevron, { className: "h-4.5 w-4.5 text-[#061329]/65 shrink-0" })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardChevron, { className: "h-4 w-4 text-[#0B1424]/55 shrink-0" })]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: onEmailLogin,
 				disabled: googleLoading,
-				className: "w-full min-h-[54px] px-4 py-2 rounded-2xl bg-gradient-to-r from-[#132444] to-[#0B172C] hover:from-[#182D54] hover:to-[#0F1F3B] border border-[#F4C65E]/70 hover:border-[#FFE8A3] text-[#F8F7F3] flex items-center justify-between gap-3 shadow-[0_8px_22px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(244,198,94,0.22)] active:scale-[0.985] transition-transform duration-100 text-start disabled:opacity-70",
+				className: "w-full min-h-[56px] px-4 py-2.5 rounded-xl bg-[#17263B] hover:bg-[#1D2F49] border border-white/12 hover:border-[#D6A64B]/45 text-[#F8F7F3] flex items-center justify-between gap-3 active:scale-[0.985] transition text-start disabled:opacity-60",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-3.5 min-w-0",
+					className: "flex items-center gap-3 min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "h-9 w-9 rounded-xl bg-[#F4C65E]/18 border border-[#F4C65E]/55 flex items-center justify-center shrink-0",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4.5 w-4.5 text-[#F4C65E]" })
+						className: "h-8 w-8 rounded-lg bg-[#0B1424]/55 border border-white/10 flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-4 w-4 text-[#D6A64B]" })
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "font-bold text-[14.5px] text-[#F4C65E] leading-tight",
+							className: "font-semibold text-[14.5px] text-[#F8F7F3] leading-snug",
 							children: t$1(language, "emailLogin")
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "text-[11px] text-[#C7CBD4] leading-tight mt-0.5 truncate",
+							className: "text-[11.5px] text-[#9BA8BA] leading-snug mt-0.5 truncate",
 							children: t$1(language, "welcomeEmailLoginSub")
 						})]
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardChevron, { className: "h-4.5 w-4.5 text-[#F4C65E] shrink-0" })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForwardChevron, { className: "h-4 w-4 text-[#9BA8BA] shrink-0" })]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-3 gap-2 sm:gap-2.5 pt-1",
+				className: "pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 text-xs text-[#9BA8BA]",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: onOpenAboutDeveloper,
-						className: "min-h-[46px] px-2 py-1.5 rounded-2xl bg-[#08152B] hover:bg-[#10203C] border border-[#D6A64B]/55 hover:border-[#F4C65E] text-[#F8F7F3] flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-transform duration-100",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "h-6 w-6 rounded-full bg-[#F4C65E]/15 border border-[#F4C65E]/40 flex items-center justify-center shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserRound, { className: "h-3.5 w-3.5 text-[#F4C65E]" })
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-[10.5px] sm:text-xs font-semibold leading-tight text-center",
-							children: t$1(language, "aboutDeveloper")
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: onOpenHowToUse,
-						className: "min-h-[46px] px-2 py-1.5 rounded-2xl bg-[#08152B] hover:bg-[#10203C] border border-[#D6A64B]/55 hover:border-[#F4C65E] text-[#F8F7F3] flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-transform duration-100",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "h-6 w-6 rounded-full bg-[#F4C65E]/15 border border-[#F4C65E]/40 flex items-center justify-center shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "h-3.5 w-3.5 text-[#F4C65E]" })
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-[10.5px] sm:text-xs font-semibold leading-tight text-center",
-							children: t$1(language, "howToUse")
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onOpenAboutTailorMate,
-						className: "min-h-[46px] px-2 py-1.5 rounded-2xl bg-[#08152B] hover:bg-[#10203C] border border-[#D6A64B]/55 hover:border-[#F4C65E] text-[#F8F7F3] flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-transform duration-100",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "h-6 w-6 rounded-full bg-[#F4C65E]/15 border border-[#F4C65E]/40 flex items-center justify-center shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { className: "h-3.5 w-3.5 text-[#F4C65E]" })
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-[10.5px] sm:text-xs font-semibold leading-tight text-center",
-							children: t$1(language, "aboutTailorMate")
-						})]
+						className: "min-h-[36px] px-1.5 hover:text-[#F8F7F3] transition-colors whitespace-nowrap",
+						children: t$1(language, "aboutTailorMate")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						"aria-hidden": "true",
+						className: "text-white/25",
+						children: "·"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onOpenHowToUse,
+						className: "min-h-[36px] px-1.5 hover:text-[#F8F7F3] transition-colors whitespace-nowrap",
+						children: t$1(language, "howToUse")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						"aria-hidden": "true",
+						className: "text-white/25",
+						children: "·"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onOpenAboutDeveloper,
+						className: "min-h-[36px] px-1.5 hover:text-[#F8F7F3] transition-colors whitespace-nowrap",
+						children: t$1(language, "aboutDeveloper")
 					})
 				]
 			})
@@ -76556,190 +76118,127 @@ var WelcomeActions = ({ language, googleLoading = false, googleError = null, onS
 // src/screens/WelcomeScreen.tsx
 var WelcomeScreen = ({ language, googleLoading = false, googleError = null, onChangeLanguage, onContinue, onContinueWithGoogle, onOpenEmailLogin, onOpenAboutDeveloper, onOpenHowToUse, onOpenAboutTailorMate }) => {
 	const rtl = isRtl(language);
-	const shouldReduceMotion = useReducedMotion();
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		dir: rtl ? "rtl" : "ltr",
-		className: "relative min-h-screen w-full bg-[#061329] text-[#F8F7F3] flex flex-col justify-between overflow-x-hidden pt-safe pb-safe",
+		className: "relative min-h-screen w-full bg-[#0B1424] text-[#F8F7F3] flex flex-col overflow-x-hidden pt-safe pb-safe",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TailoringBackground, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "relative z-10 flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col justify-between",
+			className: "relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-4 sm:py-6 flex flex-col justify-between gap-6",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
-					className: "w-full flex items-center justify-end",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LanguageSelector, {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
+					className: "w-full flex items-center justify-between gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandMark, { size: 34 }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "font-display text-base font-bold tracking-tight text-[#F8F7F3]",
+							children: ["Tailor", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[#D6A64B]",
+								children: "Mate"
+							})]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LanguageSelector, {
 						language,
 						onChangeLanguage
-					})
+					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-					className: "my-auto py-3 sm:py-5 flex flex-col items-center text-center",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandLogo, { className: "mb-0.5" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
-							viewBox: "0 0 240 20",
-							className: "w-48 sm:w-56 h-3.5 -mb-0.5 opacity-85",
-							fill: "none",
-							"aria-hidden": "true",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-								d: "M14 17 C62 12, 92 2, 128 3 C164 4, 198 11, 226 16",
-								stroke: "#F4C65E",
-								strokeWidth: "1.35",
-								strokeLinecap: "round"
-							})
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
-							initial: shouldReduceMotion ? false : {
-								opacity: 0,
-								y: 6
-							},
-							animate: {
-								opacity: 1,
-								y: 0
-							},
-							transition: {
-								duration: .2,
-								ease: [
-									.16,
-									1,
-									.3,
-									1
-								]
-							},
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandWordmark, {
-								language,
-								size: "xl",
-								showTagline: true
-							}) })
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "my-2.5 flex items-center justify-center w-48 sm:w-56",
-							"aria-hidden": "true",
+					className: "my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "hidden lg:block lg:col-span-6",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "relative aspect-[4/5] max-h-[600px] w-full rounded-2xl overflow-hidden border border-white/10 bg-[#101C30]",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 h-px bg-gradient-to-r from-transparent to-[#D6A64B]/85" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mx-2 h-2 w-2 rotate-45 bg-[#F4C65E]" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 h-px bg-gradient-to-l from-transparent to-[#D6A64B]/85" })
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-							className: "font-display italic text-lg sm:text-xl text-[#F8F7F3] leading-snug max-w-xs sm:max-w-sm",
-							children: [
-								t$1(language, "welcomeBrandDescLine1"),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
-								t$1(language, "welcomeBrandDescLine2")
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
-							viewBox: "0 0 220 18",
-							className: "w-40 sm:w-48 h-4 mt-1 mb-4 opacity-90",
-							fill: "none",
-							"aria-hidden": "true",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-								d: "M10 14 C72 2, 148 2, 210 12 C152 6, 76 7, 10 14 Z",
-								fill: "#F4C65E"
-							})
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "w-full mb-4",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FeatureHighlightPanel, { language })
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "w-full flex items-center justify-center gap-2.5 sm:gap-3 px-2",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 max-w-[36px] sm:max-w-[56px] h-px bg-gradient-to-r from-transparent to-[#F4C65E]/85" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#F8F7F3]",
-									children: t$1(language, "welcomeStatement")
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+									src: BUNDLED_IMAGES.heroSuit,
+									alt: language === "ur" ? "ٹیلر میٹ اسٹوڈیو" : "Bespoke tailoring atelier",
+									decoding: "async",
+									className: "w-full h-full object-cover object-center"
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 max-w-[36px] sm:max-w-[56px] h-px bg-gradient-to-l from-transparent to-[#F4C65E]/85" })
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "my-2.5 flex items-center justify-center gap-3 w-full max-w-xs",
-							"aria-hidden": "true",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
-									viewBox: "0 0 90 12",
-									className: "w-20 h-3 opacity-85",
-									fill: "none",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-										d: "M2 8 C26 11, 52 2, 88 7",
-										stroke: "#D6A64B",
-										strokeWidth: "1.3",
-										strokeLinecap: "round"
-									})
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									"aria-hidden": "true",
+									className: "absolute inset-0 bg-gradient-to-t from-[#0B1424] via-[#0B1424]/30 to-transparent"
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-									viewBox: "0 0 48 30",
-									className: "w-9 h-6 shrink-0",
-									fill: "none",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "absolute inset-x-0 bottom-0 p-7 space-y-2",
 									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
-											id: "scissorsGold",
-											x1: "4",
-											y1: "4",
-											x2: "44",
-											y2: "26",
-											gradientUnits: "userSpaceOnUse",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "h-px w-10 bg-[#D6A64B]",
+											"aria-hidden": "true"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "font-display text-2xl font-semibold text-[#F8F7F3] leading-snug",
 											children: [
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-													offset: "0%",
-													stopColor: "#FFF0B8"
-												}),
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-													offset: "50%",
-													stopColor: "#F4C65E"
-												}),
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
-													offset: "100%",
-													stopColor: "#B6822A"
-												})
+												t$1(language, "welcomeBrandDescLine1"),
+												" ",
+												t$1(language, "welcomeBrandDescLine2")
 											]
-										}) }),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-											cx: "11",
-											cy: "8.5",
-											r: "4.8",
-											stroke: "url(#scissorsGold)",
-											strokeWidth: "2.1"
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-											cx: "11",
-											cy: "21.5",
-											r: "4.8",
-											stroke: "url(#scissorsGold)",
-											strokeWidth: "2.1"
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-											d: "M15.5 10.2 L42 21.5 M15.5 19.8 L42 8.5",
-											stroke: "url(#scissorsGold)",
-											strokeWidth: "2.2",
-											strokeLinecap: "round"
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-											cx: "25.5",
-											cy: "15",
-											r: "1.4",
-											fill: "#061329",
-											stroke: "#F4C65E",
-											strokeWidth: "0.9"
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs text-[#9BA8BA] leading-relaxed max-w-md",
+											children: t$1(language, "welcomeDesc")
 										})
 									]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
-									viewBox: "0 0 90 12",
-									className: "w-20 h-3 opacity-85",
-									fill: "none",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-										d: "M2 7 C38 2, 64 11, 88 8",
-										stroke: "#D6A64B",
-										strokeWidth: "1.3",
-										strokeLinecap: "round"
-									})
 								})
 							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "w-full mt-1.5",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WelcomeActions, {
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "tm-screen-enter lg:col-span-6 w-full max-w-md mx-auto lg:mx-0 lg:max-w-lg space-y-5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "lg:hidden relative h-32 sm:h-40 w-full rounded-2xl overflow-hidden border border-white/10 bg-[#101C30]",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+										src: BUNDLED_IMAGES.heroSuit,
+										alt: "",
+										"aria-hidden": "true",
+										decoding: "async",
+										className: "w-full h-full object-cover object-center"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										"aria-hidden": "true",
+										className: "absolute inset-0 bg-gradient-to-t from-[#0B1424] via-[#0B1424]/45 to-[#0B1424]/15"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "absolute inset-x-0 bottom-0 p-3.5 flex items-end justify-between",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-[11px] font-medium text-[#D6A64B]",
+											children: t$1(language, "tagline")
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "text-xs text-[#F8F7F3]/90",
+											children: t$1(language, "offlineBadge")
+										})] })
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-center lg:text-start space-y-2.5",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "hidden lg:inline-block",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandWordmark, {
+											language,
+											size: "md",
+											showTagline: true
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
+										className: "font-display text-[28px] sm:text-4xl lg:text-[40px] font-semibold tracking-tight text-[#F8F7F3] leading-[1.15]",
+										children: [
+											t$1(language, "welcomeBrandDescLine1"),
+											" ",
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[#D6A64B]",
+												children: t$1(language, "welcomeBrandDescLine2")
+											})
+										]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-sm text-[#9BA8BA] leading-relaxed max-w-md mx-auto lg:mx-0",
+										children: t$1(language, "welcomeDesc")
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FeatureHighlightPanel, { language }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WelcomeActions, {
 								language,
 								googleLoading,
 								googleError,
@@ -76750,27 +76249,17 @@ var WelcomeScreen = ({ language, googleLoading = false, googleError = null, onCh
 								onOpenHowToUse,
 								onOpenAboutTailorMate
 							})
-						})
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
-					className: "pt-2.5 pb-1 text-center space-y-0.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "font-display italic text-[11px] sm:text-xs text-[#F8F7F3]/85",
-						children: t$1(language, "welcomeFooterPrefix")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-center gap-2.5 max-w-xs mx-auto",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 h-px bg-gradient-to-r from-transparent to-[#D6A64B]/75" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: onOpenAboutDeveloper,
-								className: "text-xs sm:text-[13px] font-bold tracking-wide text-[#F4C65E] hover:text-[#FFF0B8] transition-colors whitespace-nowrap",
-								children: t$1(language, "developerFullName")
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex-1 h-px bg-gradient-to-l from-transparent to-[#D6A64B]/75" })
 						]
 					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
+					className: "pt-2 border-t border-white/8 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9BA8BA]",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t$1(language, "offlineBadge") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [t$1(language, "welcomeFooterPrefix"), " "] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onOpenAboutDeveloper,
+						className: "font-medium text-[#F8F7F3] hover:text-[#D6A64B] transition-colors",
+						children: t$1(language, "developerFullName")
+					})] })]
 				})
 			]
 		})]
@@ -76924,10 +76413,10 @@ var Encoding;
 	Encoding["UTF16"] = "utf16";
 })(Encoding || (Encoding = {}));
 // node_modules/@capacitor/filesystem/dist/esm/index.js
-var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-BqR2ojNC.js").then((m) => new m.FilesystemWeb()), []) });
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-Cdv6YEcK.js").then((m) => new m.FilesystemWeb()), []) });
 f$1();
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-Bf9PIpHu.js").then((m) => new m.ShareWeb()), []) });
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-Cs822Nt1.js").then((m) => new m.ShareWeb()), []) });
 // src/services/capacitorBridge.ts
 var TailorPrint = registerPlugin("TailorPrint");
 function uint8ToBase64(bytes) {
@@ -97157,7 +96646,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-BZVol9Sz.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-plPEFecL.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -98324,7 +97813,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-BplTQVvC.js"), [])).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-cqbkJxWQ.js"), [])).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -103058,39 +102547,50 @@ function App() {
 		}
 		if (!hasLocalData && hasCloudData) try {
 			await executeRestoreFromCloud(user, "restore");
-		} catch {
-			await saveCloudAccountState({
+		} catch (err) {
+			const message = err instanceof Error ? err.message : "Cloud restore failed. Check your internet connection and retry from Account & Cloud Sync.";
+			const failedAcct = await saveCloudAccountState({
 				uid: user.uid,
 				email: user.email,
 				displayName: user.displayName,
 				photoUrl: user.photoUrl,
-				cloudSyncEnabled: true,
-				initialBackupAuthorized: true,
-				lastError: null
+				cloudSyncEnabled: false,
+				initialBackupAuthorized: false,
+				lastError: message
 			});
+			setAccountState(failedAcct);
+			setAuthError(message);
 		}
 		else if (!summary.inspectedOffline && !summary.errorMessage) try {
 			await executeInitialBackupToCloud(user);
-		} catch {
-			await saveCloudAccountState({
+		} catch (err) {
+			const message = err instanceof Error ? err.message : "Initial cloud backup failed. Local records remain safe; retry when online.";
+			const failedAcct = await saveCloudAccountState({
 				uid: user.uid,
 				email: user.email,
 				displayName: user.displayName,
 				photoUrl: user.photoUrl,
-				cloudSyncEnabled: true,
-				initialBackupAuthorized: true,
-				lastError: null
+				cloudSyncEnabled: false,
+				initialBackupAuthorized: false,
+				lastError: message
 			});
+			setAccountState(failedAcct);
+			setAuthError(message);
 		}
-		else await saveCloudAccountState({
-			uid: user.uid,
-			email: user.email,
-			displayName: user.displayName,
-			photoUrl: user.photoUrl,
-			cloudSyncEnabled: true,
-			initialBackupAuthorized: true,
-			lastError: null
-		});
+		else {
+			const message = summary.errorMessage || "Signed in while offline. Cloud backup will require an internet connection.";
+			const offlineAcct = await saveCloudAccountState({
+				uid: user.uid,
+				email: user.email,
+				displayName: user.displayName,
+				photoUrl: user.photoUrl,
+				cloudSyncEnabled: false,
+				initialBackupAuthorized: false,
+				lastError: message
+			});
+			setAccountState(offlineAcct);
+			if (summary.errorMessage) setAuthError(summary.errorMessage);
+		}
 		const refreshedShop = await refreshData("", "all", "");
 		if (!user.hasPasswordProvider && origin === "welcome") {
 			await openCloudConnectForUser(user, "account_setup");
@@ -103107,6 +102607,7 @@ function App() {
 		triggerAutoSync
 	]);
 	const handleStartGoogleAuth = (0, import_react.useCallback)(async (origin) => {
+		if (authLoading) return;
 		setAuthError(null);
 		setAuthLoading(true);
 		try {
@@ -103120,13 +102621,17 @@ function App() {
 		} finally {
 			setAuthLoading(false);
 		}
-	}, [completeAuthenticatedSignIn]);
+	}, [authLoading, completeAuthenticatedSignIn]);
 	const openEmailAuthModal = (0, import_react.useCallback)((origin) => {
 		setAuthError(null);
 		setEmailAuthOrigin(origin);
 		setEmailAuthModalOpen(true);
 	}, []);
 	const handleSubmitEmailLogin = (0, import_react.useCallback)(async (email, password) => {
+		if (authLoading) return {
+			ok: false,
+			error: "Sign-in is already in progress."
+		};
 		setAuthError(null);
 		setAuthLoading(true);
 		try {
@@ -103142,7 +102647,11 @@ function App() {
 		} finally {
 			setAuthLoading(false);
 		}
-	}, [completeAuthenticatedSignIn, emailAuthOrigin]);
+	}, [
+		authLoading,
+		completeAuthenticatedSignIn,
+		emailAuthOrigin
+	]);
 	const handleSendPasswordReset = (0, import_react.useCallback)(async (email) => {
 		const res = await sendAppPasswordResetEmail(email);
 		if (res.status === "success") return { ok: true };

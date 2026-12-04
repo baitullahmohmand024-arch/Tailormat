@@ -594,45 +594,64 @@ export default function App() {
         return;
       }
 
-      // Otherwise sync or restore silently in the background
+      // Otherwise sync or restore with honest status tracking (never mask failures as synced)
       if (!hasLocalData && hasCloudData) {
         try {
           await executeRestoreFromCloud(user, 'restore');
-        } catch {
-          await saveCloudAccountState({
+        } catch (err) {
+          const message =
+            err instanceof Error
+              ? err.message
+              : 'Cloud restore failed. Check your internet connection and retry from Account & Cloud Sync.';
+          const failedAcct = await saveCloudAccountState({
             uid: user.uid,
             email: user.email,
             displayName: user.displayName,
             photoUrl: user.photoUrl,
-            cloudSyncEnabled: true,
-            initialBackupAuthorized: true,
-            lastError: null,
+            cloudSyncEnabled: false,
+            initialBackupAuthorized: false,
+            lastError: message,
           });
+          setAccountState(failedAcct);
+          setAuthError(message);
         }
       } else if (!summary.inspectedOffline && !summary.errorMessage) {
         try {
           await executeInitialBackupToCloud(user);
-        } catch {
-          await saveCloudAccountState({
+        } catch (err) {
+          const message =
+            err instanceof Error
+              ? err.message
+              : 'Initial cloud backup failed. Local records remain safe; retry when online.';
+          const failedAcct = await saveCloudAccountState({
             uid: user.uid,
             email: user.email,
             displayName: user.displayName,
             photoUrl: user.photoUrl,
-            cloudSyncEnabled: true,
-            initialBackupAuthorized: true,
-            lastError: null,
+            cloudSyncEnabled: false,
+            initialBackupAuthorized: false,
+            lastError: message,
           });
+          setAccountState(failedAcct);
+          setAuthError(message);
         }
       } else {
-        await saveCloudAccountState({
+        const message =
+          summary.errorMessage ||
+          'Signed in while offline. Cloud backup will require an internet connection.';
+        const offlineAcct = await saveCloudAccountState({
           uid: user.uid,
           email: user.email,
           displayName: user.displayName,
           photoUrl: user.photoUrl,
-          cloudSyncEnabled: true,
-          initialBackupAuthorized: true,
-          lastError: null,
+          cloudSyncEnabled: false,
+          initialBackupAuthorized: false,
+          lastError: message,
         });
+        setAccountState(offlineAcct);
+        if (summary.errorMessage) {
+          setAuthError(summary.errorMessage);
+        }
       }
 
       const refreshedShop = await refreshData('', 'all', '');
@@ -654,6 +673,7 @@ export default function App() {
 
   const handleStartGoogleAuth = useCallback(
     async (origin: 'welcome' | 'settings' | 'account_sync') => {
+      if (authLoading) return;
       setAuthError(null);
       setAuthLoading(true);
       try {
@@ -671,7 +691,7 @@ export default function App() {
         setAuthLoading(false);
       }
     },
-    [completeAuthenticatedSignIn]
+    [authLoading, completeAuthenticatedSignIn]
   );
 
   const openEmailAuthModal = useCallback(
@@ -685,6 +705,9 @@ export default function App() {
 
   const handleSubmitEmailLogin = useCallback(
     async (email: string, password: string): Promise<{ ok: boolean; error?: string }> => {
+      if (authLoading) {
+        return { ok: false, error: 'Sign-in is already in progress.' };
+      }
       setAuthError(null);
       setAuthLoading(true);
       try {
@@ -702,7 +725,7 @@ export default function App() {
         setAuthLoading(false);
       }
     },
-    [completeAuthenticatedSignIn, emailAuthOrigin]
+    [authLoading, completeAuthenticatedSignIn, emailAuthOrigin]
   );
 
   const handleSendPasswordReset = useCallback(
